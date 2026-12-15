@@ -19,10 +19,12 @@ jobs:
           mkdir -p build/www && cp index.html manifest.webmanifest icon-*.png build/www/
           cd build
           npm init -y >/dev/null
-          npm i @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
+          npm i @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/filesystem@7 @capacitor-community/file-opener@7
           npx cap init "Kanji Ronin" com.munjistick.kanjironin --web-dir www
           npx cap add android
           npx cap sync android
+          sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#&\n    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />#' android/app/src/main/AndroidManifest.xml
+          grep -c REQUEST_INSTALL_PACKAGES android/app/src/main/AndroidManifest.xml
       - name: App icon
         run: |
           for d in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
