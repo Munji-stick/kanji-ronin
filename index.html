@@ -271,7 +271,7 @@ html,body{max-width:100%;overflow-x:hidden}img,svg,video,canvas{max-width:100%}.
 
 html{-webkit-text-size-adjust:100%}h1{font-size:clamp(17px,5vw,22px)!important}.lh{font-size:clamp(20px,6vw,28px)}.lqp,.qprompt{font-size:clamp(18px,5.4vw,26px)}.btn{font-size:clamp(13px,3.8vw,16px)}.arseg{flex-wrap:wrap}.arseg button{flex:1 1 30%;min-width:0}
 .sumi{display:block;width:100%;height:auto}.se{display:block;width:64px;margin:0 auto 6px}.sbeast .sumi{width:min(46vw,200px)}.acomp,.pcomp{background:none!important;padding:0!important;width:40px;height:40px;font-size:0}.acomp .sumi,.pcomp .sumi{width:40px;height:40px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))}.mlogo{background:none!important}.mlogo svg{display:block;margin:0 auto}
-[data-cp] .sumi{width:44px;height:44px;margin:0 auto}[data-cp] small{display:block;font-size:11px}.updbar{position:fixed;left:10px;right:10px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:150;display:flex;gap:8px;align-items:center;padding:10px 12px;background:#14241b;color:#fff;border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.3)}.updbar span{flex:1;font-size:14px}.updbar .btn{color:inherit;min-height:44px;padding:0 16px}
+[data-cp] .sumi{width:44px;height:44px;margin:0 auto}[data-cp] small{display:block;font-size:11px}.updbar{position:fixed;left:0;right:0;bottom:0;padding-bottom:calc(16px + env(safe-area-inset-bottom))!important;min-height:96px;border-top:4px solid #e0a030;padding:16px!important;border-radius:0!important;z-index:150;display:flex;gap:8px;align-items:center;padding:10px 12px;background:#14241b;color:#fff;border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.3)}.updbar span{flex:1;font-size:16px;line-height:1.35}.updbar span b{font-size:19px}.updbar .btn{color:inherit;min-height:44px;padding:0 16px}
 .updbar .btn:not(.pri),.updbtns .btn:not(.pri){background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45)}
 .updscr{position:fixed;inset:0;z-index:400;background:#0f1a14;color:#fff;display:flex;align-items:center;justify-content:center;padding:24px}
 .updcard{width:100%;max-width:360px;text-align:center}
@@ -2163,7 +2163,7 @@ $('#modeSheet').addEventListener('click',e=>{const b=e.target.closest('[data-m]'
 $('#modeSw').onclick=()=>modeOpen();
 
 $('#reloadBtn').onclick=()=>{toast('↻ Getting the latest version…');setTimeout(()=>{try{location.reload()}catch(e){location.href=location.href}},400)};
-(()=>{const V='202612151205';const C=window.Capacitor;if(!C)return;
+(()=>{const V='202612151234';const C=window.Capacitor;if(!C)return;
 const P=C.Plugins||{};
 function install(j){const FS=P.Filesystem,FO=P.FileOpener;
  if(!FS||!FO||!FS.downloadFile){window.open(j.apk,'_system');return}
