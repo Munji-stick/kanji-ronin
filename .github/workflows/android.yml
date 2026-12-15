@@ -31,6 +31,11 @@ jobs:
             done
           done
           rm -f build/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher*.xml
+      - name: Use the fixed signing key so updates install over the old app
+        env:
+          KS: ${{ secrets.ANDROID_DEBUG_KEYSTORE }}
+        run: |
+          if [ -n "$KS" ]; then mkdir -p ~/.android && echo "$KS" | base64 -d > ~/.android/debug.keystore; echo "Using fixed key"; else echo "::warning::ANDROID_DEBUG_KEYSTORE secret not set"; fi
       - name: Build APK
         run: cd build/android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon
       - name: Rename APK
