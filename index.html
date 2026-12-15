@@ -25,37 +25,37 @@ button{cursor:pointer}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 header{padding:14px 0 2px}
 .top{display:flex;align-items:center;gap:10px;max-width:760px;margin:0 auto;padding:0 max(4vw,12px)}
-.hanko{flex:none;width:28px;height:28px;border-radius:8px;background:var(--ai);color:var(--aiInk);display:grid;place-items:center;font:800 15px "M PLUS Rounded 1c"}
+.hanko{flex:none;width:28px;height:28px;border-radius:4px;background:var(--ai);color:var(--aiInk);display:grid;place-items:center;font:800 15px "M PLUS Rounded 1c"}
 h1{font:800 19px/1.1 "M PLUS Rounded 1c",sans-serif;margin:0;color:var(--ink)}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:15;display:flex;justify-content:center;gap:4px;background:var(--card);border-top:1px solid var(--line);padding:6px max(2vw,6px) calc(6px + env(safe-area-inset-bottom))}
-.tabs button{flex:1;max-width:180px;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;border-radius:12px;background:none;color:var(--mute);font-size:12px;font-weight:700}
+.tabs button{flex:1;max-width:180px;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;border-radius:6px;background:none;color:var(--mute);font-size:12px;font-weight:700}
 .tabs button[aria-selected=true]{color:var(--ai);background:var(--aiSoft)}
 main{max-width:760px;margin:0 auto;padding:0 max(4vw,12px) calc(150px + env(safe-area-inset-bottom))}
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px}
 .mbtn{margin-left:auto!important;width:40px;padding:0!important;font-size:17px!important}.mbtn+.obtn,.mb2+.obtn{margin-left:8px}.mb2{width:40px;padding:0!important;justify-content:center}
-.obtn{margin-left:auto;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ai);font-weight:700;font-size:14px}
+.obtn{margin-left:auto;min-height:40px;padding:0 14px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ai);font-weight:700;font-size:14px}
 #offPanel{width:100%;margin:10px 0 0;font-size:15px}#offPanel ol{margin:6px 0;padding-left:20px}#offPanel li{margin:4px 0}
 .greet{margin:14px 2px 12px;font-size:15px;color:var(--mute)}.greet .gro{font:800 22px "M PLUS Rounded 1c";color:var(--ink)}.greet .gen{display:block}
-.pod,.wod{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 12px}
+.pod,.wod{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 18px;margin:0 0 12px}
 .pod p,.wod p{margin:0}.podl{font-size:12px;font-weight:700;color:var(--ai);letter-spacing:.02em;margin:0 0 6px!important}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.tile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:76px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);text-align:left}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:76px;padding:12px 14px;border-radius:6px;border:1px solid var(--line);background:var(--card);text-align:left}
 .tile b{font-size:16px}.tile small{font-size:13px;color:var(--mute)}
 @media(min-width:640px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .logo{flex:none}.tag{font:500 13px "Zen Kaku Gothic New";color:var(--mute)}
 .srow{display:flex;gap:8px}.srow .search{flex:1}
-.tbtn{flex:none;max-width:46%;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:15px;color:var(--ai);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tbtn{flex:none;max-width:46%;min-height:48px;padding:0 14px;border-radius:6px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:15px;color:var(--ai);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #chips{margin:8px 0 0}
-.search{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:var(--card);font-size:16px}
+.search{width:100%;min-height:48px;border:1px solid var(--line);border-radius:6px;padding:0 14px;background:var(--card);font-size:16px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:500;white-space:nowrap}
+.chip{flex:none;min-height:40px;padding:0 14px;border-radius:6px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:500;white-space:nowrap}
 .chip[aria-pressed=true]{background:var(--ai);border-color:var(--ai);color:var(--aiInk)}
 .count{font-size:13px;color:var(--mute);margin:6px 2px 10px}.count:empty{display:none}
 .group:first-child{margin-top:10px}
 .group{font:800 18px "M PLUS Rounded 1c",sans-serif;margin:22px 2px 8px;display:flex;align-items:baseline;gap:8px}
 .group small{font:500 13px "Zen Kaku Gothic New";color:var(--mute)}
-.card{background:var(--card);border-radius:14px;margin:0 0 8px;border:1px solid var(--line);overflow:hidden}
+.card{background:var(--card);border-radius:6px;margin:0 0 8px;border:1px solid var(--line);overflow:hidden}
 .card.open{border-color:var(--ai);box-shadow:inset 4px 0 0 var(--ai)}
 .head{display:block;width:100%;text-align:left;border:0;background:transparent;padding:14px 16px 12px}
 .ro{font:800 19px/1.3 "M PLUS Rounded 1c",sans-serif;display:block}
@@ -63,7 +63,7 @@ main{max-width:760px;margin:0 auto;padding:0 max(4vw,12px) calc(150px + env(safe
 .en{font-size:15px;color:var(--mute);display:block;margin-top:2px}
 .body{padding:0 16px 16px;display:none}
 .card.open .body{display:block}
-.hook{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:15px;margin:0 0 12px}
+.hook{background:var(--bg);border-radius:6px;padding:10px 12px;font-size:15px;margin:0 0 12px}
 .hook b{color:var(--red)}
 .hear h4{margin:0 0 6px;font-size:14px;color:var(--mute);font-weight:700}
 .rep{border-left:3px solid var(--red);padding:4px 0 4px 12px;margin:0 0 10px}
@@ -72,7 +72,7 @@ main{max-width:760px;margin:0 auto;padding:0 max(4vw,12px) calc(150px + env(safe
 .rep .r3{font-size:15px}
 .rep .r3 span{color:var(--ok);font-weight:700}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.btn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:15px}
+.btn{min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:15px}
 .btn.pri{background:var(--red);border-color:var(--red);color:var(--onAccent)}
 .btn.on{border-color:var(--red);color:var(--red)}
 .empty{text-align:center;color:var(--mute);padding:40px 10px}
@@ -84,7 +84,7 @@ main{max-width:760px;margin:0 auto;padding:0 max(4vw,12px) calc(150px + env(safe
 #big .btn{background:transparent;color:var(--aiInk);border-color:rgba(255,255,255,.4)}
 /* quiz */
 .qset{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
-.qcard{background:var(--card);border-radius:16px;padding:20px 18px;border:1px solid var(--line);margin-top:8px}
+.qcard{background:var(--card);border-radius:6px;padding:20px 18px;border:1px solid var(--line);margin-top:8px}
 .qmeta{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-bottom:10px}
 .meter{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:16px}
 .meter i{display:block;height:100%;background:var(--ai);transition:width .3s}
@@ -92,7 +92,7 @@ main{max-width:760px;margin:0 auto;padding:0 max(4vw,12px) calc(150px + env(safe
 .qprompt{font:800 clamp(22px,5.5vw,28px)/1.25 "M PLUS Rounded 1c",sans-serif;margin:0 0 4px;text-wrap:balance}
 .qsub{font-size:17px;margin:0 0 16px}
 .opts{display:grid;gap:10px}
-.opt{min-height:52px;text-align:left;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:16px;line-height:1.35}
+.opt{min-height:52px;text-align:left;padding:10px 14px;border-radius:6px;border:1px solid var(--line);background:var(--bg);font-size:16px;line-height:1.35}
 .opt.right{border-width:2px;border-color:var(--ok);background:var(--okSoft)}
 .opt.wrong{border-width:2px;border-color:var(--red);background:var(--redSoft)}
 .fb{margin-top:14px;font-size:15px}
@@ -100,156 +100,167 @@ main{max-width:760px;margin:0 auto;padding:0 max(4vw,12px) calc(150px + env(safe
 .score{font:800 clamp(48px,14vw,72px)/1 "M PLUS Rounded 1c",sans-serif;color:var(--red);margin:6px 0}
 .miss{margin:14px 0 0;padding:0;list-style:none}
 .miss li{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
-.ex{background:var(--bg);border-radius:12px;padding:10px 12px;margin:0 0 12px;border-left:4px solid var(--ai)}
+.ex{background:var(--bg);border-radius:6px;padding:10px 12px;margin:0 0 12px;border-left:4px solid var(--ai)}
 .ex b{color:var(--red)}.ex .gap{letter-spacing:-1px}
 .ex1{font-weight:700}.ex2{font-size:16px}.ex3{font-size:14px;color:var(--mute)}
 .fb .ex{margin-top:8px}
-.scene{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 8px;min-height:72px}
+.scene{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin:0 0 8px;min-height:72px}
 .scene .sj{flex:none;width:64px;font:700 18px "Zen Kaku Gothic New";color:var(--ai);text-align:center}
 .scene small{color:var(--mute);font-size:14px}
 .chat{display:flex;flex-direction:column;gap:8px;margin:12px 0}
-.bub{max-width:88%;border-radius:16px;padding:8px 12px;background:var(--card);border:1px solid var(--line)}
+.bub{max-width:88%;border-radius:6px;padding:8px 12px;background:var(--card);border:1px solid var(--line)}
 .bub.them{align-self:flex-start;border-bottom-left-radius:4px;border-left:4px solid var(--ai)}
 .bub.you{align-self:flex-end;border-bottom-right-radius:4px;background:var(--aiSoft)}
 .bub .who{font-size:12px;color:var(--mute);font-weight:700}
-.bd{background:var(--bg);border-radius:12px;padding:10px 12px;margin:8px 0 12px;border-left:4px solid var(--red)}
+.bd{background:var(--bg);border-radius:6px;padding:10px 12px;margin:8px 0 12px;border-left:4px solid var(--red)}
 .bdh{font-size:13px;color:var(--mute);font-weight:700;margin-bottom:4px}
 .bdr{display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1fr);gap:2px 10px;padding:6px 0;border-top:1px solid var(--line);align-items:baseline}
 .bdr:first-of-type{border-top:0}
 .bro{font-weight:700}.bjp{font-size:16px}.bval{text-align:right;font-size:14px;white-space:nowrap}
 .bnote{grid-column:1/-1;font-size:13px;color:var(--red)}
 .nrow{display:flex;gap:8px;margin-bottom:4px}.nrow .search{flex:1;font-size:20px}
-.setup{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin:10px 0 6px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);text-align:left;min-height:54px}
+.setup{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin:10px 0 6px;padding:10px 14px;border-radius:6px;border:1px solid var(--line);background:var(--card);text-align:left;min-height:54px}
 .setup .lab{display:block;font-size:12px;color:var(--mute);font-weight:700}
 .setup .sum{display:block;font-weight:700;font-size:15px;line-height:1.3}
 .setup .chg{flex:none;color:var(--ai);font-weight:700;font-size:14px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 10px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px;margin:0 0 10px}
 .pg{margin:0 0 14px}.pg h3{font-size:13px;color:var(--mute);margin:0 0 6px;font-weight:700}
-.seg{display:flex;gap:4px;background:var(--card);border-radius:12px;padding:4px}.panel .seg{background:var(--bg)}
+.seg{display:flex;gap:4px;background:var(--card);border-radius:6px;padding:4px}.panel .seg{background:var(--bg)}
 .seg button{flex:1;min-height:40px;border:0;border-radius:9px;background:none;font-size:14px;font-weight:700;color:var(--mute);padding:0 6px}
 .seg button[aria-pressed=true]{background:var(--ai);color:var(--aiInk)}
 .wrap{display:flex;flex-wrap:wrap;gap:6px}.wrap .chip{min-height:38px}
 .pinfo{font-size:14px;color:var(--mute);margin:0 0 12px}.pinfo b{color:var(--red)}
-.about{margin-top:28px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:4px 14px;font-size:14px;color:var(--mute)}
+.about{margin-top:28px;border:1px solid var(--line);background:var(--card);border-radius:6px;padding:4px 14px;font-size:14px;color:var(--mute)}
 .about summary{min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--ink);cursor:pointer}
 .note{font-size:13px;color:var(--mute);margin-top:24px}
 @media(prefers-reduced-motion:reduce){.meter i{transition:none}}
 .hb-g{color:var(--mute);margin:16px 2px 10px;font-size:14px}
-.hb-search{display:flex;align-items:center;gap:10px;width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--mute);font-size:16px;text-align:left}
-.hb-strip{display:flex;align-items:center;gap:12px;margin-top:14px;padding:16px 16px 16px 18px;border-radius:16px;background:var(--aiSoft)}.hb-strip>div{flex:1}
+.hb-search{display:flex;align-items:center;gap:10px;width:100%;padding:14px 16px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--mute);font-size:16px;text-align:left}
+.hb-strip{display:flex;align-items:center;gap:12px;margin-top:14px;padding:16px 16px 16px 18px;border-radius:6px;background:var(--aiSoft)}.hb-strip>div{flex:1}
 .hb-ro{font-size:19px;font-weight:800;margin:0}.hb-en{margin:2px 0 0;color:var(--mute);font-size:14px}
 .hb-play{width:46px;height:46px;border-radius:50%;border:0;background:var(--ai);color:#fff;display:grid;place-items:center;flex:none}
-.hb-list{margin-top:18px;background:var(--card);border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.hb-list{margin-top:18px;background:var(--card);border-radius:6px;overflow:hidden;border:1px solid var(--line)}
 .hb-row{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left}.hb-row:last-child{border-bottom:0}
 .hb-ic{color:var(--ai);display:grid}.hb-t{flex:1;display:flex;flex-direction:column}.hb-t small{color:var(--mute);font-size:13px}.hb-ch{color:var(--mute);display:grid}
-#toast{position:fixed;left:50%;bottom:calc(140px + env(safe-area-inset-bottom));transform:translate(-50%,20px);width:min(92vw,520px);background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:14px;font-size:14px;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:.2s;z-index:50}#toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}.askFab{position:fixed;right:max(16px,calc(50vw - 340px));bottom:calc(78px + env(safe-area-inset-bottom));z-index:16;display:flex;align-items:center;gap:6px;border:0;border-radius:999px;background:var(--ai);color:var(--aiInk);font-weight:700;font-size:15px;padding:12px 18px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+#toast{position:fixed;left:50%;bottom:calc(140px + env(safe-area-inset-bottom));transform:translate(-50%,20px);width:min(92vw,520px);background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:6px;font-size:14px;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:.2s;z-index:50}#toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}.askFab{position:fixed;right:max(16px,calc(50vw - 340px));bottom:calc(78px + env(safe-area-inset-bottom));z-index:16;display:flex;align-items:center;gap:6px;border:0;border-radius:6px;background:var(--ai);color:var(--aiInk);font-weight:700;font-size:15px;padding:12px 18px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
 .askSheet{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.35);display:flex;align-items:flex-end;justify-content:center}.askSheet[hidden]{display:none}
 .askBox{background:var(--bg);width:min(100%,720px);height:min(88vh,760px);border-radius:20px 20px 0 0;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
 .askHead{display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid var(--line)}.askHead b{flex:1;font-size:17px}
 .askX{border:0;background:none;color:var(--mute);font-size:15px;padding:6px 8px}
 .askLog{flex:1;overflow:auto;padding:14px 14px 6px;display:flex;flex-direction:column;gap:10px}
-.am{max-width:88%;padding:10px 14px;border-radius:16px;line-height:1.45;font-size:15px}.am p{margin:0 0 6px}.am p:last-child{margin-bottom:0}
+.am{max-width:88%;padding:10px 14px;border-radius:6px;line-height:1.45;font-size:15px}.am p{margin:0 0 6px}.am p:last-child{margin-bottom:0}
 .am.u{align-self:flex-end;background:var(--ai);color:var(--aiInk);border-bottom-right-radius:4px;white-space:pre-wrap}
 .am.a{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:4px}.am.err{color:var(--red)}
 .apic{opacity:.85}.aph{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}.aphh{display:flex;gap:10px;align-items:flex-start}.aphh>div{flex:1}
 .aph .ro{font-weight:800;font-size:17px;margin:0}.aph .jp{font-size:17px;margin:2px 0}.aph .en{color:var(--mute);margin:0}.aph .hook{margin-top:8px!important}
 .aplay{flex:none;width:38px;height:38px;border-radius:50%;border:0;background:var(--ai);color:var(--aiInk);font-size:14px}
 .busy{display:flex;gap:5px;padding:14px 16px}.busy span{width:7px;height:7px;border-radius:50%;background:var(--mute);animation:bl 1s infinite}.busy span:nth-child(2){animation-delay:.15s}.busy span:nth-child(3){animation-delay:.3s}@keyframes bl{0%,80%,100%{opacity:.25}40%{opacity:1}}
-.askChips{display:flex;flex-wrap:wrap;gap:8px;padding:4px 14px 8px}.askChips[hidden]{display:none}.askChips button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 12px;font-size:14px;color:var(--ink)}
+.askChips{display:flex;flex-wrap:wrap;gap:8px;padding:4px 14px 8px}.askChips[hidden]{display:none}.askChips button{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:8px 12px;font-size:14px;color:var(--ink)}
 .askPicTag{margin:0 14px 6px;font-size:13px;color:var(--mute)}.askPicTag[hidden]{display:none}.askPicTag button{border:0;background:none;color:var(--mute)}
 .askRow{display:flex;gap:8px;align-items:flex-end;padding:8px 12px 12px;border-top:1px solid var(--line)}
-.askRow textarea{flex:1;resize:none;border:1px solid var(--line);border-radius:14px;padding:11px 14px;font:inherit;font-size:16px;background:var(--card);color:var(--ink);max-height:120px}
+.askRow textarea{flex:1;resize:none;border:1px solid var(--line);border-radius:6px;padding:11px 14px;font:inherit;font-size:16px;background:var(--card);color:var(--ink);max-height:120px}
 .askIc{border:1px solid var(--line);background:var(--card);border-radius:50%;width:44px;height:44px;font-size:18px}.askIc[hidden]{display:none}
 .askGo{border:0;background:var(--ai);color:var(--aiInk);border-radius:50%;width:44px;height:44px;font-size:17px}.askGo:disabled{opacity:.4}
 body.noscroll{overflow:hidden}body.inquiz .askFab,body:has(input:focus,textarea:focus) .askFab,body:has(main input:focus) .tabs{display:none}
 .askX,.askChips button,#askPicX,.lback{min-height:44px;min-width:44px}.aplay{width:44px;height:44px}.askBox{height:min(88dvh,760px)}
 .tabs button span{white-space:nowrap;font-size:11px}@media(max-width:370px){.tabs{gap:0;padding-inline:2px}}
 .lh{font-size:24px;font-weight:800;margin:14px 2px 4px}.lh span{font-size:15px;font-weight:500;color:var(--mute)}.lsub{color:var(--mute);margin:0 2px 16px;line-height:1.45}
-.lpaths{display:flex;flex-direction:column;gap:10px}.lpath{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--card);text-align:left;color:var(--ink)}
-.ljp{flex:none;width:48px;height:48px;border-radius:14px;background:var(--aiSoft);color:var(--ai);display:grid;place-items:center;font-weight:700;font-size:15px}
+.lpaths{display:flex;flex-direction:column;gap:10px}.lpath{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:6px;border:1px solid var(--line);background:var(--card);text-align:left;color:var(--ink)}
+.ljp{flex:none;width:48px;height:48px;border-radius:6px;background:var(--aiSoft);color:var(--ai);display:grid;place-items:center;font-weight:700;font-size:15px}
 .lpt{flex:1;display:flex;flex-direction:column;gap:2px}.lpt small{color:var(--mute);font-size:13px}.lbar{display:block;height:6px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}.lbar i{display:block;height:100%;background:var(--ai);border-radius:3px}
 .lback{border:0;background:none;color:var(--ai);font-weight:700;font-size:15px;padding:12px 2px 0}
 .lsteps{list-style:none;margin:0;padding:0 0 0 2px;position:relative}.lsteps li{position:relative;padding-bottom:10px}.lsteps li:not(:last-child)::before{content:'';position:absolute;left:21px;top:44px;bottom:0;width:2px;background:var(--line)}
 .lsteps button{display:flex;align-items:center;gap:14px;width:100%;border:0;background:none;text-align:left;padding:0;color:var(--ink)}.lsteps button:disabled{opacity:.5}
 .lnum{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--card);border:2px solid var(--line);font-size:15px}
 .lsteps .dn .lnum{background:var(--ai);border-color:var(--ai);color:var(--aiInk)}.lsteps .cur .lnum{border-color:var(--red);color:var(--red)}
-.lst{flex:1;display:flex;flex-direction:column;padding:10px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}.lsteps .cur .lst{border-color:var(--red)}.lst small{color:var(--mute);font-size:13px}
-.litem{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px}.lih{display:flex;gap:10px;align-items:flex-start}.lih>div{flex:1}
+.lst{flex:1;display:flex;flex-direction:column;padding:10px 14px;border-radius:6px;background:var(--card);border:1px solid var(--line)}.lsteps .cur .lst{border-color:var(--red)}.lst small{color:var(--mute);font-size:13px}
+.litem{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin-bottom:10px}.lih{display:flex;gap:10px;align-items:flex-start}.lih>div{flex:1}
 .litem .ro{font-weight:800;font-size:18px;margin:0}.litem .jp{font-size:17px;margin:2px 0}.litem .en{color:var(--mute);margin:0}.litem .hook{margin-top:10px!important}
 .lgo{width:100%;margin:10px 0 24px;padding:14px;font-size:16px}
 .lprog{height:6px;border-radius:3px;background:var(--line);margin:12px 0 10px;overflow:hidden}.lprog i{display:block;height:100%;background:var(--ai)}
-.lq{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 18px;text-align:center;margin-bottom:14px}.lqk{color:var(--mute);margin:0 0 6px;font-size:14px}.lqp{font-size:24px;font-weight:800;margin:0}.lq .jp{font-size:18px;margin:6px 0 0}
-.lopts{display:flex;flex-direction:column;gap:8px}.lopt{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px 16px;text-align:left;font-size:16px;color:var(--ink)}.lopt:disabled{opacity:.6}
+.lq{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:22px 18px;text-align:center;margin-bottom:14px}.lqk{color:var(--mute);margin:0 0 6px;font-size:14px}.lqp{font-size:24px;font-weight:800;margin:0}.lq .jp{font-size:18px;margin:6px 0 0}
+.lopts{display:flex;flex-direction:column;gap:8px}.lopt{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:14px 16px;text-align:left;font-size:16px;color:var(--ink)}.lopt:disabled{opacity:.6}
 .lopt.right{border-color:var(--ok);background:var(--okSoft);opacity:1}.lopt.wrong{border-color:var(--red);background:var(--redSoft);opacity:1}
-.lfb{margin-top:12px;padding:12px 14px;border-radius:14px;line-height:1.45}.lfb.ok{background:var(--okSoft)}.lfb.no{background:var(--redSoft)}
+.lfb{margin-top:12px;padding:12px 14px;border-radius:6px;line-height:1.45}.lfb.ok{background:var(--okSoft)}.lfb.no{background:var(--redSoft)}
 .lpeek{border:0;background:none;color:var(--ai);font-weight:700;font-size:15px;padding:12px 2px;min-height:44px}.lq .lpeek{display:block;margin:8px auto 0}
 .ldone{text-align:center;padding:20px 0}.lbig{font-size:48px;margin:0}.ldbtn{display:flex;flex-direction:column;gap:10px;margin-top:10px}.ldbtn .btn{padding:14px;font-size:16px}
 .row2{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.coin{display:inline-flex;align-items:center;gap:4px;background:var(--redSoft);color:var(--red);font-weight:800;border-radius:999px;padding:6px 12px;font-size:13px;border:0;min-height:32px}.coin.ok{background:var(--aiSoft);color:var(--ai)}button.coin:disabled{opacity:.45}
-.ahero{display:flex;gap:14px;align-items:center;margin-top:14px;padding:16px;border-radius:22px;background:linear-gradient(160deg,#16301f,#1f8a4c);color:#fff}.ahero small{color:#cfe9d9}
-.aav{position:relative;flex:none;width:80px;height:80px;border-radius:22px;background:#f3e3c3;display:grid;place-items:center;font-size:46px}.acomp{position:absolute;right:-10px;bottom:-10px;font-size:30px}.agear{position:absolute;left:-8px;top:-10px;font-size:24px}
-.ainfo{flex:1;min-width:0}.ainfo b{font-size:18px}.alv{background:#f0a63a;color:#1a1204;border-radius:999px;padding:2px 10px;font-weight:800;font-size:12px}
+.coin{display:inline-flex;align-items:center;gap:4px;background:var(--redSoft);color:var(--red);font-weight:800;border-radius:6px;padding:6px 12px;font-size:13px;border:0;min-height:32px}.coin.ok{background:var(--aiSoft);color:var(--ai)}button.coin:disabled{opacity:.45}
+.ahero{display:flex;gap:14px;align-items:center;margin-top:14px;padding:16px;border-radius:6px;background:linear-gradient(160deg,#16301f,#1f8a4c);color:#fff}.ahero small{color:#cfe9d9}
+.aav{position:relative;flex:none;width:80px;height:80px;border-radius:6px;background:#f3e3c3;display:grid;place-items:center;font-size:46px}.acomp{position:absolute;right:-10px;bottom:-10px;font-size:30px}.agear{position:absolute;left:-8px;top:-10px;font-size:24px}
+.ainfo{flex:1;min-width:0}.ainfo b{font-size:18px}.alv{background:#f0a63a;color:#1a1204;border-radius:6px;padding:2px 10px;font-weight:800;font-size:12px}
 .axp{height:9px;border-radius:5px;background:rgba(255,255,255,.2);margin:8px 0 4px;overflow:hidden}.axp i{display:block;height:100%;background:#f0a63a;border-radius:5px}
-.amap{position:relative;height:360px;margin-top:12px;border-radius:22px;background:linear-gradient(180deg,#cfe6f2,#e6f2e9);overflow:hidden}
+.amap{position:relative;height:360px;margin-top:12px;border-radius:6px;background:linear-gradient(180deg,#cfe6f2,#e6f2e9);overflow:hidden}
 html[data-mode=dark] .amap{background:linear-gradient(180deg,#1c2f3a,#1a2b22)}
 .amap svg{position:absolute;inset:0;width:100%;height:100%}
 .stop{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;font-size:11px;font-weight:800;z-index:1;color:var(--ink)}
 .stop i{font-style:normal;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:var(--card);border:3px solid var(--ai)}
 .stop.lock i{border-color:var(--line);filter:grayscale(1);opacity:.6}.stop.cur i{border-color:var(--red);width:52px;height:52px;font-size:26px;box-shadow:0 0 0 6px rgba(240,166,58,.25)}.stop.won i::after{content:'✓';position:absolute;margin:30px 0 0 30px;font-size:12px;background:var(--ai);color:#fff;border-radius:50%;width:18px;height:18px;display:grid;place-items:center}
 .ame{position:absolute;transform:translate(0,-60%);font-size:30px;z-index:2;animation:bob 1.6s ease-in-out infinite}@keyframes bob{50%{transform:translate(0,-75%)}}
-.chap{margin-top:12px;padding:16px;border-radius:22px;background:var(--card);border:1px solid var(--line)}.cintro{margin:6px 0 10px;font-size:15px;line-height:1.45}
+.chap{margin-top:12px;padding:16px;border-radius:6px;background:var(--card);border:1px solid var(--line)}.cintro{margin:6px 0 10px;font-size:15px;line-height:1.45}
 .qbar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-bottom:8px}.qbar i{display:block;height:100%;background:#1f8a4c}
 .qlist{list-style:none;margin:0;padding:0}.qlist li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.qlist li:first-child{border-top:0}.qlist li>div{flex:1;min-width:0}.qlist small{display:block;color:var(--mute)}
 .qdot{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--line);color:var(--mute)}
 .qlist li.done .qdot{background:#1f8a4c;color:#fff}.qlist li.done b{color:var(--mute);text-decoration:line-through}.qlist li.on .qdot{background:#b86a00;color:#fff}.qlist li.todo{opacity:.7}
 .qboss .qdot{font-size:18px;background:#3a1d0f!important}.qlock{font-size:18px}.btn.sm{min-height:40px;padding:6px 14px;font-size:14px}
-.sideq{margin-top:12px;padding:14px 16px;border-radius:22px;background:var(--card);border:1px dashed var(--line)}.sq{display:flex;align-items:center;gap:10px;padding:8px 0}.sq>div{flex:1;min-width:0}.sq small{display:block;color:var(--mute)}.sqe{font-size:22px}.sq.ready b{color:#1f8a4c}
+.sideq{margin-top:12px;padding:14px 16px;border-radius:6px;background:var(--card);border:1px dashed var(--line)}.sq{display:flex;align-items:center;gap:10px;padding:8px 0}.sq>div{flex:1;min-width:0}.sq small{display:block;color:var(--mute)}.sqe{font-size:22px}.sq.ready b{color:#1f8a4c}
 .amapd{margin-top:12px}.amapd summary{cursor:pointer;padding:10px 4px;font-weight:600}.amapd .amap{margin-top:4px}
-.aboss{margin-top:12px;padding:16px;border-radius:22px;background:linear-gradient(135deg,#3a1d0f,#7a3b12);color:#fff}.aboss small{color:#f6d8b8}
-.aq{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:12px;padding:14px;border-radius:18px;background:var(--card);border:1px solid var(--line)}.aq small{color:var(--mute)}
+.aboss{margin-top:12px;padding:16px;border-radius:6px;background:linear-gradient(135deg,#3a1d0f,#7a3b12);color:#fff}.aboss small{color:#f6d8b8}
+.aq{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:12px;padding:14px;border-radius:6px;background:var(--card);border:1px solid var(--line)}.aq small{color:var(--mute)}
 .stamps{display:flex;gap:8px;margin-top:4px}.stamps span{width:48px;height:48px;border-radius:50%;border:3px dashed #b8432f;color:#b8432f;display:grid;place-items:center;font-size:12px;font-weight:900;transform:rotate(-8deg)}.stamps .e{border-color:var(--line);color:var(--line)}
-.ajt{display:flex;gap:12px;align-items:center;width:100%;padding:10px 12px;margin-bottom:8px;border-radius:16px;border:1px solid var(--line);background:var(--card);text-align:left;color:var(--ink)}.ajt.lock{opacity:.55}.ajt .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:var(--aiSoft);flex:none}.ajt .t{flex:1;display:flex;flex-direction:column}.ajt small{color:var(--mute)}
-.smg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.smc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}.smc.eq{outline:2px solid var(--ai)}.smc small{color:var(--mute);font-size:12px;min-height:30px}.se{font-size:42px}
+.ajt{display:flex;gap:12px;align-items:center;width:100%;padding:10px 12px;margin-bottom:8px;border-radius:6px;border:1px solid var(--line);background:var(--card);text-align:left;color:var(--ink)}.ajt.lock{opacity:.55}.ajt .ic{width:40px;height:40px;border-radius:6px;display:grid;place-items:center;font-size:20px;background:var(--aiSoft);flex:none}.ajt .t{flex:1;display:flex;flex-direction:column}.ajt small{color:var(--mute)}
+.smg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.smc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}.smc.eq{outline:2px solid var(--ai)}.smc small{color:var(--mute);font-size:12px;min-height:30px}.se{font-size:42px}
 .rr{position:absolute;top:8px;left:8px;font-size:9px;font-weight:800;border-radius:6px;padding:2px 6px;text-transform:uppercase}.r-Common{background:var(--aiSoft);color:var(--ai)}.r-Rare{background:#e3e5fb;color:#4b4fc4}.r-Legend{background:var(--redSoft);color:var(--red)}
 .modeSheet{position:fixed;inset:0;z-index:60;background:var(--bg);overflow:auto;display:flex;justify-content:center}.modeSheet[hidden]{display:none}
 .mbox{width:min(100%,520px);padding:28px 18px calc(28px + env(safe-area-inset-bottom))}.mbox h2{text-align:center;font-size:24px;margin:6px 0 4px}
 .mlogo{width:56px;height:56px;border-radius:50%;background:var(--ai);color:var(--aiInk);display:grid;place-items:center;font-size:26px;font-weight:800;margin:20px auto 8px}
-.mch{display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:100%;text-align:left;border-radius:22px;padding:18px;margin-bottom:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;line-height:1.45}.mch b{font-size:19px}
+.mch{display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:100%;text-align:left;border-radius:6px;padding:18px;margin-bottom:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;line-height:1.45}.mch b{font-size:19px}
 .mch.ad{background:linear-gradient(160deg,#16301f,#1f8a4c);color:#fff;border-color:transparent}.mch.ad span:last-child{color:#d7efe0}
-.mtag{font-size:10px;font-weight:800;letter-spacing:.05em;padding:3px 8px;border-radius:999px;background:var(--aiSoft);color:var(--ai)}.mch.ad .mtag{background:#f0a63a;color:#1a1204}
-.mav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:10px 0}.mav button{width:58px;height:58px;border-radius:18px;background:var(--card);border:2px solid var(--line);font-size:30px}.mav .on{border-color:var(--ai);background:var(--aiSoft)}
-.ahero{display:flex;gap:12px;align-items:center;margin-top:14px;padding:14px;border-radius:22px;background:radial-gradient(circle at 20% 30%,#2b3d33,#121a16);color:#fff;border:1px solid #2e4238}.ahero small{color:#cfe9d9;display:block}
+.mtag{font-size:10px;font-weight:800;letter-spacing:.05em;padding:3px 8px;border-radius:6px;background:var(--aiSoft);color:var(--ai)}.mch.ad .mtag{background:#f0a63a;color:#1a1204}
+.mav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:10px 0}.mav button{width:58px;height:58px;border-radius:6px;background:var(--card);border:2px solid var(--line);font-size:30px}.mav .on{border-color:var(--ai);background:var(--aiSoft)}
+.ahero{display:flex;gap:12px;align-items:center;margin-top:14px;padding:14px;border-radius:6px;background:radial-gradient(circle at 20% 30%,#2b3d33,#121a16);color:#fff;border:1px solid #2e4238}.ahero small{color:#cfe9d9;display:block}
 .aav{position:relative;flex:none;width:112px;height:130px}.aav .avsvg{width:112px;height:130px}.acomp{position:absolute;right:-8px;bottom:0;font-size:34px;filter:drop-shadow(0 0 8px var(--g))}
-.atech{display:inline-block!important;margin-top:6px;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--g) 25%,transparent);color:#fff!important;font-weight:700;box-shadow:0 0 12px var(--g)}
+.atech{display:inline-block!important;margin-top:6px;padding:3px 10px;border-radius:6px;background:color-mix(in srgb,var(--g) 25%,transparent);color:#fff!important;font-weight:700;box-shadow:0 0 12px var(--g)}
 .abtns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}.abtns .btn{padding:12px 6px;font-size:14px}
 .amap svg.edo{position:static;inset:auto}.aav{background:none!important;border-radius:0!important}.amap{height:auto!important;background:#e9dcbc!important;margin-top:12px;border-radius:20px;overflow:hidden;border:2px solid #3b2b1a;box-shadow:0 6px 18px rgba(59,43,26,.25)}.edo{display:block;width:100%;height:auto}
 .edo .ek{font-size:10px;font-weight:800;fill:#2b1d12;font-family:serif}.edo .er{font-size:7px;fill:#5c4a2e;font-weight:700;letter-spacing:.04em}.edo .etitle{font-size:15px;font-weight:900;fill:#2b1d12;font-family:serif;letter-spacing:.1em}
 .edo .ec.cur rect{animation:pulse 1.4s infinite}@keyframes pulse{50%{opacity:.5}}
-.coin{display:inline-flex;align-items:center;gap:4px;background:var(--redSoft);color:var(--red);font-weight:800;border-radius:999px;padding:6px 12px;font-size:13px;border:0;min-height:34px}.coin.ok{background:var(--aiSoft);color:var(--ai)}button.coin:disabled{opacity:.45}
-.arprev{display:flex;justify-content:center;margin:6px 0 8px;background:radial-gradient(circle,#2b3d33,#121a16);border-radius:22px;padding:8px}.arprev .avsvg{width:150px;height:175px}
-.arseg{display:flex;gap:4px;margin:6px 0 12px;background:var(--card);border-radius:14px;padding:4px}.arseg button{flex:1;border:0;background:none;border-radius:10px;padding:10px 4px;font-weight:700;font-size:13px;color:var(--mute)}.arseg .on{background:var(--ai);color:var(--aiInk)}
-.gthumb{width:84px;height:98px;border-radius:14px;background:#1d2a22;overflow:hidden}.gthumb .avsvg{width:84px;height:98px}
-.tech{display:flex;gap:12px;align-items:center;padding:12px;border-radius:16px;background:var(--card);border:1px solid var(--line);margin-bottom:8px}.tech.eq{border-color:var(--g);box-shadow:0 0 0 2px var(--g)}.tk{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:24px;font-family:serif;font-weight:900;color:#fff;background:radial-gradient(circle,var(--g),#1d2a22);box-shadow:0 0 14px var(--g)}.tt{flex:1;display:flex;flex-direction:column}.tt small{color:var(--mute);font-size:12px}
+.coin{display:inline-flex;align-items:center;gap:4px;background:var(--redSoft);color:var(--red);font-weight:800;border-radius:6px;padding:6px 12px;font-size:13px;border:0;min-height:34px}.coin.ok{background:var(--aiSoft);color:var(--ai)}button.coin:disabled{opacity:.45}
+.arprev{display:flex;justify-content:center;margin:6px 0 8px;background:radial-gradient(circle,#2b3d33,#121a16);border-radius:6px;padding:8px}.arprev .avsvg{width:150px;height:175px}
+.arseg{display:flex;gap:4px;margin:6px 0 12px;background:var(--card);border-radius:6px;padding:4px}.arseg button{flex:1;border:0;background:none;border-radius:4px;padding:10px 4px;font-weight:700;font-size:13px;color:var(--mute)}.arseg .on{background:var(--ai);color:var(--aiInk)}
+.gthumb{width:84px;height:98px;border-radius:6px;background:#1d2a22;overflow:hidden}.gthumb .avsvg{width:84px;height:98px}
+.tech{display:flex;gap:12px;align-items:center;padding:12px;border-radius:6px;background:var(--card);border:1px solid var(--line);margin-bottom:8px}.tech.eq{border-color:var(--g);box-shadow:0 0 0 2px var(--g)}.tk{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:24px;font-family:serif;font-weight:900;color:#fff;background:radial-gradient(circle,var(--g),#1d2a22);box-shadow:0 0 14px var(--g)}.tt{flex:1;display:flex;flex-direction:column}.tt small{color:var(--mute);font-size:12px}
 .smc.sum{background:linear-gradient(170deg,var(--card),color-mix(in srgb,var(--g) 18%,var(--card)))}.smc.sum .se{filter:drop-shadow(0 0 10px var(--g));font-size:48px}.smc.r-Guardian{border:2px solid #c9a227}.smc .rr{background:var(--aiSoft);color:var(--ai)}.r-Rare .rr{background:#e3e5fb;color:#4b4fc4}.r-Guardian .rr{background:#fbefcf;color:#8a6a00}
 .sfx{position:fixed;inset:0;z-index:70;background:radial-gradient(circle,#1a1410 0%,#050403 80%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--g);overflow:hidden}
 .sring{position:absolute;width:300px;height:300px;opacity:0;transform:scale(.3) rotate(0)}.sfx.go .sring{animation:ring 2.2s ease-out forwards}@keyframes ring{30%{opacity:1;transform:scale(1) rotate(120deg)}100%{opacity:.35;transform:scale(1.25) rotate(360deg)}}
 .smoke{position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.85),rgba(255,255,255,0) 70%);opacity:0}.sfx.go .smoke{animation:smoke 1.6s .9s ease-out forwards}@keyframes smoke{0%{opacity:0;transform:scale(.2)}30%{opacity:1}100%{opacity:0;transform:scale(2.2)}}
 .sbeast{font-size:130px;opacity:0;transform:scale(.2);filter:drop-shadow(0 0 30px var(--g))}.sfx.go .sbeast{animation:beast .8s 1.2s cubic-bezier(.2,1.6,.4,1) forwards}@keyframes beast{to{opacity:1;transform:scale(1)}}
 .sname{text-align:center;color:#fff;opacity:0;margin-top:10px;max-width:300px;display:flex;flex-direction:column;gap:6px;align-items:center}.sname b{font-size:44px;font-family:serif;color:var(--g);text-shadow:0 0 18px var(--g)}.sname small{color:#ccc}.sfx.go .sname{animation:fadein .6s 1.8s forwards}@keyframes fadein{to{opacity:1}}
-.mprev{display:flex;justify-content:center;background:radial-gradient(circle,#2b3d33,#121a16);border-radius:22px;padding:6px;margin:8px 0}.mprev .avsvg{width:150px;height:175px}
-.swl{margin:10px 0 6px;font-size:13px;font-weight:700;color:var(--mute)}.sws{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:6px}.sws button{min-width:40px;height:40px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:13px;color:var(--ink);padding:0 10px}.sws button.on{border-color:var(--ai);box-shadow:0 0 0 2px var(--ai)}
-.darena{display:flex;align-items:center;gap:6px;margin:12px 0;padding:12px;border-radius:22px;background:radial-gradient(circle at 50% 40%,#3a2a1a,#120d08);color:#fff}
+.mprev{display:flex;justify-content:center;background:radial-gradient(circle,#2b3d33,#121a16);border-radius:6px;padding:6px;margin:8px 0}.mprev .avsvg{width:150px;height:175px}
+.swl{margin:10px 0 6px;font-size:13px;font-weight:700;color:var(--mute)}.sws{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:6px}.sws button{min-width:40px;height:40px;border-radius:6px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:13px;color:var(--ink);padding:0 10px}.sws button.on{border-color:var(--ai);box-shadow:0 0 0 2px var(--ai)}
+.darena{display:flex;align-items:center;gap:6px;margin:12px 0;padding:12px;border-radius:6px;background:radial-gradient(circle at 50% 40%,#3a2a1a,#120d08);color:#fff}
 .df{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}.df b{font-size:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.df small{color:#d9c9b0}.df.r .dfa{transform:scaleX(-1)}
 .dfa .avsvg{width:96px;height:112px}.dvs{font-weight:900;font-size:22px;color:#f0a63a;font-family:serif}
 .dhp{width:100%;height:9px;border-radius:5px;background:rgba(255,255,255,.15);overflow:hidden}.dhp i{display:block;height:100%;background:linear-gradient(90deg,#e0472f,#f0a63a);transition:width .4s}
-.dmove{font-size:15px}.dstats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:4px 0 8px}.dstats span{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 8px;font-size:13px;font-weight:700;text-align:center;display:flex;flex-direction:column;gap:2px}.dstats small{color:var(--mute);font-weight:500}
-.fmini{width:44px;height:52px;border-radius:12px;background:#1d2a22;overflow:hidden;flex:none}.fmini .avsvg{width:44px;height:52px}
-.abtns{grid-template-columns:1fr 1fr!important}.dbadge{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:10px;background:#e0472f;color:#fff;font-size:12px;margin-left:4px}
+.dmove{font-size:15px}.dstats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:4px 0 8px}.dstats span{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 8px;font-size:13px;font-weight:700;text-align:center;display:flex;flex-direction:column;gap:2px}.dstats small{color:var(--mute);font-weight:500}
+.fmini{width:44px;height:52px;border-radius:6px;background:#1d2a22;overflow:hidden;flex:none}.fmini .avsvg{width:44px;height:52px}
+.abtns{grid-template-columns:1fr 1fr!important}.dbadge{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:4px;background:#e0472f;color:#fff;font-size:12px;margin-left:4px}
+html,body{max-width:100%;overflow-x:hidden}img,svg,video,canvas{max-width:100%}.btn,.obtn{white-space:normal}p,b,small,span,li,div{overflow-wrap:anywhere}.sqe:empty{display:none}@media(max-width:480px){h1 .tag{display:none}}
+.ahero{cursor:pointer}.ahero .pmore{font-size:12px;opacity:.8}
+.prof{display:flex;gap:14px;align-items:center;margin-top:8px}.pav{position:relative;width:132px;flex:none;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px}.pav svg{width:100%;height:auto}.pcomp{position:absolute;right:4px;bottom:4px;font-size:16px;background:var(--g);color:#fff;border-radius:4px;padding:2px 6px}
+.pinfo{flex:1;min-width:0}.pinfo .lh{margin:0}.pchips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.pchips span{font-size:12px;padding:3px 8px;border:1px solid var(--line);border-radius:4px;background:var(--card)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}.st{display:flex;gap:8px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--card)}.st>div{flex:1;min-width:0}.st small{color:var(--mute);font-size:11px}.stk{font-size:20px;font-weight:700;color:#1f8a4c;line-height:1}.stb{height:5px;background:var(--line);border-radius:2px;margin:4px 0;overflow:hidden}.stb i{display:block;height:100%;background:#b86a00}
+@media(max-width:380px){.stats{grid-template-columns:1fr}.prof{flex-direction:column;align-items:stretch}.pav{width:120px;margin:0 auto}}
+.ptabs{margin-bottom:12px}
+.rboss{border:2px solid #3b2b1a}.rbrow{display:flex;gap:12px;align-items:center}.rbav{width:84px;flex:none}.rbav svg{width:100%;height:auto}
+.mapbtn{display:block;width:100%;margin-top:12px;padding:0;border:2px solid #3b2b1a;border-radius:6px;overflow:hidden;background:#e9dcbc;cursor:pointer;position:relative}.mapbtn svg{display:block;width:100%;height:auto}.mapbtn span{position:absolute;right:8px;bottom:8px;background:#2b1d12;color:#fff;font-size:12px;padding:4px 8px;border-radius:4px}
+.mapfull{position:fixed;inset:0;z-index:60;background:#e9dcbc;display:flex;flex-direction:column;overflow:auto}.mfbar{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#2b1d12;color:#fff;position:sticky;top:0}.mfmap svg{display:block;width:100%;height:auto;max-height:70vh}.mfleg{padding:10px 14px 24px;color:#2b1d12}.mfleg>div{padding:8px 0;border-top:1px solid #c9b48a;opacity:.65}.mfleg>div.cur{opacity:1}.mfleg>div.won{opacity:1;color:#1f6a3c}.mfleg small{display:block}
+.mapfull .edo .ek{font-size:9px}.edo .rb text{font-size:8px;font-weight:700}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1f8a4c"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"></head>
 <body>
 <header>
- <div class="top"><svg class="logo" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="var(--ai)"/><text x="15" y="20.5" text-anchor="middle" font-size="15" font-weight="700" fill="var(--aiInk)" font-family="Zen Kaku Gothic New, sans-serif">浪</text></svg><h1>Kanji Ronin<small class="tag"> 漢字浪人</small></h1><button class="obtn mbtn" id="modeSw" aria-label="Mode">📖</button><button class="obtn mb2" id="reloadBtn" aria-label="Refresh to get the latest version">↻</button><button class="obtn mb2" id="modeBtn" aria-label="Switch to dark mode">☾</button><button class="obtn" id="offBtn" aria-expanded="false">⬇ Offline</button></div>
+ <div class="top"><svg class="logo" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="var(--ai)"/><text x="15" y="20.5" text-anchor="middle" font-size="15" font-weight="700" fill="var(--aiInk)" font-family="Zen Kaku Gothic New, sans-serif">浪</text></svg><h1>Kanji Ronin<small class="tag"> 漢字浪人</small></h1><button class="obtn mbtn" id="modeSw" aria-label="Mode">書</button><button class="obtn mb2" id="reloadBtn" aria-label="Refresh to get the latest version">↻</button><button class="obtn mb2" id="modeBtn" aria-label="Switch to dark mode">☾</button><button class="obtn" id="offBtn" aria-expanded="false" hidden>Offline</button></div>
  <div class="top"><div class="panel" id="offPanel" hidden></div></div>
 </header>
 <nav class="tabs" role="tablist" aria-label="Sections">
@@ -509,7 +520,7 @@ function render(){
   if(p[0]!==last){const s=SC.find(s=>s[0]===p[0]);html+=`<div class="group">${s[1]} <small>${s[2]}</small></div>`;last=p[0]}
   const o=open.has(i);
   html+=`<article class="card${o?' open':''}"><button class="head" data-i="${i}" aria-expanded="${o}"><span class="ro">${p[1]}</span><span class="jp" lang="ja">${p[2]}</span><span class="en">${p[3]}</span></button>
-  <div class="body"><p class="hook">🪝 ${p[4]}</p>${p[5].length?`<div class="hear"><h4>You’ll hear</h4>${p[5].map(y=>`<div class="rep"><div class="r1">${y[0]}</div><div class="r2">${y[1]}</div><div class="r3"><span>You:</span> ${y[2]}</div></div>`).join('')}</div>`:''}
+  <div class="body"><p class="hook">${p[4]}</p>${p[5].length?`<div class="hear"><h4>You’ll hear</h4>${p[5].map(y=>`<div class="rep"><div class="r1">${y[0]}</div><div class="r2">${y[1]}</div><div class="r3"><span>You:</span> ${y[2]}</div></div>`).join('')}</div>`:''}
   <div class="acts"><button class="btn pri" data-say="${i}">▶ Play</button><button class="btn" data-big="${i}">Show to staff</button><button class="btn${stars.has(i)?' on':''}" data-star="${i}">${stars.has(i)?'★ Starred':'☆ Star'}</button></div></div></article>`;
  }
  $('#list').innerHTML=html;
@@ -1153,7 +1164,7 @@ function quiz(){
  h+=`<div class="qcard"><div class="qmeta"><span>Question ${Q.n+1} of ${Q.list.length} · ${it.lvl}</span><span>Score ${Q.score}</span></div>
  <div class="meter"><i style="width:${Q.n/Q.list.length*100}%"></i></div>
  <p class="qask">${ask}</p><p class="qprompt"${Q.mode==='read'?' lang="ja"':''}>${it.prompt}</p>${it.sub?`<p class="qsub" lang="ja">${it.sub}</p>`:'<div style="height:12px"></div>'}
- ${it.ex&&Q.picked==null?(Q.hint?exBox(it.ex,Q.dir==='say'?[1,1,0]:[0,0,1]):`<button class="btn" id="hint" style="margin-bottom:12px">💡 Hint: see it in a sentence</button>`):''}
+ ${it.ex&&Q.picked==null?(Q.hint?exBox(it.ex,Q.dir==='say'?[1,1,0]:[0,0,1]):`<button class="btn" id="hint" style="margin-bottom:12px">Hint: see it in a sentence</button>`):''}
  <div class="opts">${it.opts.map((o,k)=>{let c='';if(Q.picked!=null){if(o===it.ans)c=' right';else if(k===Q.picked)c=' wrong'}return `<button class="opt${c}" data-o="${k}" ${Q.picked!=null?'disabled':''}>${o}</button>`}).join('')}</div>
  ${Q.picked!=null?`<div class="fb"><b style="color:${it.opts[Q.picked]===it.ans?'var(--ok)':'var(--red)'}">${it.opts[Q.picked]===it.ans?'Seikai! Correct.':'Not quite.'}</b>${it.extra?`<p class="hook">${it.extra}</p>`:''}${it.ex?exBox(it.ex,[0,0,0]):''}
  <div class="acts"><button class="btn pri" id="next">${Q.n+1<Q.list.length?'Next':'See score'}</button>${it.jp||it.sub?`<button class="btn" id="qsay">▶ Play</button>`:''}</div></div>`:''}</div>`;
@@ -1268,7 +1279,7 @@ function nRender(){
  const q=N.list[N.n],done=N.ans!=null,typed=isTyped(),hear=N.drill==='hear';
  let ask,prompt,sub='';
  if(N.drill==='say'){ask=q.kind==='num'?'How do you say…':'How do you say…';prompt=q.en||q.show}
- else if(hear){ask=typed?'Listen, then type the number':'Listen: what is being counted?';prompt=done||N.showRo?q.ro:'🔊';sub=done?q.jp:''}
+ else if(hear){ask=typed?'Listen, then type the number':'Listen: what is being counted?';prompt=done||N.showRo?q.ro:'';sub=done?q.jp:''}
  else{ask=typed?'Type the number':'What is being counted?';prompt=q.ro;sub=done||q.kind!=='num'?q.jp:''}
  h+=`<div class="qcard"><div class="qmeta"><span>Question ${N.n+1} of 10</span><span>Score ${N.score}</span></div><div class="meter"><i style="width:${N.n*10}%"></i></div>
  <p class="qask">${ask}</p><p class="qprompt">${prompt}</p>${sub?`<p class="qsub" lang="ja">${sub}</p>`:'<div style="height:12px"></div>'}`;
@@ -1279,7 +1290,7 @@ function nRender(){
   const ok=typed?+N.ans===q.v:q.opts[N.ans]===q.ans;
   h+=`<div class="fb"><b style="color:${ok?'var(--ok)':'var(--red)'}">${ok?'Seikai! Correct.':'Not quite.'}</b>
   <div class="ex"><div class="ex1">${q.en||q.show}</div><div class="ex2" lang="ja">${q.jp}</div><div class="ex3">${q.ro}</div></div>
-  ${breakdown(q)}${q.irr?`<p class="hook">⚠️ ${q.irr}</p>`:''}<p class="hook">Why: ${q.why}</p>
+  ${breakdown(q)}${q.irr?`<p class="hook">${q.irr}</p>`:''}<p class="hook">Why: ${q.why}</p>
   <div class="acts"><button class="btn pri" id="nNext">${N.n<9?'Next':'See score'}</button><button class="btn" id="nSay">▶ Play</button></div></div>`;
  }
  h+='</div>';
@@ -1336,7 +1347,7 @@ function speakCard(it){
  let h=`<p class="qask">Say this out loud in Japanese</p><p class="qprompt">${it.prompt}</p>
  ${Q.hint||done?`<p class="qsub">${it.ans} · <span lang="ja">${it.jp}</span></p>`:'<div style="height:12px"></div>'}
  <div class="acts" style="margin:0 0 12px"><button class="btn" id="spListen">▶ Listen</button>${Q.hint||done?'':'<button class="btn" id="spHint">Show romaji</button>'}
- ${DICT&&!done?`<button class="btn pri" id="spMic">${SP.busy?'■ Stop':'🎤 Speak'}</button>`:''}</div>`;
+ ${DICT&&!done?`<button class="btn pri" id="spMic">${SP.busy?'■ Stop':'Speak'}</button>`:''}</div>`;
  if(SP.heard)h+=`<div class="ex"><div class="ex3">We heard</div><div class="ex2" lang="ja" id="spHeard"></div>${done&&SP.score!=null?`<div class="ex1">Match: ${Math.round(SP.score*100)}%</div>`:''}</div>`;
  if(!done)h+=`<p class="count">${DICT?'Tap Speak, say the phrase, then tap Stop. Or rate yourself:':'Say it aloud, tap Listen to compare, then rate yourself:'}</p><div class="acts"><button class="btn" data-self="1">✓ I said it well</button><button class="btn" data-self="0">↻ Needs practice</button></div>`;
  else h+=`<div class="fb"><b style="color:${Q.lastOk?'var(--ok)':'var(--red)'}">${Q.lastOk?'Yoku dekimashita!':'Keep practising.'}</b>${it.extra?`<p class="hook">${it.extra}</p>`:''}<div class="acts"><button class="btn pri" id="next">${Q.n+1<Q.list.length?'Next':'See score'}</button></div></div>`;
@@ -1495,7 +1506,7 @@ function rRender(){
   h+=`<p class="qask">How much do you pay? Type the yen.</p><form id="rForm" class="nrow"><input id="rIn" class="search" inputmode="numeric" autocomplete="off" placeholder="Yen" ${done?'disabled':''} value="${done?R.ans:''}"><button class="btn pri" ${done?'disabled':''}>Pay</button></form>`;
   if(done)h+=`<p class="fb"><b style="color:${+R.ans===st.v?'var(--ok)':'var(--red)'}">${+R.ans===st.v?'Seikai!':'Not quite.'}</b> It was ¥${fmt(st.v)}.</p>`;
  }
- if(done)h+=`<p class="hook">🪝 ${st.h}</p><div class="acts"><button class="btn pri" id="rNext">${R.i+1<rTotal(sc)?'Continue':'Finish scene'}</button></div>`;
+ if(done)h+=`<p class="hook">${st.h}</p><div class="acts"><button class="btn pri" id="rNext">${R.i+1<rTotal(sc)?'Continue':'Finish scene'}</button></div>`;
  h+='</div>';
  $('#role').innerHTML=h;
 }
@@ -1566,9 +1577,9 @@ Reply ONLY with JSON in this shape:
 {"answer":"1 to 3 short plain-English sentences","phrases":[{"ro":"romaji","jp":"Japanese","en":"English meaning","hook":"short memory hook or word breakdown","hear":[{"ro":"romaji","jp":"Japanese","en":"English"}]}]}
 Use 0 to 3 phrases. "hear" lists up to 2 replies they are likely to hear back (can be empty). For a photo of a menu or sign, put the key items in phrases (jp = the item as written, en = what it is, hook = what to know, e.g. price or allergy notes) and how to order in the answer.`;
 function askSave(){store.set('pj-chat',ASK.log.slice(-30))}
-function askMsgHtml(m){if(m.r==='u')return `<div class="am u">${m.img?'<span class="apic">📷 Photo</span> ':''}${AE(m.t)}</div>`;
+function askMsgHtml(m){if(m.r==='u')return `<div class="am u">${m.img?'<span class="apic">Photo</span> ':''}${AE(m.t)}</div>`;
  if(m.err)return `<div class="am a err">${AE(m.err)}</div>`;
- const v=m.v||{};return `<div class="am a">${v.answer?`<p>${AE(v.answer)}</p>`:''}${(v.phrases||[]).map(p=>`<div class="aph"><div class="aphh"><div><p class="ro">${AE(p.ro)}</p><p class="jp" lang="ja">${AE(p.jp)}</p><p class="en">${AE(p.en)}</p></div><button class="aplay" data-say="${AE(p.jp)}" aria-label="Play">▶</button></div>${p.hook?`<p class="hook">🪝 ${AE(p.hook)}</p>`:''}${(p.hear||[]).length?`<div class="rep"><div class="r2">You’ll hear</div>${p.hear.map(h=>`<div class="r1">${AE(h.ro)} <span lang="ja">(${AE(h.jp)})</span></div><div class="r2">${AE(h.en)}</div>`).join('')}</div>`:''}</div>`).join('')}</div>`}
+ const v=m.v||{};return `<div class="am a">${v.answer?`<p>${AE(v.answer)}</p>`:''}${(v.phrases||[]).map(p=>`<div class="aph"><div class="aphh"><div><p class="ro">${AE(p.ro)}</p><p class="jp" lang="ja">${AE(p.jp)}</p><p class="en">${AE(p.en)}</p></div><button class="aplay" data-say="${AE(p.jp)}" aria-label="Play">▶</button></div>${p.hook?`<p class="hook">${AE(p.hook)}</p>`:''}${(p.hear||[]).length?`<div class="rep"><div class="r2">You’ll hear</div>${p.hear.map(h=>`<div class="r1">${AE(h.ro)} <span lang="ja">(${AE(h.jp)})</span></div><div class="r2">${AE(h.en)}</div>`).join('')}</div>`:''}</div>`).join('')}</div>`}
 function askRender(){const L=$('#askLog');if(!L)return;
  const intro=`<div class="am a"><p>Ask me anything about Japanese on your trip, like how to say something, what someone meant, or snap a menu or sign.</p></div>`;
  let note='';if(ASK.s===null)note=`<div class="am a err">${!(window.claude&&claude.use)?'This saved copy works offline, so it can’t ask questions. Open the Kanji Ronin link when you have signal to ask.':'Asking questions isn’t available here. It works when the app owner opens the Kanji Ronin link while signed in to Claude.'}</div>`;
@@ -1599,8 +1610,8 @@ document.body.insertAdjacentHTML('beforeend',`<button class="askFab" id="askFab"
  <div class="askHead"><b>Ask Claude</b><button class="askX" id="askClear" hidden>Clear</button><button class="askX" id="askClose" aria-label="Close">✕</button></div>
  <div class="askLog" id="askLog" aria-live="polite"></div>
  <div class="askChips" id="askChips"><button data-q="How do I say: ">How do I say…</button><button data-q="Someone said “”. What did they mean?">What did they mean?</button><button data-q="What does this word mean: ">What does … mean?</button></div>
- <div class="askPicTag" id="askPicTag" hidden>📷 Photo attached <button id="askPicX" aria-label="Remove photo">✕</button></div>
- <form class="askRow" id="askForm"><button type="button" class="askIc" id="askPic" hidden aria-label="Add a photo">📷</button><input type="file" id="askFile" accept="image/*" hidden><textarea id="askIn" rows="1" placeholder="Ask about a word, phrase or menu…" autocomplete="off"></textarea><button class="askGo" id="askSend" aria-label="Send">➤</button></form>
+ <div class="askPicTag" id="askPicTag" hidden>Photo attached <button id="askPicX" aria-label="Remove photo">✕</button></div>
+ <form class="askRow" id="askForm"><button type="button" class="askIc" id="askPic" hidden aria-label="Add a photo"></button><input type="file" id="askFile" accept="image/*" hidden><textarea id="askIn" rows="1" placeholder="Ask about a word, phrase or menu…" autocomplete="off"></textarea><button class="askGo" id="askSend" aria-label="Send"></button></form>
 </div></div>`);
 $('#askFab').onclick=askOpen;$('#askClose').onclick=()=>{askClose();ovPop()};
 window.addEventListener('popstate',()=>{if(!$('#askSheet').hidden)askClose();if($('#big').classList.contains('show'))bigClose()});
@@ -1671,13 +1682,13 @@ function learnRender(){const el=$('#learn');document.body.classList.toggle('inqu
  if(!p){el.innerHTML=`<h2 class="lh">Learning paths</h2><p class="lsub">Short lessons that build up step by step. Pass a lesson’s practice to unlock the next one.</p><div class="lpaths">${PATHS.map(p=>{const d=p.lessons.filter(ldone).length,t=p.lessons.length;return `<button class="lpath" data-path="${p.id}"><span class="ljp" lang="ja">${p.jp}</span><span class="lpt"><b>${p.name}</b><small>${d?d+' of '+t+' lessons done':t+' lessons'}</small><span class="lbar"><i style="width:${Math.round(d/t*100)}%"></i></span></span></button>`}).join('')}</div>`;return}
  const l=p.lessons[LS.les];
  if(LS.mode==='list'||!l){const cur=p.lessons.findIndex(x=>!ldone(x));
-  el.innerHTML=`<button class="lback" data-back="paths">‹ All paths</button><h2 class="lh">${p.name} <span lang="ja">${p.jp}</span></h2><p class="lsub">${p.intro}</p>${LOPEN[p.id]||p.lessons.every((x,i)=>lUnlocked(p,i))?'':`<button class="lpeek" data-open="1">Already know some? Unlock all lessons</button>`}<ol class="lsteps">${p.lessons.map((x,i)=>{const dn=ldone(x),un=lUnlocked(p,i);return `<li class="${dn?'dn':''} ${i===cur?'cur':''} ${un?'':'lock'}"><button data-les="${i}" ${un?'':'disabled'}><span class="lnum">${dn?'✓':un?i+1:'🔒'}</span><span class="lst"><b>${x.t}</b><small>${x.items.length} ${p.id==='words'?'words':p.id==='num'?'numbers':'phrases'}${LP[x.id]!=null?' · best '+Math.round(LP[x.id]*100)+'%':''}</small></span></button></li>`}).join('')}</ol>`;return}
- if(LS.mode==='study'){aPrefetch(l.items.map(i=>i.say));el.innerHTML=`<button class="lback" data-back="list">‹ ${p.name}</button><p class="podl">Lesson ${LS.les+1} of ${p.lessons.length}</p><h2 class="lh">${l.t}</h2><p class="lsub">Tap ▶ to hear each one, read the hook, then practise.</p>${l.items.map((it,i)=>`<div class="litem"><div class="lih"><div><p class="ro">${it.ro}</p><p class="jp" lang="ja">${it.jp}</p><p class="en">${it.en}</p></div><button class="aplay" data-lsay="${i}" aria-label="Play">▶</button></div>${it.hook?`<p class="hook">🪝 ${it.hook}</p>`:''}</div>`).join('')}<button class="btn pri lgo" data-start="1">Start practice</button>`;return}
+  el.innerHTML=`<button class="lback" data-back="paths">‹ All paths</button><h2 class="lh">${p.name} <span lang="ja">${p.jp}</span></h2><p class="lsub">${p.intro}</p>${LOPEN[p.id]||p.lessons.every((x,i)=>lUnlocked(p,i))?'':`<button class="lpeek" data-open="1">Already know some? Unlock all lessons</button>`}<ol class="lsteps">${p.lessons.map((x,i)=>{const dn=ldone(x),un=lUnlocked(p,i);return `<li class="${dn?'dn':''} ${i===cur?'cur':''} ${un?'':'lock'}"><button data-les="${i}" ${un?'':'disabled'}><span class="lnum">${dn?'✓':un?i+1:''}</span><span class="lst"><b>${x.t}</b><small>${x.items.length} ${p.id==='words'?'words':p.id==='num'?'numbers':'phrases'}${LP[x.id]!=null?' · best '+Math.round(LP[x.id]*100)+'%':''}</small></span></button></li>`}).join('')}</ol>`;return}
+ if(LS.mode==='study'){aPrefetch(l.items.map(i=>i.say));el.innerHTML=`<button class="lback" data-back="list">‹ ${p.name}</button><p class="podl">Lesson ${LS.les+1} of ${p.lessons.length}</p><h2 class="lh">${l.t}</h2><p class="lsub">Tap ▶ to hear each one, read the hook, then practise.</p>${l.items.map((it,i)=>`<div class="litem"><div class="lih"><div><p class="ro">${it.ro}</p><p class="jp" lang="ja">${it.jp}</p><p class="en">${it.en}</p></div><button class="aplay" data-lsay="${i}" aria-label="Play">▶</button></div>${it.hook?`<p class="hook">${it.hook}</p>`:''}</div>`).join('')}<button class="btn pri lgo" data-start="1">Start practice</button>`;return}
  if(LS.mode==='quiz'){const q=LS.qs[LS.n];if(!AUDIO_Q&&q.ty==='hear')q.ty='jp2en';const pr=q.ty==='en2jp'?`<p class="lqk">How do you say</p><p class="lqp">${q.it.en}</p>`:q.ty==='jp2en'?`<p class="lqk">What does this mean?</p><p class="lqp">${q.it.ro}</p><p class="jp" lang="ja">${q.it.jp}</p>`:`<p class="lqk">Listen. What does it mean?</p><button class="btn pri" data-lsayq="1">▶ Play again</button>${LS.peek?`<p class="lqp" style="margin-top:12px">${q.it.ro}</p><p class="jp" lang="ja">${q.it.jp}</p>`:`<button class="lpeek" data-peek="1">Can’t hear it? Show the words${hintTag()}</button>`}`;
-  const fb=LS.ans==null?'':(LS.ans===q.ans?`<div class="lfb ok">✓ Right! <b>${q.it.ro}</b> <span lang="ja">${q.it.jp}</span> = ${q.it.en}</div>`:`<div class="lfb no">Not quite. <b>${q.it.ro}</b> <span lang="ja">${q.it.jp}</span> = ${q.it.en}${q.it.hook?`<br><small>🪝 ${q.it.hook}</small>`:''}</div>`);
-  el.innerHTML=`<button class="lback" data-back="list">‹ ${p.name}</button><div class="lprog"><i style="width:${Math.round(LS.n/LS.qs.length*100)}%"></i></div><p class="podl">${l.t} · ${LS.n+1} of ${LS.qs.length}${q.rev?' · 🔁 Review from earlier':''}</p><div class="lq">${pr}</div><div class="lopts">${q.opts.map(o=>`<button class="lopt ${LS.ans==null?'':o===q.ans?'right':o===LS.ans?'wrong':''}" data-opt="${encodeURIComponent(o)}" ${LS.ans==null?'':'disabled'}>${o}</button>`).join('')}</div>${fb}${LS.ans==null?'':`<button class="btn pri lgo" data-next="1">${LS.n+1<LS.qs.length?'Next':'See result'}</button>`}`;return}
+  const fb=LS.ans==null?'':(LS.ans===q.ans?`<div class="lfb ok">✓ Right! <b>${q.it.ro}</b> <span lang="ja">${q.it.jp}</span> = ${q.it.en}</div>`:`<div class="lfb no">Not quite. <b>${q.it.ro}</b> <span lang="ja">${q.it.jp}</span> = ${q.it.en}${q.it.hook?`<br><small>${q.it.hook}</small>`:''}</div>`);
+  el.innerHTML=`<button class="lback" data-back="list">‹ ${p.name}</button><div class="lprog"><i style="width:${Math.round(LS.n/LS.qs.length*100)}%"></i></div><p class="podl">${l.t} · ${LS.n+1} of ${LS.qs.length}${q.rev?' · Review from earlier':''}</p><div class="lq">${pr}</div><div class="lopts">${q.opts.map(o=>`<button class="lopt ${LS.ans==null?'':o===q.ans?'right':o===LS.ans?'wrong':''}" data-opt="${encodeURIComponent(o)}" ${LS.ans==null?'':'disabled'}>${o}</button>`).join('')}</div>${fb}${LS.ans==null?'':`<button class="btn pri lgo" data-next="1">${LS.n+1<LS.qs.length?'Next':'See result'}</button>`}`;return}
  if(LS.mode==='done'){const pc=LS.score/LS.qs.length,pass=pc>=.75,nx=p.lessons[LS.les+1];
-  el.innerHTML=`<button class="lback" data-back="list">‹ ${p.name}</button><div class="ldone"><p class="lbig">${pass?'🎉':'💪'}</p><h2 class="lh">${LS.score} of ${LS.qs.length}</h2><p class="lsub">${pass?(nx?'Lesson passed. The next one is unlocked.':'You finished the whole path!'):'You need 75% to pass. Have another look and try again.'}</p>
+  el.innerHTML=`<button class="lback" data-back="list">‹ ${p.name}</button><div class="ldone"><p class="lbig">${pass?'':''}</p><h2 class="lh">${LS.score} of ${LS.qs.length}</h2><p class="lsub">${pass?(nx?'Lesson passed. The next one is unlocked.':'You finished the whole path!'):'You need 75% to pass. Have another look and try again.'}</p>
   <div class="ldbtn">${pass&&nx?`<button class="btn pri" data-les="${LS.les+1}">Next: ${nx.t}</button>`:''}<button class="btn${pass?'':' pri'}" data-start="1">Practise again</button><button class="btn" data-les="${LS.les}">Review lesson</button></div></div>`}}
 $('#learn').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=PATHS.find(x=>x.id===LS.path);
  if(b.dataset.path){LS.path=b.dataset.path;LS.mode='list'}
@@ -1722,9 +1733,7 @@ function avatarSVG(L,o={}){const id='av'+(++AVN),sk=SKINS[L.skin|0],hc=HAIRC[L.h
  ${au?`<circle cx="60" cy="78" r="60" fill="url(#${id}a)"><animate attributeName="r" values="54;62;54" dur="2.4s" repeatCount="indefinite"/></circle>`:''}
  ${L.wep==='yumi'||L.wep==='naginata'||L.wep==='katana'||L.wep==='nodachi'?W[L.wep]:''}
  ${L.hair==='long'?`<path d="M80 44c12 14 12 46 4 64-3-18-6-38-12-50z" fill="${hc}"/>`:''}
- <path d="M40 74h40l12 62H28z" fill="#1f2433"/><path d="M52 74h16l-8 22z" fill="#f2efe8"/><path d="M60 96v40" stroke="#0f1320" stroke-width="1.5"/>
- <path d="M28 136l10-60 14-3 6 63z" fill="${fill}" stroke="rgba(0,0,0,.25)" stroke-width=".8"/><path d="M92 136 82 76l-14-3-6 63z" fill="${fill}" stroke="rgba(0,0,0,.25)" stroke-width=".8"/>
- <path d="M44 112h32" stroke="#e8e3d9" stroke-width="3"/>
+ ${outfitSVG(L.out,fill,hao)}
  <rect x="54" y="62" width="12" height="12" fill="${sk}"/><circle cx="60" cy="48" r="19" fill="${sk}"/>
  <path d="M49 47l7 1M71 47l-7 1" stroke="#1b1b1f" stroke-width="2" stroke-linecap="round"/><path d="M50.5 51.5q3-2 6 0M63.5 51.5q3-2 6 0" stroke="#1b1b1f" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="53.5" cy="51.8" r="1.4" fill="${o.eye||'#b8322a'}"/><circle cx="66.5" cy="51.8" r="1.4" fill="${o.eye||'#b8322a'}"/><path d="M57 60q3 1.5 6 0" stroke="#7a4a35" stroke-width="1.3" fill="none" stroke-linecap="round"/>
  ${H[L.hair]||H.spiky}${G[L.head]||''}${L.wep==='kusarigama'||L.wep==='tanto'?W[L.wep]:''}</svg>`}
@@ -1733,25 +1742,26 @@ const ADV=Object.assign({name:'',comp:'kitsune',owned:['kitsune','katana','plain
 if(!ADV.look||typeof ADV.look!=='object')ADV.look={skin:0,hair:'spiky',hc:0,hao:0,pat:'seigaiha',wep:'katana',head:'none'};
 ['katana','plain','seigaiha','none'].forEach(x=>{if(!ADV.owned.includes(x))ADV.owned.push(x)});if(!ADV.techs)ADV.techs=[];
 if(!Number.isInteger(ADV.hints))ADV.hints=5;
-function useHint(){if(APPMODE!=='adventure')return true;if(ADV.hints>0){ADV.hints--;advSave();return true}toast('📜 <b>No hint scrolls left.</b><br>Buy more at the Summoning shrine on your Journey screen.');return false}
-function hintTag(){return APPMODE==='adventure'?' · 📜'+ADV.hints:''}
+function useHint(){if(APPMODE!=='adventure')return true;if(ADV.hints>0){ADV.hints--;advSave();return true}toast('<b>No hint scrolls left.</b><br>Buy more at the Summoning shrine on your Journey screen.');return false}
+function hintTag(){return APPMODE==='adventure'?' · '+ADV.hints+' hints left':''}
 const advSave=()=>{store.set('pj-adv',ADV);try{pushMe()}catch(e){}};
 const SUMS=[
- {id:'kitsune',e:'🦊',n:'Kitsune',k:'狐',r:'Common',p:150,b:.05,c:'#ff9a3d',d:'Fox spirit that lights the way with foxfire.'},
- {id:'tanuki',e:'🦝',n:'Tanuki',k:'狸',r:'Common',p:150,b:.05,c:'#c8a26b',d:'Jolly shape-shifter, master of disguise.'},
- {id:'bakeneko',e:'🐈‍⬛',n:'Bakeneko',k:'化け猫',r:'Common',p:150,b:.05,c:'#b48cff',d:'Phantom cat that walks on two legs at night.'},
- {id:'fukuro',e:'🦉',n:'Fukurō',k:'梟',r:'Common',p:150,b:.05,c:'#9ad0c2',d:'Night owl who whispers forgotten words.'},
- {id:'okami',e:'🐺',n:'Ōkami',k:'狼',r:'Rare',p:450,b:.1,c:'#cfe3ff',d:'Mountain wolf guardian of travellers.'},
- {id:'raiju',e:'🐆',n:'Raijū',k:'雷獣',r:'Rare',p:500,b:.12,c:'#f5d142',d:'Thunder beast that rides the lightning.'},
- {id:'tako',e:'🐙',n:'Tako-nyūdō',k:'蛸入道',r:'Rare',p:450,b:.1,c:'#ff6b6b',d:'Giant octopus monk of Osaka Bay.',city:'osaka'},
- {id:'shika',e:'🦌',n:'Shinroku',k:'神鹿',r:'Rare',p:500,b:.12,c:'#ffd7a0',d:'Sacred island deer that bows to the worthy.',city:'hiroshima'},
- {id:'genbu',e:'🐢',n:'Genbu',k:'玄武',r:'Guardian',p:1000,b:.2,c:'#4be08a',d:'Black Tortoise of the north. Unbreakable.',lv:6},
- {id:'seiryu',e:'🐉',n:'Seiryū',k:'青龍',r:'Guardian',p:1200,b:.25,c:'#4aa8ff',d:'Azure Dragon of the east. Rules the rivers.',lv:9},
- {id:'suzaku',e:'🦅',n:'Suzaku',k:'朱雀',r:'Guardian',p:1200,b:.25,c:'#ff4d3d',d:'Vermilion Bird of the south, reborn in flame.',lv:12},
- {id:'byakko',e:'🐅',n:'Byakko',k:'白虎',r:'Guardian',p:1500,b:.3,c:'#f2f2f2',d:'White Tiger of the west. Only for a Tabi Master.',city:'fuji'}];
+ {id:'kitsune',e:'狐',n:'Kitsune',k:'狐',r:'Common',p:150,b:.05,c:'#ff9a3d',d:'Fox spirit that lights the way with foxfire.'},
+ {id:'tanuki',e:'狸',n:'Tanuki',k:'狸',r:'Common',p:150,b:.05,c:'#c8a26b',d:'Jolly shape-shifter, master of disguise.'},
+ {id:'bakeneko',e:'猫',n:'Bakeneko',k:'化け猫',r:'Common',p:150,b:.05,c:'#b48cff',d:'Phantom cat that walks on two legs at night.'},
+ {id:'fukuro',e:'梟',n:'Fukurō',k:'梟',r:'Common',p:150,b:.05,c:'#9ad0c2',d:'Night owl who whispers forgotten words.'},
+ {id:'okami',e:'狼',n:'Ōkami',k:'狼',r:'Rare',p:450,b:.1,c:'#cfe3ff',d:'Mountain wolf guardian of travellers.'},
+ {id:'raiju',e:'雷',n:'Raijū',k:'雷獣',r:'Rare',p:500,b:.12,c:'#f5d142',d:'Thunder beast that rides the lightning.'},
+ {id:'tako',e:'蛸',n:'Tako-nyūdō',k:'蛸入道',r:'Rare',p:450,b:.1,c:'#ff6b6b',d:'Giant octopus monk of Osaka Bay.',city:'osaka'},
+ {id:'shika',e:'鹿',n:'Shinroku',k:'神鹿',r:'Rare',p:500,b:.12,c:'#ffd7a0',d:'Sacred island deer that bows to the worthy.',city:'hiroshima'},
+ {id:'genbu',e:'玄',n:'Genbu',k:'玄武',r:'Guardian',p:1000,b:.2,c:'#4be08a',d:'Black Tortoise of the north. Unbreakable.',lv:6},
+ {id:'seiryu',e:'龍',n:'Seiryū',k:'青龍',r:'Guardian',p:1200,b:.25,c:'#4aa8ff',d:'Azure Dragon of the east. Rules the rivers.',lv:9},
+ {id:'suzaku',e:'朱',n:'Suzaku',k:'朱雀',r:'Guardian',p:1200,b:.25,c:'#ff4d3d',d:'Vermilion Bird of the south, reborn in flame.',lv:12},
+ {id:'byakko',e:'虎',n:'Byakko',k:'白虎',r:'Guardian',p:1500,b:.3,c:'#f2f2f2',d:'White Tiger of the west. Only for a Tabi Master.',city:'fuji'}];
 const GEAR=[
  {id:'katana',s:'wep',n:'Katana',p:0},{id:'tanto',s:'wep',n:'Twin tantō',p:250},{id:'yumi',s:'wep',n:'Longbow (yumi)',p:300},{id:'nodachi',s:'wep',n:'Nodachi greatsword',p:350,lv:3},{id:'naginata',s:'wep',n:'Naginata',p:400,city:'fukui'},{id:'kusarigama',s:'wep',n:'Chain sickle',p:450,lv:6},
  {id:'plain',s:'pat',n:'Plain haori',p:0},{id:'seigaiha',s:'pat',n:'Wave pattern',p:0},{id:'asanoha',s:'pat',n:'Hemp-leaf pattern',p:150},{id:'kikko',s:'pat',n:'Tortoise-shell pattern',p:200},{id:'sakura',s:'pat',n:'Cherry blossom pattern',p:250},{id:'uroko',s:'pat',n:'Dragon-scale pattern',p:300,city:'osaka'},
+ {id:'haori',s:'out',n:'Haori coat',p:0},{id:'kimono',s:'out',n:'Kimono and obi',p:120},{id:'hakama',s:'out',n:'Hakama',p:200,lv:2},{id:'mino',s:'out',n:'Straw rain cloak',p:250,lv:3},{id:'shinobi',s:'out',n:'Shinobi wrap',p:400,city:'osaka'},{id:'jinbaori',s:'out',n:'War vest (jinbaori)',p:500,lv:8},
  {id:'none',s:'head',n:'No headgear',p:0},{id:'hachimaki',s:'head',n:'Hachimaki headband',p:80},{id:'kasa',s:'head',n:'Straw travel hat',p:150},{id:'kitsune',s:'head',n:'Fox mask',p:200,lv:4},{id:'oni',s:'head',n:'Oni horns',p:350,city:'hiroshima'}];
 const TECHS=[
  {id:'kaze',k:'風',n:'Kaze no Kata',en:'Wind Form',c:'#7fd6c2',xp:.05,mon:0,req:['talk',1],p:150},
@@ -1763,11 +1773,11 @@ const TECHS=[
  {id:'iwa',k:'岩',n:'Gantetsu',en:'Iron Rock',c:'#c9a26b',xp:.1,mon:0,req:['hotel',3],p:350},
  {id:'ryumyaku',k:'龍',n:'Ryūmyaku',en:'Dragon Vein',c:'#4be08a',xp:.2,mon:.1,req:['words',10],p:1200}];
 const CITIES=[
- {id:'narita',n:'Shimōsa',k:'下総',now:'Narita',boss:'talk',bn:'The Curious Stranger',be:'🧓',train:'talk',x:338,y:186,reg:[330,170,42,34]},
- {id:'fukui',n:'Echizen',k:'越前',now:'Fukui',boss:'izakaya',bn:'The Sake Ronin',be:'🍶',train:'food',x:196,y:150,reg:[210,140,40,22]},
- {id:'osaka',n:'Settsu',k:'摂津',now:'Osaka',boss:'osaka',bn:'The Okonomiyaki Oni',be:'👹',train:'num',x:178,y:212,reg:[186,218,26,20]},
- {id:'hiroshima',n:'Aki',k:'安芸',now:'Hiroshima',boss:'hiroshima',bn:'The Ferry Phantom',be:'👻',train:'go',x:92,y:213,reg:[95,210,52,18]},
- {id:'fuji',n:'Fuji',k:'富士',now:'Mt Fuji',boss:'shinkansen',bn:'The Mountain Gatekeeper',be:'🗻',train:'shop',x:290,y:192,reg:[288,198,30,18]}];
+ {id:'narita',n:'Shimōsa',k:'下総',now:'Narita',boss:'talk',bn:'The Curious Stranger',be:'客',train:'talk',x:338,y:186,reg:[330,170,42,34]},
+ {id:'fukui',n:'Echizen',k:'越前',now:'Fukui',boss:'izakaya',bn:'The Sake Ronin',be:'酒',train:'food',x:196,y:150,reg:[210,140,40,22]},
+ {id:'osaka',n:'Settsu',k:'摂津',now:'Osaka',boss:'osaka',bn:'The Okonomiyaki Oni',be:'鬼',train:'num',x:178,y:212,reg:[186,218,26,20]},
+ {id:'hiroshima',n:'Aki',k:'安芸',now:'Hiroshima',boss:'hiroshima',bn:'The Ferry Phantom',be:'霊',train:'go',x:92,y:213,reg:[95,210,52,18]},
+ {id:'fuji',n:'Fuji',k:'富士',now:'Mt Fuji',boss:'shinkansen',bn:'The Mountain Gatekeeper',be:'山',train:'shop',x:290,y:192,reg:[288,198,30,18]}];
 function advLv(){let x=ADV.xp,L=1,need=100;while(x>=need){x-=need;L++;need=100+(L-1)*75}return {L,x,need}}
 function advTitle(L){return L>=15?'Tabi Master · 達人':L>=10?'Blade of the Road · 剣客':L>=6?'Wandering Ronin · 浪人':L>=3?'Traveller · 旅人':'New Arrival · 新人'}
 function advComp(){return SUMS.find(s=>s.id===ADV.comp)||SUMS[0]}
@@ -1777,12 +1787,12 @@ function tHave(t){return ADV.techs.includes(t.id)||tEarned(t)}
 function cityBeat(id){return !!ADV.beat[id]}
 function reqOk(x){const lv=advLv().L;if(x.lv&&lv<x.lv)return 'Reach Lv '+x.lv;if(x.city){const c=CITIES.find(c=>c.id===x.city);if(c&&!cityBeat(c.id))return 'Defeat the '+c.n+' boss'}return ''}
 function advGain(xp,mon,msg,k){if(APPMODE!=='adventure')return;if(k){ADV.cnt=ADV.cnt||{};ADV.cnt[k]=(ADV.cnt[k]||0)+1}const L0=advLv().L,t0=TECHS.filter(tEarned).length,T=advTech();xp=Math.round(xp*(1+advComp().b+(T?T.xp:0)));mon=Math.round(mon*(1+(T?T.mon:0)));ADV.xp+=xp;ADV.mon+=mon;advSave();const L1=advLv().L,t1=TECHS.filter(tEarned);
- const parts=[];if(msg)parts.push(msg);if(L1>L0)parts.push('🎉 <b>Level '+L1+'!</b> '+advTitle(L1));if(t1.length>t0)parts.push('⚔️ Technique learned: <b>'+t1[t1.length-1].n+'</b>');
+ const parts=[];if(msg)parts.push(msg);if(L1>L0)parts.push('<b>Level '+L1+'!</b> '+advTitle(L1));if(t1.length>t0)parts.push('Technique learned: <b>'+t1[t1.length-1].n+'</b>');
  if(msg||L1>L0||t1.length>t0)toast(parts.join('<br>')+'<br><small>+'+xp+' XP · +'+mon+' mon</small>');if(typeof questSweep==='function')setTimeout(questSweep,1800)}
 function advCityState(){const cur=CITIES.findIndex(c=>!ADV.beat[c.id]);return cur<0?CITIES.length:cur}
-function advScene(id,pct,score){if(APPMODE!=='adventure')return;const cur=advCityState(),c=CITIES[cur];ADV.played[id]=1;ADV.cnt.scene=(ADV.cnt.scene||0)+1;advSave();const ready=c&&c.boss===id&&!bossReady(c).length;
- if(c&&c.boss===id&&!ready){advGain(score*5,5,'Practice run. '+c.bn+' is still locked: '+bossReady(c).join(', '));return}
- if(ready&&pct>=70){ADV.beat[c.id]=1;ADV.mon+=150;ADV.hints+=3;advSave();advGain(100+score*10,15,'🏯 <b>Boss defeated!</b> '+c.n+' ('+c.now+') is yours. +150 mon, +3 hint scrolls')}
+function advScene(id,pct,score){if(APPMODE!=='adventure')return;const cur=advCityState(),c=CITIES[cur];ADV.played[id]=1;ADV.cnt.scene=(ADV.cnt.scene||0)+1;advSave();const g=nextGoal(),ready=c&&c.boss===id&&g.t==='city'&&g.c===c&&!bossReady(c).length;
+ if(c&&c.boss===id&&!ready){advGain(score*5,5,'Practice run. '+c.bn+' is still locked: '+(bossReady(c).join(', ')||'defeat the region boss first'));return}
+ if(ready&&pct>=70){ADV.beat[c.id]=1;ADV.mon+=150;ADV.hints+=3;advSave();advGain(100+score*10,15,'城 <b>Boss defeated!</b> '+c.n+' ('+c.now+') is yours. +150 mon, +3 hint scrolls')}
  else advGain(score*10,10,'Scene complete'+(c&&c.boss===id&&pct<70?'. Score 70% to defeat '+c.bn:''))}
 function edoMap(){const cur=advCityState(),pts=CITIES.map(c=>c.x+','+c.y).join(' ');
  const land='M40 222 58 204 96 190 138 178 172 164 192 148 208 134 222 108 234 102 238 122 252 126 282 110 300 82 320 52 342 30 362 32 368 62 362 102 354 140 348 172 354 198 338 210 322 204 304 214 292 226 276 214 248 224 238 250 216 262 202 246 196 228 186 216 170 214 142 220 112 226 82 228 56 234Z';
@@ -1797,17 +1807,57 @@ function edoMap(){const cur=advCityState(),pts=CITIES.map(c=>c.x+','+c.y).join('
  <polyline points="${pts}" fill="none" stroke="#a3261b" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round"/>
  ${CITIES.map((c,i)=>{const st=cityBeat(c.id)?'won':i===cur?'cur':'lock';return `<g class="ec ${st}"><rect x="${c.x-8}" y="${c.y-10}" width="16" height="12" fill="${st==='lock'?'#8b8172':'#2b1d12'}"/><path d="M${c.x-11} ${c.y-10}h22l-4-6h-14z" fill="${st==='won'?'#a3261b':st==='cur'?'#c9a227':'#8b8172'}"/><text x="${c.x}" y="${c.y+14}" text-anchor="middle" class="ek">${c.k}</text><text x="${c.x}" y="${c.y+23}" text-anchor="middle" class="er">${c.n}</text></g>`}).join('')}
  ${CITIES.map((c,i)=>i>cur?cloud(c.reg[0],c.reg[1]-4,Math.max(56,c.reg[2]*1.6)):'').join('')}
+ ${REGIONS.map(r=>`<g class="rb"><rect x="${r.x-9}" y="${r.y-9}" width="18" height="14" rx="2" fill="${ADV.rbeat[r.id]?'#1f6a3c':regionOpen(r)?'#a3261b':'#8b8172'}" stroke="#2b1d12"/><text x="${r.x}" y="${r.y+1.5}" text-anchor="middle" fill="#fff">城</text></g>`).join('')}
+ <g class="rb"><circle cx="290" cy="176" r="8" fill="${ADV.rbeat.final?'#1f6a3c':'#2b1d12'}" stroke="#c9a227" stroke-width="1.5"/><text x="290" y="179" text-anchor="middle" fill="#c9a227">将</text></g>
  <g class="ecompass" transform="translate(370 262)"><circle r="16" fill="#efe3c4" stroke="#3b2b1a"/><path d="M0-13 4 0 0 13-4 0Z" fill="#a3261b"/><text y="-18" text-anchor="middle" class="ek">北</text></g>
  <text x="16" y="24" class="etitle">大日本道中図</text><text x="16" y="36" class="er">Road map of old Japan</text>
  <rect width="400" height="300" fill="url(#vig)"/></svg>`}
 function advHome(){const el=$('#home'),lv=advLv(),cp=advComp(),cur=advCityState(),T=advTech();
- if(ADV.view==='shop')return advShop(el);if(ADV.view==='armory')return advArmory(el);if(ADV.view==='duel'&&DS)return duelView(el);if(ADV.view==='duel')ADV.view='duels';if(ADV.view==='duels'){duelInit();return duelsView(el)}
+ if(ADV.view==='shop'||ADV.view==='armory'){ADV.ptab=ADV.view==='shop'?'shop':'gear';ADV.view='profile'}if(ADV.view==='profile')return advProfile(el);if(ADV.view==='duel'&&DS)return duelView(el);if(ADV.view==='duel')ADV.view='duels';if(ADV.view==='duels'){duelInit();return duelsView(el)}
  const c=CITIES[Math.min(cur,CITIES.length-1)],done=cur>=CITIES.length,nextL=(()=>{for(const p of [PATHS.find(x=>x.id===c.train),...PATHS])if(p){const i=p.lessons.findIndex(l=>!ldone(l));if(i>=0)return [p,i]}return null})();
- el.innerHTML=`<div class="ahero"><div class="aav">${avatarSVG(ADV.look,{aura:T?T.c:null})}<span class="acomp" style="--g:${cp.c}">${cp.e}</span></div><div class="ainfo"><div class="row2"><b>${AE(ADV.name||'Traveller')}</b><span class="alv">Lv ${lv.L}</span></div><small>${advTitle(lv.L)}</small><div class="axp"><i style="width:${Math.round(lv.x/lv.need*100)}%"></i></div><small>${lv.x} / ${lv.need} XP · 🪙 ${ADV.mon} mon · 📜 ${ADV.hints} hints</small>${T?`<small class="atech" style="--g:${T.c}">${T.k} ${T.n}</small>`:''}</div></div>
- <div class="abtns"><button class="btn" data-adv="armory">⚔️ Armoury</button><button class="btn" data-adv="shop">⛩️ Summon</button><button class="btn" data-adv="duels">🤺 Duels${incoming().length?` <span class="dbadge">${incoming().length}</span>`:''}</button><button class="btn" data-edit="1">✏️ Look</button></div>
+ el.innerHTML=`<div class="ahero"><div class="aav">${avatarSVG(ADV.look,{aura:T?T.c:null})}<span class="acomp" style="--g:${cp.c}">${cp.e}</span></div><div class="ainfo"><div class="row2"><b>${AE(ADV.name||'Traveller')} <span class="pmore">· Profile ›</span></b><span class="alv">Lv ${lv.L}</span></div><small>${advTitle(lv.L)}</small><div class="axp"><i style="width:${Math.round(lv.x/lv.need*100)}%"></i></div><small>${lv.x} / ${lv.need} XP · ${ADV.mon} mon · ${ADV.hints} hints</small>${T?`<small class="atech" style="--g:${T.c}">${T.k} ${T.n}</small>`:''}</div></div>
+ <div class="abtns"><button class="btn" data-adv="profile">Profile and gear</button><button class="btn" data-adv="shop">Shop</button><button class="btn" data-adv="duels">Duels${incoming().length?` <span class="dbadge">${incoming().length}</span>`:''}</button><button class="btn" data-mapopen="1">Map</button></div>
  ${storyHTML()}
- <details class="amapd"><summary>🗺️ Your route across old Japan</summary><div class="amap">${edoMap()}</div></details>
+ <button class="mapbtn" data-mapopen="1">${edoMap()}<span>Open full map</span></button>
  <div class="aq"><div><p class="podl">Province seals</p><div class="stamps">${CITIES.map(x=>`<span class="${ADV.beat[x.id]?'':'e'}">${x.k}</span>`).join('')}</div></div></div>`}
+/* ---------- profile, stats, regions ---------- */
+const OUTS=['haori','kimono','hakama','jinbaori','mino','shinobi'];
+function outfitSVG(o,fill,hao){const col='<path d="M52 74h16l-8 22z" fill="#f2efe8"/>';return ({
+ kimono:`<path d="M30 136l10-62h40l10 62z" fill="${fill}" stroke="rgba(0,0,0,.25)" stroke-width=".8"/><path d="M52 74l16 30M68 74 58 92" stroke="#f2efe8" stroke-width="3"/><rect x="38" y="100" width="44" height="10" fill="#1f2433"/><path d="M58 100h4v10h-4z" fill="#c9a227"/>`,
+ hakama:`<path d="M38 74h44l4 32H34z" fill="${fill}" stroke="rgba(0,0,0,.25)" stroke-width=".8"/>${col}<path d="M34 104h52l8 32H26z" fill="#2b2f3a"/><path d="M47 106l-3 30M60 106v30M73 106l3 30" stroke="#151821" stroke-width="1.2"/><path d="M34 104h52" stroke="#e8e3d9" stroke-width="3"/>`,
+ jinbaori:`<path d="M40 74h40l12 62H28z" fill="#1f2433"/>${col}<path d="M36 80h48l-4 56H40z" fill="${fill}" stroke="rgba(0,0,0,.3)" stroke-width=".8"/><path d="M28 76h18v11H26zM74 76h18l2 11H74z" fill="#7a2a22" stroke="#3a1510" stroke-width=".8"/><path d="M28 81h18M74 81h18" stroke="#c9a227" stroke-width=".8"/><path d="M40 104h40" stroke="#c9a227" stroke-width="2.4"/>`,
+ mino:`<path d="M40 74h40l12 62H28z" fill="#1f2433"/>${col}<path d="M24 136 38 76h44l14 60z" fill="#b89a5a" stroke="#7a5a1a" stroke-width=".8"/><path d="M34 96h52M30 110h60M27 124h66" stroke="#8a6a2a" stroke-width="1.2" stroke-dasharray="3 2"/><path d="M38 76h44" stroke="${hao}" stroke-width="4"/>`,
+ shinobi:`<path d="M40 74h40l10 62H30z" fill="#20232b"/><path d="M42 76l36 32" stroke="${fill}" stroke-width="7"/><rect x="38" y="106" width="44" height="7" fill="${fill}"/><path d="M80 110l10 14" stroke="${hao}" stroke-width="3"/>`
+ }[o])||`<path d="M40 74h40l12 62H28z" fill="#1f2433"/>${col}<path d="M60 96v40" stroke="#0f1320" stroke-width="1.5"/><path d="M28 136l10-60 14-3 6 63z" fill="${fill}" stroke="rgba(0,0,0,.25)" stroke-width=".8"/><path d="M92 136 82 76l-14-3-6 63z" fill="${fill}" stroke="rgba(0,0,0,.25)" stroke-width=".8"/><path d="M44 112h32" stroke="#e8e3d9" stroke-width="3"/>`}
+const OUTDEF={haori:4,kimono:6,hakama:10,jinbaori:18,mino:12,shinobi:14},WEPPOW={katana:0,tanto:4,yumi:6,nodachi:10,naginata:12,kusarigama:16};
+function advStats(){const lv=advLv().L,les=PATHS.reduce((n,p)=>n+p.lessons.filter(ldone).length,0),tn=TECHS.filter(tHave).length,c=ADV.cnt||{};
+ return [['力','Power','Level and weapon',8+lv*4+(WEPPOW[ADV.look.wep]||0)],['守','Guard','Outfit and level',6+lv*2+(OUTDEF[ADV.look.out]||4)],['知','Wisdom','Lessons passed',5+les*3],['技','Technique','Techniques and quiz answers',5+tn*8+Math.floor((c.quiz||0)/5)],['速','Speed','Number answers',5+Math.floor((c.num||0)/4)],['霊','Spirit','Your summon',5+Math.round(advComp().b*150)]].map(s=>[s[0],s[1],s[2],Math.min(99,s[3])])}
+function statsHTML(){return `<div class="stats">${advStats().map(s=>`<div class="st"><span class="stk">${s[0]}</span><div><div class="row2"><b>${s[1]}</b><span>${s[3]}</span></div><div class="stb"><i style="width:${s[3]}%"></i></div><small>${s[2]}</small></div></div>`).join('')}</div>`}
+function advProfile(el){const lv=advLv(),tab=ADV.ptab||'gear',L={...ADV.look};if(ADV.try)L[ADV.try.s]=ADV.try.id;const T=advTech(),cp=advComp();
+ el.innerHTML=`<button class="lback" data-adv="map">‹ Journey</button>
+ <div class="prof"><div class="pav">${avatarSVG(L,{aura:T?T.c:null})}<span class="pcomp" style="--g:${cp.c}">${cp.e}</span></div>
+ <div class="pinfo"><h2 class="lh">${AE(ADV.name||'Traveller')}</h2><small>${advTitle(lv.L)} · Lv ${lv.L}</small><div class="axp"><i style="width:${Math.round(lv.x/lv.need*100)}%"></i></div><small>${lv.x} / ${lv.need} XP</small><div class="pchips"><span>${ADV.mon} mon</span><span>${ADV.hints} hints</span><span>${cp.k} ${cp.n}</span>${T?`<span>${T.k} ${T.n}</span>`:''}</div><button class="btn sm" data-edit="1">Edit look</button></div></div>
+ ${statsHTML()}
+ <div class="seg arseg ptabs">${[['gear','Equipment'],['shop','Summons & shop']].map(([k,n])=>`<button class="${tab===k?'on':''}" data-ptab="${k}">${n}</button>`).join('')}</div><div id="psub"></div>`;
+ const sub=el.querySelector('#psub');if(tab==='shop')advShop(sub,1);else advArmory(sub,1)}
+const REGIONS=[
+ {id:'east',k:'東国',n:'The Eastern Lands',cities:['narita'],lv:3,bn:'Warden of the East',look:{skin:1,hair:'topknot',hc:0,hao:2,pat:'kikko',wep:'naginata',head:'kasa',out:'jinbaori'},x:338,y:150},
+ {id:'mid',k:'北陸・上方',n:'Hokuriku and Kamigata',cities:['fukui','osaka'],lv:7,bn:'The Twin-Blade Merchant',look:{skin:2,hair:'long',hc:1,hao:4,pat:'uroko',wep:'tanto',head:'oni',out:'hakama'},x:200,y:182},
+ {id:'west',k:'西国',n:'The Western Lands',cities:['hiroshima'],lv:9,bn:'Lord of the Inland Sea',look:{skin:3,hair:'spiky',hc:0,hao:1,pat:'seigaiha',wep:'nodachi',head:'oni',out:'jinbaori'},x:96,y:190},
+ {id:'fuji',k:'富士',n:'The Sacred Mountain',cities:['fuji'],lv:11,bn:'Mountain Hermit',look:{skin:0,hair:'long',hc:3,hao:0,pat:'asanoha',wep:'yumi',head:'kitsune',out:'mino'},x:290,y:168}];
+const FINAL={id:'final',k:'言葉の将軍',n:'Shōgun of Silent Words',lv:13,look:{skin:3,hair:'topknot',hc:0,hao:3,pat:'sakura',wep:'kusarigama',head:'oni',out:'jinbaori'}};
+ADV.rbeat=ADV.rbeat||{};if(ADV.look&&!ADV.look.out)ADV.look.out='haori';
+function regionOf(cid){return REGIONS.find(r=>r.cities.includes(cid))}
+function regionOpen(r){return r.cities.every(cityBeat)}
+function nextGoal(){for(const c of CITIES){const r=regionOf(c.id),ri=REGIONS.indexOf(r);const prev=REGIONS.slice(0,ri).find(x=>!ADV.rbeat[x.id]);if(prev&&regionOpen(prev))return {t:'region',r:prev};if(!cityBeat(c.id))return {t:'city',c}}
+ const r=REGIONS.find(x=>!ADV.rbeat[x.id]);if(r)return {t:'region',r};if(!ADV.rbeat.final)return {t:'final'};return {t:'done'}}
+function regionCardHTML(g){const r=g.t==='final'?FINAL:g.r,L=advLv().L,lock=L<r.lv;
+ return `<div class="chap rboss"><p class="podl">${g.t==='final'?'Final battle':'Region boss · '+r.k+' '+r.n}</p><div class="rbrow"><div class="rbav">${avatarSVG(r.look,{eye:'#c9a227'})}</div><div><b>${g.t==='final'?r.n+' '+r.k:r.bn}</b><p class="cintro">${g.t==='final'?'Every region bows to you. One master remains, and they fight with every word you have learned.':'You have taken every city in '+r.n+'. Its ruler blocks the road onward.'}</p><small>${lock?'Locked: reach Lv '+r.lv+' (you’re Lv '+L+'). Side quests help.':'Quiz battle: 8 questions. Bring their HP to zero.'}</small></div></div>${lock?'':`<button class="btn pri" data-rboss="${g.t==='final'?'final':r.id}" style="width:100%;margin-top:10px">Fight</button>`}</div>`}
+function bossStart(id){const r=id==='final'?FINAL:REGIONS.find(x=>x.id===id);const P=power(),hp=Math.round(P.base*P.tm*(id==='final'?7:6));
+ DS={c:{id:'boss-'+id+'-'+Date.now(),seed:Math.floor(Math.random()*1e9)},role:'boss',boss:{id,r,hp},qs:duelQs(Math.floor(Math.random()*1e9)),n:0,hp:{me:250,op:hp},max:hp,streak:0,dmg:[],ans:null,t0:Date.now(),log:''};ADV.view='duel';homeRender();window.scrollTo({top:0})}
+function mapOpen(){const f=document.createElement('div');f.className='mapfull';f.innerHTML=`<div class="mfbar"><b>Road map of old Japan</b><button class="btn sm" data-mclose="1">Close</button></div><div class="mfmap">${edoMap()}</div><div class="mfleg">${REGIONS.map(r=>`<div class="${ADV.rbeat[r.id]?'won':regionOpen(r)?'cur':''}"><b>${r.k}</b> ${r.n}<small>${r.cities.map(id=>{const c=CITIES.find(x=>x.id===id);return (cityBeat(id)?'✓ ':'')+c.n+' ('+c.now+')'}).join(', ')} · Boss: ${r.bn}${ADV.rbeat[r.id]?' ✓':''}</small></div>`).join('')}<div class="${ADV.rbeat.final?'won':''}"><b>${FINAL.k}</b> Final boss: ${FINAL.n}${ADV.rbeat.final?' ✓':''}</div></div>`;
+ document.body.appendChild(f);if(typeof ovPush==='function')ovPush(()=>f.remove());f.addEventListener('click',e=>{if(e.target.closest('[data-mclose]')){if(typeof ovPop==='function')ovPop();else f.remove()}})}
+
 /* ---------- story & side quests ---------- */
 const STORY={
  narita:{lv:2,ch:'Chapter 1 · Arrival',intro:'You step off the plane at Narita. Before you can leave the province, a curious stranger blocks the road with question after question.',q:[
@@ -1821,11 +1871,11 @@ const STORY={
  fuji:{lv:10,ch:'Chapter 5 · The Mountain Gate',intro:'The last road leads to the mountain. Its gatekeeper only lets through travellers who can book a ticket, a room and a seat with no help.',q:[
   {k:'les',p:'shop',i:0,t:'Learn shopping phrases'},{k:'les',p:'hotel',i:0,t:'Learn ryokan phrases'},{k:'scene',id:'ryokan',t:'Survive a ryokan stay'},{k:'num',n:20,t:'Get 20 number answers right'}]}};
 const SIDEQ=[
- {k:'quiz',n:8,xp:50,mon:20,t:'Answer 8 quiz questions right',e:'❓'},{k:'quiz',n:15,xp:90,mon:35,t:'Answer 15 quiz questions right',e:'📝'},
- {k:'num',n:8,xp:50,mon:20,t:'Get 8 number answers right',e:'🔢'},{k:'num',n:15,xp:90,mon:35,t:'Get 15 number answers right',e:'💴'},
- {k:'les',n:1,xp:60,mon:25,t:'Pass any lesson',e:'📘'},{k:'les',n:2,xp:110,mon:45,t:'Pass 2 lessons',e:'📚'},
- {k:'scene',n:1,xp:60,mon:25,t:'Play any role-play scene',e:'🎭'},{k:'scene',n:2,xp:110,mon:45,t:'Play 2 role-play scenes',e:'🎬'},
- {k:'duel',n:1,xp:70,mon:30,t:'Fight a duel with a friend',e:'🤺'}];
+ {k:'quiz',n:8,xp:50,mon:20,t:'Answer 8 quiz questions right',e:''},{k:'quiz',n:15,xp:90,mon:35,t:'Answer 15 quiz questions right',e:''},
+ {k:'num',n:8,xp:50,mon:20,t:'Get 8 number answers right',e:''},{k:'num',n:15,xp:90,mon:35,t:'Get 15 number answers right',e:''},
+ {k:'les',n:1,xp:60,mon:25,t:'Pass any lesson',e:''},{k:'les',n:2,xp:110,mon:45,t:'Pass 2 lessons',e:''},
+ {k:'scene',n:1,xp:60,mon:25,t:'Play any role-play scene',e:''},{k:'scene',n:2,xp:110,mon:45,t:'Play 2 role-play scenes',e:''},
+ {k:'duel',n:1,xp:70,mon:30,t:'Fight a duel with a friend',e:''}];
 ADV.cnt=ADV.cnt||{};ADV.cbase=ADV.cbase||{};ADV.qdone=ADV.qdone||{};ADV.played=ADV.played||{};
 if(!Array.isArray(ADV.side))ADV.side=[];
 const cnt=k=>ADV.cnt[k]||0;
@@ -1836,38 +1886,42 @@ function qProg(cid,q){if(q.k==='les'||q.k==='scene')return '';const b=chBase(cid
 function bossReady(c){const s=STORY[c.id],miss=[];const left=s.q.filter((q,i)=>!ADV.qdone[c.id+i]).length;if(left)miss.push(left+' quest'+(left>1?'s':'')+' left');const L=advLv().L;if(L<s.lv)miss.push('reach Lv '+s.lv+' (you’re Lv '+L+')');return miss}
 let _sweep=false;
 function questSweep(){if(_sweep||APPMODE!=='adventure')return;_sweep=true;try{const cur=advCityState(),c=CITIES[cur];if(!c)return;const s=STORY[c.id];
-  s.q.forEach((q,i)=>{if(!ADV.qdone[c.id+i]&&qMet(c.id,q)){ADV.qdone[c.id+i]=1;advSave();advGain(40,20,'📜 <b>Quest complete:</b> '+q.t+(bossReady(c).length?'':'<br>⚔️ <b>'+c.bn+' awaits!</b>'))}})}finally{_sweep=false}}
+  s.q.forEach((q,i)=>{if(!ADV.qdone[c.id+i]&&qMet(c.id,q)){ADV.qdone[c.id+i]=1;advSave();advGain(40,20,'<b>Quest complete:</b> '+q.t+(bossReady(c).length?'':'<br><b>'+c.bn+' awaits!</b>'))}})}finally{_sweep=false}}
 function sideFill(){const taken=ADV.side.map(x=>x.t);while(ADV.side.length<3){const pool=SIDEQ.map((q,i)=>i).filter(i=>!taken.includes(i)&&!ADV.side.some(x=>x.t===i)&&!ADV.side.some(x=>SIDEQ[x.t].k===SIDEQ[i].k));const t=pool.length?pool[Math.floor(Math.random()*pool.length)]:0;ADV.side.push({t,b:cnt(SIDEQ[t].k)})}advSave()}
 function sideDone(x){const q=SIDEQ[x.t];return cnt(q.k)-x.b>=q.n}
-function storyHTML(){const cur=advCityState(),c=CITIES[cur];sideFill();
+function storyHTML(){const cur=advCityState(),c=CITIES[cur],g=nextGoal();sideFill();
  let main='';
- if(!c)main=`<div class="aboss"><b>🏆 Every province is yours, Tabi Master.</b><br><small>Keep doing side quests to summon the Four Guardians.</small></div>`;
+ if(g.t==='region'||g.t==='final')main=regionCardHTML(g);
+ else if(g.t==='done'||!c)main=`<div class="aboss"><b>Every province is yours, Tabi Master.</b><br><small>The Shōgun has fallen. Keep doing side quests to summon the Four Guardians.</small></div>`;
  else{const s=STORY[c.id],first=s.q.findIndex((q,i)=>!ADV.qdone[c.id+i]),miss=bossReady(c),dn=s.q.filter((q,i)=>ADV.qdone[c.id+i]).length;
   main=`<div class="chap"><p class="podl">${s.ch} · ${c.k} ${c.n} (${c.now})</p><p class="cintro">${s.intro}</p>
   <div class="qbar"><i style="width:${Math.round(dn/s.q.length*100)}%"></i></div>
   <ol class="qlist">${s.q.map((q,i)=>{const d=ADV.qdone[c.id+i],on=i===first;const go=q.k==='les'?`data-train="${q.p}" data-tl="${q.i}"`:q.k==='scene'?`data-scn="${q.id}"`:`data-hash="${q.k==='num'?'numbers':'quiz'}"`;
    return `<li class="${d?'done':on?'on':'todo'}"><span class="qdot">${d?'✓':i+1}</span><div><b>${q.t}</b>${!d&&qProg(c.id,q)?`<small>${qProg(c.id,q)}</small>`:''}</div>${on?`<button class="btn sm pri" ${go}>Go</button>`:''}</li>`}).join('')}
-   <li class="${miss.length?'todo':'on'} qboss"><span class="qdot">${c.be}</span><div><b>Boss: ${c.bn}</b><small>${miss.length?'Locked: '+miss.join(', '):'Win “'+SCENES.find(x=>x.id===c.boss).t+'” with 70% or more'}</small></div>${miss.length?'<span class="qlock">🔒</span>':`<button class="btn sm pri" data-boss="${c.boss}">⚔️ Fight</button>`}</li></ol></div>`}
+   <li class="${miss.length?'todo':'on'} qboss"><span class="qdot">${c.be}</span><div><b>Boss: ${c.bn}</b><small>${miss.length?'Locked: '+miss.join(', '):'Win “'+SCENES.find(x=>x.id===c.boss).t+'” with 70% or more'}</small></div>${miss.length?'<span class="qlock"></span>':`<button class="btn sm pri" data-boss="${c.boss}">Fight</button>`}</li></ol></div>`}
  const side=`<div class="sideq"><p class="podl">Side quests · optional, for extra XP and mon</p>${ADV.side.map((x,i)=>{const q=SIDEQ[x.t],d=sideDone(x),p=Math.min(q.n,cnt(q.k)-x.b);
-   return `<div class="sq ${d?'ready':''}"><span class="sqe">${q.e}</span><div><b>${q.t}</b><small>${d?'Complete!':p+' / '+q.n} · +${q.xp} XP · 🪙 ${q.mon}</small></div>${d?`<button class="btn sm pri" data-claim="${i}">Claim</button>`:`<button class="btn sm" data-hash="${q.k==='num'?'numbers':q.k==='les'?'learn':q.k==='scene'?'roleplay':q.k==='duel'?'':'quiz'}" ${q.k==='duel'?'data-adv="duels"':''}>Go</button>`}</div>`}).join('')}</div>`;
+   return `<div class="sq ${d?'ready':''}"><span class="sqe">${q.e}</span><div><b>${q.t}</b><small>${d?'Complete!':p+' / '+q.n} · +${q.xp} XP · ${q.mon}</small></div>${d?`<button class="btn sm pri" data-claim="${i}">Claim</button>`:`<button class="btn sm" data-hash="${q.k==='num'?'numbers':q.k==='les'?'learn':q.k==='scene'?'roleplay':q.k==='duel'?'':'quiz'}" ${q.k==='duel'?'data-adv="duels"':''}>Go</button>`}</div>`}).join('')}</div>`;
  return main+side}
 
 function gearOwned(g){return g.p===0||ADV.owned.includes(g.id)}
-function advArmory(el){const lv=advLv().L,slot=ADV.aslot||'wep';const L=ADV.look;
+function advArmory(el,inner){const lv=advLv().L,slot=ADV.aslot||'wep';const L=ADV.look;
  const prev={...L};if(ADV.try)prev[ADV.try.s]=ADV.try.id;
- el.innerHTML=`<button class="lback" data-adv="map">‹ Journey</button><div class="row2"><h2 class="lh">Armoury</h2><span class="coin">🪙 ${ADV.mon} mon</span></div>
- <div class="arprev">${avatarSVG(prev,{aura:advTech()?advTech().c:null})}</div>
- <div class="seg arseg">${[['wep','Weapons'],['pat','Haori'],['head','Headgear'],['tech','Techniques']].map(([k,n])=>`<button class="${slot===k?'on':''}" data-slot="${k}">${n}</button>`).join('')}</div>
- ${slot==='tech'?`<p class="lsub">Learn techniques by passing lessons, or buy them early. The active one gives an aura and a bonus.</p>${TECHS.map(t=>{const have=tHave(t),on=ADV.tech===t.id,p=PATHS.find(x=>x.id===t.req[0]);return `<div class="tech ${on?'eq':''}" style="--g:${t.c}"><span class="tk">${t.k}</span><span class="tt"><b>${t.n}</b><small>${t.en} · ${t.xp?'+'+Math.round(t.xp*100)+'% XP':''}${t.xp&&t.mon?' · ':''}${t.mon?'+'+Math.round(t.mon*100)+'% mon':''}</small><small>${have?'Learned':'Learn: pass '+t.req[1]+' '+p.name+' lesson'+(t.req[1]>1?'s':'')}</small></span>${have?(on?'<button class="coin ok" data-tech="">Active</button>':`<button class="coin ok" data-tech="${t.id}">Use</button>`):`<button class="coin" data-tbuy="${t.id}" ${ADV.mon<t.p?'disabled':''}>🪙 ${t.p}</button>`}</div>`}).join('')}`
- :`<div class="smg">${GEAR.filter(g=>g.s===slot).map(g=>{const own=gearOwned(g),on=L[slot]===g.id,need=own?'':reqOk(g),tl={...L,[slot]:g.id};return `<div class="smc ${on?'eq':''}"><div class="gthumb">${avatarSVG(tl)}</div><b>${g.n}</b>${own?(on?'<span class="coin ok">Equipped</span>':`<button class="coin ok" data-wear="${g.id}">Equip</button>`):need?`<span class="coin">🔒 ${need}</span>`:`<button class="coin" data-gbuy="${g.id}" ${ADV.mon<g.p?'disabled':''}>🪙 ${g.p}</button>`}</div>`}).join('')}</div>`}`}
-function advShop(el){el.innerHTML=`<button class="lback" data-adv="map">‹ Journey</button><div class="row2"><h2 class="lh">Summoning shrine</h2><span class="coin">🪙 ${ADV.mon} mon</span></div><div class="aq" style="margin-bottom:14px"><div><p class="podl">Hint scrolls · you have ${ADV.hints}</p><small>Each one reveals English, romaji or the words of a listening question once.</small></div><div style="display:flex;flex-direction:column;gap:6px"><button class="coin" data-hbuy="3" ${ADV.mon<40?'disabled':''}>📜×3 · 🪙 40</button><button class="coin" data-hbuy="10" ${ADV.mon<120?'disabled':''}>📜×10 · 🪙 120</button></div></div><p class="lsub">Bind a spirit to fight at your side. Your active summon boosts all XP you earn.</p>
- <div class="smg">${SUMS.map(s=>{const own=ADV.owned.includes(s.id),need=own?'':reqOk(s);return `<div class="smc sum r-${s.r} ${ADV.comp===s.id?'eq':''}" style="--g:${s.c}"><span class="rr">${s.r}</span><span class="se">${s.e}</span><b>${s.n} <span lang="ja">${s.k}</span></b><small>${s.d}</small><small><b>+${Math.round(s.b*100)}% XP</b></small>${own?(ADV.comp===s.id?'<span class="coin ok">At your side</span>':`<button class="coin ok" data-eq="${s.id}">Call</button>`):need?`<span class="coin">🔒 ${need}</span>`:`<button class="coin" data-buy="${s.id}" ${ADV.mon<s.p?'disabled':''}>🪙 ${s.p}</button>`}</div>`}).join('')}</div>`}
+ el.innerHTML=`${inner?'':`<button class="lback" data-adv="map">‹ Journey</button><div class="row2"><h2 class="lh">Armoury</h2><span class="coin">${ADV.mon} mon</span></div>
+ <div class="arprev">${avatarSVG(prev,{aura:advTech()?advTech().c:null})}</div>`}
+ <div class="seg arseg">${[['wep','Weapons'],['out','Outfits'],['pat','Patterns'],['head','Headgear'],['tech','Techniques']].map(([k,n])=>`<button class="${slot===k?'on':''}" data-slot="${k}">${n}</button>`).join('')}</div>
+ ${slot==='tech'?`<p class="lsub">Learn techniques by passing lessons, or buy them early. The active one gives an aura and a bonus.</p>${TECHS.map(t=>{const have=tHave(t),on=ADV.tech===t.id,p=PATHS.find(x=>x.id===t.req[0]);return `<div class="tech ${on?'eq':''}" style="--g:${t.c}"><span class="tk">${t.k}</span><span class="tt"><b>${t.n}</b><small>${t.en} · ${t.xp?'+'+Math.round(t.xp*100)+'% XP':''}${t.xp&&t.mon?' · ':''}${t.mon?'+'+Math.round(t.mon*100)+'% mon':''}</small><small>${have?'Learned':'Learn: pass '+t.req[1]+' '+p.name+' lesson'+(t.req[1]>1?'s':'')}</small></span>${have?(on?'<button class="coin ok" data-tech="">Active</button>':`<button class="coin ok" data-tech="${t.id}">Use</button>`):`<button class="coin" data-tbuy="${t.id}" ${ADV.mon<t.p?'disabled':''}>${t.p}</button>`}</div>`}).join('')}`
+ :`<div class="smg">${GEAR.filter(g=>g.s===slot).map(g=>{const own=gearOwned(g),on=L[slot]===g.id,need=own?'':reqOk(g),tl={...L,[slot]:g.id};return `<div class="smc ${on?'eq':''}"><div class="gthumb">${avatarSVG(tl)}</div><b>${g.n}</b>${own?(on?'<span class="coin ok">Equipped</span>':`<button class="coin ok" data-wear="${g.id}">Equip</button>`):need?`<span class="coin">${need}</span>`:`<button class="coin" data-gbuy="${g.id}" ${ADV.mon<g.p?'disabled':''}>${g.p}</button>`}</div>`}).join('')}</div>`}`}
+function advShop(el,inner){el.innerHTML=`${inner?'':'<button class="lback" data-adv="map">‹ Journey</button>'}<div class="row2"><h2 class="lh">${inner?'Shop':'Summoning shrine'}</h2><span class="coin">${ADV.mon} mon</span></div><div class="aq" style="margin-bottom:14px"><div><p class="podl">Hint scrolls · you have ${ADV.hints}</p><small>Each one reveals English, romaji or the words of a listening question once.</small></div><div style="display:flex;flex-direction:column;gap:6px"><button class="coin" data-hbuy="3" ${ADV.mon<40?'disabled':''}>×3 · 40</button><button class="coin" data-hbuy="10" ${ADV.mon<120?'disabled':''}>×10 · 120</button></div></div><p class="lsub">Bind a spirit to fight at your side. Your active summon boosts all XP you earn.</p>
+ <div class="smg">${SUMS.map(s=>{const own=ADV.owned.includes(s.id),need=own?'':reqOk(s);return `<div class="smc sum r-${s.r} ${ADV.comp===s.id?'eq':''}" style="--g:${s.c}"><span class="rr">${s.r}</span><span class="se">${s.e}</span><b>${s.n} <span lang="ja">${s.k}</span></b><small>${s.d}</small><small><b>+${Math.round(s.b*100)}% XP</b></small>${own?(ADV.comp===s.id?'<span class="coin ok">At your side</span>':`<button class="coin ok" data-eq="${s.id}">Call</button>`):need?`<span class="coin">${need}</span>`:`<button class="coin" data-buy="${s.id}" ${ADV.mon<s.p?'disabled':''}>${s.p}</button>`}</div>`}).join('')}</div>`}
 function summonFx(s){const f=document.createElement('div');f.className='sfx';f.style.setProperty('--g',s.c);f.innerHTML=`<div class="sring"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="100" cy="100" r="70" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6"/><path d="M100 14 174 143H26Z M100 186 26 57h148Z" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="100" y="114" text-anchor="middle" font-size="40" fill="currentColor">召</text></svg></div><div class="smoke"></div><div class="sbeast">${s.e}</div><div class="sname"><b>${s.k}</b><span>${s.n} answers your call!</span><small>${s.d}</small><button class="btn pri">Bind to me</button></div>`;
  document.body.appendChild(f);f.querySelector('button').onclick=()=>f.remove();setTimeout(()=>f.classList.add('go'),20)}
-$('#home').addEventListener('click',e=>{if(APPMODE!=='adventure')return;const b=e.target.closest('button');if(!b)return;
+$('#home').addEventListener('click',e=>{if(APPMODE!=='adventure')return;const b=e.target.closest('button');if(!b){if(e.target.closest('.ahero')){ADV.view='profile';ADV.try=null;advSave();homeRender();window.scrollTo({top:0})}return}
  if(b.dataset.adv){ADV.view=b.dataset.adv;ADV.try=null;if(b.dataset.adv!=='duel')DS=null;advSave();homeRender();window.scrollTo({top:0});return}
  if(b.dataset.edit){modeOpen('setup');return}
- if(b.dataset.claim!=null){const i=+b.dataset.claim,x=ADV.side[i];if(x&&sideDone(x)){const q=SIDEQ[x.t];ADV.side.splice(i,1);sideFill();advGain(q.xp,q.mon,'🎋 <b>Side quest done:</b> '+q.t);homeRender()}return}
+ if(b.dataset.ptab){ADV.ptab=b.dataset.ptab;ADV.try=null;advSave();homeRender();return}
+ if(b.dataset.rboss){bossStart(b.dataset.rboss);return}
+ if(b.dataset.mapopen){mapOpen();return}
+ if(b.dataset.claim!=null){const i=+b.dataset.claim,x=ADV.side[i];if(x&&sideDone(x)){const q=SIDEQ[x.t];ADV.side.splice(i,1);sideFill();advGain(q.xp,q.mon,'<b>Side quest done:</b> '+q.t);homeRender()}return}
  if(b.dataset.scn){const id=b.dataset.scn;location.hash='roleplay';setTimeout(()=>rGo(id),30);return}
  if(b.dataset.hash){location.hash=b.dataset.hash;return}
  if(b.dataset.boss){const id=b.dataset.boss;location.hash='roleplay';setTimeout(()=>rGo(id),30);return}
@@ -1875,10 +1929,10 @@ $('#home').addEventListener('click',e=>{if(APPMODE!=='adventure')return;const b=
  if(b.dataset.slot){ADV.aslot=b.dataset.slot;advSave()}
  else if(b.dataset.buy){const s=SUMS.find(x=>x.id===b.dataset.buy);if(!s||ADV.mon<s.p||reqOk(s))return;ADV.mon-=s.p;ADV.owned.push(s.id);ADV.comp=s.id;advSave();summonFx(s)}
  else if(b.dataset.eq){ADV.comp=b.dataset.eq;advSave()}
- else if(b.dataset.hbuy){const n=+b.dataset.hbuy,p=n===3?40:120;if(ADV.mon<p)return;ADV.mon-=p;ADV.hints+=n;advSave();toast('📜 +'+n+' hint scrolls')}
- else if(b.dataset.gbuy){const g=GEAR.find(x=>x.id===b.dataset.gbuy);if(!g||ADV.mon<g.p||reqOk(g))return;ADV.mon-=g.p;ADV.owned.push(g.id);ADV.look[g.s]=g.id;advSave();toast('⚔️ New gear: <b>'+g.n+'</b>')}
+ else if(b.dataset.hbuy){const n=+b.dataset.hbuy,p=n===3?40:120;if(ADV.mon<p)return;ADV.mon-=p;ADV.hints+=n;advSave();toast('+'+n+' hint scrolls')}
+ else if(b.dataset.gbuy){const g=GEAR.find(x=>x.id===b.dataset.gbuy);if(!g||ADV.mon<g.p||reqOk(g))return;ADV.mon-=g.p;ADV.owned.push(g.id);ADV.look[g.s]=g.id;advSave();toast('New gear: <b>'+g.n+'</b>')}
  else if(b.dataset.wear){const g=GEAR.find(x=>x.id===b.dataset.wear);ADV.look[g.s]=g.id;advSave()}
- else if(b.dataset.tbuy){const t=TECHS.find(x=>x.id===b.dataset.tbuy);if(!t||ADV.mon<t.p)return;ADV.mon-=t.p;ADV.techs.push(t.id);ADV.tech=t.id;advSave();toast('⚔️ Technique learned: <b>'+t.n+'</b> ('+t.en+')')}
+ else if(b.dataset.tbuy){const t=TECHS.find(x=>x.id===b.dataset.tbuy);if(!t||ADV.mon<t.p)return;ADV.mon-=t.p;ADV.techs.push(t.id);ADV.tech=t.id;advSave();toast('Technique learned: <b>'+t.n+'</b> ('+t.en+')')}
  else if(b.dataset.tech!=null){ADV.tech=b.dataset.tech||null;advSave()}
  else return;homeRender()});
 /* ---------- friends & duels ---------- */
@@ -1886,7 +1940,7 @@ let DB=null,ME=null,PLAYERS={},DS=null,pushT=0,lastPush='';
 ['friends','out'].forEach(k=>{if(!Array.isArray(ADV[k]))ADV[k]=[]});['res','settled'].forEach(k=>{if(!ADV[k]||typeof ADV[k]!=='object')ADV[k]={}});
 const WEPS={katana:{d:10,m:'Iai Slash'},tanto:{d:9,sp:1.45,m:'Twin Fang'},yumi:{d:9,m:'Hawk Arrow'},nodachi:{d:13,m:'Mountain Cleave'},naginata:{d:12,m:'Crescent Sweep'},kusarigama:{d:12,m:'Chain Reaper'}};
 function cleanLook(L){L=L&&typeof L==='object'?L:{};const pick=(v,arr,d)=>arr.includes(v)?v:d,num=(v,n)=>Number.isInteger(v)&&v>=0&&v<n?v:0;
- return {skin:num(L.skin,SKINS.length),hair:pick(L.hair,HAIRS,'spiky'),hc:num(L.hc,HAIRC.length),hao:num(L.hao,HAOC.length),pat:pick(L.pat,GEAR.filter(g=>g.s==='pat').map(g=>g.id),'plain'),wep:pick(L.wep,Object.keys(WEPS),'katana'),head:pick(L.head,GEAR.filter(g=>g.s==='head').map(g=>g.id),'none')}}
+ return {skin:num(L.skin,SKINS.length),hair:pick(L.hair,HAIRS,'spiky'),hc:num(L.hc,HAIRC.length),hao:num(L.hao,HAOC.length),pat:pick(L.pat,GEAR.filter(g=>g.s==='pat').map(g=>g.id),'plain'),wep:pick(L.wep,Object.keys(WEPS),'katana'),head:pick(L.head,GEAR.filter(g=>g.s==='head').map(g=>g.id),'none'),out:pick(L.out,OUTS,'haori')}}
 function duelInit(){if(DB!==null)return;if(!(window.claude&&claude.use)){DB=false;return}DB=undefined;
  Promise.all([claude.use('db'),claude.use('user')]).then(async([db,u])=>{if(!db||!u){DB=false;if(ADV.view==='duels')homeRender();return}
   DB=db;try{ME=await u.id()}catch(e){DB=false;return}
@@ -1896,7 +1950,7 @@ function myDoc(){const lv=advLv().L;return {uid:ME,name:String(ADV.name||'Travel
 function pushMe(now){if(!DB||!ME||APPMODE!=='adventure')return;clearTimeout(pushT);pushT=setTimeout(()=>{const d=myDoc(),k=JSON.stringify({...d,t:0});if(k===lastPush)return;lastPush=k;DB.doc('players/'+ME).set(d).catch(()=>{lastPush=''})},now?50:2500)}
 function pName(id){const p=PLAYERS[id];return p?String(p.name||'Traveller').slice(0,18):'Traveller'}
 function incoming(){const o=[];for(const id in PLAYERS){if(id===ME)continue;const p=PLAYERS[id];(Array.isArray(p.out)?p.out:[]).forEach(c=>{if(c&&c.to===ME&&typeof c.id==='string'&&!ADV.res[c.id]&&Number.isFinite(c.total))o.push({...c,from:id})})}return o}
-function duelSettle(){let ch=false;ADV.out.forEach(c=>{if(ADV.settled[c.id])return;const p=PLAYERS[c.to],r=p&&p.res&&p.res[c.id];if(r&&Number.isFinite(r.total)){ADV.settled[c.id]=1;ch=true;const win=c.total>r.total,tie=c.total===r.total;c.opp=r.total;advSave();advGain(win?120:40,win?80:tie?40:20,(win?'🏆 <b>Victory</b> over ':tie?'🤝 Draw with ':'⚔️ Defeated by ')+AE(pName(c.to))+' ('+c.total+' vs '+r.total+')')}});if(ch)pushMe()}
+function duelSettle(){let ch=false;ADV.out.forEach(c=>{if(ADV.settled[c.id])return;const p=PLAYERS[c.to],r=p&&p.res&&p.res[c.id];if(r&&Number.isFinite(r.total)){ADV.settled[c.id]=1;ch=true;const win=c.total>r.total,tie=c.total===r.total;c.opp=r.total;advSave();advGain(win?120:40,win?80:tie?40:20,(win?'<b>Victory</b> over ':tie?'Draw with ':'Defeated by ')+AE(pName(c.to))+' ('+c.total+' vs '+r.total+')')}});if(ch)pushMe()}
 function rng(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
 function duelQs(seed){const R=rng(seed),L=PATHS.flatMap(p=>p.lessons.map(l=>l)),qs=[];const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
  for(let k=0;k<8;k++){const l=L[Math.floor(R()*L.length)],it=l.items[Math.floor(R()*l.items.length)];let ty=k%2?'jp2en':'en2jp';if(ty==='en2jp'&&/[\/(]/.test(it.en))ty='jp2en';const key=ty==='en2jp'?'ro':'en';
@@ -1912,15 +1966,17 @@ function duelAnswer(o){const q=DS.qs[DS.n];if(DS.ans!=null)return;DS.ans=o;const
  DS.log=msg;homeRender()}
 function duelNext(){DS.n++;DS.ans=null;DS.t0=Date.now();if(DS.n<DS.qs.length){homeRender();return}
  const total=DS.dmg.reduce((a,b)=>a+b,0);DS.total=total;
+ if(DS.role==='boss'){const B=DS.boss,win=DS.hp.op<=0;DS.done=true;if(win){ADV.rbeat[B.id]=1;ADV.hints+=5;advSave();advGain(B.id==='final'?600:300,B.id==='final'?500:250,'<b>'+(B.id==='final'?B.r.n:B.r.bn)+' defeated!</b> +5 hints')}else advGain(total,10,'');homeRender();return}
  if(DS.role==='att'){ADV.out.push({id:DS.c.id,to:DS.c.to,seed:DS.c.seed,at:Date.now(),total,dmg:DS.dmg});advSave();pushMe(true);advGain(total>0?30:10,5,'','duel')}
- else{ADV.res[DS.c.id]={total,at:Date.now()};advSave();pushMe(true);const win=total>DS.c.total,tie=total===DS.c.total;advGain(win?120:40,win?80:tie?40:20,(win?'🏆 <b>Victory!</b>':tie?'🤝 Draw':'⚔️ Defeated')+' '+total+' vs '+DS.c.total,'duel')}
+ else{ADV.res[DS.c.id]={total,at:Date.now()};advSave();pushMe(true);const win=total>DS.c.total,tie=total===DS.c.total;advGain(win?120:40,win?80:tie?40:20,(win?'<b>Victory!</b>':tie?'Draw':'Defeated')+' '+total+' vs '+DS.c.total,'duel')}
  DS.done=true;homeRender()}
-function fighter(L,name,hp,side){return `<div class="df ${side}"><div class="dfa">${avatarSVG(cleanLook(L))}</div><b>${AE(name)}</b><div class="dhp"><i style="width:${hp/250*100}%"></i></div><small>${hp} HP</small></div>`}
-function duelView(el){const q=DS.qs[DS.n],op=PLAYERS[DS.opp]||{};
- if(DS.done){const t=DS.total,ot=DS.role==='def'?DS.c.total:null;el.innerHTML=`<div class="darena">${fighter(ADV.look,ADV.name||'You',DS.hp.me,'l')}<div class="dvs">VS</div>${fighter(op.look,pName(DS.opp),DS.hp.op,'r')}</div>
-  <div class="ldone"><p class="lbig">${ot==null?'📜':t>ot?'🏆':t===ot?'🤝':'⚔️'}</p><h2 class="lh">${t} damage</h2><p class="lsub">${ot==null?`Challenge sent! ${AE(pName(DS.opp))} will face the same 8 questions. You’ll get the result when they fight.`:t>ot?`You beat ${AE(pName(DS.opp))} (${ot}).`:t===ot?`A draw at ${ot}.`:`${AE(pName(DS.opp))} wins with ${ot}. Train and try again!`}</p><button class="btn pri" data-adv="duels" style="width:100%;padding:14px">Back to duels</button></div>`;return}
- el.innerHTML=`<div class="darena">${fighter(ADV.look,ADV.name||'You',DS.hp.me,'l')}<div class="dvs">VS</div>${fighter(op.look,pName(DS.opp),DS.hp.op,'r')}</div>
- <p class="podl">Round ${DS.n+1} of ${DS.qs.length}${DS.streak>1?' · 🔥 streak '+DS.streak:''}</p>
+function fighter(L,name,hp,side,max){return `<div class="df ${side}"><div class="dfa">${avatarSVG(cleanLook(L))}</div><b>${AE(name)}</b><div class="dhp"><i style="width:${hp/(max||250)*100}%"></i></div><small>${hp} HP</small></div>`}
+function duelView(el){const q=DS.qs[DS.n],B=DS.role==='boss'?DS.boss:null,op=B?{look:B.r.look}:(PLAYERS[DS.opp]||{});const opn=B?(B.id==='final'?B.r.n:B.r.bn):pName(DS.opp);
+ if(DS.done&&B){const win=DS.hp.op<=0;el.innerHTML=`<div class="darena">${fighter(ADV.look,ADV.name||'You',DS.hp.me,'l')}<div class="dvs">VS</div>${fighter(op.look,opn,DS.hp.op,'r',DS.max)}</div><div class="ldone"><h2 class="lh">${win?'Victory':'Defeated'}</h2><p class="lsub">${win?AE(opn)+' falls. '+(B.id==='final'?'All of old Japan is yours.':'The road onward is open.'):AE(opn)+' still has '+DS.hp.op+' HP. Train, level up and try again.'}</p><button class="btn pri" data-adv="map" style="width:100%;padding:14px">Back to journey</button></div>`;return}
+ if(DS.done){const t=DS.total,ot=DS.role==='def'?DS.c.total:null;el.innerHTML=`<div class="darena">${fighter(ADV.look,ADV.name||'You',DS.hp.me,'l')}<div class="dvs">VS</div>${fighter(op.look,opn,DS.hp.op,'r',DS.max)}</div>
+  <div class="ldone"><p class="lbig">${ot==null?'':t>ot?'':t===ot?'':'剣'}</p><h2 class="lh">${t} damage</h2><p class="lsub">${ot==null?`Challenge sent! ${AE(pName(DS.opp))} will face the same 8 questions. You’ll get the result when they fight.`:t>ot?`You beat ${AE(pName(DS.opp))} (${ot}).`:t===ot?`A draw at ${ot}.`:`${AE(pName(DS.opp))} wins with ${ot}. Train and try again!`}</p><button class="btn pri" data-adv="duels" style="width:100%;padding:14px">Back to duels</button></div>`;return}
+ el.innerHTML=`<div class="darena">${fighter(ADV.look,ADV.name||'You',DS.hp.me,'l')}<div class="dvs">VS</div>${fighter(op.look,opn,DS.hp.op,'r',DS.max)}</div>
+ <p class="podl">Round ${DS.n+1} of ${DS.qs.length}${DS.streak>1?' · streak '+DS.streak:''}</p>
  <div class="lq">${q.ty==='en2jp'?`<p class="lqk">How do you say</p><p class="lqp">${q.it.en}</p>`:`<p class="lqk">What does this mean?</p><p class="lqp">${q.it.ro}</p><p class="jp" lang="ja">${q.it.jp}</p>`}</div>
  <div class="lopts">${q.opts.map(o=>`<button class="lopt ${DS.ans==null?'':o===q.ans?'right':o===DS.ans?'wrong':''}" data-dopt="${encodeURIComponent(o)}" ${DS.ans==null?'':'disabled'}>${o}</button>`).join('')}</div>
  ${DS.ans==null?'<p class="lsub" style="margin-top:10px">Answer fast for a swift bonus. Three in a row calls your summon.</p>':`<div class="lfb ${DS.ans===q.ans?'ok':'no'} dmove">${DS.log}</div><button class="btn pri lgo" data-dnext="1">${DS.n+1<DS.qs.length?'Next round':'Finish duel'}</button>`}`}
@@ -1928,12 +1984,12 @@ function duelsView(el){const P=power(),inc=incoming(),fr=ADV.friends.filter(id=>
  let body='';
  if(DB===false)body=`<div class="aq"><div><b>Duels need the online app</b><br><small>${window.claude&&claude.use?'Duels work for people the app is shared with as Contributors (can interact), while signed in to Claude.':'This saved offline copy can’t reach friends. Open the Kanji Ronin link with signal.'}</small></div></div>`;
  else if(!DB||!ME)body='<p class="lsub">Connecting to the dojo…</p>';
- else body=`${inc.length?`<p class="podl">Challenges for you</p>${inc.map(c=>`<div class="aq"><div><b>⚔️ ${AE(pName(c.from))}</b> challenged you<br><small>They dealt ${c.total} damage. Beat it!</small></div><button class="btn pri" data-accept="${AE(c.id)}">Fight</button></div>`).join('')}`:''}
+ else body=`${inc.length?`<p class="podl">Challenges for you</p>${inc.map(c=>`<div class="aq"><div><b>${AE(pName(c.from))}</b> challenged you<br><small>They dealt ${c.total} damage. Beat it!</small></div><button class="btn pri" data-accept="${AE(c.id)}">Fight</button></div>`).join('')}`:''}
  <p class="podl" style="margin-top:14px">Friends</p>${fr.length?fr.map(id=>{const p=PLAYERS[id];return `<div class="aq"><div class="row2" style="justify-content:flex-start;gap:10px"><div class="fmini">${avatarSVG(cleanLook(p.look))}</div><div><b>${AE(pName(id))}</b><br><small>Lv ${p.lv|0} · ${(p.techN|0)} techniques</small></div></div><button class="btn" data-chal="${AE(id)}">Challenge</button></div>`}).join(''):'<p class="lsub">No friends yet. Add a traveller below.</p>'}
  <p class="podl" style="margin-top:14px">Other travellers</p>${others.length?others.map(id=>{const p=PLAYERS[id];return `<div class="aq"><div class="row2" style="justify-content:flex-start;gap:10px"><div class="fmini">${avatarSVG(cleanLook(p.look))}</div><div><b>${AE(pName(id))}</b><br><small>Lv ${p.lv|0}</small></div></div><button class="btn" data-addf="${AE(id)}">Add friend</button></div>`}).join(''):'<p class="lsub">Nobody else is in Adventure mode yet. Share the Kanji Ronin link with friends: they pick Adventure mode and show up here.</p>'}
- ${ADV.out.length?`<p class="podl" style="margin-top:14px">Recent duels</p>${ADV.out.slice(-6).reverse().map(c=>{const p=PLAYERS[c.to],r=p&&p.res&&p.res[c.id];return `<div class="aq"><div><b>vs ${AE(pName(c.to))}</b><br><small>${r?(c.total>r.total?'🏆 Won ':c.total===r.total?'🤝 Draw ':'⚔️ Lost ')+c.total+' vs '+r.total:'Waiting for them · you dealt '+c.total}</small></div></div>`}).join('')}`:''}`;
+ ${ADV.out.length?`<p class="podl" style="margin-top:14px">Recent duels</p>${ADV.out.slice(-6).reverse().map(c=>{const p=PLAYERS[c.to],r=p&&p.res&&p.res[c.id];return `<div class="aq"><div><b>vs ${AE(pName(c.to))}</b><br><small>${r?(c.total>r.total?'Won ':c.total===r.total?'Draw ':'Lost ')+c.total+' vs '+r.total:'Waiting for them · you dealt '+c.total}</small></div></div>`}).join('')}`:''}`;
  el.innerHTML=`<button class="lback" data-adv="map">‹ Journey</button><h2 class="lh">Dojo · duels</h2><p class="lsub">Challenge friends to a quiz duel. Right answers strike with your weapon; techniques, combos, speed and your summon multiply the damage.</p>
- <div class="dstats"><span>⚔️ ${P.w.m}<small>${Math.round(P.base)} base</small></span><span>${P.T?P.T.k+' '+P.T.n:'No technique'}<small>×${P.tm.toFixed(1)}</small></span><span>${P.cp.e} ${P.cp.n}<small>summon strike</small></span></div>${body}`}
+ <div class="dstats"><span>${P.w.m}<small>${Math.round(P.base)} base</small></span><span>${P.T?P.T.k+' '+P.T.n:'No technique'}<small>×${P.tm.toFixed(1)}</small></span><span>${P.cp.e} ${P.cp.n}<small>summon strike</small></span></div>${body}`}
 $('#home').addEventListener('click',e=>{if(APPMODE!=='adventure')return;const b=e.target.closest('button');if(!b)return;
  if(b.dataset.addf){if(!ADV.friends.includes(b.dataset.addf))ADV.friends.push(b.dataset.addf);advSave();pushMe();homeRender()}
  else if(b.dataset.chal){const c={id:ME.slice(0,8)+'-'+Date.now().toString(36),to:b.dataset.chal,seed:Math.floor(Math.random()*2**31)};duelStart(c,'att')}
@@ -1941,11 +1997,11 @@ $('#home').addEventListener('click',e=>{if(APPMODE!=='adventure')return;const b=
  else if(b.dataset.dopt!=null&&DS){duelAnswer(decodeURIComponent(b.dataset.dopt))}
  else if(b.dataset.dnext&&DS){duelNext()}});
 
-function modeUI(){$('#tHome span').textContent=APPMODE==='adventure'?'Journey':'Home';$('#modeSw').textContent=APPMODE==='adventure'?'⚔️':'📖';$('#modeSw').setAttribute('aria-label','Mode: '+(APPMODE==='adventure'?'Adventure':'Classic')+'. Tap to change')}
+function modeUI(){$('#tHome span').textContent=APPMODE==='adventure'?'Journey':'Home';$('#modeSw').textContent=APPMODE==='adventure'?'剣':'書';$('#modeSw').setAttribute('aria-label','Mode: '+(APPMODE==='adventure'?'Adventure':'Classic')+'. Tap to change')}
 function modeOpen(step){const m=$('#modeSheet');m.hidden=false;document.body.classList.add('noscroll');m.onclick=null;
  if(step!=='setup'){m.innerHTML=`<div class="mbox"><div class="mlogo">浪</div><h2>${APPMODE?'Choose your mode':'Welcome to Kanji Ronin'}</h2><p class="lsub" style="text-align:center">How do you want to learn? You can switch any time with the button at the top.</p>
-  <button class="mch cl" data-m="classic"><span class="mtag">CLASSIC</span><b>📖 Phrasebook</b><span>Fast and simple. Find a phrase, play it, show staff. Lessons, quizzes and numbers when you want them.</span></button>
-  <button class="mch ad" data-m="adventure"><span class="mtag">ADVENTURE</span><b>⚔️ Adventure mode</b><span>The same app as a quest across old Japan. Create a wandering swordsman, conquer provinces by winning role-play duels, learn techniques and summon spirit beasts.</span></button>
+  <button class="mch cl" data-m="classic"><span class="mtag">CLASSIC</span><b>Phrasebook</b><span>Fast and simple. Find a phrase, play it, show staff. Lessons, quizzes and numbers when you want them.</span></button>
+  <button class="mch ad" data-m="adventure"><span class="mtag">ADVENTURE</span><b>Adventure mode</b><span>The same app as a quest across old Japan. Create a wandering swordsman, conquer provinces by winning role-play duels, learn techniques and summon spirit beasts.</span></button>
   ${APPMODE?'<button class="lpeek" data-m="cancel" style="display:block;margin:0 auto">Cancel</button>':''}</div>`;return}
  const L={...ADV.look};const sw=(k,arr,fn)=>`<div class="sws">${arr.map((v,i)=>`<button class="${L[k]===(fn?v:i)?'on':''}" data-k="${k}" data-v="${fn?v:i}" style="${fn?'':'background:'+v}" aria-label="${k} ${i+1}">${fn?fn(v):''}</button>`).join('')}</div>`;
  const draw=()=>{m.innerHTML=`<div class="mbox" style="text-align:center"><small class="podl">ADVENTURE · YOUR TRAVELLER</small><h2>Forge your swordsman</h2><div class="mprev">${avatarSVG(L,{aura:'#f0a63a'})}</div>
