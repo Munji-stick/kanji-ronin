@@ -40,7 +40,7 @@ jobs:
         env:
           KS: ${{ secrets.ANDROID_DEBUG_KEYSTORE }}
         run: |
-          if [ -n "$KS" ]; then mkdir -p ~/.android && echo "$KS" | base64 -d > ~/.android/debug.keystore; echo "Using fixed key"; else echo "::warning::ANDROID_DEBUG_KEYSTORE secret not set"; fi
+          if [ -n "$KS" ]; then echo "$KS" | base64 -d > build/android/app/kanji.keystore; printf '\nandroid { signingConfigs { debug { storeFile file("kanji.keystore"); storePassword "android"; keyAlias "androiddebugkey"; keyPassword "android" } } }\n' >> build/android/app/build.gradle; echo "Using fixed key"; else echo "::warning::ANDROID_DEBUG_KEYSTORE secret not set"; fi
       - name: Build APK
         run: cd build/android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon
       - name: Rename APK
