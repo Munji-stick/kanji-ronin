@@ -43,6 +43,11 @@ jobs:
           if [ -n "$KS" ]; then echo "$KS" | base64 -d > build/android/app/kanji.keystore; printf '\nandroid { signingConfigs { debug { storeFile file("kanji.keystore"); storePassword "android"; keyAlias "androiddebugkey"; keyPassword "android" } } }\n' >> build/android/app/build.gradle; echo "Using fixed key"; else echo "::warning::ANDROID_DEBUG_KEYSTORE secret not set"; fi
       - name: Build APK
         run: cd build/android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+      - name: Check the APK is signed with the fixed key
+        run: |
+          AS=$(ls -d $ANDROID_HOME/build-tools/*/ | sort -V | tail -1)apksigner
+          $AS verify --print-certs build/android/app/build/outputs/apk/debug/app-debug.apk | tee certs.txt
+          grep -qi "e343321d6cb0e62c4dcaa4785e9be2a03b05cad11620695ade635da7a8a7d0c3" certs.txt || { echo "::error::APK is not signed with the fixed key; refusing to publish"; exit 1; }
       - name: Rename APK
         run: cp build/android/app/build/outputs/apk/debug/app-debug.apk build/android/app/build/outputs/apk/debug/kanji-ronin.apk
       - uses: actions/upload-artifact@v4
