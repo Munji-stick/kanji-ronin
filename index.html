@@ -142,7 +142,7 @@ main{max-width:760px;margin:0 auto;padding:0 max(4vw,12px) calc(150px + env(safe
 .hb-list{margin-top:18px;background:var(--card);border-radius:6px;overflow:hidden;border:1px solid var(--line)}
 .hb-row{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left}.hb-row:last-child{border-bottom:0}
 .hb-ic{color:var(--ai);display:grid}.hb-t{flex:1;display:flex;flex-direction:column}.hb-t small{color:var(--mute);font-size:13px}.hb-ch{color:var(--mute);display:grid}
-#toast{position:fixed;left:50%;bottom:calc(140px + env(safe-area-inset-bottom));transform:translate(-50%,20px);width:min(92vw,520px);background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:6px;font-size:14px;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:.2s;z-index:50}#toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}.askFab{position:fixed;right:max(16px,calc(50vw - 340px));bottom:calc(78px + env(safe-area-inset-bottom));z-index:16;display:flex;align-items:center;gap:6px;border:0;border-radius:6px;background:var(--ai);color:var(--aiInk);font-weight:700;font-size:15px;padding:12px 18px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+#toast{position:fixed;left:50%;bottom:calc(140px + env(safe-area-inset-bottom));transform:translate(-50%,20px);width:min(92vw,520px);background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:6px;font-size:14px;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:.2s;z-index:50}#toast.on{opacity:1;transform:translate(-50%,0);pointer-events:none}.askFab{position:fixed;right:max(16px,calc(50vw - 340px));bottom:calc(78px + env(safe-area-inset-bottom));z-index:16;display:flex;align-items:center;gap:6px;border:0;border-radius:6px;background:var(--ai);color:var(--aiInk);font-weight:700;font-size:15px;padding:12px 18px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
 .askSheet{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.35);display:flex;align-items:flex-end;justify-content:center}.askSheet[hidden]{display:none}
 .askBox{background:var(--bg);width:min(100%,720px);height:min(88vh,760px);border-radius:20px 20px 0 0;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
 .askHead{display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid var(--line)}.askHead b{flex:1;font-size:17px}
@@ -185,7 +185,7 @@ body.noscroll{overflow:hidden}body.inquiz .askFab,body:has(input:focus,textarea:
 .lpeek{border:0;background:none;color:var(--ai);font-weight:700;font-size:15px;padding:12px 2px;min-height:44px}.lq .lpeek{display:block;margin:8px auto 0}
 .ldone{text-align:center;padding:20px 0}.lbig{font-size:48px;margin:0}.ldbtn{display:flex;flex-direction:column;gap:10px;margin-top:10px}.ldbtn .btn{padding:14px;font-size:16px}
 .row2{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.coin{display:inline-flex;align-items:center;gap:4px;background:var(--redSoft);color:var(--red);font-weight:800;border-radius:6px;padding:6px 12px;font-size:13px;border:0;min-height:32px}.coin.ok{background:var(--aiSoft);color:var(--ai)}button.coin:disabled{opacity:.45}
+.coin{display:inline-flex;align-items:center;gap:4px;background:var(--redSoft);color:var(--red);font-weight:800;border-radius:6px;padding:6px 12px;font-size:13px;border:0;min-height:40px}.coin.ok{background:var(--aiSoft);color:var(--ai)}button.coin:disabled{opacity:.45}
 .ahero{display:flex;gap:14px;align-items:center;margin-top:14px;padding:16px;border-radius:6px;background:linear-gradient(160deg,#16301f,#1f8a4c);color:#fff}.ahero small{color:#cfe9d9}
 .aav{position:relative;flex:none;width:80px;height:80px;border-radius:6px;background:#f3e3c3;display:grid;place-items:center;font-size:46px}.acomp{position:absolute;right:-10px;bottom:-10px;font-size:30px}.agear{position:absolute;left:-8px;top:-10px;font-size:24px}
 .ainfo{flex:1;min-width:0}.ainfo b{font-size:18px}.alv{background:#f0a63a;color:#1a1204;border-radius:6px;padding:2px 10px;font-weight:800;font-size:12px}
@@ -290,6 +290,10 @@ html{-webkit-text-size-adjust:100%}h1{font-size:clamp(17px,5vw,22px)!important}.
 .tutcard h2{margin:0 0 8px;font-size:22px}.tutcard p{margin:0 0 18px;line-height:1.45;font-size:16px}
 .tutdots{display:flex;gap:6px;justify-content:center;margin-bottom:18px}.tutdots i{width:8px;height:8px;border-radius:50%;background:#c9b48a}.tutdots i.on{background:#26407a}
 .tutbtns{display:flex;gap:10px;justify-content:space-between}.tutbtns .btn{flex:1;min-height:46px}
+.mfhint{margin:0;padding:8px 12px;background:#f6ecd2;color:#2b1d12;font-size:14px;border-bottom:1px solid #c9b48a}.mfin{display:inline-block;will-change:transform}.mfscroll{overscroll-behavior:contain}.mfleg .pathopt{margin-bottom:8px}
+.tutspot{position:fixed;z-index:500;border:3px solid #e0a030;border-radius:8px;box-shadow:0 0 0 9999px rgba(8,16,11,.62);pointer-events:none;transition:all .2s}
+.tuttip{position:fixed;z-index:501;width:min(92vw,380px);background:#efe4cb;color:#1b1b1f;border:3px solid #1b1b1f;border-radius:6px;padding:14px 16px}
+.tuttip h3{margin:2px 0 6px;font-size:19px}.tuttip p{margin:0 0 12px;font-size:15px;line-height:1.45}.tuttip .tutn{margin:0;font-size:12px;color:#9a2a1a;font-weight:700}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1f8a4c"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"></head>
 <body><div id="splash" aria-hidden="true"><div class="spl-lines"></div><div class="spl-sun"></div>
@@ -497,7 +501,7 @@ const P=[
 ['talk','Ohanashi dekite ureshikatta desu','お話しできて嬉しかったです','It was nice talking with you','<b>Ureshii</b> = happy, <b>-katta</b> = was.',[['Ii ryokō o! (いい旅行を！)','Have a good trip!','“Arigatō gozaimasu!”'],['Ki o tsukete (気をつけて)','Take care','“Arigatō, sayōnara”']]]
 ];
 const $=s=>document.querySelector(s);
-const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const store={get(k,d){try{const r=localStorage.getItem(k);if(!r)return d;const v=JSON.parse(r);if(d!==undefined&&d!==null&&(v===null||typeof v!==typeof d||Array.isArray(v)!==Array.isArray(d)))return d;return v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let stars=new Set(store.get('pj-stars',[])),cur=store.get('pj-sc','all'),open=new Set();
 const plain=h=>h.replace(/<[^>]+>/g,'');
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
@@ -575,13 +579,13 @@ $('#list').addEventListener('click',e=>{
 function bigClose(){$('#big').classList.remove('show');try{WL&&WL.release()}catch(e){}WL=null}
 $('#bigClose').onclick=()=>{bigClose();ovPop()};
 $('#bigSay').onclick=e=>say(e.target.dataset.t);
-document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#big').classList.remove('show')});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('#big').classList.contains('show')){bigClose();ovPop()}const t=document.querySelector('.tutov,.tutspot');if(t&&typeof tutEnd==='function')tutEnd()});
 
 /* ---------- settings ui ---------- */
 const seg=(items,cur,attr)=>`<div class="seg">${items.map(([k,l])=>`<button data-${attr}="${k}" aria-pressed="${cur===k}">${l}</button>`).join('')}</div>`;
 const wrapC=(items,cur,attr)=>`<div class="wrap">${items.map(([k,l])=>`<button class="chip" data-${attr}="${k}" aria-pressed="${cur===k}">${l}</button>`).join('')}</div>`;
 const grp=(t,b)=>`<div class="pg"><h3>${t}</h3>${b}</div>`;
-const setupBar=(id,lab,sum,open,panel)=>`<button class="setup" data-toggle="${id}" aria-expanded="${open}"><span><span class="lab">${lab}</span><span class="sum">${sum}</span></span><span class="chg">${open?'Done ▴':'Change ▾'}</span></button>${open?`<div class="panel">${panel}</div>`:''}`;
+const setupBar=(id,lab,sum,open,panel)=>`<button class="setup" data-toggle="${id}" aria-expanded="${!!open}"><span><span class="lab">${lab}</span><span class="sum">${sum}</span></span><span class="chg">${open?'Done ▴':'Change ▾'}</span></button>${open?`<div class="panel">${panel}</div>`:''}`;
 /* ---------- quiz ---------- */
 const MODES=[['say','Say it','English → pick the Japanese'],['read','Read it','日本語 → pick the English'],['hear','Understand replies','What staff say → pick the meaning'],['words','Words','Single words, both ways'],['speak','Speak','Say phrases out loud']];
 const LV=[['easy','Easy'],['medium','Medium'],['hard','Hard'],['mix','Mixed']];
@@ -1358,7 +1362,7 @@ function breakdown(q){
  return rows.length?`<div class="bd"><div class="bdh">Breakdown: ${q.ro}</div>${rows.join('')}</div>`:'';
 }
 function nMark(ok){const q=N.list[N.n];if(ok){N.score++;advGain(3,1,'','num')}else N.miss.push(q)}
-$('#num').addEventListener('submit',e=>{e.preventDefault();const v=$('#nIn').value.replace(/[^\d]/g,'');if(!v)return;N.ans=v;nMark(+v===N.list[N.n].v);nRender()});
+$('#num').addEventListener('submit',e=>{e.preventDefault();const v=$('#nIn').value.normalize('NFKC').replace(/[^\d]/g,'');if(!v){toast('Type the number using digits, like 1200.');return}N.ans=v;nMark(+v===N.list[N.n].v);nRender()});
 $('#num').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const q=N.list[N.n];
  if(b.dataset.toggle==='n'){N.open=!N.open;nRender();return}
@@ -1517,7 +1521,7 @@ function rList(){
  const best=store.get('pj-rbest',{});
  $('#role').innerHTML=`<div class="pg" style="margin-top:14px"><h3>Level</h3>${seg(LV.slice(0,3),R.lvl,'rl')}</div>
  <p class="pinfo">${{easy:'Easy: romaji, Japanese and audio. English shows after you answer, or tap “Show English” if you’re stuck.',medium:'Medium: romaji, Japanese and audio, no English hints. English shows after you answer.',hard:'Hard: staff lines in Japanese script and audio only. Tap “Show romaji” if stuck.'}[R.lvl]}</p>
- ${SCENES.map(s=>`<button class="scene" data-sc="${s.id}"><span class="sj" lang="ja">${s.j}</span><span><b>${s.t}</b><br><small>${s.d} · ${s.steps.length} steps${best[s.id+'-'+R.lvl]!=null?' · best '+best[s.id+'-'+R.lvl]+'%':''}</small></span></button>`).join('')}`;
+ ${SCENES.map(s=>{const ok=advSceneOk(s.id),pc=CITIES.find(c=>c.boss===s.id);return `<button class="scene ${ok?'':'lock'}" data-sc="${s.id}" ${ok?'':'disabled'}><span class="sj" lang="ja">${s.j}</span><span><b>${s.t}</b><br><small>${s.d} · ${s.steps.length} steps${best[s.id+'-'+R.lvl]!=null?' · best '+best[s.id+'-'+R.lvl]+'%':''}</small></span>${ok?'':`<small class="slock">Unlocks in ${pc?pc.n+' ('+pc.now+')':'Adventure'}</small>`}</button>`}).join('')}`;
 }
 function bub(who,ro,jp,en){return `<div class="bub ${who}"><div class="who">${who==='them'?'Staff':'You'}</div>${ro?`<div class="ex1">${ro}</div>`:''}${jp?`<div class="ex2" lang="ja">${jp}</div>`:''}${en?`<div class="ex3">${en}</div>`:''}</div>`}
 function rRender(){
@@ -1550,7 +1554,7 @@ function rRender(){
 function rAnswer(ok,you){const sc=SCENES.find(s=>s.id===R.sc),st=sc.steps[R.i];if(ok)R.score++;rRender();
  R.pend=(st.s?bub('them',st.s[0],st.s[1],st.s[2]):'')+(you?bub('you',you[0],'',you[1]):'')}
 function rGo(id){R.sc=id;R.i=0;R.paid=0;R.score=0;R.ans=null;R.log=[];R.ro=false;R.en=false;SCENES.find(s=>s.id===id).steps.forEach(s=>delete s.mo);rRender();const st=SCENES.find(s=>s.id===id).steps[0];if(st.s)say(st.s[1])}
-$('#role').addEventListener('submit',e=>{e.preventDefault();const v=$('#rIn').value.replace(/[^\d]/g,'');if(!v)return;R.ans=v;const st=SCENES.find(s=>s.id===R.sc).steps[R.i];rAnswer(+v===st.v,['¥'+fmt(+v),''])});
+$('#role').addEventListener('submit',e=>{e.preventDefault();const v=$('#rIn').value.normalize('NFKC').replace(/[^\d]/g,'');if(!v){toast('Type the amount using digits, like 1200.');return}R.ans=v;const st=SCENES.find(s=>s.id===R.sc).steps[R.i];rAnswer(+v===st.v,['¥'+fmt(+v),''])});
 $('#role').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.rl){R.lvl=b.dataset.rl;store.set('pj-rl',R.lvl);rList();return}
@@ -1716,10 +1720,10 @@ function lQs(p,l){const pool=p.lessons.flatMap(x=>x.items),items=l.items,qs=[];c
  order.forEach((it,k)=>{let ty=types[k%types.length];if(ty==='en2jp'&&/[\/(]/.test(it.en))ty='jp2en';const key=ty==='en2jp'?'ro':'en';const uniq=a=>a.filter((v,i,z)=>z.indexOf(v)===i&&v!==it[key]);const near=shuf(uniq(items.map(x=>x[key])));const far=shuf(uniq(pool.map(x=>x[key])).filter(v=>!near.includes(v)));const wrong=near.concat(far).slice(0,3);qs.push({ty,it,rev:rev.includes(it)&&k>=items.length,opts:shuf([it[key],...wrong]),ans:it[key]})});
  return qs.slice(0,10)}
 function learnRender(){const el=$('#learn');document.body.classList.toggle('inquiz',LS.mode==='quiz'&&!!LS.path&&location.hash==='#learn');const p=PATHS.find(x=>x.id===LS.path);
- if(!p){el.innerHTML=`<h2 class="lh">Learning paths</h2><p class="lsub">Short lessons that build up step by step. Pass a lesson’s practice to unlock the next one.</p><div class="lpaths">${PATHS.map(p=>{const d=p.lessons.filter(ldone).length,t=p.lessons.length;return `<button class="lpath" data-path="${p.id}"><span class="ljp" lang="ja">${p.jp}</span><span class="lpt"><b>${p.name}</b><small>${d?d+' of '+t+' lessons done':t+' lessons'}</small><span class="lbar"><i style="width:${Math.round(d/t*100)}%"></i></span></span></button>`}).join('')}</div>`;return}
+ if(!p){el.innerHTML=`<h2 class="lh">Learning paths</h2><p class="lsub">Short lessons that build up step by step. Pass a lesson’s practice to unlock the next one.</p>${APPMODE==='adventure'?'<p class="lsub"><b>Adventure:</b> new topics unlock as you travel. Choose a province on your Journey to open its lessons.</p>':''}<div class="lpaths">${PATHS.map(p=>{const d=p.lessons.filter(ldone).length,t=p.lessons.length,ok=p.lessons.some((x,i)=>advLessonOk(p,i)),pc=advPathCity(p);return `<button class="lpath ${ok?'':'lock'}" data-path="${p.id}" ${ok?'':'disabled'}><span class="ljp" lang="ja">${p.jp}</span><span class="lpt"><b>${p.name}</b><small>${!ok&&pc?'Unlocks in '+pc.n+' ('+pc.now+')':d?d+' of '+t+' lessons done':t+(t===1?' lesson':' lessons')}</small><span class="lbar"><i style="width:${Math.round(d/t*100)}%"></i></span></span></button>`}).join('')}</div>`;return}
  const l=p.lessons[LS.les];
  if(LS.mode==='list'||!l){const cur=p.lessons.findIndex(x=>!ldone(x));
-  el.innerHTML=`<button class="lback" data-back="paths">‹ All paths</button><h2 class="lh">${p.name} <span lang="ja">${p.jp}</span></h2><p class="lsub">${p.intro}</p>${LOPEN[p.id]||p.lessons.every((x,i)=>lUnlocked(p,i))?'':`<button class="lpeek" data-open="1">Already know some? Unlock all lessons</button>`}<ol class="lsteps">${p.lessons.map((x,i)=>{const dn=ldone(x),un=lUnlocked(p,i);return `<li class="${dn?'dn':''} ${i===cur?'cur':''} ${un?'':'lock'}"><button data-les="${i}" ${un?'':'disabled'}><span class="lnum">${dn?'✓':un?i+1:''}</span><span class="lst"><b>${x.t}</b><small>${x.items.length} ${p.id==='words'?'words':p.id==='num'?'numbers':'phrases'}${LP[x.id]!=null?' · best '+Math.round(LP[x.id]*100)+'%':''}</small></span></button></li>`}).join('')}</ol>`;return}
+  el.innerHTML=`<button class="lback" data-back="paths">‹ All paths</button><h2 class="lh">${p.name} <span lang="ja">${p.jp}</span></h2><p class="lsub">${p.intro}</p>${APPMODE==='adventure'||LOPEN[p.id]||p.lessons.every((x,i)=>lUnlocked(p,i))?'':`<button class="lpeek" data-open="1">Already know some? Unlock all lessons</button>`}<ol class="lsteps">${p.lessons.map((x,i)=>{const dn=ldone(x),aok=advLessonOk(p,i),un=lUnlocked(p,i)&&aok;return `<li class="${dn?'dn':''} ${i===cur?'cur':''} ${un?'':'lock'}"><button data-les="${i}" ${un?'':'disabled'}><span class="lnum">${dn?'✓':un?i+1:''}</span><span class="lst"><b>${x.t}</b><small>${aok?'':'Unlocks further on your journey · '}${x.items.length} ${p.id==='words'?'words':p.id==='num'?'numbers':'phrases'}${LP[x.id]!=null?' · best '+Math.round(LP[x.id]*100)+'%':''}</small></span></button></li>`}).join('')}</ol>`;return}
  if(LS.mode==='study'){aPrefetch(l.items.map(i=>i.say));el.innerHTML=`<button class="lback" data-back="list">‹ ${p.name}</button><p class="podl">Lesson ${LS.les+1} of ${p.lessons.length}</p><h2 class="lh">${l.t}</h2><p class="lsub">Tap ▶ to hear each one, read the hook, then practise.</p>${l.items.map((it,i)=>`<div class="litem"><div class="lih"><div><p class="ro">${it.ro}</p><p class="jp" lang="ja">${it.jp}</p><p class="en">${it.en}</p></div><button class="aplay" data-lsay="${i}" aria-label="Play">▶</button></div>${it.hook?`<p class="hook">${it.hook}</p>`:''}</div>`).join('')}<button class="btn pri lgo" data-start="1">Start practice</button>`;return}
  if(LS.mode==='quiz'){const q=LS.qs[LS.n];if(!AUDIO_Q&&q.ty!=='en2jp')q.ty='jp2en';const pr=q.ty==='en2jp'?`<p class="lqk">How do you say</p><p class="lqp">${q.it.en}</p>`:q.ty==='jp2en'?`<p class="lqk">What does this mean?</p><p class="lqp">${q.it.ro}</p><p class="jp" lang="ja">${q.it.jp}</p>`:`<p class="lqk">Listen. What does it mean?</p><button class="btn pri" data-lsayq="1">▶ Play again</button>${LS.peek?`<p class="lqp" style="margin-top:12px">${q.it.ro}</p><p class="jp" lang="ja">${q.it.jp}</p>`:`<button class="lpeek" data-peek="1">Can’t hear it? Show the words${hintTag()}</button>`}`;
   const fb=LS.ans==null?'':(LS.ans===q.ans?`<div class="lfb ok">✓ Right! <b>${q.it.ro}</b> <span lang="ja">${q.it.jp}</span> = ${q.it.en}</div>`:`<div class="lfb no">Not quite. <b>${q.it.ro}</b> <span lang="ja">${q.it.jp}</span> = ${q.it.en}${q.it.hook?`<br><small>${q.it.hook}</small>`:''}</div>`);
@@ -1777,6 +1781,12 @@ function avatarSVG(L,o={}){const id='av'+(++AVN),sk=SKINS[L.skin|0],hc=HAIRC[L.h
 
 const ADV=Object.assign({name:'',comp:'kitsune',owned:['kitsune','katana','plain','seigaiha','none'],xp:0,mon:50,beat:{},view:'map',tech:null,techs:[]},store.get('pj-adv',{}));
 if(!ADV.look||typeof ADV.look!=='object')ADV.look={skin:0,hair:'spiky',hc:0,hao:0,pat:'seigaiha',wep:'katana',head:'none'};
+{const O=o=>o&&typeof o==='object'&&!Array.isArray(o)?o:{},N=(v,d)=>Number.isFinite(+v)?Math.max(0,Math.min(1e7,+v)):d;
+ ADV.owned=Array.isArray(ADV.owned)?ADV.owned.filter(x=>typeof x==='string'):[];['beat','rbeat','qdone','played','cnt','cbase','tier','friends'].forEach(k=>{if(k in ADV||k!=='friends')ADV[k]=O(ADV[k])});
+ ADV.xp=N(ADV.xp,0);ADV.mon=N(ADV.mon,50);if(!Number.isInteger(ADV.hints)||ADV.hints<0)ADV.hints=5;if(!Array.isArray(ADV.techs))ADV.techs=[];
+ ADV.side=Array.isArray(ADV.side)?ADV.side.filter(x=>x&&Number.isInteger(x.t)&&x.t>=0&&x.t<9&&Number.isFinite(x.b)):[];
+ if(typeof ADV.at!=='string')ADV.at=null;if(typeof ADV.visit!=='string')ADV.visit=null;
+ if(!ADV.gmig){const SID=['kitsune','tanuki','bakeneko','fukuro','okami','raiju','tako','shika','genbu','seiryu','suzaku','byakko'];ADV.owned.slice().forEach(x=>{if(!SID.includes(x)&&!x.startsWith('g:'))ADV.owned.push('g:'+x)});ADV.gmig=1}}
 ['katana','plain','seigaiha','none'].forEach(x=>{if(!ADV.owned.includes(x))ADV.owned.push(x)});if(!ADV.techs)ADV.techs=[];
 if(!Number.isInteger(ADV.hints))ADV.hints=5;
 function useHint(){if(APPMODE!=='adventure')return true;if(ADV.hints>0){ADV.hints--;advSave();return true}toast('<b>No hint scrolls left.</b><br>Buy more at the Summoning shrine on your Journey screen.');return false}
@@ -1810,12 +1820,19 @@ const TECHS=[
  {id:'iwa',k:'岩',n:'Gantetsu',en:'Iron Rock',c:'#c9a26b',xp:.1,mon:0,req:['hotel',3],p:350},
  {id:'ryumyaku',k:'龍',n:'Ryūmyaku',en:'Dragon Vein',c:'#4be08a',xp:.2,mon:.1,req:['words',10],p:1200}];
 const CITIES=[
- {id:'narita',n:'Shimōsa',k:'下総',now:'Narita',boss:'talk',bn:'The Curious Stranger',be:'客',train:'talk',x:338,y:186,reg:[330,170,42,34]},
- {id:'fukui',n:'Echizen',k:'越前',now:'Fukui',boss:'izakaya',bn:'The Sake Ronin',be:'酒',train:'food',x:196,y:150,reg:[210,140,40,22]},
- {id:'osaka',n:'Settsu',k:'摂津',now:'Osaka',boss:'osaka',bn:'The Okonomiyaki Oni',be:'鬼',train:'num',x:178,y:212,reg:[186,218,26,20]},
- {id:'hiroshima',n:'Aki',k:'安芸',now:'Hiroshima',boss:'hiroshima',bn:'The Ferry Phantom',be:'霊',train:'go',x:92,y:213,reg:[95,210,52,18]},
- {id:'fuji',n:'Fuji',k:'富士',now:'Mt Fuji',boss:'shinkansen',bn:'The Mountain Gatekeeper',be:'山',train:'shop',x:290,y:192,reg:[288,198,30,18]}];
-function advLv(){let x=ADV.xp,L=1,need=100;while(x>=need){x-=need;L++;need=100+(L-1)*75}return {L,x,need}}
+ {id:'narita',n:'Shimōsa',k:'下総',now:'Narita',boss:'konbini',bn:'The Konbini Kappa',be:'河',train:'basics',topic:'Basics & thanks',intro:'You step off the plane at Narita. A kappa guards the airport konbini and only serves travellers who can say please and thank you.'},
+ {id:'tokyo',n:'Musashi',k:'武蔵',now:'Tokyo',boss:'talk',bn:'The Curious Stranger',be:'客',train:'talk',topic:'Small talk',intro:'In the crowds of Edo a stranger stops you with question after question. Where are you from? Do you speak Japanese?'},
+ {id:'fuji',n:'Suruga',k:'駿河',now:'Mt Fuji',boss:'shinkansen',bn:'The Mountain Gatekeeper',be:'山',train:'go',topic:'Getting around',intro:'The road to the mountain runs by rail. The gatekeeper only lets through travellers who can buy a ticket and find the right platform.'},
+ {id:'sendai',n:'Mutsu',k:'陸奥',now:'Sendai',boss:'ryokan',bn:'The Onsen Yūrei',be:'湯',train:'hotel',topic:'Hotel & onsen',intro:'Snow falls on the northern inns. A ghost haunts the ryokan and tests every guest on check-in, the bath and the bill.'},
+ {id:'nagoya',n:'Owari',k:'尾張',now:'Nagoya',boss:'shoes',bn:'The Merchant Tengu',be:'商',train:'shop',topic:'Shopping',intro:'Owari is a city of merchants. A tengu runs the market and haggles with anyone who cannot ask for a size or a price.'},
+ {id:'fukui',n:'Echizen',k:'越前',now:'Fukui',boss:'izakaya',bn:'The Sake Ronin',be:'酒',train:'food',topic:'Restaurants',intro:'In Echizen a ronin guards the best izakaya in town. He only lets in travellers who can order for a table of six.'},
+ {id:'osaka',n:'Settsu',k:'摂津',now:'Osaka',boss:'osaka',bn:'The Okonomiyaki Oni',be:'鬼',train:'num',topic:'Numbers & prices',intro:'Osaka smells of sauce and fire. An oni runs the okonomiyaki counter and tests every customer on prices and quantities.'},
+ {id:'hiroshima',n:'Aki',k:'安芸',now:'Hiroshima',boss:'hiroshima',bn:'The Ferry Phantom',be:'霊',train:'words',topic:'Everyday words',intro:'Mist hangs over the water at Aki. A phantom haunts the piers and leads astray anyone who cannot name what they see.'}];
+const EDGES=[['narita','tokyo'],['narita','fuji'],['tokyo','sendai'],['tokyo','fuji'],['fuji','nagoya'],['sendai','fukui'],['nagoya','fukui'],['nagoya','osaka'],['fukui','osaka'],['osaka','hiroshima']];
+const NPOS={narita:[842,598],tokyo:[762,556],fuji:[700,628],sendai:[866,343],nagoya:[574,636],fukui:[518,550],osaka:[464,690],hiroshima:[233,708]};
+const TIERLV=[2,4,5,6,7,8,9,10];
+const nbrs=id=>EDGES.filter(e=>e.includes(id)).map(e=>e[0]===id?e[1]:e[0]);
+function advLv(){let x=Math.min(1e7,+ADV.xp||0),L=1,need=100;while(x>=need){x-=need;L++;need=100+(L-1)*75}return {L,x,need}}
 function advTitle(L){return L>=15?'Tabi Master · 達人':L>=10?'Blade of the Road · 剣客':L>=6?'Wandering Ronin · 浪人':L>=3?'Traveller · 旅人':'New Arrival · 新人'}
 function advComp(){return SUMS.find(s=>s.id===ADV.comp)||SUMS[0]}
 function advTech(){return TECHS.find(t=>t.id===ADV.tech)}
@@ -1826,10 +1843,10 @@ function reqOk(x){const lv=advLv().L;if(x.lv&&lv<x.lv)return 'Reach Lv '+x.lv;if
 function advGain(xp,mon,msg,k){if(APPMODE!=='adventure')return;if(k){ADV.cnt=ADV.cnt||{};ADV.cnt[k]=(ADV.cnt[k]||0)+1}const L0=advLv().L,t0=TECHS.filter(tEarned).length,T=advTech();xp=Math.round(xp*(1+advComp().b+(T?T.xp:0)));mon=Math.round(mon*(1+(T?T.mon:0)));ADV.xp+=xp;ADV.mon+=mon;advSave();const L1=advLv().L,t1=TECHS.filter(tEarned);
  const parts=[];if(msg)parts.push(msg);if(L1>L0)parts.push('<b>Level '+L1+'!</b> '+advTitle(L1));if(t1.length>t0)parts.push('Technique learned: <b>'+t1[t1.length-1].n+'</b>');
  if(msg||L1>L0||t1.length>t0)toast(parts.join('<br>')+'<br><small>+'+xp+' XP · +'+mon+' mon</small>');if(typeof questSweep==='function')setTimeout(questSweep,1800)}
-function advCityState(){const g=typeof nextGoal==='function'?nextGoal():null;if(g&&g.t==='city')return CITIES.indexOf(g.c);const cur=CITIES.findIndex(c=>!ADV.beat[c.id]);return cur<0?CITIES.length:cur}
+function advCityState(){const g=typeof nextGoal==='function'?nextGoal():null;return g&&g.t==='city'?CITIES.indexOf(g.c):CITIES.length}
 function advScene(id,pct,score){if(APPMODE!=='adventure')return;const cur=advCityState(),c=CITIES[cur];ADV.played[id]=1;ADV.cnt.scene=(ADV.cnt.scene||0)+1;advSave();const g=nextGoal(),ready=c&&c.boss===id&&g.t==='city'&&g.c===c&&!bossReady(c).length;
  if(c&&c.boss===id&&!ready){advGain(score*5,5,'Practice run. '+c.bn+' is still locked: '+(bossReady(c).join(', ')||'defeat the region boss first'));return}
- if(ready&&pct>=70){ADV.beat[c.id]=1;ADV.mon+=150;ADV.hints+=3;advSave();advGain(100+score*10,15,'城 <b>Boss defeated!</b> '+c.n+' ('+c.now+') is yours. +150 mon, +3 hint scrolls')}
+ if(ready&&pct>=70){ADV.beat[c.id]=1;ADV.at=null;ADV.mon+=150;ADV.hints+=3;advSave();advGain(100+score*10,15,'城 <b>Boss defeated!</b> '+c.n+' ('+c.now+') is yours. +150 mon, +3 hint scrolls<br>Choose where to travel next.');setTimeout(()=>{if(APPMODE!=='adventure')return;ADV.view='map';location.hash='home';homeRender();mapOpen()},2600)}
  else advGain(score*10,10,'Scene complete'+(c&&c.boss===id&&pct<70?'. Score 70% to defeat '+c.bn:''))}
 function edoMap(){const cur=advCityState(),pts=CITIES.map(c=>c.x+','+c.y).join(' ');
  const land='M40 222 58 204 96 190 138 178 172 164 192 148 208 134 222 108 234 102 238 122 252 126 282 110 300 82 320 52 342 30 362 32 368 62 362 102 354 140 348 172 354 198 338 210 322 204 304 214 292 226 276 214 248 224 238 250 216 262 202 246 196 228 186 216 170 214 142 220 112 226 82 228 56 234Z';
@@ -1942,7 +1959,7 @@ const REG=[['東国','THE EASTERN LANDS',800,470,-14,'east'],['北陸','HOKURIKU
 const FOG={east:[800,520,170,140],mid:[490,630,150,170],west:[230,680,190,120],fuji:[700,650,90,70]};
 const mtn=(x,y,s)=>`<path d="M${x-s} ${y}L${x} ${y-s*1.35}L${x+s} ${y}" fill="#f6ecd2" stroke="#3b2b1a" stroke-width="1.4" stroke-linejoin="round"/><path d="M${x} ${y-s*1.35}L${x+s*.4} ${y-s*.55}L${x+s*.12} ${y-s*.62}L${x+s*.34} ${y}" fill="#c9b48a" stroke="#3b2b1a" stroke-width=".7"/>`;
 const tree=(x,y)=>`<path d="M${x} ${y-9}c-5 2-6 6-4 9h8c2-3 1-7-4-9z" fill="#9fb07e" stroke="#3b2b1a" stroke-width=".8"/>`;
-const route=['narita','fukui','osaka','hiroshima'].map(k=>C[k]);const lk=id=>(st.lock||[]).includes(id);
+const lk=()=>false;
 return `<svg viewBox="0 0 1000 1030" class="bigmap" xmlns="http://www.w3.org/2000/svg"><defs>
 <filter id="bmp" x="0" y="0" width="100%" height="100%"><feTurbulence baseFrequency=".018" numOctaves="4" seed="3"/><feColorMatrix values="0 0 0 0 .5 0 0 0 0 .38 0 0 0 0 .2 0 0 0 .25 0"/></filter>
 <filter id="bmf" x="-50%" y="-50%" width="200%" height="200%"><feTurbulence baseFrequency=".02" numOctaves="3" seed="9"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.8 -.4"/><feComposite in2="SourceGraphic" operator="in"/><feGaussianBlur stdDeviation="6"/></filter>
@@ -1953,16 +1970,16 @@ ${[14,9,5].map((w,i)=>`<path d="${JPD}" fill="none" stroke="#8a7650" stroke-opac
 <ellipse cx="508" cy="627" rx="9" ry="20" fill="#9fb8c8" stroke="#2b1d12" stroke-width="1.2" transform="rotate(10 508 627)"/>
 ${JPF.T.map(([x,y])=>tree(x,y)).join('')}${JPF.M.map(([x,y,s])=>mtn(x,y,s)).join('')}
 <g transform="translate(709 628)"><path d="M-46 0-6-62h12L46 0Z" fill="#fff" stroke="#2b1d12" stroke-width="2.2"/><path d="M-20-34-6-62h12l14 28-10-6-6 8-6-8z" fill="#dfe7ef" stroke="#2b1d12" stroke-width="1"/></g>
-<path d="M${route.map(c=>c[0]+' '+c[1]).join(' L')}" fill="none" stroke="#9a2a1a" stroke-width="3.2" stroke-dasharray="2 9" stroke-linecap="round"/><path d="M830 578Q770 590 709 616" fill="none" stroke="#9a2a1a" stroke-width="3.2" stroke-dasharray="2 9" stroke-linecap="round" opacity=".6"/>
-${REG.map(([k,n,x,y,r,id])=>`<g transform="translate(${x} ${y}) rotate(${r})" opacity="${lk(id)&&!(st.avail||[]).includes(id)?.3:1}"><text text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="24" letter-spacing="8" fill="#5a3a1a" font-style="italic">${n}</text><text y="28" text-anchor="middle" font-size="20" fill="#9a2a1a" font-weight="700">${k}</text></g>`).join('')}
-${Object.entries(C).map(([id,[x,y,k,n,now]])=>{const b=st.beat&&st.beat[id],c=st.cur===id;return `<g transform="translate(${x} ${y})">${c?'<circle r="20" fill="none" stroke="#9a2a1a" stroke-width="2.4"><animate attributeName="r" values="16;30;16" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;.2;1" dur="2s" repeatCount="indefinite"/></circle>':''}<path d="M-13 7V-7l6.5-7 6.5 7 6.5-7 6.5 7V7Z" fill="${b?'#2b1d12':c?'#9a2a1a':'#8b7f68'}" stroke="#2b1d12" stroke-width="1.5"/><rect x="${-n.length*5-8}" y="12" width="${n.length*10+16}" height="34" fill="#f6ecd2" stroke="#2b1d12" stroke-width="1"/><text y="28" text-anchor="middle" font-family="Georgia,serif" font-size="15" font-weight="700" fill="#2b1d12">${n}</text><text y="41" text-anchor="middle" font-size="10" fill="#6a5030">${k} · ${now}</text></g>`}).join('')}
-${(st.lock||[]).map(id=>{const f=FOG[id];return f?`<ellipse cx="${f[0]}" cy="${f[1]}" rx="${f[2]}" ry="${f[3]}" fill="${(st.avail||[]).includes(id)?'#f3d78a':'#7a7a7a'}" filter="url(#bmf)"/>`:''}).join('')}
+${EDGES.map(([u,v])=>{const A=NPOS[u],B=NPOS[v],bb=st.beat&&st.beat[u]&&st.beat[v],half=st.beat&&(st.beat[u]||st.beat[v]);return `<path d="M${A[0]} ${A[1]}L${B[0]} ${B[1]}" fill="none" stroke="#9a2a1a" stroke-width="${bb?3.6:2.6}" stroke-dasharray="${bb?'0':'2 9'}" stroke-linecap="round" opacity="${bb?.85:half?.7:.25}"/>`}).join('')}
+${REG.map(([k,n,x,y,r])=>`<g transform="translate(${x} ${y}) rotate(${r})" opacity=".85"><text text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="24" letter-spacing="8" fill="#5a3a1a" font-style="italic">${n}</text><text y="28" text-anchor="middle" font-size="20" fill="#9a2a1a" font-weight="700">${k}</text></g>`).join('')}
+${CITIES.map(cc=>{const id=cc.id,[x,y]=NPOS[id],n=cc.n,k=cc.k,now=cc.now,b=st.beat&&st.beat[id],c=st.cur===id,o=(st.opts||[]).includes(id),lock=!b&&!c&&!o,vs=st.visit===id;
+ return `<g transform="translate(${x} ${y})" data-node="${id}" style="cursor:${b||o?'pointer':'default'}">${lock?`<ellipse rx="70" ry="46" fill="#7a7a7a" opacity=".55" filter="url(#bmf)"/>`:''}${c||o?`<circle r="20" fill="none" stroke="${o?'#d9a441':'#9a2a1a'}" stroke-width="3"><animate attributeName="r" values="16;32;16" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;.2;1" dur="2s" repeatCount="indefinite"/></circle>`:''}<path d="M-13 7V-7l6.5-7 6.5 7 6.5-7 6.5 7V7Z" fill="${b?'#2b1d12':c?'#9a2a1a':o?'#d9a441':'#9b9384'}" stroke="#2b1d12" stroke-width="1.5"/><g opacity="${lock?.55:1}"><rect x="${-Math.max(n.length,cc.topic.length*.62)*5-10}" y="12" width="${Math.max(n.length,cc.topic.length*.62)*10+20}" height="${lock?34:46}" fill="${vs?'#f3d78a':'#f6ecd2'}" stroke="#2b1d12" stroke-width="1"/><text y="28" text-anchor="middle" font-family="Georgia,serif" font-size="15" font-weight="700" fill="#2b1d12">${n}</text><text y="41" text-anchor="middle" font-size="10" fill="#6a5030">${k} · ${now}</text>${lock?'':`<text y="53" text-anchor="middle" font-size="9.5" fill="#9a2a1a" font-weight="700">${cc.topic}</text>`}</g></g>`}).join('')}
 <g transform="translate(150 150)"><path d="M-110-70h220v140h-220z" fill="#f6ecd2" stroke="#2b1d12" stroke-width="2.4"/><path d="M-102-62h204v124h-204z" fill="none" stroke="#2b1d12"/><text y="-14" text-anchor="middle" font-size="40" font-weight="900" fill="#2b1d12">大日本</text><text y="20" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="20" fill="#5a3a1a">The Realm of Old Japan</text><text y="46" text-anchor="middle" font-size="12" letter-spacing="3" fill="#9a2a1a">KANJI RONIN</text></g>
 <g transform="translate(860 900)"><circle r="56" fill="none" stroke="#2b1d12" stroke-width="1.3"/><circle r="46" fill="none" stroke="#2b1d12" stroke-width=".6"/><path d="M0-66 10 0 0 66-10 0ZM-66 0 0-10 66 0 0 10Z" fill="#f6ecd2" stroke="#2b1d12"/><path d="M0-66 10 0H-10Z" fill="#9a2a1a"/><text y="-72" text-anchor="middle" font-size="18" font-weight="700">北</text></g>
 <g transform="translate(560 900)" stroke="#2b1d12" stroke-width="1.6" fill="#f6ecd2"><path d="M-40 12q40 18 80 0l-10 16h-60z"/><path d="M0 12v-56M0-40l-30 26h30M0-40l26 24h-26"/></g>
 <g transform="translate(120 900)" fill="none" stroke="#2b1d12" stroke-width="2.4"><path d="M-50 10c14-26 28-26 40 0s28 26 40 0 28-26 40 0"/><path d="M-14 -2c-8-26 14-36 24-18"/><circle cx="6" cy="-16" r="2.5" fill="#2b1d12"/></g>
 <rect width="1000" height="1030" fill="url(#bmv)"/></svg>`}
-function mapState(){const g=nextGoal(),cur=g.t==='city'?g.c.id:null;const avail=g.t==='choose'?g.opts:[];return {beat:ADV.beat,cur,lock:REGIONS.filter(r=>!ADV.route.includes(r.id)).map(r=>r.id),avail}}
+function mapState(){const g=nextGoal();return {beat:ADV.beat,cur:g.t==='city'?g.c.id:null,opts:g.t==='choose'?g.opts:[],visit:ADV.visit}}
 /* ---------- profile, stats, regions ---------- */
 const OUTS=['haori','kimono','hakama','jinbaori','mino','shinobi'];
 function outfitSVG(o,fill,hao){const col='<path d="M52 74h16l-8 22z" fill="#f2efe8"/>';return ({
@@ -1984,41 +2001,61 @@ function advProfile(el){const lv=advLv(),tab=ADV.ptab||'gear',L={...ADV.look};if
  <div class="seg arseg ptabs">${[['gear','Equipment'],['shop','Summons & shop']].map(([k,n])=>`<button class="${tab===k?'on':''}" data-ptab="${k}">${n}</button>`).join('')}</div><div id="psub"></div>`;
  const sub=el.querySelector('#psub');if(tab==='shop')advShop(sub,1);else advArmory(sub,1)}
 const REGIONS=[
- {id:'east',k:'東国',n:'The Eastern Lands',cities:['narita'],lv:3,bn:'Warden of the East',look:{skin:1,hair:'topknot',hc:0,hao:2,pat:'kikko',wep:'naginata',head:'kasa',out:'jinbaori'},x:338,y:150},
- {id:'mid',k:'北陸・上方',n:'Hokuriku and Kamigata',cities:['fukui','osaka'],lv:7,bn:'The Twin-Blade Merchant',look:{skin:2,hair:'long',hc:1,hao:4,pat:'uroko',wep:'tanto',head:'oni',out:'hakama'},x:200,y:182},
- {id:'west',k:'西国',n:'The Western Lands',cities:['hiroshima'],lv:9,bn:'Lord of the Inland Sea',look:{skin:3,hair:'spiky',hc:0,hao:1,pat:'seigaiha',wep:'nodachi',head:'oni',out:'jinbaori'},x:96,y:190},
- {id:'fuji',k:'富士',n:'The Sacred Mountain',cities:['fuji'],lv:11,bn:'Mountain Hermit',look:{skin:0,hair:'long',hc:3,hao:0,pat:'asanoha',wep:'yumi',head:'kitsune',out:'mino'},x:290,y:168}];
-const FINAL={id:'final',k:'言葉の将軍',n:'Shōgun of Silent Words',lv:13,look:{skin:3,hair:'topknot',hc:0,hao:3,pat:'sakura',wep:'kusarigama',head:'oni',out:'jinbaori'}};
+ {id:'east',k:'東国',n:'The Eastern Lands',cities:['narita','tokyo','sendai'],bn:'Warden of the East',look:{skin:1,hair:'topknot',hc:0,hao:2,pat:'kikko',wep:'naginata',head:'kasa',out:'jinbaori'}},
+ {id:'fuji',k:'東海',n:'The Tōkai Road',cities:['fuji','nagoya'],bn:'Mountain Hermit',look:{skin:0,hair:'long',hc:3,hao:0,pat:'asanoha',wep:'yumi',head:'kitsune',out:'mino'}},
+ {id:'mid',k:'北陸・上方',n:'Hokuriku and Kamigata',cities:['fukui','osaka'],bn:'The Twin-Blade Merchant',look:{skin:2,hair:'long',hc:1,hao:4,pat:'uroko',wep:'tanto',head:'oni',out:'hakama'}},
+ {id:'west',k:'西国',n:'The Western Lands',cities:['hiroshima'],bn:'Lord of the Inland Sea',look:{skin:3,hair:'spiky',hc:0,hao:1,pat:'seigaiha',wep:'nodachi',head:'oni',out:'jinbaori'}}];
+const FINAL={id:'final',k:'言葉の将軍',n:'Shōgun of Silent Words',lv:12,look:{skin:3,hair:'topknot',hc:0,hao:3,pat:'sakura',wep:'kusarigama',head:'oni',out:'jinbaori'}};
 ADV.rbeat=ADV.rbeat||{};if(ADV.look&&!ADV.look.out)ADV.look.out='haori';
 function regionOf(cid){return REGIONS.find(r=>r.cities.includes(cid))}
 function regionOpen(r){return r.cities.every(cityBeat)}
-const RNEXT={east:['mid','fuji'],mid:['west','fuji'],fuji:['mid','west'],west:['mid','fuji']};
-if(!Array.isArray(ADV.route)){ADV.route=['east'];REGIONS.forEach(r=>{if(r.id!=='east'&&(ADV.rbeat[r.id]||r.cities.some(id=>ADV.beat[id])))ADV.route.push(r.id)})}
-function routeOpts(){const done=REGIONS.filter(r=>!ADV.route.includes(r.id)).map(r=>r.id);const last=ADV.route[ADV.route.length-1];const n=(RNEXT[last]||[]).filter(id=>done.includes(id));return n.length?n:done}
-function nextGoal(){for(const rid of ADV.route){const r=REGIONS.find(x=>x.id===rid);for(const id of r.cities)if(!cityBeat(id))return {t:'city',c:CITIES.find(c=>c.id===id)};if(!ADV.rbeat[rid])return {t:'region',r}}
- const o=routeOpts();if(o.length)return {t:'choose',opts:o};return ADV.rbeat.final?{t:'done'}:{t:'final'}}
-function nextGoalOld(){for(const c of CITIES){const r=regionOf(c.id),ri=REGIONS.indexOf(r);const prev=REGIONS.slice(0,ri).find(x=>!ADV.rbeat[x.id]);if(prev&&regionOpen(prev))return {t:'region',r:prev};if(!cityBeat(c.id))return {t:'city',c}}
- const r=REGIONS.find(x=>!ADV.rbeat[x.id]);if(r)return {t:'region',r};if(!ADV.rbeat.final)return {t:'final'};return {t:'done'}}
-function chooseHTML(g){return `<div class="chap rboss"><p class="podl">Choose your path</p><p class="cintro">The road splits. Which land will you travel to next? The others stay greyed out on the map until you get there.</p>${g.opts.map(id=>{const r=REGIONS.find(x=>x.id===id);return `<button class="pathopt" data-route="${id}"><b>${r.k} ${r.n}</b><small>${r.cities.map(c=>{const x=CITIES.find(y=>y.id===c);return x.n+' ('+x.now+')'}).join(', ')} · Boss: ${r.bn} · Lv ${r.lv}</small></button>`}).join('')}</div>`}
+ADV.tier=ADV.tier||{};if(!ADV.tier.narita)ADV.tier.narita=0;
+REGIONS.forEach(r=>{Object.defineProperty(r,'lv',{get(){return TIERLV[Math.min(7,Math.max(...r.cities.map(id=>ADV.tier[id]|0)))]+1}})});
+function cityLv(c){return TIERLV[Math.min(7,ADV.tier[c.id]|0)]}
+function frontier(){const b=Object.keys(ADV.beat).filter(k=>ADV.beat[k]);return CITIES.filter(c=>!ADV.beat[c.id]&&b.some(x=>nbrs(x).includes(c.id))).map(c=>c.id)}
+function regsReady(){return REGIONS.filter(r=>!ADV.rbeat[r.id]&&regionOpen(r)).map(r=>r.id)}
+function nextGoal(){if(!ADV.beat.narita)return {t:'city',c:CITIES[0]};
+ if(ADV.at&&!ADV.beat[ADV.at]){const c=CITIES.find(x=>x.id===ADV.at);if(c)return {t:'city',c}}
+ const o=frontier(),rg=regsReady();if(o.length||rg.length)return {t:'choose',opts:o,regs:rg};
+ return ADV.rbeat.final?{t:'done'}:{t:'final'}}
+function travelTo(id){if(!frontier().includes(id))return;const c=CITIES.find(x=>x.id===id);ADV.at=id;ADV.tier[id]=Object.keys(ADV.beat).filter(k=>ADV.beat[k]).length;ADV.cbase[id]={...ADV.cnt};ADV.visit=null;advSave();toast('<b>The road to '+c.n+' ('+c.now+') opens.</b><br>New topic: '+c.topic)}
+function advLessonOk(p,i){if(APPMODE!=='adventure')return true;const g=nextGoal(),cur=g.t==='city'?g.c.id:null;
+ return CITIES.some(c=>c.train===p.id&&(ADV.beat[c.id]||(c.id===cur&&i<=2)))||(p.id==='basics'&&i<=2)}
+function advPathCity(p){return CITIES.find(c=>c.train===p.id)}
+function advSceneOk(id){if(APPMODE!=='adventure')return true;const g=nextGoal(),cur=g.t==='city'?g.c.id:null;return CITIES.some(c=>c.boss===id&&(ADV.beat[c.id]||c.id===cur))}
+function chooseHTML(g){return `<div class="chap rboss"><p class="podl">Choose your path</p><p class="cintro">The road splits. Each province teaches a new topic, and the further you travel the harder its trials get. You can also pick it on the map.</p>${g.opts.map(id=>{const c=CITIES.find(x=>x.id===id),t=Object.keys(ADV.beat).filter(k=>ADV.beat[k]).length;return `<button class="pathopt" data-route="${id}"><b>${c.k} ${c.n} (${c.now})</b><small>Topic: ${c.topic} · Boss: ${c.bn} · Lv ${TIERLV[Math.min(7,t)]}</small></button>`}).join('')}${(g.regs||[]).map(id=>{const r=REGIONS.find(x=>x.id===id),lk=advLv().L<r.lv;return `<button class="pathopt" data-rboss="${id}" ${lk?'disabled':''}><b>Region boss · ${r.k} ${r.bn}</b><small>${lk?'Locked: reach Lv '+r.lv+' (you’re Lv '+advLv().L+')':'Quiz battle across everything you learned in '+r.n}</small></button>`}).join('')}<button class="btn" data-mapopen="1" style="width:100%;margin-top:8px">Choose on the map</button></div>`}
+function visitHTML(){const c=CITIES.find(x=>x.id===ADV.visit);if(!c)return '';const p=PATHS.find(x=>x.id===c.train);return `<div class="chap"><p class="podl">Revisiting · ${c.k} ${c.n} (${c.now})</p><p class="cintro">You hold this province. Review its topic or face its boss again for practice XP.</p><div class="abtns"><button class="btn" data-train="${c.train}">${p?p.name:c.topic} lessons</button><button class="btn" data-boss="${c.boss}">Replay boss</button></div><button class="btn pri" data-visit="" style="width:100%;margin-top:8px">Back to your journey</button></div>`}
 function regionCardHTML(g){const r=g.t==='final'?FINAL:g.r,L=advLv().L,lock=L<r.lv;
  return `<div class="chap rboss"><p class="podl">${g.t==='final'?'Final battle':'Region boss · '+r.k+' '+r.n}</p><div class="rbrow"><div class="rbav">${avatarSVG(r.look,{eye:'#c9a227'})}</div><div><b>${g.t==='final'?r.n+' '+r.k:r.bn}</b><p class="cintro">${g.t==='final'?'Every region bows to you. One master remains, and they fight with every word you have learned.':'You have taken every city in '+r.n+'. Its ruler blocks the road onward.'}</p><small>${lock?'Locked: reach Lv '+r.lv+' (you’re Lv '+L+'). Side quests help.':'Quiz battle: 8 questions. Bring their HP to zero.'}</small></div></div>${lock?'':`<button class="btn pri" data-rboss="${g.t==='final'?'final':r.id}" style="width:100%;margin-top:10px">Fight</button>`}</div>`}
 function bossStart(id){const r=id==='final'?FINAL:REGIONS.find(x=>x.id===id);const P=power(),hp=Math.round(P.base*P.tm*(id==='final'?7:6));
  DS={c:{id:'boss-'+id+'-'+Date.now(),seed:Math.floor(Math.random()*1e9)},role:'boss',boss:{id,r,hp},qs:duelQs(Math.floor(Math.random()*1e9)),n:0,hp:{me:250,op:hp},max:hp,streak:0,dmg:[],ans:null,t0:Date.now(),log:''};ADV.view='duel';homeRender();window.scrollTo({top:0})}
-function mapOpen(){const f=document.createElement('div');f.className='mapfull';f.innerHTML=`<div class="mfbar"><b>Road map of old Japan</b><span class="mfz"><button class="btn sm" data-mz="-1" aria-label="Zoom out">−</button><button class="btn sm" data-mz="1" aria-label="Zoom in">+</button><button class="btn sm" data-mclose="1">Close</button></span></div><div class="mfmap"><div class="mfscroll">${bigMap(mapState())}</div></div><div class="mfleg">${REGIONS.map(r=>`<div class="${ADV.rbeat[r.id]?'won':regionOpen(r)?'cur':''}"><b>${r.k}</b> ${r.n}<small>${r.cities.map(id=>{const c=CITIES.find(x=>x.id===id);return (cityBeat(id)?'✓ ':'')+c.n+' ('+c.now+')'}).join(', ')} · Boss: ${r.bn}${ADV.rbeat[r.id]?' ✓':''}</small></div>`).join('')}<div class="${ADV.rbeat.final?'won':''}"><b>${FINAL.k}</b> Final boss: ${FINAL.n}${ADV.rbeat.final?' ✓':''}</div></div>`;
- document.body.appendChild(f);{const sc=f.querySelector('.mfscroll'),st=mapState(),C={narita:[830,578],fuji:[709,616],fukui:[518,550],osaka:[464,679],hiroshima:[233,708]},p=C[st.cur]||[600,620];requestAnimationFrame(()=>{const k=sc.scrollWidth/1000;sc.scrollLeft=p[0]*k-sc.clientWidth/2;sc.scrollTop=p[1]*k-sc.clientHeight/2})}if(typeof ovPush==='function')ovPush(()=>f.remove());f.addEventListener('click',e=>{const z=e.target.closest('[data-mz]');if(z){const sc=f.querySelector('.mfscroll'),sv=sc.querySelector('svg'),w0=sv.getBoundingClientRect().width,cx=(sc.scrollLeft+sc.clientWidth/2)/w0,cy=(sc.scrollTop+sc.clientHeight/2)/sv.getBoundingClientRect().height,w=Math.max(sc.clientWidth,Math.min(4000,w0*(+z.dataset.mz>0?1.4:1/1.4)));sv.style.setProperty('width',w+'px','important');requestAnimationFrame(()=>{const r=sv.getBoundingClientRect();sc.scrollLeft=cx*r.width-sc.clientWidth/2;sc.scrollTop=cy*r.height-sc.clientHeight/2});return}if(e.target.closest('[data-mclose]')){f.remove();if(typeof ovPop==='function')ovPop()}});{const sc=f.querySelector('.mfscroll');let d0=0,w0=0,fx=0,fy=0;const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);sc.addEventListener('touchstart',e=>{if(e.touches.length===2){const sv=sc.querySelector('svg'),r=sv.getBoundingClientRect(),mx=(e.touches[0].clientX+e.touches[1].clientX)/2,my=(e.touches[0].clientY+e.touches[1].clientY)/2;d0=dist(e.touches);w0=r.width;fx=(mx-r.left)/r.width;fy=(my-r.top)/r.height}},{passive:true});sc.addEventListener('touchmove',e=>{if(e.touches.length!==2||!d0)return;e.preventDefault();const sv=sc.querySelector('svg'),w=Math.max(sc.clientWidth,Math.min(4000,w0*dist(e.touches)/d0));sv.style.setProperty('width',w+'px','important');const r=sv.getBoundingClientRect(),b=sc.getBoundingClientRect(),mx=(e.touches[0].clientX+e.touches[1].clientX)/2,my=(e.touches[0].clientY+e.touches[1].clientY)/2;sc.scrollLeft+= (r.left+fx*r.width)-mx;sc.scrollTop+=(r.top+fy*r.height)-my},{passive:false});sc.addEventListener('touchend',e=>{if(e.touches.length<2)d0=0})}}
+function mapOpen(){const old=document.querySelector('.mapfull');if(old)old.remove();const st=mapState(),f=document.createElement('div');f.className='mapfull';
+ const hint=st.opts.length?'Tap a gold province to travel there. Each one teaches a different topic.':st.cur?'Your quest is in '+CITIES.find(c=>c.id===st.cur).n+'. Tap a dark province you hold to revisit it.':'Tap a province you hold to revisit it.';
+ const rg=regsReady();
+ f.innerHTML=`<div class="mfbar"><b>Road map of old Japan</b><span class="mfz"><button class="btn sm" data-mz="-1" aria-label="Zoom out">−</button><button class="btn sm" data-mz="1" aria-label="Zoom in">+</button><button class="btn sm" data-mclose="1">Close</button></span></div><p class="mfhint">${hint}</p><div class="mfmap"><div class="mfscroll"><div class="mfin">${bigMap(st)}</div></div></div><div class="mfleg">${rg.map(id=>{const r=REGIONS.find(x=>x.id===id),lk=advLv().L<r.lv;return `<button class="pathopt" data-mrboss="${id}" ${lk?'disabled':''}><b>Region boss · ${r.k} ${r.bn}</b><small>${lk?'Reach Lv '+r.lv:'Ready to fight'}</small></button>`}).join('')}${REGIONS.map(r=>`<div class="${ADV.rbeat[r.id]?'won':regionOpen(r)?'cur':''}"><b>${r.k}</b> ${r.n}<small>${r.cities.map(id=>{const c=CITIES.find(x=>x.id===id);return (cityBeat(id)?'✓ ':'')+c.n+' ('+c.now+') · '+c.topic}).join(', ')} · Region boss: ${r.bn}${ADV.rbeat[r.id]?' ✓':''}</small></div>`).join('')}<div class="${ADV.rbeat.final?'won':''}"><b>${FINAL.k}</b> Final boss: ${FINAL.n}${ADV.rbeat.final?' ✓':' · after every region boss'}</div></div>`;
+ document.body.appendChild(f);if(typeof ovPush==='function')ovPush();
+ const sc=f.querySelector('.mfscroll'),inn=f.querySelector('.mfin'),sv=inn.querySelector('svg');
+ const minW=()=>Math.max(sc.clientWidth,Math.ceil(sc.clientHeight*1000/1030));
+ const setW=w=>{w=Math.max(minW(),Math.min(4000,w));sv.style.setProperty('width',w+'px','important');return w};
+ const focus=id=>{const p=NPOS[id]||[600,620];const k=sv.getBoundingClientRect().width/1000;sc.scrollLeft=p[0]*k-sc.clientWidth/2;sc.scrollTop=p[1]*k-sc.clientHeight/2};
+ requestAnimationFrame(()=>{setW(Math.max(1500,minW()));focus(st.cur||st.opts[0]||'narita')});
+ const zoomAt=(k,fx,fy)=>{const w0=sv.getBoundingClientRect().width,w=setW(w0*k),r=w/w0;sc.scrollLeft=(sc.scrollLeft+fx)*r-fx;sc.scrollTop=(sc.scrollTop+fy)*r-fy};
+ f.addEventListener('click',e=>{const z=e.target.closest('[data-mz]');if(z){zoomAt(+z.dataset.mz>0?1.4:1/1.4,sc.clientWidth/2,sc.clientHeight/2);return}
+  if(e.target.closest('[data-mclose]')){f.remove();if(typeof ovPop==='function')ovPop();return}
+  const rb=e.target.closest('[data-mrboss]');if(rb){f.remove();if(typeof ovPop==='function')ovPop();setTimeout(()=>bossStart(rb.dataset.mrboss),60);return}
+  const n=e.target.closest('[data-node]');if(n){const id=n.dataset.node;if(st.opts.includes(id)){travelTo(id);f.remove();if(typeof ovPop==='function')ovPop();ADV.view='map';location.hash='home';homeRender();window.scrollTo({top:0})}else if(ADV.beat[id]){ADV.visit=id;advSave();f.remove();if(typeof ovPop==='function')ovPop();ADV.view='map';location.hash='home';homeRender();window.scrollTo({top:0})}}});
+ let P=null;const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+ sc.addEventListener('touchstart',e=>{if(e.touches.length===2){const b=sc.getBoundingClientRect();P={d0:dist(e.touches),k:1,fx:(e.touches[0].clientX+e.touches[1].clientX)/2-b.left,fy:(e.touches[0].clientY+e.touches[1].clientY)/2-b.top,w0:sv.getBoundingClientRect().width};inn.style.transformOrigin=(sc.scrollLeft+P.fx)+'px '+(sc.scrollTop+P.fy)+'px'}},{passive:true});
+ sc.addEventListener('touchmove',e=>{if(!P||e.touches.length!==2)return;e.preventDefault();const lo=minW()/P.w0,hi=4000/P.w0;P.k=Math.max(lo,Math.min(hi,dist(e.touches)/P.d0));inn.style.transform='scale('+P.k+')'},{passive:false});
+ const end=()=>{if(!P)return;const k=P.k,fx=P.fx,fy=P.fy;P=null;inn.style.transform='';if(Math.abs(k-1)>.01)zoomAt(k,fx,fy)};
+ sc.addEventListener('touchend',e=>{if(e.touches.length<2)end()});sc.addEventListener('touchcancel',end)}
 
 /* ---------- story & side quests ---------- */
-const STORY={
- narita:{lv:2,ch:'Chapter 1 · Arrival',intro:'You step off the plane at Narita. Before you can leave the province, a curious stranger blocks the road with question after question.',q:[
-  {k:'les',p:'basics',i:0,t:'Learn your first key phrases'},{k:'les',p:'talk',i:0,t:'Learn how to answer small talk'},{k:'scene',id:'konbini',t:'Stock up at the konbini'},{k:'quiz',n:10,t:'Get 10 quiz answers right'}]},
- fukui:{lv:4,ch:'Chapter 2 · The Snow Country',intro:'In Echizen a ronin guards the best izakaya in town. He only lets in travellers who can order for a table of six.',q:[
-  {k:'les',p:'food',i:0,t:'Learn restaurant phrases'},{k:'les',p:'num',i:6,t:'Learn to count people (-nin)'},{k:'les',p:'food',i:1,t:'Learn more food phrases'},{k:'num',n:10,t:'Get 10 counting answers right'}]},
- osaka:{lv:6,ch:'Chapter 3 · The Kitchen of Japan',intro:'Osaka smells of sauce and fire. An oni runs the okonomiyaki counter, and he tests every customer on prices and quantities.',q:[
-  {k:'les',p:'num',i:4,t:'Learn to read prices'},{k:'les',p:'num',i:9,t:'Learn ordering for 6'},{k:'scene',id:'shoes',t:'Buy walking shoes'},{k:'num',n:15,t:'Get 15 number answers right'}]},
- hiroshima:{lv:8,ch:'Chapter 4 · The Island Road',intro:'Mist hangs over the water at Aki. A phantom haunts the ferry piers and leads lost travellers astray.',q:[
-  {k:'les',p:'go',i:0,t:'Learn to ask for directions'},{k:'les',p:'go',i:1,t:'Learn train and ferry phrases'},{k:'les',p:'words',i:0,t:'Learn everyday objects'},{k:'quiz',n:20,t:'Get 20 quiz answers right'}]},
- fuji:{lv:10,ch:'Chapter 5 · The Mountain Gate',intro:'The last road leads to the mountain. Its gatekeeper only lets through travellers who can book a ticket, a room and a seat with no help.',q:[
-  {k:'les',p:'shop',i:0,t:'Learn shopping phrases'},{k:'les',p:'hotel',i:0,t:'Learn ryokan phrases'},{k:'scene',id:'ryokan',t:'Survive a ryokan stay'},{k:'num',n:20,t:'Get 20 number answers right'}]}};
+function storyOf(c){if(!c)return {lv:2,ch:'',intro:'',q:[]};const p=PATHS.find(x=>x.id===c.train),t=ADV.tier[c.id]|0,n=p?p.lessons.length:1,q=[];
+ for(let i=0;i<Math.min(3,n);i++)q.push({k:'les',p:c.train,i,t:'Learn: '+(p?p.lessons[i].t:c.topic)});
+ const k=c.train==='num'?'num':'quiz';while(q.length<4)q.push({k,n:6+3*t+(q.length-3)*4,t:(k==='num'?'Get ':'Answer ')+(6+3*t+(q.length-3)*4)+(k==='num'?' number answers right':' quiz questions right')});
+ return {lv:TIERLV[Math.min(7,t)],ch:'Chapter '+(t+1)+' · '+c.topic,intro:c.intro,q}}
+const STORY=new Proxy({},{get:(o,id)=>storyOf(CITIES.find(c=>c.id===id))});
 const SIDEQ=[
  {k:'quiz',n:8,xp:50,mon:20,t:'Answer 8 quiz questions right',e:''},{k:'quiz',n:15,xp:90,mon:35,t:'Answer 15 quiz questions right',e:''},
  {k:'num',n:8,xp:50,mon:20,t:'Get 8 number answers right',e:''},{k:'num',n:15,xp:90,mon:35,t:'Get 15 number answers right',e:''},
@@ -2039,8 +2076,8 @@ function questSweep(){if(_sweep||APPMODE!=='adventure')return;_sweep=true;try{co
 function sideFill(){const taken=ADV.side.map(x=>x.t);while(ADV.side.length<3){const pool=SIDEQ.map((q,i)=>i).filter(i=>!taken.includes(i)&&!ADV.side.some(x=>x.t===i)&&!ADV.side.some(x=>SIDEQ[x.t].k===SIDEQ[i].k));const t=pool.length?pool[Math.floor(Math.random()*pool.length)]:0;ADV.side.push({t,b:cnt(SIDEQ[t].k)})}advSave()}
 function sideDone(x){const q=SIDEQ[x.t];return cnt(q.k)-x.b>=q.n}
 function storyHTML(){const cur=advCityState(),c=CITIES[cur],g=nextGoal();sideFill();
- let main='';
- if(g.t==='choose')main=chooseHTML(g);else if(g.t==='region'||g.t==='final')main=regionCardHTML(g);
+ let main=ADV.visit?visitHTML():'';if(ADV.visit)return main;
+ if(g.t==='choose')main+=chooseHTML(g);else if(g.t==='region'||g.t==='final')main=regionCardHTML(g);
  else if(g.t==='done'||!c)main=`<div class="aboss"><b>Every province is yours, Tabi Master.</b><br><small>The Shōgun has fallen. Keep doing side quests to summon the Four Guardians.</small></div>`;
  else{const s=STORY[c.id],first=s.q.findIndex((q,i)=>!ADV.qdone[c.id+i]),miss=bossReady(c),dn=s.q.filter((q,i)=>ADV.qdone[c.id+i]).length;
   main=`<div class="chap"><p class="podl">${s.ch} · ${c.k} ${c.n} (${c.now})</p><p class="cintro">${s.intro}</p>
@@ -2052,7 +2089,7 @@ function storyHTML(){const cur=advCityState(),c=CITIES[cur],g=nextGoal();sideFil
    return `<div class="sq ${d?'ready':''}"><span class="sqe">${q.e}</span><div><b>${q.t}</b><small>${d?'Complete!':p+' / '+q.n} · +${q.xp} XP · ${q.mon}</small></div>${d?`<button class="btn sm pri" data-claim="${i}">Claim</button>`:`<button class="btn sm" data-hash="${q.k==='num'?'numbers':q.k==='les'?'learn':q.k==='scene'?'roleplay':q.k==='duel'?'':'quiz'}" ${q.k==='duel'?'data-adv="duels"':''}>Go</button>`}</div>`}).join('')}</div>`;
  return main+side}
 
-function gearOwned(g){return g.p===0||ADV.owned.includes(g.id)}
+function gearOwned(g){return g.p===0||ADV.owned.includes('g:'+g.id)}
 function advArmory(el,inner){const lv=advLv().L,slot=ADV.aslot||'wep';const L=ADV.look;
  const prev={...L};if(ADV.try)prev[ADV.try.s]=ADV.try.id;
  el.innerHTML=`${inner?'':`<button class="lback" data-adv="map">‹ Journey</button><div class="row2"><h2 class="lh">Armoury</h2><span class="coin">${ADV.mon} mon</span></div>
@@ -2068,7 +2105,8 @@ $('#home').addEventListener('click',e=>{if(APPMODE!=='adventure')return;const b=
  if(b.dataset.adv){if(b.dataset.adv!=='map'&&ADV.view==='map')history.pushState({adv:1},'');ADV.view=b.dataset.adv;ADV.try=null;if(b.dataset.adv!=='duel')DS=null;advSave();homeRender();window.scrollTo({top:0});return}
  if(b.dataset.edit){modeOpen('setup');return}
  if(b.dataset.ptab){ADV.ptab=b.dataset.ptab;ADV.try=null;advSave();homeRender();return}
- if(b.dataset.route){if(routeOpts().includes(b.dataset.route)){ADV.route.push(b.dataset.route);advSave();const r=REGIONS.find(x=>x.id===b.dataset.route);toast('<b>The road to '+r.n+' opens.</b>');homeRender()}return}
+ if(b.dataset.route){travelTo(b.dataset.route);homeRender();window.scrollTo({top:0});return}
+ if(b.dataset.visit!=null){ADV.visit=b.dataset.visit||null;advSave();homeRender();window.scrollTo({top:0});return}
  if(b.dataset.rboss){bossStart(b.dataset.rboss);return}
  if(b.dataset.mapopen){mapOpen();return}
  if(b.dataset.claim!=null){const i=+b.dataset.claim,x=ADV.side[i];if(x&&sideDone(x)){const q=SIDEQ[x.t];ADV.side.splice(i,1);sideFill();advGain(q.xp,q.mon,'<b>Side quest done:</b> '+q.t);homeRender()}return}
@@ -2080,7 +2118,7 @@ $('#home').addEventListener('click',e=>{if(APPMODE!=='adventure')return;const b=
  else if(b.dataset.buy){const s=SUMS.find(x=>x.id===b.dataset.buy);if(!s||ADV.mon<s.p||reqOk(s))return;ADV.mon-=s.p;ADV.owned.push(s.id);ADV.comp=s.id;advSave();summonFx(s)}
  else if(b.dataset.eq){ADV.comp=b.dataset.eq;advSave()}
  else if(b.dataset.hbuy){const n=+b.dataset.hbuy,p=n===3?40:120;if(ADV.mon<p)return;ADV.mon-=p;ADV.hints+=n;advSave();toast('+'+n+' hint scrolls')}
- else if(b.dataset.gbuy){const g=GEAR.find(x=>x.id===b.dataset.gbuy);if(!g||ADV.mon<g.p||reqOk(g))return;ADV.mon-=g.p;ADV.owned.push(g.id);ADV.look[g.s]=g.id;advSave();toast('New gear: <b>'+g.n+'</b>')}
+ else if(b.dataset.gbuy){const g=GEAR.find(x=>x.id===b.dataset.gbuy);if(!g||ADV.mon<g.p||reqOk(g))return;ADV.mon-=g.p;ADV.owned.push('g:'+g.id);ADV.look[g.s]=g.id;advSave();toast('New gear: <b>'+g.n+'</b>')}
  else if(b.dataset.wear){const g=GEAR.find(x=>x.id===b.dataset.wear);ADV.look[g.s]=g.id;advSave()}
  else if(b.dataset.tbuy){const t=TECHS.find(x=>x.id===b.dataset.tbuy);if(!t||ADV.mon<t.p)return;ADV.mon-=t.p;ADV.techs.push(t.id);ADV.tech=t.id;advSave();toast('Technique learned: <b>'+t.n+'</b> ('+t.en+')')}
  else if(b.dataset.tech!=null){ADV.tech=b.dataset.tech||null;advSave()}
@@ -2116,7 +2154,7 @@ function duelAnswer(o){const q=DS.qs[DS.n];if(DS.ans!=null)return;DS.ans=o;const
  DS.log=msg;homeRender()}
 function duelNext(){DS.n++;DS.ans=null;DS.t0=Date.now();if(DS.n<DS.qs.length){homeRender();return}
  const total=DS.dmg.reduce((a,b)=>a+b,0);DS.total=total;
- if(DS.role==='boss'){const B=DS.boss,win=DS.hp.op<=0;DS.done=true;if(win){ADV.rbeat[B.id]=1;ADV.hints+=5;advSave();advGain(B.id==='final'?600:300,B.id==='final'?500:250,'<b>'+(B.id==='final'?B.r.n:B.r.bn)+' defeated!</b> +5 hints')}else advGain(total,10,'');homeRender();return}
+ if(DS.role==='boss'){const B=DS.boss,win=DS.hp.op<=0;DS.done=true;if(win){ADV.rbeat[B.id]=1;ADV.hints+=5;advSave();if(B.id!=='final')setTimeout(()=>{if(APPMODE==='adventure'&&ADV.view==='duel'){DS=null;ADV.view='map';homeRender();mapOpen()}},3500);advGain(B.id==='final'?600:300,B.id==='final'?500:250,'<b>'+(B.id==='final'?B.r.n:B.r.bn)+' defeated!</b> +5 hints')}else advGain(total,10,'');homeRender();return}
  if(DS.role==='att'){ADV.out.push({id:DS.c.id,to:DS.c.to,seed:DS.c.seed,at:Date.now(),total,dmg:DS.dmg});advSave();pushMe(true);advGain(total>0?30:10,5,'','duel')}
  else{ADV.res[DS.c.id]={total,at:Date.now()};advSave();pushMe(true);const win=total>DS.c.total,tie=total===DS.c.total;advGain(win?120:40,win?80:tie?40:20,(win?'<b>Victory!</b>':tie?'Draw':'Defeated')+' '+total+' vs '+DS.c.total,'duel')}
  DS.done=true;homeRender()}
@@ -2169,7 +2207,7 @@ $('#modeSheet').addEventListener('click',e=>{const b=e.target.closest('[data-m]'
 $('#modeSw').onclick=()=>modeOpen();
 
 $('#reloadBtn').onclick=()=>{toast('↻ Getting the latest version…');setTimeout(()=>{try{location.reload()}catch(e){location.href=location.href}},400)};
-(()=>{const V='202612151303';const C=window.Capacitor;if(!C)return;
+(()=>{const V='202612151409';const C=window.Capacitor;if(!C)return;
 const P=C.Plugins||{};
 function install(j){const FS=P.Filesystem,FO=P.FileOpener;
  if(!FS||!FO||!FS.downloadFile){window.open(j.apk,'_system');return}
@@ -2185,21 +2223,51 @@ function install(j){const FS=P.Filesystem,FO=P.FileOpener;
   bt.children[0].onclick=()=>go().catch(()=>{msg.textContent='Android blocked the installer. Allow Kanji Ronin to install unknown apps in Settings, then tap Install again.'});bt.children[1].onclick=()=>o.remove();go().catch(()=>{})}).catch(fail)}
 fetch('https://munji-stick.github.io/kanji-ronin/version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(!j||!j.v||j.v<=V)return;const b=document.createElement('div');b.className='updbar';b.innerHTML='<span><b>Update available</b><br>A new version of Kanji Ronin is ready.</span><button class="btn pri">Update</button><button class="btn" aria-label="Dismiss">Later</button>';b.children[1].onclick=()=>{b.remove();install(j)};b.children[2].onclick=()=>b.remove();document.body.appendChild(b)}).catch(()=>{})})();
 
-/* ---------- tutorial ---------- */
-function tutSlides(){const adv=APPMODE==='adventure';return [
- ['浪','Welcome to Kanji Ronin','Learn the Japanese you’ll actually use on your trip, a few minutes at a time. Here’s a quick tour.'],
- adv?['旅','Your journey','Follow the chapter quests on the Journey tab. They earn XP and mon. Reach the level shown, then beat the boss to unlock the next region and choose your path.']:['家','Home','Today’s phrase, plus quick links into every section.'],
- adv?['地','Map, gear and summons','Tap Map for the full road map (pinch to zoom). Tap your traveller for stats and gear. Spend mon in the Shop on summons that boost your XP, and on hint scrolls.']:['学','Learn','Short lessons that build step by step. Pass a lesson’s practice to unlock the next one.'],
- ['書','Phrases','Search any phrase or browse by situation. Tap a phrase to show it full screen to staff.'],
- ['問','Practise','Quiz drills phrases at three levels. Numbers covers prices and counting things and people. Role-play walks you through real conversations.'],
- ['？','Handy buttons','剣 or 書 switches between Adventure and Classic. ↻ refreshes. ? brings this tour back any time.']]}
-let TUT=0;
-function tutOpen(){TUT=0;let o=document.querySelector('.tutov');if(!o){o=document.createElement('div');o.className='tutov';o.setAttribute('role','dialog');document.body.appendChild(o);
- o.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=tutSlides().length;if(b.dataset.t==='skip'||(b.dataset.t==='next'&&TUT>=n-1)){store.set('pj-tut',1);o.remove();return}if(b.dataset.t==='next')TUT++;if(b.dataset.t==='back')TUT=Math.max(0,TUT-1);tutRender()})}tutRender()}
-function tutRender(){const o=document.querySelector('.tutov');if(!o)return;const S=tutSlides(),x=S[TUT],last=TUT===S.length-1;
- o.innerHTML=`<div class="tutcard"><div class="tutk" lang="ja">${x[0]}</div><h2>${x[1]}</h2><p>${x[2]}</p><div class="tutdots">${S.map((_,i)=>`<i class="${i===TUT?'on':''}"></i>`).join('')}</div><div class="tutbtns">${TUT?'<button class="btn" data-t="back">Back</button>':'<button class="btn" data-t="skip">Skip</button>'}<button class="btn pri" data-t="next">${last?'Start':'Next'}</button></div></div>`}
-function tutMaybe(){if(APPMODE&&!store.get('pj-tut',0)&&!document.querySelector('.tutov'))tutOpen()}
-document.addEventListener('click',e=>{if(e.target.closest('#tutBtn'))tutOpen()});
+/* ---------- tutorial (guided) ---------- */
+const TUTC=[
+ {t:'Welcome to Kanji Ronin',x:'Let’s take a quick hands-on tour. Tap the highlighted buttons as we go. You can skip any time.'},
+ {s:'#tLearn',a:1,t:'Learn',x:'Tap Learn. This is where short lessons build up step by step.'},
+ {s:'.lpath:not(.lock)',a:1,t:'Pick a path',x:'Each path is one topic. Tap this one to open it.'},
+ {s:'.lsteps button:not([disabled])',a:1,t:'Open a lesson',x:'Lessons unlock in order. Tap the first one.'},
+ {s:'.lgo',t:'Study, then practise',x:'Read each phrase and its memory hook. When you’re ready, Start practice quizzes you on them. Pass to unlock the next lesson.'},
+ {s:'#tPhr',a:1,t:'Phrases',x:'Tap Phrases. Every phrase in the app is here.'},
+ {s:'#q',t:'Search',x:'Type English or Japanese here to find a phrase fast, for example “water” or “toilet”.'},
+ {s:'.card .head',a:1,t:'Open a phrase',x:'Tap a phrase to see the Japanese, a memory hook and the replies you’re likely to hear.'},
+ {s:'#tQuiz',a:1,t:'Quiz',x:'Tap Quiz to drill phrases at easy, medium or hard.'},
+ {s:'#tNum',a:1,t:'Numbers',x:'Tap Numbers for prices and counting people and things, the trickiest part of ordering.'},
+ {s:'#tRole',a:1,t:'Role-play',x:'Tap Role-play to practise real conversations, like ordering for six at an izakaya.'},
+ {s:'#tutBtn',t:'Replay any time',x:'Tap ? whenever you want this tour again. Enjoy your trip!'},
+ {s:'#tHome',a:1,t:'You’re ready',x:'Tap Home to finish.'}];
+const TUTA=[
+ {t:'Welcome, traveller',x:'This is Adventure mode. Let’s walk through it. Tap the highlighted buttons as we go. You can skip any time.'},
+ {s:'#tHome',a:1,t:'Your Journey',x:'Tap Journey. This is your home base in Adventure.',pre:()=>{ADV.view='map';ADV.visit=null}},
+ {s:'.ahero',t:'Your traveller',x:'Your level, XP, mon (money) and hint scrolls. Lessons, quests and bosses all earn XP and mon.'},
+ {s:'.abtns [data-mapopen]',a:1,t:'The map',x:'Tap Map to see the realm of old Japan.'},
+ {s:'.mapfull .mfscroll',t:'Choose your road',x:'Your current province pulses red. After every boss, gold provinces show where you can go next. Each one teaches a new topic. Pinch to zoom, drag to move.'},
+ {s:'.mapfull [data-mclose]',a:1,t:'Close the map',x:'Tap Close to head back.'},
+ {s:'.qlist',t:'Your quests',x:'Each province has quests to do in order. Finish them and reach the level shown to fight the boss.'},
+ {s:'.qlist li.on .btn',a:1,t:'Start your first quest',x:'Tap Go.'},
+ {s:'.lgo',t:'Your first lesson',x:'Read the phrases and hooks, then Start practice. In Adventure, new lessons unlock as you travel, so you always learn in the right order.'},
+ {s:'#tutBtn',t:'Replay any time',x:'Tap ? to see this tour again. Side quests on the Journey screen give extra XP and mon. Good luck!'}];
+let TU=null;
+function tutSteps(){return APPMODE==='adventure'?TUTA:TUTC}
+function tutEnd(){store.set('pj-tut',1);TU=null;document.querySelectorAll('.tutspot,.tuttip,.tutov').forEach(x=>x.remove())}
+function tutOpen(){tutEnd();TU={i:0,el:null};const sp=document.createElement('div');sp.className='tutspot';const tp=document.createElement('div');tp.className='tuttip';document.body.append(sp,tp);
+ tp.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t==='skip')return tutEnd();if(b.dataset.t==='next')tutGo(TU.i+1)});tutGo(0);requestAnimationFrame(tutTick)}
+function tutGo(i){if(!TU)return;const S=tutSteps();if(i>=S.length)return tutEnd();TU.i=i;const st=S[i];if(st.pre)st.pre();TU.el=null;let n=0;
+ const find=()=>{if(!TU||TU.i!==i)return;const el=st.s?[...document.querySelectorAll(st.s)].find(x=>x.offsetParent!==null||x.getClientRects().length):null;
+  if(st.s&&!el){if(++n<30)return setTimeout(find,100);return tutGo(i+1)}TU.el=el;if(el)el.scrollIntoView({block:'center',behavior:'instant'});tutDraw()};find()}
+function tutDraw(){if(!TU)return;const S=tutSteps(),st=S[TU.i],sp=document.querySelector('.tutspot'),tp=document.querySelector('.tuttip');if(!sp||!tp)return;const el=TU.el;
+ tp.innerHTML=`<p class="tutn">${TU.i+1} of ${S.length}</p><h3>${st.t}</h3><p>${st.x}</p><div class="tutbtns"><button class="btn" data-t="skip">Skip tour</button>${st.a?'':`<button class="btn pri" data-t="next">${TU.i===S.length-1?'Done':'Next'}</button>`}</div>`;
+ if(!el){sp.style.cssText='left:50%;top:40%;width:0;height:0';tp.style.cssText='left:50%;top:50%;transform:translate(-50%,-50%)';return}
+ const r=el.getBoundingClientRect(),pad=6;sp.style.cssText=`left:${r.left-pad}px;top:${r.top-pad}px;width:${r.width+pad*2}px;height:${r.height+pad*2}px`;
+ tp.style.cssText='left:50%;transform:translateX(-50%);top:0;visibility:hidden';const h=tp.offsetHeight,top=innerHeight-r.bottom>=h+24?r.bottom+14:r.top>=h+24?r.top-h-14:innerHeight-h-12;tp.style.cssText=`left:50%;transform:translateX(-50%);top:${Math.max(8,top)}px`}
+function tutTick(){if(!TU)return;if(TU.el){const r=TU.el.getBoundingClientRect(),sp=document.querySelector('.tutspot');if(sp&&(Math.abs(parseFloat(sp.style.left)+6-r.left)>1||Math.abs(parseFloat(sp.style.top)+6-r.top)>1))tutDraw()}requestAnimationFrame(tutTick)}
+document.addEventListener('click',e=>{if(!TU)return;if(e.target.closest('.tuttip'))return;const st=tutSteps()[TU.i];
+ if(st.a&&TU.el&&TU.el.contains(e.target)){const i=TU.i;setTimeout(()=>tutGo(i+1),450);return}
+ e.preventDefault();e.stopPropagation()},true);
+function tutMaybe(){if(APPMODE&&!store.get('pj-tut',0)&&!TU&&!document.querySelector('#modeSheet:not([hidden])'))tutOpen()}
+document.addEventListener('click',e=>{if(e.target.closest('#tutBtn')&&!TU)tutOpen()});
 setTimeout(tutMaybe,2700);
 /* ---------- tabs ---------- */
 function show(v){const V={home:'#vHome',learn:'#vLearn',phrases:'#vPhr',quiz:'#vQuiz',numbers:'#vNum',roleplay:'#vRole'},T={home:'#tHome',learn:'#tLearn',phrases:'#tPhr',quiz:'#tQuiz',numbers:'#tNum',roleplay:'#tRole'};if(!V[v])v='home';if(v==='home')homeRender();if(v==='learn')learnRender();for(const k in V){$(V[k]).hidden=k!==v;$(T[k]).setAttribute('aria-selected',k===v)}if(v==='quiz'&&!Q.list.length)start();if(v==='numbers'&&!N.list.length){N.list=Array.from({length:10},genQ);N.n=0;N.score=0;N.miss=[];N.done=false;N.ans=null;nRender()}if(v==='roleplay'&&!$('#role').innerHTML)rList()}
