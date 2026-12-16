@@ -42,6 +42,8 @@ main{max-width:760px;margin:0 auto;padding:0 max(4vw,12px) calc(150px + env(safe
 .tile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:76px;padding:12px 14px;border-radius:6px;border:1px solid var(--line);background:var(--card);text-align:left}
 .tile b{font-size:16px}.tile small{font-size:13px;color:var(--mute)}
 @media(min-width:640px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.dvbadge{position:fixed;left:8px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:90;background:#a3261b;color:#fff;border:0;border-radius:6px;font:700 11px system-ui;padding:5px 8px;letter-spacing:.08em;box-shadow:0 2px 6px #0005}
+#devSheet .mbox{max-height:86vh;overflow:auto}#devSheet h3{font:700 12px system-ui;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:14px 0 6px}.dvg{display:flex;flex-wrap:wrap;gap:6px}.dvg .btn{flex:1 1 auto}.dvg select{flex:1 1 100%;padding:8px;border-radius:8px;font:inherit}
 .logo{flex:none}.tag{font:500 13px "Zen Kaku Gothic New";color:var(--mute)}
 .srow{display:flex;gap:8px}.srow .search{flex:1}
 .tbtn{flex:none;max-width:46%;min-height:48px;padding:0 14px;border-radius:6px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:15px;color:var(--ai);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -579,6 +581,7 @@ const SB={url:'https://vqrhavuwnwfzgvyhduqr.supabase.co',key:'sb_publishable_PEI
 const CL={s:null,rev:0,dirty:false,gen:0,pushing:false,pushT:0,at:0,err:'',conflict:null,mail:null,step:'',del:0};
 const lsG=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},lsS=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 CL.s=lsG('kr-auth');{const m=lsG('kr-sync')||{};CL.rev=m.rev|0;CL.dirty=!!m.dirty;CL.at=m.at|0}
+const DEV=lsG('kr-dev')===1;/* developer sandbox: no cloud sync, profiles or duels */
 function clMeta(){lsS('kr-sync',{rev:CL.rev,dirty:CL.dirty,at:CL.at})}
 function clSetS(s){if(s&&s.access_token){const u=s.user||(CL.s&&CL.s.user)||{};CL.s={access_token:s.access_token,refresh_token:s.refresh_token,expires_at:s.expires_at||Math.floor(Date.now()/1000)+(s.expires_in||3600),user:{id:u.id,email:u.email||null,is_anonymous:!!u.is_anonymous}}}else CL.s=null;lsS('kr-auth',CL.s)}
 async function sbReq(url,o){const r=await fetch(SB.url+url,{method:o.method||'GET',headers:{apikey:SB.key,'Content-Type':'application/json',...(o.tok?{Authorization:'Bearer '+o.tok}:{}),...(o.prefer?{Prefer:o.prefer}:{})},body:o.body!==undefined?JSON.stringify(o.body):undefined});
@@ -596,18 +599,18 @@ function clSnap(){const d={};for(let i=0;i<localStorage.length;i++){const k=loca
 function clApply(row){Object.keys(localStorage).filter(k=>k.startsWith('pj-')).forEach(k=>localStorage.removeItem(k));Object.entries(row.data||{}).forEach(([k,v])=>{if(k.startsWith('pj-'))lsS(k,v)});CL.rev=row.rev;CL.dirty=false;CL.at=Date.now();clMeta();location.reload()}
 function clLv(d){let x=Math.min(1e7,+(d&&d['pj-adv']&&d['pj-adv'].xp)||0),L=1,need=100;while(x>=need){x-=need;L++;need=100+(L-1)*75}return L}
 function clMark(){CL.dirty=true;CL.gen++;clMeta();clearTimeout(CL.pushT);CL.pushT=setTimeout(clPush,4000)}
-async function clPush(){if(!CL.s||CL.pushing||CL.conflict||!CL.dirty)return;CL.pushing=true;const g=CL.gen,data=clSnap(),uid=clUid(),device=(navigator.userAgent.match(/\(([^;)]+)/)||[])[1]||'web';
+async function clPush(){if(DEV||!CL.s||CL.pushing||CL.conflict||!CL.dirty)return;CL.pushing=true;const g=CL.gen,data=clSnap(),uid=clUid(),device=(navigator.userAgent.match(/\(([^;)]+)/)||[])[1]||'web';
  try{if(CL.rev===0){await sb('saves',{method:'POST',body:{user_id:uid,data,rev:1,device:device.slice(0,64)},prefer:'return=minimal'});CL.rev=1}
   else{const r=await sb('saves?user_id=eq.'+uid+'&rev=eq.'+CL.rev,{method:'PATCH',body:{data,rev:CL.rev+1,device:device.slice(0,64)},prefer:'return=representation'});if(!r||!r.length){CL.pushing=false;return clPull()}CL.rev++}
   if(g===CL.gen)CL.dirty=false;CL.at=Date.now();CL.err='';clMeta()}
  catch(e){CL.err=e.message;if(e.status===409){CL.pushing=false;return clPull()}}
  CL.pushing=false;clRender()}
-async function clPull(){if(!CL.s)return;try{const rows=await sb('saves?select=data,rev,updated_at&user_id=eq.'+clUid()),row=rows&&rows[0];
+async function clPull(){if(DEV||!CL.s)return;try{const rows=await sb('saves?select=data,rev,updated_at&user_id=eq.'+clUid()),row=rows&&rows[0];
  if(!row){CL.rev=0;CL.dirty=true;clMeta();return clPush()}
  if(row.rev===CL.rev){if(CL.dirty)clPush();return}
  if(!CL.dirty||!Object.keys(clSnap()).some(k=>k!=='pj-mode'))return clApply(row);
  CL.conflict=row;clRender(true)}catch(e){CL.err=e.message;clRender()}}
-function clStart(){clEnsure().then(ok=>{if(ok)clPull()})}
+function clStart(){if(DEV)return;clEnsure().then(ok=>{if(ok)clPull()})}
 window.addEventListener('online',clStart);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&CL.dirty){clearTimeout(CL.pushT);clPush()}else if(document.visibilityState==='visible'&&CL.s)clPull()});
 {const _set=store.set;store.set=(k,v)=>{const o=localStorage.getItem(k);_set(k,v);if(localStorage.getItem(k)!==o)clMark()}}
@@ -2377,7 +2380,7 @@ const WEPS0={katana:{d:10,m:'Iai Slash'},tanto:{d:9,sp:1.45,m:'Twin Fang'},yumi:
 function cleanLook(L){L=L&&typeof L==='object'?L:{};const pick=(v,arr,d)=>arr.includes(v)?v:d,num=(v,n)=>Number.isInteger(v)&&v>=0&&v<n?v:0;
  return {skin:num(L.skin,SKINS.length),hair:pick(L.hair,HAIRS,'spiky'),hc:num(L.hc,HAIRC.length),hao:num(L.hao,HAOC.length),pat:pick(L.pat,GEAR.filter(g=>g.s==='pat').map(g=>g.id),'plain'),wep:pick(L.wep,Object.keys(WEPS),'katana'),head:pick(L.head,GEAR.filter(g=>g.s==='head').map(g=>g.id),'none'),out:pick(L.out,OUTS,'haori'),wr:[1,2,3].includes(L.wr)?L.wr:1}}
 let DUELS=[],TOP=[],duelPoll=0;const isId=x=>/^[0-9a-f-]{36}$/.test(x);
-function duelInit(){if(DB!==null)return;DB=undefined;clEnsure().then(ok=>{if(!ok||!clUid()){DB=false;if(ADV.view==='duels')homeRender();return}
+function duelInit(){if(DB!==null)return;if(DEV){DB=false;return}DB=undefined;clEnsure().then(ok=>{if(!ok||!clUid()){DB=false;if(ADV.view==='duels')homeRender();return}
   DB=true;ME=clUid();pushMe(true);duelRefresh();clearInterval(duelPoll);duelPoll=setInterval(()=>{if(document.visibilityState==='visible'&&APPMODE==='adventure'&&ADV.view==='duels')duelRefresh()},30000)})}
 async function duelRefresh(){if(!DB||!ME)return;try{
   const D=await sb('duels?select=id,challenger,opponent,seed,challenger_total,challenger_dmg,opponent_total&order=created_at.desc&limit=80');DUELS=Array.isArray(D)?D:[];
@@ -2385,11 +2388,11 @@ async function duelRefresh(){if(!DB||!ME)return;try{
   const [R,F,T]=await Promise.all([sb('profiles?select='+cols+'&order=updated_at.desc&limit=30'),ids.length?sb('profiles?select='+cols+'&id=in.('+ids.join(',')+')'):[],sb('profiles?select='+cols+'&order=xp.desc&limit=10')]);
   const P={};[...R,...F,...T].forEach(v=>{P[v.id]={uid:v.id,name:v.name,look:v.look,lv:v.lv,xp:v.xp,techN:v.tech_n}});PLAYERS=P;TOP=T.map(v=>v.id);
   await duelSync();duelSettle();if(APPMODE==='adventure'&&ADV.view==='duels'&&location.hash.replace('#','')!=='learn')homeRender()}catch(e){}}
-async function duelSync(){let ch=false;for(const c of ADV.out)if(!c.sent&&c.to&&isId(c.to)){try{await sb('duels',{method:'POST',body:{id:c.id,opponent:c.to,seed:c.seed>>>0,challenger_total:c.total|0,challenger_dmg:(c.dmg||[]).slice(0,20).map(x=>x|0)},prefer:'return=minimal'});c.sent=1;ch=true}catch(e){if(e.status===409||e.status===400){c.sent=1;ch=true}}}
+async function duelSync(){if(DEV)return;let ch=false;for(const c of ADV.out)if(!c.sent&&c.to&&isId(c.to)){try{await sb('duels',{method:'POST',body:{id:c.id,opponent:c.to,seed:c.seed>>>0,challenger_total:c.total|0,challenger_dmg:(c.dmg||[]).slice(0,20).map(x=>x|0)},prefer:'return=minimal'});c.sent=1;ch=true}catch(e){if(e.status===409||e.status===400){c.sent=1;ch=true}}}
  for(const id in ADV.res){const r=ADV.res[id];if(r.sent)continue;try{await sb('duels?id=eq.'+encodeURIComponent(id),{method:'PATCH',body:{opponent_total:r.total|0},prefer:'return=minimal'});r.sent=1;ch=true}catch(e){if(e.status===400){r.sent=1;ch=true}}}if(ch)advSave()}
 const RES=id=>{const d=DUELS.find(x=>x.id===id);return d&&d.opponent_total!=null?{total:d.opponent_total}:null};
 function myDoc(){return {id:ME,name:String(ADV.name||'Traveller').trim().slice(0,18)||'Traveller',look:cleanLook(ADV.look),lv:Math.min(999,advLv().L),xp:Math.min(1e7,Math.max(0,Math.floor(+ADV.xp||0))),comp:ADV.comp?String(ADV.comp).slice(0,32):null,tech:ADV.tech?String(ADV.tech).slice(0,32):null,tech_n:Math.min(200,TECHS.filter(tHave).length)}}
-function pushMe(now){if(!DB||!ME||APPMODE!=='adventure')return;clearTimeout(pushT);pushT=setTimeout(()=>{const d=myDoc(),k=JSON.stringify(d);if(k===lastPush)return;lastPush=k;sb('profiles',{method:'POST',body:d,prefer:'resolution=merge-duplicates,return=minimal'}).then(()=>duelSync()).catch(()=>{lastPush=''})},now?50:2500)}
+function pushMe(now){if(DEV||!DB||!ME||APPMODE!=='adventure')return;clearTimeout(pushT);pushT=setTimeout(()=>{const d=myDoc(),k=JSON.stringify(d);if(k===lastPush)return;lastPush=k;sb('profiles',{method:'POST',body:d,prefer:'resolution=merge-duplicates,return=minimal'}).then(()=>duelSync()).catch(()=>{lastPush=''})},now?50:2500)}
 function pName(id){const p=PLAYERS[id];return p?String(p.name||'Traveller').slice(0,18):'Traveller'}
 function incoming(){return DUELS.filter(d=>d.opponent===ME&&d.opponent_total==null&&!ADV.res[d.id]).map(d=>({id:d.id,from:d.challenger,seed:d.seed,total:d.challenger_total,dmg:d.challenger_dmg||[]}))}
 function duelSettle(){let ch=false;ADV.out.forEach(c=>{if(ADV.settled[c.id])return;const r=RES(c.id);if(r&&Number.isFinite(r.total)){ADV.settled[c.id]=1;ch=true;const win=c.total>r.total,tie=c.total===r.total;c.opp=r.total;advSave();advGain(win?120:40,win?80:tie?40:20,(win?'<b>Victory</b> over ':tie?'Draw with ':'Defeated by ')+AE(pName(c.to))+' ('+c.total+' vs '+r.total+')')}});if(ch)pushMe()}
@@ -2506,7 +2509,7 @@ $('#home').addEventListener('click',e=>{if(APPMODE!=='adventure'||!BT)return;con
 
 function duelsView(el){const P=power(),inc=incoming(),fr=ADV.friends.filter(id=>PLAYERS[id]),others=Object.keys(PLAYERS).filter(id=>id!==ME&&!ADV.friends.includes(id));
  let body='';
- if(DB===false)body=`<div class="aq"><div><b>Duels need an internet connection</b><br><small>Connect to the internet, then open the dojo again.</small></div><button class="btn" data-dretry="1">Retry</button><div></div></div>`;
+ if(DB===false)body=`<div class="aq"><div><b>${DEV?'Duels are off in developer mode':'Duels need an internet connection'}</b><br><small>${DEV?'Exit developer mode to duel friends.':'Connect to the internet, then open the dojo again.'}</small></div><button class="btn" data-dretry="1">Retry</button><div></div></div>`;
  else if(!DB||!ME)body='<p class="lsub">Connecting to the dojo…</p>';
  else body=`${inc.length?`<p class="podl">Challenges for you</p>${inc.map(c=>`<div class="aq"><div><b>${AE(pName(c.from))}</b> challenged you<br><small>They dealt ${c.total} damage. Beat it!</small></div><button class="btn pri" data-accept="${AE(c.id)}">Fight</button></div>`).join('')}`:''}
  <p class="podl" style="margin-top:14px">Friends</p>${fr.length?fr.map(id=>{const p=PLAYERS[id];return `<div class="aq"><div class="row2" style="justify-content:flex-start;gap:10px"><div class="fmini">${avatarSVG(cleanLook(p.look))}</div><div><b>${AE(pName(id))}</b><br><small>Lv ${p.lv|0} · ${(p.techN|0)} techniques</small></div></div><button class="btn" data-chal="${AE(id)}">Challenge</button></div>`}).join(''):'<p class="lsub">No friends yet. Add a traveller below.</p>'}
@@ -2548,7 +2551,7 @@ $('#modeSheet').addEventListener('click',e=>{const b=e.target.closest('[data-m]'
 $('#modeSw').onclick=()=>modeOpen();
 
 $('#reloadBtn').onclick=()=>{toast('↻ Getting the latest version…');setTimeout(()=>{try{location.reload()}catch(e){location.href=location.href}},400)};
-(()=>{const V='202612160900';const C=window.Capacitor;if(!C)return;
+(()=>{const V='202612160930';const C=window.Capacitor;if(!C)return;
 const P=C.Plugins||{};
 function install(j){const FS=P.Filesystem,FO=P.FileOpener;
  if(!FS||!FO||!FS.downloadFile){window.open(j.apk,'_system');return}
@@ -2603,6 +2606,52 @@ document.addEventListener('click',e=>{if(!TU)return;if(e.target.closest('.tuttip
 function tutMaybe(){if(APPMODE&&!store.get('pj-tut',0)&&!TU&&!document.querySelector('#modeSheet:not([hidden])'))tutOpen()}
 document.addEventListener('click',e=>{if(e.target.closest('#tutBtn')&&!TU)tutOpen()});
 setTimeout(tutMaybe,2700);
+/* ---------- developer mode (hidden: tap the logo 7 times) ---------- */
+let DVT=[];document.addEventListener('click',e=>{if(!e.target.closest('header .logo'))return;const t=Date.now();DVT=DVT.filter(x=>t-x<3000);DVT.push(t);if(DVT.length>=7){DVT=[];DEV?devOpen():devEnter()}});
+function devEnter(){if(!confirm('Developer mode\n\nYour progress is copied to a sandbox. Nothing you do there is saved to the cloud, profiles or duels, and your real progress comes back when you exit.\n\nEnter developer mode?'))return;
+ clearTimeout(CL.pushT);const d=clSnap();try{localStorage.setItem('kr-devbak',JSON.stringify(d));localStorage.setItem('kr-dev','1')}catch(e){toast('Could not start developer mode');return}location.reload()}
+function devExit(){const d=lsG('kr-devbak')||{};Object.keys(localStorage).filter(k=>k.startsWith('pj-')).forEach(k=>localStorage.removeItem(k));Object.entries(d).forEach(([k,v])=>{if(k.startsWith('pj-'))lsS(k,v)});localStorage.removeItem('kr-devbak');localStorage.removeItem('kr-dev');location.reload()}
+function devAdv(){if(!ADV.setup){ADV.setup=1;if(!ADV.name)ADV.name='Tester'}if(APPMODE!=='adventure'){APPMODE='adventure';store.set('pj-appmode',APPMODE)}}
+function devDone(m){advSave();devClose();ADV.view=ADV.view==='battle'?'map':ADV.view;location.hash='home';homeRender();if(m)toast(m)}
+function devOpen(){let m=$('#devSheet');if(!m){m=document.createElement('div');m.id='devSheet';m.className='modeSheet';m.setAttribute('role','dialog');document.body.appendChild(m);m.addEventListener('click',devClick)}
+ const O=(a)=>a.map(([v,n])=>`<option value="${v}">${AE(n)}</option>`).join(''),L=advLv().L;
+ m.innerHTML=`<div class="mbox"><h2>Developer mode</h2><p class="lsub">Sandbox: changes stay on this device and never reach the cloud, profiles or duels. Lv ${L} · ${ADV.xp} XP · ${ADV.mon} mon</p>
+ <h3>Progress</h3><div class="dvg"><button class="btn" data-dv="xp">+1,000 XP</button><button class="btn" data-dv="lv">+5 levels</button><button class="btn" data-dv="mon">+5,000 mon</button><button class="btn" data-dv="hint">+20 hints</button></div>
+ <h3>Unlock</h3><div class="dvg"><button class="btn" data-dv="lessons">All lessons done</button><button class="btn" data-dv="prov">All provinces</button><button class="btn" data-dv="regions">All region bosses</button><button class="btn" data-dv="gear">All gear, weapons, techniques</button><button class="btn" data-dv="sums">All summons</button></div>
+ <h3>Boss fight</h3><div class="dvg"><select id="dvBoss">${O(CITIES.map(c=>['city:'+c.boss,c.n+' · '+c.bn]).concat(REGIONS.map(r=>['region:'+r.id,'Region · '+r.bn]),[['region:final','Final · '+FINAL.n]]))}</select><button class="btn pri" data-dv="fight">Fight now</button></div>
+ <h3>Summons</h3><div class="dvg"><select id="dvSum">${O(SUMS.map(s=>[s.id,s.n+' · stage '+evoSt(s.id)+' · bond '+bondOf(s.id)]))}</select><button class="btn" data-dv="st1">Stage 1</button><button class="btn" data-dv="st2">Stage 2</button><button class="btn" data-dv="st3">Stage 3</button><button class="btn" data-dv="evo">Play evolution</button><button class="btn" data-dv="comp">Make companion</button></div>
+ <h3>Popups</h3><div class="dvg"><select id="dvDrop">${O(DROPS.map(d=>[d.id,d.n+' · '+dropBoss(d)]))}</select><button class="btn" data-dv="drop">Show drop popup</button><button class="btn" data-dv="tut">Replay tutorial</button></div>
+ <h3>Reset</h3><div class="dvg"><button class="btn" data-dv="streak">Streak</button><button class="btn" data-dv="quests">Daily quests</button><button class="btn" data-dv="dojo">Review dojo</button><button class="btn" data-dv="bond">Bond cap today</button><button class="btn" data-dv="wipe">All progress</button></div>
+ <h3>Leave</h3><div class="dvg"><button class="btn pri" data-dv="exit">Exit and restore my real progress</button></div>
+ <button class="lpeek" data-dv="close" style="display:block;margin:12px auto 0">Close</button></div>`;
+ m.hidden=false;document.body.classList.add('noscroll')}
+function devClose(){const m=$('#devSheet');if(m)m.hidden=true;document.body.classList.remove('noscroll')}
+function devSt(id,st){if(!ADV.bond||typeof ADV.bond!=='object')ADV.bond={};ADV.bond[id]=st===3?100:st===2?40:0;if(!ADV.owned.includes(id))ADV.owned.push(id)}
+function devClick(e){const b=e.target.closest('[data-dv]');if(!b){if(e.target.id==='devSheet')devClose();return}const a=b.dataset.dv,v=id=>($('#'+id)||{}).value;
+ if(a==='close')return devClose();if(a==='exit')return devExit();
+ if(a==='wipe'){if(!confirm('Wipe all progress inside the sandbox? Your real progress still comes back when you exit.'))return;Object.keys(localStorage).filter(k=>k.startsWith('pj-')&&k!=='pj-mode').forEach(k=>localStorage.removeItem(k));return location.reload()}
+ if(a==='streak'){localStorage.removeItem('pj-streak');return location.reload()}
+ if(a==='dojo'){localStorage.removeItem('pj-srs');return location.reload()}
+ if(a==='tut'){devClose();localStorage.removeItem('pj-tut');location.hash='home';return setTimeout(tutOpen,300)}
+ devAdv();
+ if(a==='xp'){ADV.xp+=1000;return devDone('+1,000 XP')}
+ if(a==='lv'){for(let i=0;i<5;i++){const l=advLv();ADV.xp+=l.need-l.x}return devDone('Now Lv '+advLv().L)}
+ if(a==='mon'){ADV.mon+=5000;return devDone('+5,000 mon')}
+ if(a==='hint'){ADV.hints+=20;return devDone('+20 hint scrolls')}
+ if(a==='lessons'){PATHS.forEach(p=>{LOPEN[p.id]=1;p.lessons.forEach(l=>LP[l.id]=1)});store.set('pj-learn',LP);store.set('pj-lopen',LOPEN);return devDone('All lessons marked done')}
+ if(a==='prov'){CITIES.forEach((x,i)=>{ADV.beat[x.id]=1;ADV.tier[x.id]=ADV.tier[x.id]|0;(STORY[x.id]?STORY[x.id].q:[]).forEach((q,j)=>ADV.qdone[x.id+j]=1)});ADV.at=null;dropSweep();return devDone('All provinces conquered')}
+ if(a==='regions'){CITIES.forEach(x=>ADV.beat[x.id]=1);REGIONS.forEach(r=>ADV.rbeat[r.id]=1);ADV.at=null;dropSweep();return devDone('All region bosses beaten. The Shōgun awaits.')}
+ if(a==='gear'){GEAR.forEach(g=>{if(!ADV.owned.includes('g:'+g.id))ADV.owned.push('g:'+g.id)});TECHS.forEach(t=>{if(!ADV.techs.includes(t.id))ADV.techs.push(t.id)});return devDone('All gear, weapons and techniques granted')}
+ if(a==='sums'){SUMS.forEach(s=>{if(!ADV.owned.includes(s.id))ADV.owned.push(s.id)});return devDone('All summons granted')}
+ if(a==='fight'){const [k,id]=(v('dvBoss')||'').split(':');advSave();devClose();location.hash='home';return btStart(k,id)}
+ const S=SUMS.find(x=>x.id===v('dvSum'));
+ if(/^st[123]$/.test(a)&&S){devSt(S.id,+a[2]);return devDone(S.n+' set to stage '+a[2])}
+ if(a==='evo'&&S){const st=evoSt(S.id),from=st>=3?2:st;devSt(S.id,from+1);devDone();return evoShow(S,from)}
+ if(a==='comp'&&S){if(!ADV.owned.includes(S.id))ADV.owned.push(S.id);ADV.comp=S.id;return devDone(S.n+' is now your companion')}
+ if(a==='drop'){const d=DROPS.find(x=>x.id===v('dvDrop'));if(d){devClose();dropFx(d)}return}
+ if(a==='quests'){ADV.dq=null;return devDone('Daily quests rerolled')}
+ if(a==='bond'){ADV.bday=null;return devDone('Bond cap for today reset')}}
+if(DEV){const b=document.createElement('button');b.className='dvbadge';b.textContent='DEV';b.setAttribute('aria-label','Developer mode');b.onclick=devOpen;document.body.appendChild(b)}
 /* ---------- tabs ---------- */
 function show(v){document.body.classList.toggle('advm',APPMODE==='adventure');document.body.dataset.v=v||'home';const V={home:'#vHome',learn:'#vLearn',phrases:'#vPhr',quiz:'#vQuiz',numbers:'#vNum',roleplay:'#vRole'},T={home:'#tHome',learn:'#tLearn',phrases:'#tPhr',quiz:'#tQuiz',numbers:'#tNum',roleplay:'#tRole'};if(!V[v])v='home';if(v==='home')homeRender();if(v==='learn')learnRender();for(const k in V){$(V[k]).hidden=k!==v;$(T[k]).setAttribute('aria-selected',k===v)}if(v==='quiz'&&!Q.list.length)start();if(v==='numbers'&&!N.list.length){N.list=Array.from({length:10},genQ);N.n=0;N.score=0;N.miss=[];N.done=false;N.ans=null;nRender()}if(v==='roleplay'&&!$('#role').innerHTML)rList()}
 $('#tHome').onclick=()=>{location.hash='home'};$('#tLearn').onclick=()=>{location.hash='learn'};$('#tPhr').onclick=()=>{location.hash='phrases'};$('#tQuiz').onclick=()=>{location.hash='quiz'};$('#tNum').onclick=()=>{location.hash='numbers'};$('#tRole').onclick=()=>{location.hash='roleplay'};
