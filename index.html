@@ -249,6 +249,35 @@ html[data-mode=dark] .amap{background:linear-gradient(180deg,#1c2f3a,#1a2b22)}
 .df{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}.df b{font-size:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.df small{color:#d9c9b0}.df.r .dfa{transform:scaleX(-1)}
 .dfa .avsvg{width:96px;height:112px}.dvs{font-weight:900;font-size:22px;color:#f0a63a;font-family:serif}
 .dhp{width:100%;height:9px;border-radius:5px;background:rgba(255,255,255,.15);overflow:hidden}.dhp i{display:block;height:100%;background:linear-gradient(90deg,#e0472f,#f0a63a);transition:width .4s}
+.btar{position:relative;height:300px;margin:8px 0 6px;border:2px solid #1a1612;background:#efe6d2;overflow:hidden;color:#1a1612}
+.btar:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 20%,#f8f1e2,transparent 60%)}.btar.rage:before{background:radial-gradient(circle at 70% 30%,rgba(163,48,26,.35),transparent 70%)}
+.bthd{position:absolute;top:8px;left:12px;right:12px;z-index:2}.btnmr{display:flex;justify-content:space-between;gap:8px;font-size:14px}.btnmr span{font-size:12px;color:#7a2a12;font-weight:700;white-space:nowrap}.bthd small{display:block;text-align:right;font-size:11px;font-weight:700}
+.bthb{height:12px;border:2px solid #1a1612;background:#3a2a20;margin-top:3px;flex:1}.bthb i{display:block;height:100%;background:linear-gradient(#e2542e,#a3301a);transition:width .4s}.bthb.g i{background:linear-gradient(#5aa06a,#2f6b3e)}.bthb.o i{background:#d9622b}
+.btop{position:absolute;right:14px;top:58px;width:150px;z-index:1}.btop .avsvg{width:100%;height:auto;transform:scaleX(-1)}
+.btme{position:absolute;left:12px;top:142px;width:100px;z-index:1}.btme .avsvg{width:100%;height:auto}
+.btsm{position:absolute;left:104px;top:196px;width:80px;z-index:1}.btsm .sumi{width:100%!important;height:auto!important}
+.btgr{position:absolute;left:0;right:0;bottom:12px;height:3px;background:#1a1612;opacity:.6}
+.btfx{position:absolute;left:30%;top:20%;font:800 26px "M PLUS Rounded 1c",sans-serif;color:#a3301a;-webkit-text-stroke:1.2px #1a1612;animation:btfx 1.3s ease-out both;pointer-events:none}.btfx.g{color:#5aa06a}.btfx.y{color:#f0b84a}.btfx.r{color:#e2542e}
+@keyframes btfx{0%{opacity:0;transform:translateY(10px) scale(.7)}15%{opacity:1;transform:translateY(0) scale(1.15)}80%{opacity:1}100%{opacity:0;transform:translateY(-26px)}}
+.btwarn{position:absolute;left:10px;right:10px;bottom:20px;z-index:3;background:#7a1a10;color:#efe6d2;border:2px solid #1a1612;padding:6px 10px;font-size:13px;box-shadow:3px 3px 0 #1a1612}.btwarn b{display:block;font-size:15px}
+.btme2,.btki{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700}.btme2 small{white-space:nowrap}
+.btki{margin-top:6px;gap:4px;flex-wrap:wrap}.btki>i{width:16px;height:16px;transform:rotate(45deg);border:2px solid #1a1612;background:#d8cdb6;margin:2px}.btki>i.on{background:#e7a93a;box-shadow:0 0 6px #f0b84a}
+.btbond{margin-left:auto}.btki .bthb{flex:0 0 64px;height:10px;margin:0}
+.btlog{margin-top:8px}.btrow{display:flex;gap:8px;margin-top:10px}.btrow .btn{flex:1}.btclk{margin-top:8px;text-align:center}
+.lopt.btdead{opacity:.25}
+.btacts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.btact{display:flex;gap:8px;align-items:center;text-align:left;border:2px solid #1a1612;background:var(--card,#efe6d2);color:var(--ink);padding:8px;box-shadow:3px 3px 0 #1a1612;font:inherit;cursor:pointer;min-height:56px}
+.btact .k{font:800 20px serif;width:32px;height:32px;display:grid;place-items:center;background:#1a1612;color:#efe6d2;flex:none}.btact b{font-size:13px;display:block}.btact small{font-size:11px;opacity:.8;line-height:1.2;display:block}.btact .c{margin-left:auto;font-size:11px;font-weight:800;white-space:nowrap}
+.btact:disabled{opacity:.4;cursor:default}.btact.sup{grid-column:1/3;background:linear-gradient(100deg,#d9622b,#e7a93a);color:#1a1612}.btact.sup .k{background:#7a2a12}
+.btrev{border:2px solid #1a1612;padding:8px 12px;margin:10px 0;text-align:left;background:var(--card)}.btrev small{font-weight:700;opacity:.7}.btrev p{margin:4px 0;font-size:14px}
+.btcut{position:fixed;inset:0;z-index:700;background:#1a1612;overflow:hidden;animation:btcin .25s ease-out}
+.btband{position:absolute;left:-20%;right:-20%;top:28%;height:42%;background:#d9622b;transform:rotate(-9deg);border-top:6px solid #efe6d2;border-bottom:6px solid #efe6d2;animation:btsl .5s ease-out}
+.btbig{position:absolute;top:24%;left:50%;width:min(80vw,340px);transform:translateX(-50%);animation:btzm 1.9s ease-out}.btbig .sumi{width:100%!important;height:auto!important}
+.btkj{position:absolute;right:6%;top:8%;font:900 64px serif;color:#efe6d2;text-shadow:4px 4px 0 #7a2a12}
+.btnm{position:absolute;left:6%;bottom:18%;color:#efe6d2;font-weight:700}.btnm b{display:block;font:800 26px "M PLUS Rounded 1c",sans-serif}.btnm span{color:#e7c24a;letter-spacing:2px}
+.btdd{position:absolute;left:6%;bottom:6%;font:800 52px "M PLUS Rounded 1c",sans-serif;color:#e7c24a;-webkit-text-stroke:2px #efe6d2}
+@keyframes btcin{from{opacity:0}}@keyframes btsl{from{transform:translateX(-100%) rotate(-9deg)}}@keyframes btzm{0%{transform:translateX(-50%) scale(.6);opacity:0}20%{transform:translateX(-50%) scale(1.05);opacity:1}100%{transform:translateX(-50%) scale(1)}}
+@media (prefers-reduced-motion:reduce){.btfx,.btcut,.btband,.btbig{animation:none!important}}
 .dmove{font-size:15px}.dstats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:4px 0 8px}.dstats span{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 8px;font-size:13px;font-weight:700;text-align:center;display:flex;flex-direction:column;gap:2px}.dstats small{color:var(--mute);font-weight:500}
 .fmini{width:44px;height:52px;border-radius:6px;background:#1d2a22;overflow:hidden;flex:none}.fmini .avsvg{width:44px;height:52px}
 .abtns{grid-template-columns:1fr 1fr!important}.dbadge{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:4px;background:#e0472f;color:#fff;font-size:12px;margin-left:4px}
@@ -1964,7 +1993,7 @@ function edoMap(){const cur=advCityState(),pts=CITIES.map(c=>c.x+','+c.y).join('
  <text x="16" y="24" class="etitle">大日本道中図</text><text x="16" y="36" class="er">Road map of old Japan</text>
  <rect width="400" height="300" fill="url(#vig)"/></svg>`}
 function advHome(){const el=$('#home'),lv=advLv(),cp=advComp(),cur=advCityState(),T=advTech();
- if(ADV.view==='shop'||ADV.view==='armory'){ADV.ptab=ADV.view==='shop'?'shop':'gear';ADV.view='profile'}if(ADV.view==='profile')return advProfile(el);if(ADV.view==='duel'&&DS)return duelView(el);if(ADV.view==='duel')ADV.view='duels';if(ADV.view==='duels'){duelInit();return duelsView(el)}
+ if(ADV.view==='shop'||ADV.view==='armory'){ADV.ptab=ADV.view==='shop'?'shop':'gear';ADV.view='profile'}if(ADV.view==='profile')return advProfile(el);if(ADV.view==='battle'){if(BT)return btView(el);ADV.view='map'}if(ADV.view==='duel'&&DS)return duelView(el);if(ADV.view==='duel')ADV.view='duels';if(ADV.view==='duels'){duelInit();return duelsView(el)}
  const c=CITIES[Math.min(cur,CITIES.length-1)],done=cur>=CITIES.length,nextL=(()=>{for(const p of [PATHS.find(x=>x.id===c.train),...PATHS])if(p){const i=p.lessons.findIndex(l=>!ldone(l));if(i>=0)return [p,i]}return null})();
  el.innerHTML=dailyHTML()+`<div class="ahero"><div class="aav">${avatarSVG(ADV.look,{aura:T?T.c:null})}<span class="acomp" style="--g:${cp.c}">${sumSVG(cp)}</span></div><div class="ainfo"><div class="row2"><b>${AE(ADV.name||'Traveller')} <span class="pmore">· Profile ›</span></b><span class="alv">Lv ${lv.L}</span></div><small>${advTitle(lv.L)}</small><div class="axp"><i style="width:${Math.round(lv.x/lv.need*100)}%"></i></div><small>${lv.x} / ${lv.need} XP · ${ADV.mon} mon · ${ADV.hints} hints</small>${T?`<small class="atech" style="--g:${T.c}">${T.k} ${T.n}</small>`:''}</div></div>
  <div class="abtns"><button class="btn" data-adv="armory">Profile and gear</button><button class="btn" data-adv="shop">Shop</button><button class="btn" data-adv="duels">Duels${incoming().length?` <span class="dbadge">${incoming().length}</span>`:''}</button><button class="btn" data-mapopen="1">Map</button></div>
@@ -2120,11 +2149,11 @@ function advLessonOk(p,i){if(APPMODE!=='adventure')return true;const g=nextGoal(
  return CITIES.some(c=>c.train===p.id&&(ADV.beat[c.id]||(c.id===cur&&i<=2)))||(p.id==='basics'&&i<=2)}
 function advPathCity(p){return CITIES.find(c=>c.train===p.id)}
 function advSceneOk(id){if(APPMODE!=='adventure')return true;const g=nextGoal(),cur=g.t==='city'?g.c.id:null;return CITIES.some(c=>c.boss===id&&(ADV.beat[c.id]||c.id===cur))}
-function chooseHTML(g){return `<div class="chap rboss"><p class="podl">Choose your path</p><p class="cintro">The road splits. Each province teaches a new topic, and the further you travel the harder its trials get. You can also pick it on the map.</p>${g.opts.map(id=>{const c=CITIES.find(x=>x.id===id),t=Object.keys(ADV.beat).filter(k=>ADV.beat[k]).length;return `<button class="pathopt" data-route="${id}"><b>${c.k} ${c.n} (${c.now})</b><small>Topic: ${c.topic} · Boss: ${c.bn} · Lv ${TIERLV[Math.min(7,t)]}</small></button>`}).join('')}${(g.regs||[]).map(id=>{const r=REGIONS.find(x=>x.id===id),lk=advLv().L<r.lv;return `<button class="pathopt" data-rboss="${id}" ${lk?'disabled':''}><b>Region boss · ${r.k} ${r.bn}</b><small>${lk?'Locked: reach Lv '+r.lv+' (you’re Lv '+advLv().L+')':'Quiz battle across everything you learned in '+r.n}</small></button>`}).join('')}<button class="btn" data-mapopen="1" style="width:100%;margin-top:8px">Choose on the map</button></div>`}
+function chooseHTML(g){return `<div class="chap rboss"><p class="podl">Choose your path</p><p class="cintro">The road splits. Each province teaches a new topic, and the further you travel the harder its trials get. You can also pick it on the map.</p>${g.opts.map(id=>{const c=CITIES.find(x=>x.id===id),t=Object.keys(ADV.beat).filter(k=>ADV.beat[k]).length;return `<button class="pathopt" data-route="${id}"><b>${c.k} ${c.n} (${c.now})</b><small>Topic: ${c.topic} · Boss: ${c.bn} · Lv ${TIERLV[Math.min(7,t)]}</small></button>`}).join('')}${(g.regs||[]).map(id=>{const r=REGIONS.find(x=>x.id===id),lk=advLv().L<r.lv;return `<button class="pathopt" data-rboss="${id}" ${lk?'disabled':''}><b>Region boss · ${r.k} ${r.bn}</b><small>${lk?'Locked: reach Lv '+r.lv+' (you’re Lv '+advLv().L+')':'Charge & Strike battle across everything you learned in '+r.n}</small></button>`}).join('')}<button class="btn" data-mapopen="1" style="width:100%;margin-top:8px">Choose on the map</button></div>`}
 function visitHTML(){const c=CITIES.find(x=>x.id===ADV.visit);if(!c)return '';const p=PATHS.find(x=>x.id===c.train);return `<div class="chap"><p class="podl">Revisiting · ${c.k} ${c.n} (${c.now})</p><p class="cintro">You hold this province. Review its topic or face its boss again for practice XP.</p><div class="abtns"><button class="btn" data-train="${c.train}">${p?p.name:c.topic} lessons</button><button class="btn" data-boss="${c.boss}">Replay boss</button></div><button class="btn pri" data-visit="" style="width:100%;margin-top:8px">Back to your journey</button></div>`}
 function regionCardHTML(g){const r=g.t==='final'?FINAL:g.r,L=advLv().L,lock=L<r.lv;
- return `<div class="chap rboss"><p class="podl">${g.t==='final'?'Final battle':'Region boss · '+r.k+' '+r.n}</p><div class="rbrow"><div class="rbav">${avatarSVG(r.look,{eye:'#c9a227'})}</div><div><b>${g.t==='final'?r.n+' '+r.k:r.bn}</b><p class="cintro">${g.t==='final'?'Every region bows to you. One master remains, and they fight with every word you have learned.':'You have taken every city in '+r.n+'. Its ruler blocks the road onward.'}</p><small>${lock?'Locked: reach Lv '+r.lv+' (you’re Lv '+L+'). Side quests help.':'Quiz battle: 8 questions. Bring their HP to zero.'}</small></div></div>${lock?'':`<button class="btn pri" data-rboss="${g.t==='final'?'final':r.id}" style="width:100%;margin-top:10px">Fight</button>`}</div>`}
-function bossStart(id){const r=id==='final'?FINAL:REGIONS.find(x=>x.id===id);const P=power(),hp=Math.round(P.base*P.tm*(id==='final'?7:6));
+ return `<div class="chap rboss"><p class="podl">${g.t==='final'?'Final battle':'Region boss · '+r.k+' '+r.n}</p><div class="rbrow"><div class="rbav">${avatarSVG(r.look,{eye:'#c9a227'})}</div><div><b>${g.t==='final'?r.n+' '+r.k:r.bn}</b><p class="cintro">${g.t==='final'?'Every region bows to you. One master remains, and they fight with every word you have learned.':'You have taken every city in '+r.n+'. Its ruler blocks the road onward.'}</p><small>${lock?'Locked: reach Lv '+r.lv+' (you’re Lv '+L+'). Side quests help.':'Charge & Strike battle: answer to charge Ki, attack when you choose, bring their HP to zero.'}</small></div></div>${lock?'':`<button class="btn pri" data-rboss="${g.t==='final'?'final':r.id}" style="width:100%;margin-top:10px">Fight</button>`}</div>`}
+function bossStart(id){return btStart('region',id);const r=id==='final'?FINAL:REGIONS.find(x=>x.id===id);const P=power(),hp=Math.round(P.base*P.tm*(id==='final'?7:6));
  DS={c:{id:'boss-'+id+'-'+Date.now(),seed:Math.floor(Math.random()*1e9)},role:'boss',boss:{id,r,hp},qs:duelQs(Math.floor(Math.random()*1e9)),n:0,hp:{me:250,op:hp},max:hp,streak:0,dmg:[],ans:null,t0:Date.now(),log:''};ADV.view='duel';homeRender();window.scrollTo({top:0})}
 function mapOpen(o){o=o||{};const old=document.querySelector('.mapfull');if(old)old.remove();const st=mapState(),f=document.createElement('div');f.className='mapfull';
  const hint=st.opts.length?'Pick your next province below, or tap a gold one on the map. Zoom in to see the roads you’ve travelled and the roads ahead.':st.cur?'Your quest is in '+CITIES.find(c=>c.id===st.cur).n+'. Tap a dark province you hold to revisit it.':'Tap a province you hold to revisit it.';
@@ -2181,7 +2210,7 @@ function storyHTML(){const cur=advCityState(),c=CITIES[cur],g=nextGoal();sideFil
   <div class="qbar"><i style="width:${Math.round(dn/s.q.length*100)}%"></i></div>
   <ol class="qlist">${s.q.map((q,i)=>{const d=ADV.qdone[c.id+i],on=i===first;const go=q.k==='les'?`data-train="${q.p}" data-tl="${q.i}"`:q.k==='scene'?`data-scn="${q.id}"`:`data-hash="${q.k==='num'?'numbers':'quiz'}"`;
    return `<li class="${d?'done':on?'on':'todo'}"><span class="qdot">${d?'✓':i+1}</span><div><b>${q.t}</b>${!d&&qProg(c.id,q)?`<small>${qProg(c.id,q)}</small>`:''}</div>${on?`<button class="btn sm pri" ${go}>Go</button>`:''}</li>`}).join('')}
-   <li class="${miss.length?'todo':'on'} qboss"><span class="qdot">${c.be}</span><div><b>Boss: ${c.bn}</b><small>${miss.length?'Locked: '+miss.join(', '):'Win “'+SCENES.find(x=>x.id===c.boss).t+'” with 70% or more'}</small></div>${miss.length?'<span class="qlock"></span>':`<button class="btn sm pri" data-boss="${c.boss}">Fight</button>`}</li></ol></div>`}
+   <li class="${miss.length?'todo':'on'} qboss"><span class="qdot">${c.be}</span><div><b>Boss: ${c.bn}</b><small>${miss.length?'Locked: '+miss.join(', '):'Charge & Strike battle. Answer to charge Ki, then attack when you choose.'}</small></div>${miss.length?'<span class="qlock"></span>':`<button class="btn sm pri" data-boss="${c.boss}">Fight</button>`}</li></ol></div>`}
  const side=`<div class="sideq"><p class="podl">Side quests · optional, for extra XP and mon</p>${ADV.side.map((x,i)=>{const q=SIDEQ[x.t],d=sideDone(x),p=Math.min(q.n,cnt(q.k)-x.b);
    return `<div class="sq ${d?'ready':''}"><span class="sqe">${q.e}</span><div><b>${q.t}</b><small>${d?'Complete!':p+' / '+q.n} · +${q.xp} XP · ${q.mon}</small></div>${d?`<button class="btn sm pri" data-claim="${i}">Claim</button>`:`<button class="btn sm" data-hash="${q.k==='num'?'numbers':q.k==='les'?'learn':q.k==='scene'?'roleplay':q.k==='duel'?'':'quiz'}" ${q.k==='duel'?'data-adv="duels"':''}>Go</button>`}</div>`}).join('')}</div>`;
  return main+side}
@@ -2212,7 +2241,7 @@ $('#home').addEventListener('click',e=>{if(APPMODE!=='adventure')return;const b=
  if(b.dataset.claim!=null){const i=+b.dataset.claim,x=ADV.side[i];if(x&&sideDone(x)){const q=SIDEQ[x.t];ADV.side.splice(i,1);sideFill();advGain(q.xp,q.mon,'<b>Side quest done:</b> '+q.t);homeRender()}return}
  if(b.dataset.scn){const id=b.dataset.scn;location.hash='roleplay';setTimeout(()=>rGo(id),30);return}
  if(b.dataset.hash){location.hash=b.dataset.hash;return}
- if(b.dataset.boss){const id=b.dataset.boss;location.hash='roleplay';setTimeout(()=>rGo(id),30);return}
+ if(b.dataset.boss){const id=b.dataset.boss;if(CITIES.some(c=>c.boss===id)){btStart('city',id);return}location.hash='roleplay';setTimeout(()=>rGo(id),30);return}
  if(b.dataset.train){LS.path=b.dataset.train;LS.mode=b.dataset.tl!=null?'study':'list';LS.les=+(b.dataset.tl||0);location.hash='learn';return}
  if(b.dataset.slot){ADV.aslot=b.dataset.slot;advSave()}
  else if(b.dataset.buy){const s=SUMS.find(x=>x.id===b.dataset.buy);if(!s||ADV.mon<s.p||reqOk(s))return;ADV.mon-=s.p;ADV.owned.push(s.id);ADV.comp=s.id;advSave();summonFx(s)}
@@ -2276,6 +2305,88 @@ function duelView(el){const q=DS.qs[DS.n],B=DS.role==='boss'?DS.boss:null,op=B?{
  <div class="lq">${q.ty==='en2jp'?`<p class="lqk">How do you say</p><p class="lqp">${q.it.en}</p>`:`<p class="lqk">What does this mean?</p><p class="lqp">${q.it.ro}</p><p class="jp" lang="ja">${q.it.jp}</p>`}</div>
  <div class="lopts">${q.opts.map(o=>`<button class="lopt ${DS.ans==null?'':o===q.ans?'right':o===DS.ans?'wrong':''}" data-dopt="${encodeURIComponent(o)}" ${DS.ans==null?'':'disabled'}>${o}</button>`).join('')}</div>
  ${DS.ans==null?'<p class="lsub" style="margin-top:10px">Answer fast for a swift bonus. Three in a row calls your summon.</p>':`<div class="lfb ${DS.ans===q.ans?'ok':'no'} dmove">${DS.log}</div><button class="btn pri lgo" data-dnext="1">${DS.n+1<DS.qs.length?'Next round':'Finish duel'}</button>`}`}
+// ---- Boss battles: Charge & Strike ----
+const BMOVES=[
+ {id:'strike',k:'斬',n:'Strike',lv:1,ki:1,d:1,x:'Quick slash'},
+ {id:'guard',k:'守',n:'Guard',lv:1,ki:0,x:'Halve the next boss attack'},
+ {id:'tea',k:'茶',n:'Green tea',lv:1,ki:2,h:.3,x:'Heal 30% HP'},
+ {id:'double',k:'連',n:'Double cut',lv:3,ki:2,d:2.3,x:'Two fast cuts'},
+ {id:'heavy',k:'剛',n:'Heavy blow',lv:5,ki:3,d:3.8,x:'Big damage'},
+ {id:'herb',k:'薬',n:'Herbal remedy',lv:7,ki:3,h:.55,x:'Heal 55% HP'},
+ {id:'break',k:'破',n:'Guard break',lv:9,ki:4,d:4.6,stun:1,x:'Damage + boss skips its next attack'},
+ {id:'ougi',k:'奥',n:'Secret art',lv:11,ki:6,d:8,x:'Your weapon’s finishing move'},
+ {id:'mushin',k:'無',n:'Mushin',lv:13,ki:8,d:11,h:.2,x:'No-mind strike: huge damage, heal 20%'}];
+const BSUP={kitsune:['狐火','Foxfire','burn'],tanuki:['腹鼓','Belly drum','heal'],bakeneko:['猫火','Cat flame','burn'],fukuro:['夜目','Night eye','stun'],okami:['狼牙','Wolf fang','dmg'],raiju:['雷','Thunderclap','stun'],tako:['墨','Ink storm','stun'],shika:['鹿角','Antler rush','dmg'],genbu:['玄武','Tortoise wall','shield'],seiryu:['龍','Azure dragon','dmg'],suzaku:['朱雀','Vermilion fire','burn'],byakko:['白虎','White tiger','dmg']};
+const BKI=8;let BT=null;
+function btMoveName(m){return m.id==='ougi'?(WEPS[ADV.look.wep]||WEPS.katana).m:m.n}
+function btQ(){const B=BT,L=B.pool,l=L[Math.floor(Math.random()*L.length)],it=l.items[Math.floor(Math.random()*l.items.length)];
+ let ty=Math.random()<.5?'jp2en':'en2jp';if(ty==='en2jp'&&/[\/(]/.test(it.en))ty='jp2en';const key=ty==='en2jp'?'ro':'en',sh=a=>a.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]);
+ const wrong=sh([...new Set(l.items.map(x=>x[key]).filter(v=>v!==it[key]))]).slice(0,3);if(B.last===it[key]&&l.items.length>1)return btQ();B.last=it[key];
+ B.q={ty,it,opts:sh([it[key],...wrong]),ans:it[key]};B.ans=null;B.hint=false;B.t0=Date.now()}
+function btStart(kind,id){const P=power(),U=Math.max(6,Math.round(P.base*P.tm)),L=advLv().L;let name,look,pool,mul,c=null,ready=true;
+ if(kind==='city'){c=CITIES.find(x=>x.boss===id||x.id===id);const r=REGIONS.find(r=>r.cities.includes(c.id))||REGIONS[0],heads=['oni','kitsune','kasa','oni'];name=c.bn;look=Object.assign({},r.look,{head:heads[CITIES.indexOf(c)%4],hao:(CITIES.indexOf(c)+1)%5});const p=PATHS.find(x=>x.id===c.train);pool=p?p.lessons:PATHS.flatMap(p=>p.lessons);mul=16;const g=nextGoal();ready=g.t==='city'&&g.c===c&&!bossReady(c).length}
+ else{const r=id==='final'?FINAL:REGIONS.find(x=>x.id===id);name=id==='final'?r.n:r.bn;look=r.look;pool=id==='final'?PATHS.flatMap(p=>p.lessons):PATHS.filter(p=>r.cities.some(ci=>{const cc=CITIES.find(x=>x.id===ci);return cc&&cc.train===p.id})).flatMap(p=>p.lessons);if(!pool.length)pool=PATHS.flatMap(p=>p.lessons);mul=id==='final'?30:24}
+ pool=pool.filter(l=>l.items&&l.items.length>=4);if(!pool.length)pool=PATHS.flatMap(p=>p.lessons).filter(l=>l.items&&l.items.length>=4);
+ const mmax=100+L*10,seen=ADV.mvs|0,nw=BMOVES.filter(m=>m.lv<=L&&m.lv>seen&&m.lv>1);ADV.mvs=Math.max(seen,L);advSave();
+ BT={kind,id,c,ready,name,look,pool,U,hp:U*mul,max:U*mul,me:mmax,mmax,ki:0,bond:0,CLK:4,clock:4,tele:null,phase:1,guard:false,stun:0,burn:0,shield:0,oni:2,miss:[],wrong:0,right:0,streak:0,cyc:0,menu:false,done:false,fx:[],log:nw.length?'<b>New move'+(nw.length>1?'s':'')+' learned:</b> '+nw.map(m=>m.k+' '+btMoveName(m)).join(', '):'Answer to charge Ki. Attack whenever you like.'};
+ btQ();ADV.view='battle';homeRender();window.scrollTo({top:0})}
+function btFx(t,c,side){BT.fx.push({t,c,side})}
+function btHitMe(d,why){const B=BT;if(B.shield){d=Math.round(d*.3);B.shield--}if(B.guard){d=Math.round(d/2);B.guard=false;why+=' (guarded)'}B.me=Math.max(0,B.me-d);btFx('−'+d,'r','me');return why+': −'+d+' HP'}
+function btHitBoss(d){const B=BT;d=Math.round(d);B.hp=Math.max(0,B.hp-d);btFx('−'+d,'',"op");if(B.phase===1&&B.hp>0&&B.hp<=B.max/2){B.phase=2;B.CLK=3;B.clock=Math.min(B.clock,3);B.tele={left:3,got:0,dmg:.34,nm:'怒 Fury strike'};return '<br><b>'+AE(B.name)+' is enraged!</b> Phase 2: it attacks faster.'}return ''}
+function btBossTurn(){const B=BT;let m='';B.cyc++;if(B.burn){B.burn--;m+='<br>🔥 Burn: '+btHitBoss(B.U*1.2).replace(/^<br>/,' ')+' −'+Math.round(B.U*1.2)}
+ if(B.stun){B.stun--;m+='<br>'+AE(B.name)+' is stunned and loses its turn.'}else m+='<br>'+btHitMe(Math.round(B.mmax*(B.phase>1?.14:.1)),AE(B.name)+' attacks');
+ B.clock=B.CLK;if(!B.tele&&B.hp>0&&B.cyc%2===0)B.tele={left:3,got:0,dmg:B.phase>1?.4:.32,nm:B.phase>1?'大波 Great wave':'重撃 Crushing blow'};return m}
+function btAnswer(o){const B=BT;if(B.ans!=null||B.done)return;B.ans=o;const ok=o===B.q.ans,fast=(Date.now()-B.t0)<6000;let m='';
+ if(ok){B.right++;B.streak++;const g=fast?2:1;B.ki=Math.min(BKI,B.ki+g);B.bond=Math.min(100,B.bond+(fast?14:9)+(B.streak>=3?4:0));m=`<b>正解!</b> +${g} 気${fast?' (fast)':''}`;btFx('+'+g+' 気','y','me')}
+ else{B.wrong++;B.streak=0;B.miss.push(B.q.it);m=btHitMe(Math.round(B.mmax*.07),'<b>Wrong.</b> '+AE(B.name)+' strikes');m+='<br>'+AE(B.q.it.ro)+' = '+AE(B.q.it.en)}
+ if(B.tele){B.tele.got+=ok?1:0;B.tele.left--;if(B.tele.left<=0){const T=B.tele;B.tele=null;B.clock=B.CLK;
+  if(T.got>=2){m+=`<br><b>Parried ${T.nm}!</b> You counter. `+btHitBoss(B.U*1.5)}else m+='<br>'+btHitMe(Math.round(B.mmax*T.dmg),'<b>'+T.nm+'</b> lands')}}
+ else{B.clock--;if(B.clock<=0)m+=btBossTurn()}
+ B.log=m;btCheck();homeRender()}
+function btUse(id){const B=BT;if(B.done)return;let m='';
+ if(id==='super'){if(B.bond<100)return;const s=advComp(),st=evoSt(s.id),S=BSUP[s.id]||['技','Spirit strike','dmg'],d=B.U*(2.5+2*st)+(S[2]==='dmg'?B.U*2:0);B.bond=0;
+  m=`${S[0]} <b>${AE(evoName(s))}: ${S[1]}!</b> `;const ex=btHitBoss(d);m+='−'+Math.round(d);
+  if(S[2]==='burn'){B.burn=2+(st>2?1:0);m+=' · burns for '+B.burn+' turns'}if(S[2]==='heal'){const h=Math.round(B.mmax*(.2+.1*st));B.me=Math.min(B.mmax,B.me+h);btFx('+'+h,'g','me');m+=' · heals '+h}
+  if(S[2]==='stun'){B.stun++;B.tele=null;m+=' · the boss is stunned'}if(S[2]==='shield'){B.shield=2;m+=' · shields you from the next 2 hits'}m+=ex;btCut(s,st,S,Math.round(d))}
+ else if(id==='oni'){if(B.oni<=0)return;B.oni--;const h=Math.round(B.mmax*.4);B.me=Math.min(B.mmax,B.me+h);btFx('+'+h,'g','me');m='握 Onigiri: +'+h+' HP'}
+ else if(id==='hint'){if(!ADV.hints||B.hint||B.ans!=null)return;ADV.hints--;advSave();B.hint=true;m='巻 Hint scroll: two wrong answers fade.'}
+ else{const mv=BMOVES.find(x=>x.id===id);if(!mv||mv.lv>advLv().L||B.ki<mv.ki)return;if(id==='guard'&&B.guard)return;B.ki-=mv.ki;m=`${mv.k} <b>${btMoveName(mv)}</b>`;
+  if(id==='guard'){B.guard=true;m+=': the next attack is halved.'}
+  if(mv.d){m+=' −'+Math.round(B.U*mv.d)+btHitBoss(B.U*mv.d)}if(mv.h){const h=Math.round(B.mmax*mv.h);B.me=Math.min(B.mmax,B.me+h);btFx('+'+h,'g','me');m+=' · +'+h+' HP'}if(mv.stun){B.stun++;m+=' · stunned'}}
+ B.menu=false;B.log=m;btCheck();homeRender()}
+function btCut(s,st,S,d){const f=document.createElement('div');f.className='btcut';f.setAttribute('aria-hidden','true');f.innerHTML=`<div class="btband"></div><div class="btbig">${sumSVG(s,'',st)}</div><div class="btkj">${S[0]}</div><div class="btnm"><span>${'★'.repeat(st)}${'☆'.repeat(3-st)}</span><b>${AE(evoName(s))}</b>${S[1]}</div><div class="btdd">−${d}</div>`;document.body.appendChild(f);const k=()=>f.remove();f.onclick=k;setTimeout(k,1900)}
+function btCheck(){const B=BT;if(B.hp<=0){B.done=true;B.win=true;btReward()}else if(B.me<=0){B.done=true;B.win=false;advGain(10+B.right*3,5,'')}}
+function btRank(){return BT.wrong===0?['金','Gold']:BT.wrong<=3?['銀','Silver']:['銅','Bronze']}
+function btReward(){const B=BT,gold=B.wrong===0;bondAdd(3);
+ if(B.kind==='city'){const c=B.c;if(B.ready&&!ADV.beat[c.id]){ADV.beat[c.id]=1;ADV.at=null;ADV.mon+=150+(gold?50:0);ADV.hints+=3;advSave();B.won=c;advGain(200,15,'城 <b>Boss defeated!</b> '+c.n+' ('+c.now+') is yours. +150 mon, +3 hint scrolls')}else advGain(40,10,'Practice win against '+c.bn)}
+ else{ADV.rbeat[B.id]=1;ADV.hints+=5;if(gold)ADV.mon+=100;advSave();advGain(B.id==='final'?600:300,B.id==='final'?500:250,'<b>'+AE(B.name)+' defeated!</b> +5 hints')}}
+function btBar(v,m,cl){return `<div class="bthb ${cl||''}"><i style="width:${Math.max(0,v/m*100)}%"></i></div>`}
+function btView(el){const B=BT,s=advComp(),st=evoSt(s.id),L=advLv().L,fx=B.fx.splice(0);
+ const fxh=side=>fx.filter(f=>f.side===side).map((f,i)=>`<b class="btfx ${f.c}" style="animation-delay:${i*.15}s">${f.t}</b>`).join('');
+ const arena=`<div class="btar ${B.phase>1?'rage':''}"><div class="bthd"><div class="btnmr"><b>${AE(B.name)}</b><span>${B.phase>1?'Phase 2 · enraged':'Phase 1'}${B.stun?' · stunned':''}${B.burn?' · 🔥':''}</span></div>${btBar(B.hp,B.max)}<small>${B.hp} / ${B.max}</small></div>
+  <div class="btop">${avatarSVG(cleanLook(B.look))}${fxh('op')}</div><div class="btme">${avatarSVG(cleanLook(ADV.look))}${fxh('me')}</div><div class="btsm">${sumSVG(s,'',st)}</div><div class="btgr"></div>
+  ${B.tele&&!B.done?`<div class="btwarn"><b>⚠ ${B.tele.nm} incoming!</b>Get 2 of the next ${B.tele.left} right to parry it.</div>`:''}</div>
+ <div class="btme2"><span>You</span>${btBar(B.me,B.mmax,'g')}<small>${B.me}/${B.mmax}</small></div>
+ <div class="btki"><span>気 Ki</span>${Array.from({length:BKI},(_,i)=>`<i class="${i<B.ki?'on':''}"></i>`).join('')}<span class="btbond">${s.e} Bond</span>${btBar(B.bond,100,'o')}</div>`;
+ if(B.done){const R=btRank();el.innerHTML=`<button class="lback" data-btx="1">‹ Journey</button>${arena}<div class="ldone"><h2 class="lh">${B.win?'勝利 Victory':'敗北 Defeated'}</h2><p class="lsub">${B.win?AE(B.name)+' falls. Rank '+R[0]+' '+R[1]+(R[1]==='Gold'?' (perfect, bonus mon!)':'. Win with no wrong answers for Gold.'):'You fell with '+AE(B.name)+' at '+B.hp+' HP. Train, level up for new moves, and try again.'}</p>
+  ${B.miss.length?`<div class="btrev"><small>Words to review</small>${[...new Map(B.miss.map(x=>[x.ro,x])).values()].slice(0,8).map(x=>`<p><b>${AE(x.ro)}</b> <span lang="ja">${AE(x.jp||'')}</span> = ${AE(x.en)}</p>`).join('')}</div>`:''}
+  <div class="abtns">${B.win?'':`<button class="btn" data-btagain="1">Fight again</button>`}<button class="btn pri" data-btx="1">Back to journey</button></div></div>`;return}
+ const q=B.q,dead=B.hint?q.opts.filter(o=>o!==q.ans).slice(0,2):[];
+ const menu=B.menu?`<div class="btacts">${BMOVES.filter(m=>m.lv<=L||m===BMOVES.find(x=>x.lv>L)).map(m=>{const lk=m.lv>L,no=!lk&&(B.ki<m.ki||(m.id==='guard'&&B.guard));return `<button class="btact" data-btm="${m.id}" ${lk||no?'disabled':''}><span class="k">${m.k}</span><span><b>${lk?'Locked':btMoveName(m)}</b><small>${lk?'Learn at Lv '+m.lv:m.x}</small></span><span class="c">${m.ki} 気</span></button>`}).join('')}
+  <button class="btact sup" data-btm="super" ${B.bond<100?'disabled':''}><span class="k">${(BSUP[s.id]||['技'])[0][0]}</span><span><b>${AE(evoName(s))}: ${(BSUP[s.id]||[0,'Spirit strike'])[1]}</b><small>${B.bond<100?'Bond '+B.bond+'%. Fill it with right answers.':'Summon super move · stage '+st+' power'}</small></span><span class="c">BOND</span></button>
+  <button class="btact" data-btm="oni" ${B.oni?'':'disabled'}><span class="k">握</span><span><b>Onigiri ×${B.oni}</b><small>Free heal 40%</small></span><span class="c">item</span></button></div><button class="btn" data-btmenu="0" style="width:100%;margin-top:8px">Keep answering to bank more Ki</button>`
+ :`<div class="lq">${q.ty==='en2jp'?`<p class="lqk">How do you say</p><p class="lqp">${q.it.en}</p>`:`<p class="lqk">What does this mean?</p><p class="lqp">${q.it.ro}</p><p class="jp" lang="ja">${q.it.jp}</p>`}</div>
+  <div class="lopts">${q.opts.map(o=>`<button class="lopt ${B.ans==null?(dead.includes(o)?'btdead':''):o===q.ans?'right':o===B.ans?'wrong':''}" data-bto="${encodeURIComponent(o)}" ${B.ans==null&&!dead.includes(o)?'':'disabled'}>${o}</button>`).join('')}</div>
+  ${B.ans!=null?`<button class="btn pri lgo" data-btn="1">Next question</button>`:''}
+  <div class="btrow"><button class="btn pri" data-btmenu="1" ${B.ki||B.bond>=100?'':'disabled'}>⚔ Attack (${B.ki} 気)</button><button class="btn" data-btm="hint" ${ADV.hints&&!B.hint&&B.ans==null?'':'disabled'}>巻 Hint ×${ADV.hints|0}</button></div>
+  <p class="lsub btclk">${B.tele?'Parry window: '+B.tele.left+' answers left':`${AE(B.name)} attacks in ${B.clock} answer${B.clock>1?'s':''}`}${B.guard?' · guarding':''}${B.shield?' · shielded':''}</p>`;
+ el.innerHTML=`<button class="lback" data-btx="1">‹ Flee</button>${arena}<div class="lfb btlog">${B.log}</div>${menu}`}
+$('#home').addEventListener('click',e=>{if(APPMODE!=='adventure'||!BT)return;const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.bto!=null)btAnswer(decodeURIComponent(d.bto));else if(d.btn){btQ();BT.log=BT.tele?'Parry it!':'Charge more Ki, or attack.';homeRender()}
+ else if(d.btmenu!=null){BT.menu=d.btmenu==='1';homeRender()}else if(d.btm)btUse(d.btm);
+ else if(d.btagain){const k=BT.kind,i=BT.kind==='city'?BT.c.id:BT.id;btStart(k,i)}
+ else if(d.btx){const won=BT.done&&BT.win,cw=won&&BT.won,rw=won&&BT.kind==='region'&&BT.id!=='final';BT=null;ADV.view='map';homeRender();window.scrollTo({top:0});if(cw)mapOpen({won:cw});else if(rw)mapOpen()}});
+
 function duelsView(el){const P=power(),inc=incoming(),fr=ADV.friends.filter(id=>PLAYERS[id]),others=Object.keys(PLAYERS).filter(id=>id!==ME&&!ADV.friends.includes(id));
  let body='';
  if(DB===false)body=`<div class="aq"><div><b>Duels need an internet connection</b><br><small>Connect to the internet, then open the dojo again.</small></div><button class="btn" data-dretry="1">Retry</button><div></div></div>`;
@@ -2320,7 +2431,7 @@ $('#modeSheet').addEventListener('click',e=>{const b=e.target.closest('[data-m]'
 $('#modeSw').onclick=()=>modeOpen();
 
 $('#reloadBtn').onclick=()=>{toast('↻ Getting the latest version…');setTimeout(()=>{try{location.reload()}catch(e){location.href=location.href}},400)};
-(()=>{const V='202612160620';const C=window.Capacitor;if(!C)return;
+(()=>{const V='202612160700';const C=window.Capacitor;if(!C)return;
 const P=C.Plugins||{};
 function install(j){const FS=P.Filesystem,FO=P.FileOpener;
  if(!FS||!FO||!FS.downloadFile){window.open(j.apk,'_system');return}
