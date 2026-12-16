@@ -602,7 +602,7 @@ async function clPull(){if(DEV||!CL.s)return;try{const rows=await sb('saves?sele
  if(row.rev===CL.rev){if(CL.dirty)clPush();return}
  if(!CL.dirty||!Object.keys(clSnap()).some(k=>k!=='pj-mode'))return clApply(row);
  CL.conflict=row;clRender(true)}catch(e){CL.err=e.message;clRender()}}
-function clStart(){if(DEV)return;clEnsure().then(ok=>{if(ok)clPull()})}
+function clStart(){if(DEV)return;clEnsure().then(ok=>{if(ok){clPull();if(APPMODE==='adventure')setTimeout(duelInit,1500)}})}
 window.addEventListener('online',clStart);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&CL.dirty){clearTimeout(CL.pushT);clPush()}else if(document.visibilityState==='visible'&&CL.s)clPull()});
 {const _set=store.set;store.set=(k,v)=>{const o=localStorage.getItem(k);_set(k,v);if(localStorage.getItem(k)!==o)clMark()}}
@@ -2027,7 +2027,7 @@ function edoMap(){const cur=advCityState(),pts=CITIES.map(c=>c.x+','+c.y).join('
  <text x="16" y="24" class="etitle">大日本道中図</text><text x="16" y="36" class="er">Road map of old Japan</text>
  <rect width="400" height="300" fill="url(#vig)"/></svg>`}
 function advHome(){const el=$('#home'),lv=advLv(),cp=advComp(),cur=advCityState(),T=advTech();
- if(ADV.view==='shop'||ADV.view==='armory'){ADV.ptab=ADV.view==='shop'?'shop':'gear';ADV.view='profile'}if(ADV.view==='profile')return advProfile(el);if(ADV.view==='battle'){if(BT)return btView(el);ADV.view='map'}if(ADV.view==='duel'&&DS)return duelView(el);if(ADV.view==='duel')ADV.view='duels';if(ADV.view==='duels'){duelInit();return duelsView(el)}if(ADV.view==='book')return bookView(el);
+ if(ADV.view==='shop'||ADV.view==='armory'){ADV.ptab=ADV.view==='shop'?'shop':'gear';ADV.view='profile'}if(ADV.view==='profile')return advProfile(el);if(ADV.view==='battle'){if(BT)return btView(el);ADV.view='map'}if(ADV.view==='duel'&&DS)return duelView(el);if(ADV.view==='duel')ADV.view='duels';if(ADV.view==='duels'){duelInit();if(DB===true&&Date.now()-pvLast>8000){pvLast=Date.now();setTimeout(duelRefresh,0)}return duelsView(el)}if(ADV.view==='pvp'){duelInit();return pvView(el)}if(ADV.view==='book')return bookView(el);
  const c=CITIES[Math.min(cur,CITIES.length-1)],done=cur>=CITIES.length,nextL=(()=>{for(const p of [PATHS.find(x=>x.id===c.train),...PATHS])if(p){const i=p.lessons.findIndex(l=>!ldone(l));if(i>=0)return [p,i]}return null})();
  el.innerHTML=dailyHTML()+`<div class="ahero"><div class="aav">${avatarSVG(ADV.look,{aura:T?T.c:null})}<span class="acomp" style="--g:${cp.c}">${sumSVG(cp)}</span></div><div class="ainfo"><div class="row2"><b>${AE(ADV.name||'Traveller')} <span class="pmore">· Profile ›${(incoming().length+srsDue().length)?`<span class="dbadge">${incoming().length+srsDue().length}</span>`:''}</span></b><span class="alv">Lv ${lv.L}</span></div><small>${advTitle(lv.L)}</small><div class="axp"><i style="width:${Math.round(lv.x/lv.need*100)}%"></i></div><small>${lv.x} / ${lv.need} XP · ${ADV.mon} mon · ${ADV.hints} hints</small>${T?`<small class="atech" style="--g:${T.c}">${T.k} ${T.n}</small>`:''}<small class="pmore">Tap for gear, shop, duels, summon book and dojo</small></div></div>
  ${dqHTML()}
@@ -2366,20 +2366,20 @@ function cleanLook(L){L=L&&typeof L==='object'?L:{};const pick=(v,arr,d)=>arr.in
  return {skin:num(L.skin,SKINS.length),hair:pick(L.hair,HAIRS,'spiky'),hc:num(L.hc,HAIRC.length),hao:num(L.hao,HAOC.length),pat:pick(L.pat,GEAR.filter(g=>g.s==='pat').map(g=>g.id),'plain'),wep:pick(L.wep,Object.keys(WEPS),'katana'),head:pick(L.head,GEAR.filter(g=>g.s==='head').map(g=>g.id),'none'),out:pick(L.out,OUTS,'haori'),wr:[1,2,3].includes(L.wr)?L.wr:1}}
 let DUELS=[],TOP=[],duelPoll=0;const isId=x=>/^[0-9a-f-]{36}$/.test(x);
 function duelInit(){if(DB!==null)return;if(DEV){DB=false;return}DB=undefined;clEnsure().then(ok=>{if(!ok||!clUid()){DB=false;if(ADV.view==='duels')homeRender();return}
-  DB=true;ME=clUid();pushMe(true);duelRefresh();clearInterval(duelPoll);duelPoll=setInterval(()=>{if(document.visibilityState==='visible'&&APPMODE==='adventure'&&ADV.view==='duels')duelRefresh()},30000)})}
-async function duelRefresh(){if(!DB||!ME)return;try{
+  DB=true;ME=clUid();pushMe(true);duelRefresh();clearInterval(duelPoll);duelPoll=setInterval(()=>{if(document.visibilityState!=='visible'||APPMODE!=='adventure')return;if(ADV.view==='duels')duelRefresh();else pvLoad()},30000)})}
+async function duelRefresh(){if(!DB||!ME)return;pvLast=Date.now();try{
   const D=await sb('duels?select=id,challenger,opponent,seed,challenger_total,challenger_dmg,opponent_total&order=created_at.desc&limit=80');DUELS=Array.isArray(D)?D:[];
   const ids=[...new Set([...ADV.friends.slice(-40),...DUELS.map(d=>d.challenger===ME?d.opponent:d.challenger)].filter(isId))];const cols='id,name,look,lv,xp,tech_n';
   const [R,F,T]=await Promise.all([sb('profiles?select='+cols+'&order=updated_at.desc&limit=30'),ids.length?sb('profiles?select='+cols+'&id=in.('+ids.join(',')+')'):[],sb('profiles?select='+cols+'&order=xp.desc&limit=10')]);
   const P={};[...R,...F,...T].forEach(v=>{P[v.id]={uid:v.id,name:v.name,look:v.look,lv:v.lv,xp:v.xp,techN:v.tech_n}});PLAYERS=P;TOP=T.map(v=>v.id);
-  await duelSync();duelSettle();if(APPMODE==='adventure'&&ADV.view==='duels'&&location.hash.replace('#','')!=='learn')homeRender()}catch(e){}}
+  await pvLoad();if(APPMODE==='adventure'&&ADV.view==='duels'&&location.hash.replace('#','')!=='learn')homeRender()}catch(e){}}
 async function duelSync(){if(DEV)return;let ch=false;for(const c of ADV.out)if(!c.sent&&c.to&&isId(c.to)){try{await sb('duels',{method:'POST',body:{id:c.id,opponent:c.to,seed:c.seed>>>0,challenger_total:c.total|0,challenger_dmg:(c.dmg||[]).slice(0,20).map(x=>x|0)},prefer:'return=minimal'});c.sent=1;ch=true}catch(e){if(e.status===409||e.status===400){c.sent=1;ch=true}}}
  for(const id in ADV.res){const r=ADV.res[id];if(r.sent)continue;try{await sb('duels?id=eq.'+encodeURIComponent(id),{method:'PATCH',body:{opponent_total:r.total|0},prefer:'return=minimal'});r.sent=1;ch=true}catch(e){if(e.status===400){r.sent=1;ch=true}}}if(ch)advSave()}
 const RES=id=>{const d=DUELS.find(x=>x.id===id);return d&&d.opponent_total!=null?{total:d.opponent_total}:null};
 function myDoc(){return {id:ME,name:String(ADV.name||'Traveller').trim().slice(0,18)||'Traveller',look:cleanLook(ADV.look),lv:Math.min(999,advLv().L),xp:Math.min(1e7,Math.max(0,Math.floor(+ADV.xp||0))),comp:ADV.comp?String(ADV.comp).slice(0,32):null,tech:ADV.tech?String(ADV.tech).slice(0,32):null,tech_n:Math.min(200,TECHS.filter(tHave).length)}}
 function pushMe(now){if(DEV||!DB||!ME||APPMODE!=='adventure')return;clearTimeout(pushT);pushT=setTimeout(()=>{const d=myDoc(),k=JSON.stringify(d);if(k===lastPush)return;lastPush=k;sb('profiles',{method:'POST',body:d,prefer:'resolution=merge-duplicates,return=minimal'}).then(()=>duelSync()).catch(()=>{lastPush=''})},now?50:2500)}
 function pName(id){const p=PLAYERS[id];return p?String(p.name||'Traveller').slice(0,18):'Traveller'}
-function incoming(){return DUELS.filter(d=>d.opponent===ME&&d.opponent_total==null&&!ADV.res[d.id]).map(d=>({id:d.id,from:d.challenger,seed:d.seed,total:d.challenger_total,dmg:d.challenger_dmg||[]}))}
+function incoming(){return MATCHES.filter(pvNeedsMe)}
 function duelSettle(){let ch=false;ADV.out.forEach(c=>{if(ADV.settled[c.id])return;const r=RES(c.id);if(r&&Number.isFinite(r.total)){ADV.settled[c.id]=1;ch=true;const win=c.total>r.total,tie=c.total===r.total;c.opp=r.total;advSave();advGain(win?120:40,win?80:tie?40:20,(win?'<b>Victory</b> over ':tie?'Draw with ':'Defeated by ')+AE(pName(c.to))+' ('+c.total+' vs '+r.total+')')}});if(ch)pushMe()}
 function rng(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
 function duelQs(seed){const R=rng(seed),L=PATHS.flatMap(p=>p.lessons.map(l=>l)),qs=[];const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -2492,21 +2492,75 @@ $('#home').addEventListener('click',e=>{if(APPMODE!=='adventure'||!BT)return;con
  else if(d.btagain){const k=BT.kind,i=BT.kind==='city'?BT.c.id:BT.id;btStart(k,i)}
  else if(d.btx){const won=BT.done&&BT.win,cw=won&&BT.won,rw=won&&BT.kind==='region'&&BT.id!=='final';BT=null;ADV.view='map';homeRender();window.scrollTo({top:0});if(cw)mapOpen({won:cw});else if(rw)mapOpen()}});
 
-function duelsView(el){const P=power(),inc=incoming(),fr=ADV.friends.filter(id=>PLAYERS[id]),others=Object.keys(PLAYERS).filter(id=>id!==ME&&!ADV.friends.includes(id));
+/* ---------- PvP: turn-based Charge & Strike duels ---------- */
+let MATCHES=[],PV=null,pvSeen=-1,pvLast=0;
+const pvMe=m=>m.p1===ME?'p1':'p2',pvOp=m=>m.p1===ME?'p2':'p1',pvOpId=m=>m.p1===ME?m.p2:m.p1;
+const pvNeedsMe=m=>(m.status==='active'&&m.turn===ME)||(m.status==='pending'&&m.p2===ME);
+function pvMine(){const s=advComp(),P=power();return {p_u:Math.max(6,Math.round(P.base*P.tm)),p_st:evoSt(s.id),p_sup:(BSUP[s.id]||[0,0,'dmg'])[2]}}
+function pvOpName(m){const f=m.state&&m.state[pvOp(m)];return f&&f.name?String(f.name).slice(0,18):pName(pvOpId(m))}
+async function pvLoad(){if(!DB||!ME||DEV)return;try{const r=await sb('matches?select=*&order=updated_at.desc&limit=40');const old=JSON.stringify(MATCHES);MATCHES=Array.isArray(r)?r:[];pvSettle();
+ const n=MATCHES.filter(pvNeedsMe).length;if(pvSeen>=0&&n>pvSeen&&ADV.view!=='pvp')toast('決 <b>Your turn!</b> A duel is waiting in the dojo.');pvSeen=n;
+ if(old!==JSON.stringify(MATCHES)&&APPMODE==='adventure'&&(ADV.view==='pvp'||ADV.view==='duels'||ADV.view==='profile')&&location.hash.replace('#','')!=='learn'&&!(PV&&PV.i>0&&PV.i<3))homeRender()}catch(e){}}
+function pvSettle(){MATCHES.forEach(m=>{const k='m:'+m.id;if(ADV.settled[k])return;
+ if(m.status==='declined'){ADV.settled[k]=1;advSave();return}if(m.status!=='done'||!m.state.p2)return;ADV.settled[k]=1;advSave();const win=m.winner===ME;
+ advGain(win?150:40,win?100:20,(win?'<b>Victory</b> over ':'Defeated by ')+AE(pvOpName(m)),'duel')})}
+function pvHash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+function pvPrep(m){if(!PV||PV.id!==m.id||PV.turn!==m.turn_no)PV={id:m.id,turn:m.turn_no,qs:duelQs((pvHash(m.id)+m.turn_no*7919)>>>0).slice(0,3),i:0,right:0,fast:0,wrong:0,ans:null,t0:Date.now(),busy:false,err:''}}
+async function pvCall(fn,body,open){if(PV)PV.busy=true;homeRender();try{const m=await sb('rpc/'+fn,{method:'POST',body});const i=MATCHES.findIndex(x=>x.id===m.id);if(i>=0)MATCHES[i]=m;else MATCHES.unshift(m);pvSettle();if(open){PV=null;pvPrep(m);ADV.view='pvp'}homeRender();window.scrollTo({top:0})}
+ catch(e){if(PV){PV.busy=false;PV.err=e.message}else toast(AE(e.message));homeRender()}}
+function pvOpen(id){const m=MATCHES.find(x=>x.id===id);if(!m)return;PV=null;pvPrep(m);ADV.view='pvp';homeRender();window.scrollTo({top:0})}
+function pvMvName(id){const mv=BMOVES.find(x=>x.id===id);return mv?mv.k+' '+btMoveName(mv):id==='super'?'Summon super':id==='oni'?'握 Onigiri':id==='stunned'?'Stunned, no attack':'Banked Ki'}
+function pvLogLine(m,e){const who=e.by===pvMe(m)?'You':AE(pvOpName(m));return `<p><b>${who}</b> ${e.burn?'took 🔥'+e.burn+' burn, ':''}answered ${e.r}/3 · ${pvMvName(e.mv)}${e.d?' · <b>−'+e.d+'</b>':''}${e.h?' · +'+e.h+' HP':''}${e.fx==='stun'?' · stun':e.fx==='burn'?' · burn':e.fx==='shield'?' · shield':''}</p>`}
+function pvView(el){const m=PV&&MATCHES.find(x=>x.id===PV.id);if(!m){ADV.view='duels';return duelsView(el)}
+ const me=pvMe(m),a=m.state[me]||{},b=m.state[pvOp(m)],opn=AE(pvOpName(m)),s=advComp(),st=evoSt(s.id);
+ const back=`<button class="lback" data-adv="duels">‹ Dojo</button>`;
+ if(m.status==='pending'||m.status==='declined'||!b){el.innerHTML=`${back}<h2 class="lh">Duel with ${opn}</h2>${m.status==='declined'?'<p class="lsub">This duel was declined.</p>':m.p2===ME?`<p class="lsub">${opn} challenged you to a turn-based duel. They move first, then it’s your turn.</p><div class="abtns"><button class="btn" data-pvd="${m.id}">Decline</button><button class="btn pri" data-pva="${m.id}">Accept</button></div>`:`<p class="lsub">Waiting for ${opn} to accept. You’ll get a badge on Duels when it’s your turn.</p><div class="abtns"><button class="btn" data-pvr="1">Refresh</button><button class="btn" data-pvf="${m.id}">Cancel challenge</button></div>`}`;return}
+ if(m.turn===ME)pvPrep(m);const mine=m.status==='active'&&m.turn===ME,P=PV,ki=mine?Math.min(BKI,(a.ki|0)+P.right+P.fast):a.ki|0,bond=mine?Math.min(100,(a.bond|0)+P.right*12+P.fast*4):a.bond|0;
+ const arena=`<div class="btar"><div class="bthd"><div class="btnmr"><b>${opn}</b><span>Lv ${b.lv|0}${b.stun?' · stunned':''}${b.burn?' · 🔥':''}${b.guard?' · guarding':''}${b.shield?' · shielded':''}</span></div>${btBar(b.hp,b.max)}<small>${b.hp} / ${b.max}</small></div>
+  <div class="btop">${avatarSVG(cleanLook(b.look))}</div><div class="btme">${avatarSVG(cleanLook(ADV.look))}</div><div class="btsm">${sumSVG(s,'',st)}</div><div class="btgr"></div></div>
+  <div class="btme2"><span>You</span>${btBar(a.hp,a.max,'g')}<small>${a.hp}/${a.max}</small></div>
+  <div class="btki"><span>気 Ki</span>${Array.from({length:BKI},(_,i)=>`<i class="${i<ki?'on':''}"></i>`).join('')}<span class="btbond">${s.e} Bond</span>${btBar(bond,100,'o')}</div>`;
+ const log=(m.log||[]).slice(-4).reverse().map(e=>pvLogLine(m,e)).join('');
+ if(m.status==='done'){const win=m.winner===ME;el.innerHTML=`${back}${arena}<div class="ldone"><h2 class="lh">${win?'勝利 Victory':'敗北 Defeated'}</h2><p class="lsub">${win?opn+' falls.':opn+' wins this one. Train, level up for new moves, and challenge again.'}</p><div class="btrev">${log}</div><div class="abtns"><button class="btn" data-chal="${pvOpId(m)}">Rematch</button><button class="btn pri" data-adv="duels">Back to dojo</button></div></div>`;return}
+ if(!mine){el.innerHTML=`${back}${arena}<div class="lfb btlog">${log||'Your opponent moves first.'}</div><p class="lsub" style="text-align:center">Waiting for ${opn} to take their turn…</p><div class="abtns"><button class="btn" data-pvr="1">Refresh</button><button class="btn" data-pvf="${m.id}">${Date.now()-new Date(m.updated_at)>2592e5?'Claim win (3 days idle)':'Forfeit'}</button></div>`;return}
+ let body;
+ if(P.i<3){const q=P.qs[P.i];body=`<p class="podl">Your turn · question ${P.i+1} of 3${a.stun?' · you are stunned: no attack this turn':''}</p><div class="lq">${q.ty==='en2jp'?`<p class="lqk">How do you say</p><p class="lqp">${q.it.en}</p>`:`<p class="lqk">What does this mean?</p><p class="lqp">${q.it.ro}</p><p class="jp" lang="ja">${q.it.jp}</p>`}</div>
+  <div class="lopts">${q.opts.map(o=>`<button class="lopt ${P.ans==null?'':o===q.ans?'right':o===P.ans?'wrong':''}" data-pvo="${encodeURIComponent(o)}" ${P.ans==null?'':'disabled'}>${o}</button>`).join('')}</div>
+  ${P.ans!=null?`<div class="lfb ${P.ans===q.ans?'ok':'no'}">${P.ans===q.ans?'<b>正解!</b> +'+(P.lastFast?2:1)+' 気':'<b>Wrong.</b> −'+Math.round(a.max*.04)+' HP · '+AE(q.it.ro)+' = '+AE(q.it.en)}</div><button class="btn pri lgo" data-pvn="1">${P.i<2?'Next question':'Choose your move'}</button>`:'<p class="lsub">Fast answers (under 6s) give double Ki.</p>'}`}
+ else{const L=a.lv|0,stun=a.stun>0;body=`<p class="podl">Your turn · choose a move</p>${P.err?`<div class="lfb no">${AE(P.err)}</div>`:''}<div class="btacts">${stun?'':BMOVES.filter(mv=>mv.lv<=L||mv===BMOVES.find(x=>x.lv>L)).map(mv=>{const lk=mv.lv>L,no=!lk&&(ki<mv.ki||(mv.id==='guard'&&a.guard));return `<button class="btact" data-pvm="${mv.id}" ${lk||no||P.busy?'disabled':''}><span class="k">${mv.k}</span><span><b>${lk?'Locked':btMoveName(mv)}</b><small>${lk?'Learn at Lv '+mv.lv:mv.x.replace('boss','opponent')}</small></span><span class="c">${mv.ki} 気</span></button>`}).join('')}
+  ${stun?'':`<button class="btact sup" data-pvm="super" ${bond<100||P.busy?'disabled':''}><span class="k">${(BSUP[s.id]||['技'])[0][0]}</span><span><b>${AE(sumName(s))}: ${(BSUP[s.id]||[0,'Spirit strike'])[1]}</b><small>${bond<100?'Bond '+bond+'%':'Summon super move'}</small></span><span class="c">BOND</span></button>
+  <button class="btact" data-pvm="oni" ${a.oni&&!P.busy?'':'disabled'}><span class="k">握</span><span><b>Onigiri ×${a.oni|0}</b><small>Heal 40%</small></span><span class="c">item</span></button>`}</div>
+  <button class="btn" data-pvm="bank" ${P.busy?'disabled':''} style="width:100%;margin-top:8px">${stun?'End turn (stunned)':'End turn and bank Ki'}</button>`}
+ el.innerHTML=`${back}${arena}${log?`<div class="lfb btlog">${log}</div>`:''}${body}`}
+function pvAnswer(o){const P=PV,q=P.qs[P.i];if(P.ans!=null)return;P.ans=o;P.lastFast=false;if(o===q.ans){P.right++;if(Date.now()-P.t0<6000){P.fast++;P.lastFast=true}}else P.wrong++;homeRender()}
+$('#home').addEventListener('click',e=>{if(APPMODE!=='adventure')return;const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.pvo!=null&&PV)pvAnswer(decodeURIComponent(d.pvo));
+ else if(d.pvn&&PV){PV.i++;PV.ans=null;PV.t0=Date.now();homeRender()}
+ else if(d.pvm&&PV&&!PV.busy){PV.err='';pvCall('pvp_turn',{p_match:PV.id,p_right:PV.right,p_fast:PV.fast,p_wrong:PV.wrong,p_move:d.pvm})}
+ else if(d.pva)pvCall('pvp_respond',{p_match:d.pva,p_accept:true,...pvMine()},true);
+ else if(d.pvd)pvCall('pvp_respond',{p_match:d.pvd,p_accept:false,...pvMine()});
+ else if(d.pvf)pvCall('pvp_forfeit',{p_match:d.pvf});
+ else if(d.pvr)pvLoad();
+ else if(d.pvopen)pvOpen(d.pvopen)});
+function duelsView(el){const P=power(),fr=ADV.friends.filter(id=>PLAYERS[id]),busy=new Set(MATCHES.filter(m=>m.status==='pending'||m.status==='active').map(pvOpId)),others=Object.keys(PLAYERS).filter(id=>id!==ME&&!ADV.friends.includes(id));
+ const card=(m,btn)=>`<div class="aq"><div class="row2" style="justify-content:flex-start;gap:10px"><div class="fmini">${avatarSVG(cleanLook((m.state[pvOp(m)]||PLAYERS[pvOpId(m)]||{}).look))}</div><div><b>${AE(pvOpName(m))}</b><br><small>${m.status==='pending'?(m.p2===ME?'Challenged you':'Waiting for them to accept'):m.status==='done'?(m.winner===ME?'You won':'You lost'):m.state[pvMe(m)].hp+' HP vs '+m.state[pvOp(m)].hp+' HP · turn '+m.turn_no}</small></div></div><button class="btn ${btn?'pri':''}" data-pvopen="${m.id}">${btn||'View'}</button></div>`;
  let body='';
  if(DB===false)body=`<div class="aq"><div><b>${DEV?'Duels are off in developer mode':'Duels need an internet connection'}</b><br><small>${DEV?'Exit developer mode to duel friends.':'Connect to the internet, then open the dojo again.'}</small></div><button class="btn" data-dretry="1">Retry</button><div></div></div>`;
  else if(!DB||!ME)body='<p class="lsub">Connecting to the dojo…</p>';
- else body=`${inc.length?`<p class="podl">Challenges for you</p>${inc.map(c=>`<div class="aq"><div><b>${AE(pName(c.from))}</b> challenged you<br><small>They dealt ${c.total} damage. Beat it!</small></div><button class="btn pri" data-accept="${AE(c.id)}">Fight</button></div>`).join('')}`:''}
- <p class="podl" style="margin-top:14px">Friends</p>${fr.length?fr.map(id=>{const p=PLAYERS[id];return `<div class="aq"><div class="row2" style="justify-content:flex-start;gap:10px"><div class="fmini">${avatarSVG(cleanLook(p.look))}</div><div><b>${AE(pName(id))}</b><br><small>Lv ${p.lv|0} · ${(p.techN|0)} techniques</small></div></div><button class="btn" data-chal="${AE(id)}">Challenge</button></div>`}).join(''):'<p class="lsub">No friends yet. Add a traveller below.</p>'}
- <p class="podl" style="margin-top:14px">Other travellers</p>${others.length?others.map(id=>{const p=PLAYERS[id];return `<div class="aq"><div class="row2" style="justify-content:flex-start;gap:10px"><div class="fmini">${avatarSVG(cleanLook(p.look))}</div><div><b>${AE(pName(id))}</b><br><small>Lv ${p.lv|0}</small></div></div><button class="btn" data-addf="${AE(id)}">Add friend</button></div>`}).join(''):'<p class="lsub">Nobody else is in Adventure mode yet. Share the Kanji Ronin link with friends: they pick Adventure mode and show up here.</p>'}
+ else{const mine=MATCHES.filter(pvNeedsMe),wait=MATCHES.filter(m=>(m.status==='active'||m.status==='pending')&&!pvNeedsMe(m)),done=MATCHES.filter(m=>m.status==='done').slice(0,5);
+ const who=(id,extra)=>{const p=PLAYERS[id];return `<div class="aq"><div class="row2" style="justify-content:flex-start;gap:10px"><div class="fmini">${avatarSVG(cleanLook(p.look))}</div><div><b>${AE(pName(id))}</b><br><small>Lv ${p.lv|0}${extra||''}</small></div></div>`};
+ body=`${mine.length?`<p class="podl">Your turn</p>${mine.map(m=>card(m,m.status==='pending'?'Answer':'Play')).join('')}`:''}
+ ${wait.length?`<p class="podl" style="margin-top:14px">Waiting for opponent</p>${wait.map(m=>card(m)).join('')}`:''}
+ <p class="podl" style="margin-top:14px">Friends</p>${fr.length?fr.map(id=>who(id,` · ${(PLAYERS[id].techN|0)} techniques`)+(busy.has(id)?'<small>In a duel</small></div>':`<button class="btn" data-chal="${AE(id)}">Challenge</button></div>`)).join(''):'<p class="lsub">No friends yet. Add a traveller below.</p>'}
+ <p class="podl" style="margin-top:14px">Other travellers</p>${others.length?others.map(id=>who(id)+`<button class="btn" data-addf="${AE(id)}">Add friend</button></div>`).join(''):'<p class="lsub">Nobody else is in Adventure mode yet. Share the Kanji Ronin link with friends: they pick Adventure mode and show up here.</p>'}
  ${TOP.length?`<p class="podl" style="margin-top:14px">Top travellers</p>${TOP.map((id,i)=>{const p=PLAYERS[id];return p?`<div class="aq"><div class="row2" style="justify-content:flex-start;gap:10px"><b style="width:22px">${i+1}</b><div class="fmini">${avatarSVG(cleanLook(p.look))}</div><div><b>${AE(pName(id))}${id===ME?' (you)':''}</b><br><small>Lv ${p.lv|0}</small></div></div></div>`:''}).join('')}`:''}
- ${ADV.out.length?`<p class="podl" style="margin-top:14px">Recent duels</p>${ADV.out.slice(-6).reverse().map(c=>{const r=RES(c.id);return `<div class="aq"><div><b>vs ${AE(pName(c.to))}</b><br><small>${r?(c.total>r.total?'Won ':c.total===r.total?'Draw ':'Lost ')+c.total+' vs '+r.total:'Waiting for them · you dealt '+c.total}</small></div></div>`}).join('')}`:''}`;
- el.innerHTML=`<button class="lback" data-adv="map">‹ Journey</button><h2 class="lh">Dojo · duels</h2><p class="lsub">Challenge friends to a quiz duel. Right answers strike with your weapon; techniques, combos, speed and your summon multiply the damage.</p>
- <div class="dstats"><span>${P.w.m}<small>${Math.round(P.base)} base</small></span><span>${P.T?P.T.k+' '+P.T.n:'No technique'}<small>×${P.tm.toFixed(1)}</small></span><span>${P.cp.e} ${P.cp.n}<small>summon strike</small></span></div>${body}`}
+ ${done.length?`<p class="podl" style="margin-top:14px">Recent duels</p>${done.map(m=>card(m)).join('')}`:''}`}
+ el.innerHTML=`<button class="lback" data-adv="map">‹ Journey</button><h2 class="lh">Dojo · duels</h2><p class="lsub">Turn-based duels against real players. On your turn, answer 3 questions to charge Ki, then strike, guard, heal or call your summon. Then your opponent takes their turn.</p>
+ <div class="dstats"><span>${P.w.m}<small>${Math.round(P.base)} base</small></span><span>${P.T?P.T.k+' '+P.T.n:'No technique'}<small>×${P.tm.toFixed(1)}</small></span><span>${P.cp.e} ${P.cp.n}<small>summon super</small></span></div>${body}`}
 $('#home').addEventListener('click',e=>{if(APPMODE!=='adventure')return;const b=e.target.closest('button');if(!b)return;
  if(b.dataset.addf){const f=b.dataset.addf;if(!ADV.friends.includes(f))ADV.friends.push(f);advSave();if(isId(f))sb('friends',{method:'POST',body:{friend_id:f},prefer:'resolution=ignore-duplicates,return=minimal'}).catch(()=>{});homeRender()}
  else if(b.dataset.dretry){DB=null;duelInit();homeRender()}
- else if(b.dataset.chal){const c={id:ME.slice(0,8)+'-'+Date.now().toString(36),to:b.dataset.chal,seed:Math.floor(Math.random()*2**31)};duelStart(c,'att')}
+ else if(b.dataset.chal){if(!ADV.friends.includes(b.dataset.chal)){ADV.friends.push(b.dataset.chal);advSave()}PV=null;pushMe(true);setTimeout(()=>pvCall('pvp_challenge',{p_opponent:b.dataset.chal,...pvMine()},true),300)}
  else if(b.dataset.accept){const c=incoming().find(x=>x.id===b.dataset.accept);if(c){if(!ADV.friends.includes(c.from))ADV.friends.push(c.from);duelStart(c,'def')}}
  else if(b.dataset.dopt!=null&&DS){duelAnswer(decodeURIComponent(b.dataset.dopt))}
  else if(b.dataset.dnext&&DS){duelNext()}});
@@ -2536,7 +2590,7 @@ $('#modeSheet').addEventListener('click',e=>{const b=e.target.closest('[data-m]'
 $('#modeSw').onclick=()=>modeOpen();
 
 $('#reloadBtn').onclick=()=>{toast('↻ Getting the latest version…');setTimeout(()=>{try{location.reload()}catch(e){location.href=location.href}},400)};
-(()=>{const V='202612160930';const C=window.Capacitor;if(!C)return;
+(()=>{const V='202612160945';const C=window.Capacitor;if(!C)return;
 const P=C.Plugins||{};
 function install(j){const FS=P.Filesystem,FO=P.FileOpener;
  if(!FS||!FO||!FS.downloadFile){window.open(j.apk,'_system');return}
@@ -2571,7 +2625,7 @@ const TUTA=[
  {s:'.qlist',t:'Your quests',x:'Each province has quests to do in order. Finish them and reach the level shown to fight the boss.'},
  {s:'.qlist li.on .btn',a:1,t:'Start your first quest',x:'Tap Go.'},
  {s:'.lgo',t:'Your first lesson',x:'Read the phrases and hooks, then Start practice. In Adventure, new lessons unlock as you travel, so you always learn in the right order.'},
- {s:'#tutBtn',t:'Replay any time',x:'Tap ? to see this tour again. Side quests on the Journey screen give extra XP and mon. Good luck!'}];
+ {s:'#tutBtn',t:'Replay any time',x:'Tap ? to see this tour again. Side quests on the Journey screen give extra XP and mon. In your profile, Duels lets you fight real players turn by turn; a red badge shows when it’s your move. Good luck!'}];
 let TU=null;
 function tutSteps(){return APPMODE==='adventure'?TUTA:TUTC}
 function tutEnd(){store.set('pj-tut',1);TU=null;document.querySelectorAll('.tutspot,.tuttip,.tutov').forEach(x=>x.remove())}
