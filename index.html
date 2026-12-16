@@ -155,6 +155,7 @@ main{max-width:760px;margin:0 auto;padding:0 max(4vw,12px) calc(150px + env(safe
 .askSheet{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.35);display:flex;align-items:flex-end;justify-content:center}.askSheet[hidden]{display:none}
 .askBox{background:var(--bg);width:min(100%,720px);height:min(88vh,760px);border-radius:20px 20px 0 0;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
 .askHead{display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid var(--line)}.askHead b{flex:1;font-size:17px}
+.dvtog{display:flex;align-items:center;gap:12px;margin:18px 0 6px;padding:12px 14px;border:1px dashed #c8322a;border-radius:14px;background:rgba(200,50,42,.05)}.dvtog>div{flex:1}.dvtog b{display:block;font-size:14px}.dvtog small{font-size:12px;color:var(--mute)}.dvsw{flex:none;width:50px;height:30px;border-radius:15px;border:0;background:#bbb;position:relative;padding:0}.dvsw i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s}.dvsw.on{background:#c8322a}.dvsw.on i{left:23px}
 .askX{border:0;background:none;color:var(--mute);font-size:15px;padding:6px 8px}.aiset label{display:block;margin:10px 0 0;font-weight:700;font-size:14px}.aiset label a{float:right;font-weight:400}.aiset input,.aiset select{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}.aisafe{font-size:12.5px;color:var(--mute);margin-top:10px}.aibtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .askLog{flex:1;overflow:auto;padding:14px 14px 6px;display:flex;flex-direction:column;gap:10px}
 .am{max-width:88%;padding:10px 14px;border-radius:6px;line-height:1.45;font-size:15px}.am p{margin:0 0 6px}.am p:last-child{margin-bottom:0}
@@ -1821,7 +1822,9 @@ function homeBase(){const hr=new Date().getHours(),g=hr<11?['Ohayō gozaimasu','
  const pool=P.map((p,i)=>i).filter(i=>!/___/.test(P[i][1])&&P[i][4]),pi=pool[pickDaily(pool.length,7)];return {g,pi,p:P[pi]}}
 
 // B: List — search, slim phrase strip, list rows
-function homeRender(){document.body.classList.toggle('advm',APPMODE==='adventure');if(APPMODE==='adventure'){advHome();return}homeRenderClassic()}
+function homeRender(){document.body.classList.toggle('advm',APPMODE==='adventure');if(APPMODE==='adventure')advHome();else homeRenderClassic();
+ /* TEMP dev toggle: remove with devToggleHTML/devUnlockAll when no longer needed */
+ if(APPMODE!=='adventure'||ADV.view==='profile')$('#home').insertAdjacentHTML('beforeend',devToggleHTML())}
 function homeRenderClassic(){const {g,pi,p}=homeBase();
  const r=[['learn','Learning paths','Step-by-step lessons','tab'],['go','Getting around','Trains, IC cards, taxis','phr'],['food','Eating out','Ordering for 6, paying','phr'],['talk','Small talk','When someone chats to you','phr'],['numbers','Numbers','Prices and counters','tab'],['roleplay','Role-play','Practise real scenes','tab'],['quiz','Quiz','Phrases and words','tab']];
  $('#home').innerHTML=`<p class="hb-g">${g[0]} · ${g[2]}</p>${dailyHTML()}
@@ -2894,7 +2897,7 @@ $('#modeSheet').addEventListener('click',e=>{const b=e.target.closest('[data-m]'
 $('#modeSw').onclick=()=>modeOpen();
 
 $('#reloadBtn').onclick=()=>{toast('↻ Getting the latest version…');setTimeout(()=>{try{location.reload()}catch(e){location.href=location.href}},400)};
-(()=>{const V='202612161300';const C=window.Capacitor;if(!C)return;
+(()=>{const V='202612161320';const C=window.Capacitor;if(!C)return;
 const P=C.Plugins||{};
 function install(j){const FS=P.Filesystem,FO=P.FileOpener;
  if(!FS||!FO||!FS.downloadFile){window.open(j.apk,'_system');return}
@@ -2956,6 +2959,16 @@ let DVT=[];document.addEventListener('click',e=>{if(!e.target.closest('header .l
 function devEnter(){if(!confirm('Developer mode\n\nYour progress is copied to a sandbox. Nothing you do there is saved to the cloud, profiles or duels, and your real progress comes back when you exit.\n\nEnter developer mode?'))return;
  clearTimeout(CL.pushT);const d=clSnap();try{localStorage.setItem('kr-devbak',JSON.stringify(d));localStorage.setItem('kr-dev','1')}catch(e){toast('Could not start developer mode');return}location.reload()}
 function devExit(){const d=lsG('kr-devbak')||{};Object.keys(localStorage).filter(k=>k.startsWith('pj-')).forEach(k=>localStorage.removeItem(k));Object.entries(d).forEach(([k,v])=>{if(k.startsWith('pj-'))lsS(k,v)});localStorage.removeItem('kr-devbak');localStorage.removeItem('kr-dev');location.reload()}
+/* ---- TEMP: one-tap "unlock everything" dev toggle (Munji, Dec 2026). Remove devToggleHTML, devUnlockAll, the kr-devall flag and the homeRender line to drop it. ---- */
+function devToggleHTML(){return `<div class="dvtog"><div><b>🔓 Unlock everything (dev)</b><small>${DEV?'On: sandbox with everything unlocked. Turn off to get your real progress back.':'Test mode: opens every region, place, lesson, move, summon stage and gear. Your real progress is kept safe.'}</small></div><button class="dvsw ${DEV?'on':''}" data-dvtog="1" role="switch" aria-checked="${DEV}" aria-label="Unlock everything"><i></i></button></div>`}
+function devUnlockAll(){devAdv();PATHS.forEach(p=>{LOPEN[p.id]=1;p.lessons.forEach(l=>LP[l.id]=1)});store.set('pj-learn',LP);store.set('pj-lopen',LOPEN);
+ CITIES.forEach(x=>{ADV.beat[x.id]=1;ADV.tier[x.id]=ADV.tier[x.id]|0;(STORY[x.id]?STORY[x.id].q:[]).forEach((q,j)=>ADV.qdone[x.id+j]=1)});REGIONS.forEach(r=>ADV.rbeat[r.id]=1);ADV.at=null;
+ for(let i=0;i<40&&advLv().L<30;i++){const l=advLv();ADV.xp+=l.need-l.x}ADV.mon+=20000;ADV.hints+=50;
+ GEAR.forEach(g=>{if(!ADV.owned.includes('g:'+g.id))ADV.owned.push('g:'+g.id)});TECHS.forEach(t=>{if(!ADV.techs.includes(t.id))ADV.techs.push(t.id)});
+ SUMS.forEach(x=>devSt(x.id,3));ADV.mv={};BMOVES.forEach(m=>{if(m.p)ADV.mv[m.id]=1});dropSweep();advSave()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-dvtog]');if(!b)return;
+ if(DEV)return devExit();if(!confirm('Unlock everything?\n\nThis opens a test sandbox with every region, place, lesson, move, summon stage and piece of gear. Nothing there is saved to the cloud or duels, and your real progress comes back when you turn it off.'))return;
+ clearTimeout(CL.pushT);try{localStorage.setItem('kr-devbak',JSON.stringify(clSnap()));localStorage.setItem('kr-dev','1');localStorage.setItem('kr-devall','1')}catch(err){toast('Could not start test mode');return}location.reload()});
 function devAdv(){if(!ADV.setup){ADV.setup=1;if(!ADV.name)ADV.name='Tester'}if(APPMODE!=='adventure'){APPMODE='adventure';store.set('pj-appmode',APPMODE)}}
 function devDone(m){advSave();devClose();ADV.view=ADV.view==='battle'?'map':ADV.view;location.hash='home';homeRender();if(m)toast(m)}
 function devOpen(){let m=$('#devSheet');if(!m){m=document.createElement('div');m.id='devSheet';m.className='modeSheet';m.setAttribute('role','dialog');document.body.appendChild(m);m.addEventListener('click',devClick)}
@@ -2998,6 +3011,7 @@ function devClick(e){const b=e.target.closest('[data-dv]');if(!b){if(e.target.id
  if(a==='drop'){const d=DROPS.find(x=>x.id===v('dvDrop'));if(d){devClose();dropFx(d)}return}
  if(a==='quests'){ADV.dq=null;return devDone('Daily quests rerolled')}
  if(a==='bond'){ADV.bday=null;return devDone('Bond cap for today reset')}}
+if(DEV&&localStorage.getItem('kr-devall')){localStorage.removeItem('kr-devall');try{devUnlockAll();toast('🔓 Everything unlocked (test mode)');homeRender()}catch(e){console.error(e)}}
 if(DEV){const b=document.createElement('button');b.className='dvbadge';b.textContent='DEV';b.setAttribute('aria-label','Developer mode');b.onclick=devOpen;document.body.appendChild(b)}
 /* ---------- tabs ---------- */
 function show(v){document.body.classList.toggle('advm',APPMODE==='adventure');document.body.dataset.v=v||'home';const V={home:'#vHome',learn:'#vLearn',phrases:'#vPhr',quiz:'#vQuiz',numbers:'#vNum',roleplay:'#vRole'},T={home:'#tHome',learn:'#tLearn',phrases:'#tPhr',quiz:'#tQuiz',numbers:'#tNum',roleplay:'#tRole'};if(!V[v])v='home';if(v==='home')homeRender();if(v==='learn')learnRender();for(const k in V){$(V[k]).hidden=k!==v;$(T[k]).setAttribute('aria-selected',k===v)}if(v==='quiz'&&!Q.list.length)start();if(v==='numbers'&&!N.list.length){N.list=Array.from({length:10},genQ);N.n=0;N.score=0;N.miss=[];N.done=false;N.ans=null;nRender()}if(v==='roleplay'&&!$('#role').innerHTML)rList()}
