@@ -2546,7 +2546,9 @@ function pTag(id){const p=PLAYERS[id];return p&&p.tag!=null?'#'+String(p.tag).pa
 function incoming(){return [...MATCHES.filter(pvNeedsMe),...REQIN]}
 function duelSettle(){let ch=false;ADV.out.forEach(c=>{if(ADV.settled[c.id])return;const r=RES(c.id);if(r&&Number.isFinite(r.total)){ADV.settled[c.id]=1;ch=true;const win=c.total>r.total,tie=c.total===r.total;c.opp=r.total;advSave();advGain(win?120:40,win?80:tie?40:20,(win?'<b>Victory</b> over ':tie?'Draw with ':'Defeated by ')+AE(pName(c.to))+' ('+c.total+' vs '+r.total+')')}});if(ch)pushMe()}
 function rng(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
-function duelQs(seed){const R=rng(seed),L=PATHS.flatMap(p=>p.lessons.map(l=>l)),qs=[];const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function duelPool(){const ok=l=>l.items&&l.items.length>=4,all=PATHS.flatMap(p=>p.lessons).filter(ok),seen=all.filter(l=>LP[l.id]!=null);
+ if(seen.length>=2)return seen;const b=PATHS.find(p=>p.id==='basics')||PATHS[0];return b.lessons.filter(ok).slice(0,Math.max(2,seen.length+2)).concat(seen)}
+function duelQs(seed){const R=rng(seed),L=duelPool(),qs=[];const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
  for(let k=0;k<8;k++){const l=L[Math.floor(R()*L.length)],it=l.items[Math.floor(R()*l.items.length)];let ty=k%2?'jp2en':'en2jp';if(ty==='en2jp'&&/[\/(]/.test(it.en))ty='jp2en';const key=ty==='en2jp'?'ro':'en';
   const wrong=sh([...new Set(l.items.map(x=>x[key]).filter(v=>v!==it[key]))]).slice(0,3);qs.push({ty,it,opts:sh([it[key],...wrong]),ans:it[key]})}return qs}
 function power(){const w=WEPS[ADV.look.wep]||WEPS.katana,T=advTech(),cp=advComp(),lv=advLv().L;return {w,T,cp,base:w.d*(1+lv*.03)*(1+TECHS.filter(tHave).length*.05),tm:T?1+(T.xp+T.mon)*2:1}}
@@ -2842,7 +2844,7 @@ $('#modeSheet').addEventListener('click',e=>{const b=e.target.closest('[data-m]'
 $('#modeSw').onclick=()=>modeOpen();
 
 $('#reloadBtn').onclick=()=>{toast('↻ Getting the latest version…');setTimeout(()=>{try{location.reload()}catch(e){location.href=location.href}},400)};
-(()=>{const V='202612161200';const C=window.Capacitor;if(!C)return;
+(()=>{const V='202612161210';const C=window.Capacitor;if(!C)return;
 const P=C.Plugins||{};
 function install(j){const FS=P.Filesystem,FO=P.FileOpener;
  if(!FS||!FO||!FS.downloadFile){window.open(j.apk,'_system');return}
