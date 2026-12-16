@@ -293,7 +293,10 @@ html,body{max-width:100%;overflow-x:hidden}img,svg,video,canvas{max-width:100%}.
 .prof{display:flex;gap:14px;align-items:center;margin-top:8px}.pav{position:relative;width:132px;flex:none;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px}.pav svg{width:100%;height:auto}.pcomp{position:absolute;right:4px;bottom:4px;font-size:16px;background:var(--g);color:#fff;border-radius:4px;padding:2px 6px}
 .pinfo{flex:1;min-width:0}.pinfo .lh{margin:0}.pchips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.pchips span{font-size:12px;padding:3px 8px;border:1px solid var(--line);border-radius:4px;background:var(--card)}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}.st{display:flex;gap:8px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--card)}.st>div{flex:1;min-width:0}.st small{color:var(--mute);font-size:11px}.stk{font-size:20px;font-weight:700;color:#1f8a4c;line-height:1}.stb{height:5px;background:var(--line);border-radius:2px;margin:4px 0;overflow:hidden}.stb i{display:block;height:100%;background:#b86a00}
-@media(max-width:380px){.stats{grid-template-columns:1fr}.prof{flex-direction:column;align-items:stretch}.pav{width:120px;margin:0 auto}}
+@media(max-width:380px){.stats{grid-template-columns:1fr}.pav{width:104px}}
+.prof{align-items:flex-start}.pinfo>small{display:block;font-size:12px}.mstats{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px;margin:8px 0}.mstats>div{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:0 5px;font-size:11px;line-height:1.3}.mstats span{font-weight:700;color:#1f8a4c}.mstats b{font-weight:600;color:var(--ink,inherit);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mstats em{font-style:normal;font-variant-numeric:tabular-nums;color:var(--mute)}.mstats>div>i{grid-column:1/-1;height:3px;background:var(--line);border-radius:2px;display:block}.mstats>div>i>i{display:block;height:100%;background:#1f8a4c;border-radius:2px}
+.pmenu{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:12px 0}.pmenu button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:inherit;font:inherit;font-size:10.5px;line-height:1.15;cursor:pointer;position:relative;text-align:center}.pmenu button span{font-size:17px;font-weight:700}.pmenu button.on{border-color:#9a2a1a;box-shadow:inset 0 0 0 1px #9a2a1a}.pmenu .dbadge{position:absolute;top:-6px;right:-4px;margin:0;min-width:16px;height:16px;font-size:10px}
+@media(max-width:360px){.pmenu{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .ptabs{margin-bottom:12px}
 .rboss{border:2px solid #3b2b1a}.rbrow{display:flex;gap:12px;align-items:center}.rbav{width:84px;flex:none}.rbav svg{width:100%;height:auto}
 .mapbtn{display:block;width:100%;margin-top:12px;padding:0;border:2px solid #3b2b1a;border-radius:6px;overflow:hidden;background:#e9dcbc;cursor:pointer;position:relative}.mapbtn svg{display:block;width:100%;height:auto}.mapbtn span{position:absolute;right:8px;bottom:8px;background:#2b1d12;color:#fff;font-size:12px;padding:4px 8px;border-radius:4px}
@@ -322,7 +325,7 @@ html{-webkit-text-size-adjust:100%}h1{font-size:clamp(17px,5vw,22px)!important}.
 .updcard h2{margin:0 0 8px;font-size:22px}.updmsg{opacity:.85;margin:0 0 20px;line-height:1.4}
 .updtrack{height:10px;border-radius:5px;background:rgba(255,255,255,.15);overflow:hidden}.updfill{height:100%;width:0;background:#e0a030;transition:width .2s}
 .updpct{margin:10px 0 18px;font-variant-numeric:tabular-nums}.updbtns{display:flex;gap:10px;justify-content:center}.updbtns .btn{min-height:46px;padding:0 22px;color:#fff}.mav{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.mav button{width:auto!important;height:auto!important;min-height:0!important;padding:8px 4px!important;display:flex!important;flex-direction:column;align-items:center;gap:4px}.mav button small{font-size:12px;line-height:1.2;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mav .sumi{width:48px!important;height:48px!important}.se .sumi,.acomp .sumi,.pcomp .sumi{filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}.mapbtn{background:#ecdcb6!important}.mapbtn .bigmap{display:block;width:100%;height:auto;max-height:420px;object-fit:cover}
-.mfmap{flex:none}.mfscroll{height:72vh;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;background:#ecdcb6}.mfscroll .bigmap{display:block;width:1500px!important;max-width:none!important;height:auto!important;max-height:none!important}.mfbar .btn{color:#2b1d12!important;background:#f6ecd2!important}
+.mfmap{flex:none}.mfscroll{height:72vh;overflow:hidden;position:relative;touch-action:none;user-select:none;-webkit-user-select:none;background:#ecdcb6}.mfscroll .bigmap{display:block;width:1500px!important;max-width:none!important;height:auto!important;max-height:none!important}.mfbar .btn{color:#2b1d12!important;background:#f6ecd2!important}
 @media(min-width:900px){.mfscroll .bigmap{width:1800px}}
 .sumimg{display:block;width:100%;height:auto;object-fit:contain}.acomp .sumimg,.pcomp .sumimg{width:52px!important;height:52px!important}.acomp,.pcomp{width:52px!important;height:52px!important}.se{width:110px!important}.sbeast .sumimg{width:min(70vw,300px)}.mav .sumimg{width:64px!important;height:64px!important}
 .pathopt{display:block;width:100%;text-align:left;margin-top:8px;padding:12px;border:2px solid #b86a00;border-radius:6px;background:var(--card);color:inherit;cursor:pointer}.pathopt small{display:block;color:var(--mute);margin-top:2px}
@@ -333,7 +336,7 @@ html{-webkit-text-size-adjust:100%}h1{font-size:clamp(17px,5vw,22px)!important}.
 .tutcard h2{margin:0 0 8px;font-size:22px}.tutcard p{margin:0 0 18px;line-height:1.45;font-size:16px}
 .tutdots{display:flex;gap:6px;justify-content:center;margin-bottom:18px}.tutdots i{width:8px;height:8px;border-radius:50%;background:#c9b48a}.tutdots i.on{background:#26407a}
 .tutbtns{display:flex;gap:10px;justify-content:space-between}.tutbtns .btn{flex:1;min-height:46px}
-.mfhint{margin:0;padding:8px 12px;background:#f6ecd2;color:#2b1d12;font-size:14px;border-bottom:1px solid #c9b48a}.mfin{display:inline-block}.mfscroll{overscroll-behavior:contain}.mfleg .pathopt{margin-bottom:8px}
+.mfhint{margin:0;padding:8px 12px;background:#f6ecd2;color:#2b1d12;font-size:14px;border-bottom:1px solid #c9b48a}.mfin{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}.mfscroll{overscroll-behavior:contain}.mfleg .pathopt{margin-bottom:8px}
 .tutspot{position:fixed;z-index:500;border:3px solid #e0a030;border-radius:8px;box-shadow:0 0 0 9999px rgba(8,16,11,.62);pointer-events:none;transition:all .2s}
 .tuttip{position:fixed;z-index:501;width:min(92vw,380px);background:#efe4cb;color:#1b1b1f;border:3px solid #1b1b1f;border-radius:6px;padding:14px 16px}
 @keyframes krBob{0%,100%{transform:none}50%{transform:translateY(-2px) scaleY(1.025)}}@keyframes krBreath{0%,100%{transform:none}50%{transform:scaleY(1.015)}}
@@ -1927,7 +1930,7 @@ if(!ADV.look||typeof ADV.look!=='object')ADV.look={skin:0,hair:'spiky',hc:0,hao:
 ['katana','plain','seigaiha','none'].forEach(x=>{if(!ADV.owned.includes(x))ADV.owned.push(x)});if(!ADV.techs)ADV.techs=[];
 if(!Number.isInteger(ADV.hints))ADV.hints=5;
 if(!ADV.forge||typeof ADV.forge!=='object')ADV.forge={};ADV.look.wr=ADV.forge[ADV.look.wep]||1;
-function useHint(){if(APPMODE!=='adventure')return true;if(ADV.hints>0){ADV.hints--;advSave();return true}toast('<b>No hint scrolls left.</b><br>Buy more at the Summoning shrine on your Journey screen.');return false}
+function useHint(){if(APPMODE!=='adventure')return true;if(ADV.hints>0){ADV.hints--;advSave();return true}toast('<b>No hint scrolls left.</b><br>Buy more in the Shop: tap your traveller on the Journey screen.');return false}
 function hintTag(){return APPMODE==='adventure'?' · '+ADV.hints+' hints left':''}
 const advSave=()=>{store.set('pj-adv',ADV);try{pushMe()}catch(e){}};
 const SUMS=[
@@ -2023,8 +2026,7 @@ function edoMap(){const cur=advCityState(),pts=CITIES.map(c=>c.x+','+c.y).join('
 function advHome(){const el=$('#home'),lv=advLv(),cp=advComp(),cur=advCityState(),T=advTech();
  if(ADV.view==='shop'||ADV.view==='armory'){ADV.ptab=ADV.view==='shop'?'shop':'gear';ADV.view='profile'}if(ADV.view==='profile')return advProfile(el);if(ADV.view==='battle'){if(BT)return btView(el);ADV.view='map'}if(ADV.view==='duel'&&DS)return duelView(el);if(ADV.view==='duel')ADV.view='duels';if(ADV.view==='duels'){duelInit();return duelsView(el)}if(ADV.view==='book')return bookView(el);
  const c=CITIES[Math.min(cur,CITIES.length-1)],done=cur>=CITIES.length,nextL=(()=>{for(const p of [PATHS.find(x=>x.id===c.train),...PATHS])if(p){const i=p.lessons.findIndex(l=>!ldone(l));if(i>=0)return [p,i]}return null})();
- el.innerHTML=dailyHTML()+`<div class="ahero"><div class="aav">${avatarSVG(ADV.look,{aura:T?T.c:null})}<span class="acomp" style="--g:${cp.c}">${sumSVG(cp)}</span></div><div class="ainfo"><div class="row2"><b>${AE(ADV.name||'Traveller')} <span class="pmore">· Profile ›</span></b><span class="alv">Lv ${lv.L}</span></div><small>${advTitle(lv.L)}</small><div class="axp"><i style="width:${Math.round(lv.x/lv.need*100)}%"></i></div><small>${lv.x} / ${lv.need} XP · ${ADV.mon} mon · ${ADV.hints} hints</small>${T?`<small class="atech" style="--g:${T.c}">${T.k} ${T.n}</small>`:''}</div></div>
- <div class="abtns"><button class="btn" data-adv="armory">Profile and gear</button><button class="btn" data-adv="shop">Shop</button><button class="btn" data-adv="duels">Duels${incoming().length?` <span class="dbadge">${incoming().length}</span>`:''}</button><button class="btn" data-mapopen="1">Map</button><button class="btn" data-adv="book">Summon book</button><button class="btn" data-dojo="1">Review dojo${srsDue().length?` <span class="dbadge">${srsDue().length}</span>`:''}</button></div>
+ el.innerHTML=dailyHTML()+`<div class="ahero"><div class="aav">${avatarSVG(ADV.look,{aura:T?T.c:null})}<span class="acomp" style="--g:${cp.c}">${sumSVG(cp)}</span></div><div class="ainfo"><div class="row2"><b>${AE(ADV.name||'Traveller')} <span class="pmore">· Profile ›${(incoming().length+srsDue().length)?`<span class="dbadge">${incoming().length+srsDue().length}</span>`:''}</span></b><span class="alv">Lv ${lv.L}</span></div><small>${advTitle(lv.L)}</small><div class="axp"><i style="width:${Math.round(lv.x/lv.need*100)}%"></i></div><small>${lv.x} / ${lv.need} XP · ${ADV.mon} mon · ${ADV.hints} hints</small>${T?`<small class="atech" style="--g:${T.c}">${T.k} ${T.n}</small>`:''}<small class="pmore">Tap for gear, shop, duels, summon book and dojo</small></div></div>
  ${dqHTML()}
  ${storyHTML()}
  <button class="mapbtn" data-mapopen="1">${bigMap(mapState())}<span>Open full map</span></button>
@@ -2160,16 +2162,13 @@ ${(()=>{const R=routeOf(st),on=(u,v)=>R.seg.some(s=>(s[0]===u&&s[1]===v)||(s[0]=
   const ahead=(opts.includes(v)&&st.beat[u])?[u,v]:(opts.includes(u)&&st.beat[v])?[v,u]:null;
   if(ahead&&!on(u,v)){const a=roadD(ahead[0],ahead[1]),c=CITIES.find(x=>x.id===ahead[1]);out.push(`<path d="${a.d}" fill="none" stroke="#d9a441" stroke-width="5" stroke-dasharray="10 8" stroke-linecap="round"/>`);
    if(Math.hypot(NPOS[u][0]-NPOS[v][0],NPOS[u][1]-NPOS[v][1])>120)zd.push(`<g transform="translate(${a.m[0]} ${a.m[1]})"><g class="sc"><rect x="-40" y="-8" width="80" height="14" rx="3" fill="#d9a441" stroke="#2b1d12" stroke-width=".6"/><text y="2.5" text-anchor="middle" font-size="7" font-weight="700" fill="#2b1d12">Road ahead · ${c.topic}</text></g></g>`)}
-  else if(!on(u,v)&&!st.beat[u]&&!st.beat[v]){zd.push(`<g transform="translate(${r.m[0]} ${r.m[1]})"><text class="sc" text-anchor="middle" font-size="7.5" fill="#6a5030" font-style="italic">unexplored road</text></g>`)}});
+});
  R.seg.forEach(([u,v],i)=>{const r=roadD(u,v);out.push(`<path d="${r.d}" fill="none" stroke="#f6ecd2" stroke-width="9" stroke-linecap="round" opacity=".8"/><path d="${r.d}" fill="none" stroke="#9a2a1a" stroke-width="5" stroke-linecap="round"/>`);
   for(let t=.2;t<.85;t+=.15){const p=r.pt(t);zd.push(`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2.6" fill="#f6ecd2" stroke="#9a2a1a" stroke-width="1"/>`)}
   zd.push(`<g transform="translate(${r.m[0]} ${r.m[1]})"><g class="sc"><circle r="10" fill="#9a2a1a" stroke="#f6ecd2" stroke-width="1.5"/><text y="4" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${i+1}</text></g></g>`)});
- CITIES.forEach(cc=>{const id=cc.id,[x,y]=NPOS[id],b=st.beat&&st.beat[id],c=st.cur===id,o=opts.includes(id),stt=b?'Conquered ✓':c?'Your quest is here':o?'Tap to travel here':'Locked';
-  [[-34,-14],[30,-18],[-26,20],[38,14]].forEach(([dx,dy],k)=>{if((k+id.length)%4===3)return;zd.push(`<g transform="translate(${x+dx} ${y+dy})" opacity="${b||c||o?.9:.4}"><path d="M-5 0V-5l5-4 5 4V0Z" fill="#f6ecd2" stroke="#3b2b1a" stroke-width=".7"/><path d="M-6-5 0-10 6-5" fill="none" stroke="#3b2b1a" stroke-width="1"/></g>`)});
-  zd.push(`<g transform="translate(${x} ${y})"><g class="sc"><g transform="translate(0 ${b||c||o?66:54})"><text text-anchor="middle" font-size="7.5" fill="#2b1d12">Boss: ${cc.bn}</text><text y="9" text-anchor="middle" font-size="7.5" font-weight="700" fill="${b?'#1f6a3c':o?'#8a5a00':c?'#9a2a1a':'#7a7a7a'}">${stt}</text></g></g></g>`)});
  if(here&&NPOS[here]){const [x,y]=NPOS[here];out.push(`<g transform="translate(${x} ${y})" pointer-events="none"><g class="sc"><g transform="translate(0 -30)"><path d="M0 0-7-12h14Z" fill="#9a2a1a"/><rect x="-20" y="-28" width="40" height="17" rx="3" fill="#9a2a1a"/><text y="-15.5" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">You</text></g></g></g>`)}
  return out.join('')+`<g class="zd">${zd.join('')}</g>`})()}
-${REG.map(([k,n,x,y,r])=>`<g transform="translate(${x} ${y}) rotate(${r})" opacity=".85"><text text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="24" letter-spacing="8" fill="#5a3a1a" font-style="italic">${n}</text><text y="28" text-anchor="middle" font-size="20" fill="#9a2a1a" font-weight="700">${k}</text></g>`).join('')}
+${REG.map(([k,n,x,y,r])=>`<g transform="translate(${x} ${y}) rotate(${r})" opacity=".45" pointer-events="none"><text text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="24" letter-spacing="8" fill="#5a3a1a" font-style="italic">${n}</text><text y="28" text-anchor="middle" font-size="20" fill="#9a2a1a" font-weight="700">${k}</text></g>`).join('')}
 ${CITIES.map(cc=>{const id=cc.id,[x,y]=NPOS[id],n=cc.n,k=cc.k,now=cc.now,b=st.beat&&st.beat[id],c=st.cur===id,o=(st.opts||[]).includes(id),lock=!b&&!c&&!o,vs=st.visit===id;
  return `<g transform="translate(${x} ${y})" data-node="${id}" style="cursor:${b||o?'pointer':'default'}">${lock?`<ellipse rx="70" ry="46" fill="url(#bmf)"/>`:''}<g class="sc">${c||o?`<circle r="22" fill="none" stroke="${o?'#d9a441':'#9a2a1a'}" stroke-width="3.5"/><circle r="30" fill="none" stroke="${o?'#d9a441':'#9a2a1a'}" stroke-width="1.5" opacity=".5"/>`:''}<path d="M-13 7V-7l6.5-7 6.5 7 6.5-7 6.5 7V7Z" fill="${b?'#2b1d12':c?'#9a2a1a':o?'#d9a441':'#9b9384'}" stroke="#2b1d12" stroke-width="1.5"/><g opacity="${lock?.55:1}"><rect x="${-Math.max(n.length,cc.topic.length*.62)*5-10}" y="12" width="${Math.max(n.length,cc.topic.length*.62)*10+20}" height="${lock?34:46}" fill="${vs?'#f3d78a':'#f6ecd2'}" stroke="#2b1d12" stroke-width="1"/><text y="28" text-anchor="middle" font-family="Georgia,serif" font-size="15" font-weight="700" fill="#2b1d12">${n}</text><text y="41" text-anchor="middle" font-size="10" fill="#6a5030">${k} · ${now}</text>${lock?'':`<text y="53" text-anchor="middle" font-size="9.5" fill="#9a2a1a" font-weight="700">${cc.topic}</text>`}</g></g></g>`}).join('')}
 <g transform="translate(150 150)"><path d="M-110-70h220v140h-220z" fill="#f6ecd2" stroke="#2b1d12" stroke-width="2.4"/><path d="M-102-62h204v124h-204z" fill="none" stroke="#2b1d12"/><text y="-14" text-anchor="middle" font-size="40" font-weight="900" fill="#2b1d12">大日本</text><text y="20" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="20" fill="#5a3a1a">The Realm of Old Japan</text><text y="46" text-anchor="middle" font-size="12" letter-spacing="3" fill="#9a2a1a">KANJI RONIN</text></g>
@@ -2197,13 +2196,14 @@ const OUTDEF={haori:4,kimono:6,hakama:10,jinbaori:18,mino:12,shinobi:14,yoroi:22
  gRar=g=>g.id==='yoroi'||g.id==='kabuto'?'Legendary':g.p>=300?'Rare':'Common',WEPPOW={katana:0,tanto:4,yumi:6,nodachi:10,naginata:12,kusarigama:16};
 function advStats(){const lv=advLv().L,les=PATHS.reduce((n,p)=>n+p.lessons.filter(ldone).length,0),tn=TECHS.filter(tHave).length,c=ADV.cnt||{};
  return [['力','Power','Level and weapon',8+lv*4+(WEPPOW[ADV.look.wep]||0)+((ADV.forge[ADV.look.wep]||1)-1)*6],['守','Guard','Outfit and level',6+lv*2+(OUTDEF[ADV.look.out]||4)+(setOn(ADV.look)?10:0)],['知','Wisdom','Lessons passed',5+les*3],['技','Technique','Techniques and quiz answers',5+tn*8+Math.floor((c.quiz||0)/5)],['速','Speed','Number answers',5+Math.floor((c.num||0)/4)],['霊','Spirit','Your summon',5+Math.round(advComp().b*150)]].map(s=>[s[0],s[1],s[2],Math.min(99,s[3])])}
-function statsHTML(){return `<div class="stats">${advStats().map(s=>`<div class="st"><span class="stk">${s[0]}</span><div><div class="row2"><b>${s[1]}</b><span>${s[3]}</span></div><div class="stb"><i style="width:${s[3]}%"></i></div><small>${s[2]}</small></div></div>`).join('')}</div>`}
+function statsHTML(){return `<div class="mstats">${advStats().map(s=>`<div title="${s[1]}: ${s[2]}"><span>${s[0]}</span><b>${s[1]}</b><em>${s[3]}</em><i><i style="width:${s[3]}%"></i></i></div>`).join('')}</div>`}
+function pmenuHTML(tab){const d=incoming().length,j=srsDue().length,B=(n)=>n?`<span class="dbadge">${n}</span>`:'';
+ return `<div class="pmenu">${[['ptab="gear"','装','Gear',tab==='gear'],['ptab="shop"','店','Shop',tab==='shop'],['adv="duels"','決','Duels'+B(d)],['mapopen="1"','地','Map'],['adv="book"','書','Summon book'],['dojo="1"','道','Review dojo'+B(j)]].map(([a,k,n,on])=>`<button class="${on?'on':''}" data-${a}><span>${k}</span>${n}</button>`).join('')}</div>`}
 function advProfile(el){const lv=advLv(),tab=ADV.ptab||'gear',L={...ADV.look};if(ADV.try)L[ADV.try.s]=ADV.try.id;const T=advTech(),cp=advComp();
  el.innerHTML=`<button class="lback" data-adv="map">‹ Journey</button>
  <div class="prof"><div class="pav">${avatarSVG(L,{aura:T?T.c:null})}<span class="pcomp" style="--g:${cp.c}">${sumSVG(cp)}</span></div>
- <div class="pinfo"><h2 class="lh">${AE(ADV.name||'Traveller')}</h2><small>${advTitle(lv.L)} · Lv ${lv.L}</small><div class="axp"><i style="width:${Math.round(lv.x/lv.need*100)}%"></i></div><small>${lv.x} / ${lv.need} XP</small><div class="pchips"><span>${ADV.mon} mon</span><span>${ADV.hints} hints</span><span>${cp.k} ${cp.n}</span>${T?`<span>${T.k} ${T.n}</span>`:''}</div><button class="btn sm" data-edit="1">Edit look</button></div></div>
- ${statsHTML()}
- <div class="seg arseg ptabs">${[['gear','Equipment'],['shop','Summons & shop']].map(([k,n])=>`<button class="${tab===k?'on':''}" data-ptab="${k}">${n}</button>`).join('')}</div><div id="psub"></div>`;
+ <div class="pinfo"><h2 class="lh">${AE(ADV.name||'Traveller')}</h2><small>${advTitle(lv.L)} · Lv ${lv.L}</small><div class="axp"><i style="width:${Math.round(lv.x/lv.need*100)}%"></i></div><small>${lv.x} / ${lv.need} XP · ${ADV.mon} mon · ${ADV.hints} hints</small><small>${cp.k} ${cp.n}${T?` · ${T.k} ${T.n}`:''}</small>${statsHTML()}<button class="btn sm" data-edit="1">Edit look</button></div></div>
+ ${pmenuHTML(tab)}<div id="psub"></div>`;
  const sub=el.querySelector('#psub');if(tab==='shop')advShop(sub,1);else advArmory(sub,1)}
 const REGIONS=[
  {id:'east',k:'東国',n:'The Eastern Lands',cities:['narita','tokyo','sendai'],bn:'Warden of the East',look:{skin:1,hair:'topknot',hc:0,hao:2,pat:'kikko',wep:'naginata',head:'kasa',out:'jinbaori'}},
@@ -2240,20 +2240,33 @@ function mapOpen(o){o=o||{};const old=document.querySelector('.mapfull');if(old)
  f.innerHTML=`<div class="mfbar"><b>Road map of old Japan</b><span class="mfz"><button class="btn sm" data-mz="-1" aria-label="Zoom out">−</button><button class="btn sm" data-mz="1" aria-label="Zoom in">+</button><button class="btn sm" data-mclose="1">Close</button></span></div>${o.won?`<p class="mfwin">城 <b>${o.won.bn} defeated!</b> ${o.won.n} (${o.won.now}) is yours.</p>`:''}<p class="mfhint">${hint}</p><div class="mfmap"><div class="mfscroll"><div class="mfin">${bigMap(st)}</div></div></div>${st.opts.length?`<div class="mfpick"><p>Where do you travel next?</p><div class="mfopts">${st.opts.map(id=>{const c=CITIES.find(x=>x.id===id),t=Object.keys(ADV.beat).filter(k=>ADV.beat[k]).length;return `<button data-mgo="${id}"><b>${c.k} ${c.n} → ${c.now}</b><small>${c.topic} · Lv ${TIERLV[Math.min(7,t)]}</small></button>`}).join('')}</div></div>`:''}<div class="mfleg">${rg.map(id=>{const r=REGIONS.find(x=>x.id===id),lk=advLv().L<r.lv;return `<button class="pathopt" data-mrboss="${id}" ${lk?'disabled':''}><b>Region boss · ${r.k} ${r.bn}</b><small>${lk?'Reach Lv '+r.lv:'Ready to fight'}</small></button>`}).join('')}${REGIONS.map(r=>`<div class="${ADV.rbeat[r.id]?'won':regionOpen(r)?'cur':''}"><b>${r.k}</b> ${r.n}<small>${r.cities.map(id=>{const c=CITIES.find(x=>x.id===id);return (cityBeat(id)?'✓ ':'')+c.n+' ('+c.now+') · '+c.topic}).join(', ')} · Region boss: ${r.bn}${ADV.rbeat[r.id]?' ✓':''}</small></div>`).join('')}<div class="${ADV.rbeat.final?'won':''}"><b>${FINAL.k}</b> Final boss: ${FINAL.n}${ADV.rbeat.final?' ✓':' · after every region boss'}</div></div>`;
  document.body.appendChild(f);if(typeof ovPush==='function')ovPush();{const t=document.getElementById('toast');if(t&&o.won)t.classList.remove('on')}
  const sc=f.querySelector('.mfscroll'),inn=f.querySelector('.mfin'),sv=inn.querySelector('svg');
- const minW=()=>Math.max(sc.clientWidth,Math.ceil(sc.clientHeight*1000/1030));
- const setW=w=>{w=Math.max(minW(),Math.min(3200,w));sv.style.setProperty('width',w+'px','important');sv.style.setProperty('--s',Math.min(1.2,Math.pow(1500/w,.85)).toFixed(3));sv.classList.toggle('zin',w>=1900);return w};
- const focus=id=>{const p=NPOS[id]||[600,620];const k=sv.getBoundingClientRect().width/1000;sc.scrollLeft=p[0]*k-sc.clientWidth/2;sc.scrollTop=p[1]*k-sc.clientHeight/2};
+ /* camera: our own pan/zoom (no native scrolling), so the browser can never clamp or reset it */
+ let W=0,tx=0,ty=0,moved=0;const vw=()=>sc.clientWidth,vh=()=>sc.clientHeight;
+ const minW=()=>Math.max(vw(),Math.ceil(vh()*1000/1030));
+ const clampT=w=>{const h=w*1.03;tx=Math.min(0,Math.max(vw()-w,tx));ty=Math.min(0,Math.max(vh()-h,ty));if(!isFinite(tx))tx=0;if(!isFinite(ty))ty=0};
+ const apply=k=>{inn.style.transform='translate3d('+tx+'px,'+ty+'px,0)'+(k&&k!==1?' scale('+k+')':'')};
+ const setW=w=>{W=Math.max(minW(),Math.min(3200,w));sv.style.setProperty('width',W+'px','important');sv.style.setProperty('--s',Math.min(1,Math.pow(1250/W,.85)).toFixed(3));sv.classList.toggle('zin',W>=1900);return W};
+ const zoomAt=(k,fx,fy)=>{const w0=W,r=setW(W*k)/w0;tx=fx-(fx-tx)*r;ty=fy-(fy-ty)*r;clampT(W);apply()};
+ const focus=id=>{const p=NPOS[id]||[600,620],k=W/1000;tx=vw()/2-p[0]*k;ty=vh()/2-p[1]*k;clampT(W);apply()};
  requestAnimationFrame(()=>{setW(Math.max(1500,minW()));focus(st.cur||st.opts[0]||'narita')});
- const zoomAt=(k,fx,fy)=>{const w0=sv.getBoundingClientRect().width,w=setW(w0*k),r=w/w0;sc.scrollLeft=(sc.scrollLeft+fx)*r-fx;sc.scrollTop=(sc.scrollTop+fy)*r-fy};
+ const pts=new Map();let G=null;
+ const base=()=>{const a=[...pts.values()],b=sc.getBoundingClientRect(),cx=a.reduce((n,p)=>n+p.x,0)/a.length-b.left,cy=a.reduce((n,p)=>n+p.y,0)/a.length-b.top;
+  G={n:a.length,tx0:tx,ty0:ty,cx0:cx,cy0:cy,d0:a.length>1?Math.max(10,Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)):1,k:1}};
+ const commit=()=>{if(G&&G.k!==1){const w0=W;setW(W*G.k);clampT(W)}if(G)G.k=1;apply()};
+ const mv=e=>{if(!pts.has(e.pointerId))return;const p=pts.get(e.pointerId);if(Math.hypot(e.clientX-p.sx,e.clientY-p.sy)>8)moved=1;p.x=e.clientX;p.y=e.clientY;if(!G)return;
+  const a=[...pts.values()],b=sc.getBoundingClientRect(),cx=a.reduce((n,q)=>n+q.x,0)/a.length-b.left,cy=a.reduce((n,q)=>n+q.y,0)/a.length-b.top;
+  if(a.length>1){const d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);G.k=Math.max(minW()/W,Math.min(3200/W,d/G.d0))}else G.k=1;
+  tx=cx-G.k*(G.cx0-G.tx0);ty=cy-G.k*(G.cy0-G.ty0);clampT(W*G.k);apply(G.k)};
+ const up=e=>{if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);commit();if(pts.size)base();else{G=null;window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',up)}};
+ sc.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;if(!pts.size){moved=0;window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up)}commit();pts.set(e.pointerId,{x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY});base()});
+ sc.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=0}},true);
+ sc.addEventListener('wheel',e=>{e.preventDefault();const b=sc.getBoundingClientRect();zoomAt(e.deltaY<0?1.15:1/1.15,e.clientX-b.left,e.clientY-b.top)},{passive:false});
+ sc.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
  f.addEventListener('click',e=>{const z=e.target.closest('[data-mz]');if(z){zoomAt(+z.dataset.mz>0?1.4:1/1.4,sc.clientWidth/2,sc.clientHeight/2);return}
   if(e.target.closest('[data-mclose]')){f.remove();if(typeof ovPop==='function')ovPop();return}
   const rb=e.target.closest('[data-mrboss]');if(rb){f.remove();if(typeof ovPop==='function')ovPop();setTimeout(()=>bossStart(rb.dataset.mrboss),60);return}
   const g=e.target.closest('[data-mgo]');const n=g||e.target.closest('[data-node]');if(n){const id=g?g.dataset.mgo:n.dataset.node;if(st.opts.includes(id)){travelTo(id);f.remove();if(typeof ovPop==='function')ovPop();ADV.view='map';location.hash='home';homeRender();window.scrollTo({top:0})}else if(ADV.beat[id]){ADV.visit=id;advSave();f.remove();if(typeof ovPop==='function')ovPop();ADV.view='map';location.hash='home';homeRender();window.scrollTo({top:0})}}});
- let P=null;const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
- sc.addEventListener('touchstart',e=>{if(e.touches.length===2){const b=sc.getBoundingClientRect();P={d0:dist(e.touches),k:1,fx:(e.touches[0].clientX+e.touches[1].clientX)/2-b.left,fy:(e.touches[0].clientY+e.touches[1].clientY)/2-b.top,w0:sv.getBoundingClientRect().width};inn.style.transformOrigin=(sc.scrollLeft+P.fx)+'px '+(sc.scrollTop+P.fy)+'px';inn.style.willChange='transform'}},{passive:true});
- sc.addEventListener('touchmove',e=>{if(!P||e.touches.length!==2)return;e.preventDefault();const lo=minW()/P.w0,hi=3200/P.w0;P.k=Math.max(lo,Math.min(hi,dist(e.touches)/P.d0));inn.style.transform='scale('+P.k+')'},{passive:false});
- const end=()=>{if(!P)return;const k=P.k,fx=P.fx,fy=P.fy;P=null;inn.style.transform='';inn.style.willChange='';if(Math.abs(k-1)>.01)zoomAt(k,fx,fy)};
- sc.addEventListener('touchend',e=>{if(e.touches.length<2)end()});sc.addEventListener('touchcancel',end)}
+ const rs=()=>{if(!document.body.contains(f)){window.removeEventListener('resize',rs);return}setW(W);clampT(W);apply()};window.addEventListener('resize',rs)}
 
 /* ---------- story & side quests ---------- */
 function storyOf(c){if(!c)return {lv:2,ch:'',intro:'',q:[]};const p=PATHS.find(x=>x.id===c.train),t=ADV.tier[c.id]|0,n=p?p.lessons.length:1,q=[];
@@ -2520,7 +2533,7 @@ $('#modeSheet').addEventListener('click',e=>{const b=e.target.closest('[data-m]'
 $('#modeSw').onclick=()=>modeOpen();
 
 $('#reloadBtn').onclick=()=>{toast('↻ Getting the latest version…');setTimeout(()=>{try{location.reload()}catch(e){location.href=location.href}},400)};
-(()=>{const V='202612160830';const C=window.Capacitor;if(!C)return;
+(()=>{const V='202612160900';const C=window.Capacitor;if(!C)return;
 const P=C.Plugins||{};
 function install(j){const FS=P.Filesystem,FO=P.FileOpener;
  if(!FS||!FO||!FS.downloadFile){window.open(j.apk,'_system');return}
@@ -2548,9 +2561,9 @@ const TUTC=[
 const TUTA=[
  {t:'Welcome, traveller',x:'This is Adventure mode. Let’s walk through it. Tap the highlighted buttons as we go. You can skip any time.'},
  {s:'#tHome',a:1,t:'Your Journey',x:'Tap Journey. This is your home base in Adventure.',pre:()=>{ADV.view='map';ADV.visit=null}},
- {s:'.ahero',t:'Your traveller',x:'Your level, XP, mon (money) and hint scrolls. Lessons, quests and bosses all earn XP and mon.'},
- {s:'.abtns [data-mapopen]',a:1,t:'The map',x:'Tap Map to see the realm of old Japan.'},
- {s:'.mapfull .mfscroll',t:'Choose your road',x:'Your current province is circled in red. After every boss, gold provinces show where you can go next, with buttons to pick one at the bottom. Pinch or tap + to zoom in and see your road so far and the roads ahead.'},
+ {s:'.ahero',t:'Your traveller',x:'Your level, XP, mon (money) and hint scrolls. Tap your traveller any time to open your profile: stats, gear, shop, duels, summon book and review dojo.'},
+ {s:'.mapbtn',a:1,t:'The map',x:'Tap the map to see the realm of old Japan.'},
+ {s:'.mapfull .mfscroll',t:'Choose your road',x:'Your current province is circled in red. After every boss, gold provinces show where you can go next, with buttons to pick one at the bottom. Drag to move around, and pinch or tap + and − to zoom. Zoom in to see your road so far and the roads ahead.'},
  {s:'.mapfull [data-mclose]',a:1,t:'Close the map',x:'Tap Close to head back.'},
  {s:'.qlist',t:'Your quests',x:'Each province has quests to do in order. Finish them and reach the level shown to fight the boss.'},
  {s:'.qlist li.on .btn',a:1,t:'Start your first quest',x:'Tap Go.'},
