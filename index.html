@@ -555,7 +555,7 @@ function clRender(open){const m=$('#cloudSheet');if(!m)return;if(open){m.hidden=
  if(c){b=`<h2>Two saves found</h2><p class="lsub">Your account has a cloud save from another device. Which one do you want to keep? The other is replaced.</p>
   <button class="mch cl" data-cl="cloud"><span class="mtag">CLOUD</span><b>Use cloud save · Lv ${clLv(c.data)}</b><span>Last saved ${E(new Date(c.updated_at).toLocaleString())}</span></button>
   <button class="mch ad" data-cl="local"><span class="mtag">THIS DEVICE</span><b>Keep this device · Lv ${clLv(clSnap())}</b><span>Upload this device's progress to the cloud</span></button>`}
- else{b=`<h2>Cloud save</h2>${!u?`<p class="lsub">${navigator.onLine===false?'You’re offline. Progress is saved on this device and backs up when you’re online.':'Can’t reach the cloud right now. Progress is saved on this device.'}${CL.err?'<br><small>'+E(CL.err)+'</small>':''}</p><button class="btn pri" data-cl="retry" style="width:100%;padding:12px">Try again</button>`
+ else{b=`<h2>Cloud save</h2>${!u?`<p class="lsub">${navigator.onLine===false?'You’re offline. Progress is saved on this device and backs up when you’re online.':'Can’t reach the cloud right now. Progress is saved on this device.'}${CL.err&&!/fetch/i.test(CL.err)?'<br><small>'+E(CL.err)+'</small>':''}</p><button class="btn pri" data-cl="retry" style="width:100%;padding:12px">Try again</button>`
   :`<p class="lsub">${CL.dirty?'Backing up…':'Backed up '+clWhen(CL.at)}${CL.err?'<br><small>'+E(CL.err)+'</small>':''}</p>
   ${u.is_anonymous?`<p class="swl">Protect your progress</p><p class="lsub">Add your email to keep your save if you lose this phone, and to load it on another device.</p>`:`<p class="lsub">Signed in as <b>${E(u.email)}</b></p>`}
   ${CL.step==='code'?`<p class="lsub">We sent a 6-digit code to <b>${E(CL.mail.email)}</b>. Enter it below (or tap the link in the email on this device).</p><input id="clCode" class="search" inputmode="numeric" maxlength="10" placeholder="Code" style="margin:6px 0"><button class="btn pri" data-cl="verify" style="width:100%;padding:12px">Confirm</button><button class="lpeek" data-cl="back">Use a different email</button>`
@@ -577,7 +577,7 @@ async function clAct(a){const u=CL.s&&CL.s.user;CL.err='';
    CL.step='';CL.mail=null;if(clUid()!==was){CL.rev=0;CL.dirty=true;clMeta();DB=null;await clPull()}toast('Progress saved to your email')}
   else if(a==='back'){CL.step='';CL.mail=null}
   else if(a==='signout'){await sbReq('/auth/v1/logout',{method:'POST',tok:await clToken()}).catch(()=>{});clSetS(null);CL.rev=0;clMeta();DB=null;await clEnsure()}
-  else if(a==='delete'){if(!CL.del){CL.del=1;return clRender()}await sb('rpc/delete_my_account',{method:'POST',body:{}});clSetS(null);CL.rev=0;CL.del=0;clMeta();DB=null;toast('Cloud account deleted. Progress stays on this device.');clClose();return}
+  else if(a==='delete'){if(!CL.del){CL.del=1;return clRender()}await sbReq('/functions/v1/delete-account',{method:'POST',tok:await clToken(),body:{}});clSetS(null);CL.rev=0;CL.del=0;clMeta();DB=null;toast('Cloud account deleted. Progress stays on this device.');clClose();return}
  }catch(e){CL.err=e.code==='otp_expired'?'That code is wrong or expired':e.message}clRender()}
 let stars=new Set(store.get('pj-stars',[])),cur=store.get('pj-sc','all'),open=new Set();
 const plain=h=>h.replace(/<[^>]+>/g,'');
@@ -2280,7 +2280,7 @@ $('#modeSheet').addEventListener('click',e=>{const b=e.target.closest('[data-m]'
 $('#modeSw').onclick=()=>modeOpen();
 
 $('#reloadBtn').onclick=()=>{toast('↻ Getting the latest version…');setTimeout(()=>{try{location.reload()}catch(e){location.href=location.href}},400)};
-(()=>{const V='202612160500';const C=window.Capacitor;if(!C)return;
+(()=>{const V='202612160530';const C=window.Capacitor;if(!C)return;
 const P=C.Plugins||{};
 function install(j){const FS=P.Filesystem,FO=P.FileOpener;
  if(!FS||!FO||!FS.downloadFile){window.open(j.apk,'_system');return}
