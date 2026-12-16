@@ -360,6 +360,14 @@ html{-webkit-text-size-adjust:100%}h1{font-size:clamp(17px,5vw,22px)!important}.
 .rcp{text-align:left}.rcp .lh small{font-size:15px;color:var(--mute);font-weight:600}.rcg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.rcg div{text-align:center;padding:10px 4px;border-radius:6px;background:var(--aiSoft)}.rcg b{display:block;font-size:20px;color:var(--ai)}.rcg small{font-size:12px;color:var(--mute);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rcw{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}.rcw span{padding:4px 10px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:13px}.rcm{list-style:none;padding:0;margin:6px 0 12px}.rcm li{padding:8px 10px;border-left:3px solid #c0392b;background:var(--card);margin-bottom:6px;border-radius:4px}.rcm small{display:block;color:var(--mute)}
 .bkl{display:grid;gap:12px;margin-top:12px}.bkc{padding:12px 14px;border-radius:8px;background:var(--card);border:1px solid var(--line)}.bkc.eq{border-color:var(--g);box-shadow:0 0 0 2px var(--g) inset}.bkf{display:flex;align-items:center;justify-content:space-between;margin:8px 0}.bkfo{flex:1;text-align:center}.bkfo svg{width:100%;max-width:96px;height:auto}.bkfo small{display:block;font-size:12px}.bkfo.sil svg{filter:brightness(0);opacity:.18}.bkfo.cur small{font-weight:800;color:var(--ai)}.bkar{color:var(--mute);font-size:20px}.bklock .bkf .bkfo svg{filter:brightness(0);opacity:.18}.bkb{display:block;color:var(--mute);margin:4px 0}.bkn{display:flex;gap:6px;margin:8px 0}.bkn input{flex:1;min-width:0;font:inherit;font-size:16px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+/* nav + text fit */
+.lback{display:inline-flex!important;align-items:center;gap:4px;min-height:40px;margin:10px 0 6px;padding:6px 14px 6px 10px!important;border:1px solid var(--line)!important;border-radius:999px;background:var(--card)!important;color:var(--ai);font-weight:700;font-size:15px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.mbtn{width:auto!important;min-width:40px;padding:0 10px!important;white-space:nowrap}.obtn,.alv,.coin,.dbadge{white-space:nowrap}
+button,p,small,b,h1,h2,h3,li,td,.btn,label{overflow-wrap:break-word}.row2>*,.aq>*,.ainfo,.pinfo{min-width:0}.aq>div:first-child{flex:1}.aq>div:last-child{flex:none}
+header h1{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}header .top>button{flex:none}@media(max-width:430px){header h1{display:none}header .top{gap:6px}header .top .mb2{margin-left:4px}}
+#advHomeBtn{display:none!important}body.advm:not([data-v="home"]) #advHomeBtn{display:inline-flex!important}body.advm:has(#vLearn:not([hidden]) section .lback, #vLearn:not([hidden]) .lback) #advHomeBtn{display:none!important}
+body.advm .tabs{display:none!important}body.advm main{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+.pmh{margin:4px 0 -4px;font-size:12px;font-weight:700;color:var(--mute)}.pm5{grid-template-columns:repeat(5,minmax(0,1fr))}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1f8a4c"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"></head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="inkcut" x="-10%" y="-10%" width="125%" height="125%"><feMorphology in="SourceAlpha" operator="dilate" radius="2.2" result="d"/><feOffset dx="2.2" dy="2.6" in="d" result="o"/><feFlood flood-color="#1a1612"/><feComposite in2="o" operator="in" result="ink"/><feMerge><feMergeNode in="ink"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="inkav" x="-10%" y="-10%" width="125%" height="125%"><feMorphology in="SourceAlpha" operator="dilate" radius="1.3" result="d"/><feOffset dx="1.3" dy="1.6" in="d" result="o"/><feFlood flood-color="#1a1612"/><feComposite in2="o" operator="in" result="ink"/><feMerge><feMergeNode in="ink"/><feMergeNode in="SourceGraphic"/></feMerge></filter></svg><div id="splash" aria-hidden="true"><div class="spl-lines"></div><div class="spl-sun"></div>
@@ -378,7 +386,7 @@ html{-webkit-text-size-adjust:100%}h1{font-size:clamp(17px,5vw,22px)!important}.
  <button role="tab" id="tNum" aria-selected="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 4 7 20M17 4l-2 16M4 9h16M3 15h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Numbers</span></button>
  <button role="tab" id="tRole" aria-selected="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H6a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M19 9h1a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-1v3l-3-3h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Role-play</span></button>
 </nav>
-<main>
+<main><button class="lback" id="advHomeBtn" type="button">‹ Journey</button>
  <section id="vHome">
   <div id="home"></div>
  </section>
@@ -1728,7 +1736,7 @@ function homeBase(){const hr=new Date().getHours(),g=hr<11?['Ohayō gozaimasu','
  const pool=P.map((p,i)=>i).filter(i=>!/___/.test(P[i][1])&&P[i][4]),pi=pool[pickDaily(pool.length,7)];return {g,pi,p:P[pi]}}
 
 // B: List — search, slim phrase strip, list rows
-function homeRender(){if(APPMODE==='adventure'){advHome();return}homeRenderClassic()}
+function homeRender(){document.body.classList.toggle('advm',APPMODE==='adventure');if(APPMODE==='adventure'){advHome();return}homeRenderClassic()}
 function homeRenderClassic(){const {g,pi,p}=homeBase();
  const r=[['learn','Learning paths','Step-by-step lessons','tab'],['go','Getting around','Trains, IC cards, taxis','phr'],['food','Eating out','Ordering for 6, paying','phr'],['talk','Small talk','When someone chats to you','phr'],['numbers','Numbers','Prices and counters','tab'],['roleplay','Role-play','Practise real scenes','tab'],['quiz','Quiz','Phrases and words','tab']];
  $('#home').innerHTML=`<p class="hb-g">${g[0]} · ${g[2]}</p>${dailyHTML()}
@@ -1791,7 +1799,12 @@ document.body.insertAdjacentHTML('beforeend',`<button class="askFab" id="askFab"
  <form class="askRow" id="askForm"><button type="button" class="askIc" id="askPic" hidden aria-label="Add a photo"></button><input type="file" id="askFile" accept="image/*" hidden><textarea id="askIn" rows="1" placeholder="Ask about a word, phrase or menu…" autocomplete="off"></textarea><button class="askGo" id="askSend" aria-label="Send"></button></form>
 </div></div>`);
 $('#askFab').onclick=askOpen;$('#askClose').onclick=()=>{askClose();ovPop()};
-window.addEventListener('popstate',()=>{{const mf=document.querySelector('.mapfull');if(mf){mf.remove();return}}if(APPMODE==='adventure'&&ADV.view!=='map'&&location.hash==='#home'&&$('#askSheet').hidden&&!$('#big').classList.contains('show')&&!document.querySelector('.mapfull')){ADV.view='map';ADV.try=null;DS=null;advSave();homeRender();return}if(!$('#askSheet').hidden)askClose();if($('#big').classList.contains('show'))bigClose()});
+/* phone back button: close what's open, else press this screen's back button */
+function navBackBtn(){return [...document.querySelectorAll('main section:not([hidden]) .lback')].find(b=>b.offsetParent)||(($('#advHomeBtn')||{}).offsetParent?$('#advHomeBtn'):null)}
+function navArm(){try{if(!(history.state&&(history.state.nav||history.state.adv||history.state.ov))&&navBackBtn())history.pushState({nav:1},'')}catch(e){}}
+document.addEventListener('click',()=>setTimeout(navArm,0));
+let ADVBACK='map';$('#advHomeBtn').onclick=()=>{ADV.view=ADVBACK;location.hash='home';window.scrollTo({top:0})};function advBackTo(v){ADVBACK=v;$('#advHomeBtn').textContent=v==='profile'?'‹ Profile':'‹ Journey'}
+window.addEventListener('popstate',()=>{{const mf=document.querySelector('.mapfull');if(mf){mf.remove();return}}if($('#askSheet').hidden&&!$('#big').classList.contains('show')){const bb=navBackBtn();if(bb){bb.click();setTimeout(navArm,0);return}if(APPMODE==='adventure'&&ADV.view!=='map'&&location.hash==='#home'){ADV.view='map';ADV.try=null;DS=null;advSave();homeRender();return}}if(!$('#askSheet').hidden)askClose();if($('#big').classList.contains('show'))bigClose()});
 $('#askSheet').addEventListener('click',e=>{if(e.target.id==='askSheet'){askClose();ovPop()}const b=e.target.closest('[data-say]');if(b)say(b.dataset.say);const q=e.target.closest('[data-q]');if(q){const i=$('#askIn');i.value=q.dataset.q;i.focus();const p=i.value.indexOf('”');i.setSelectionRange(p>0?p:i.value.length,p>0?p:i.value.length)}});
 $('#askClear').onclick=()=>{ASK.log=[];askSave();askRender()};
 $('#askForm').onsubmit=e=>{e.preventDefault();askSend($('#askIn').value)};
@@ -1867,7 +1880,7 @@ function learnRender(){const el=$('#learn');document.body.classList.toggle('inqu
  if(LS.mode==='done'){const pc=LS.score/LS.qs.length,pass=pc>=.75,nx=p.lessons[LS.les+1];
   el.innerHTML=`<button class="lback" data-back="list">‹ ${p.name}</button>${recapHTML({title:l.t+(pass?' · Passed':' · Not passed yet'),score:LS.score,total:LS.qs.length,gain:LS.gain,fresh:LS.fresh||[],wrong:[...new Set(LS.wrong||[])],sub:pass?(nx?'Lesson passed. The next one is unlocked.':'You finished the whole path!'):'You need 75% to pass. Have another look and try again.'})}
   <div class="ldone"><div class="ldbtn">${pass&&nx?`<button class="btn pri" data-les="${LS.les+1}">Next: ${nx.t}</button>`:''}<button class="btn${pass?'':' pri'}" data-start="1">Practise again</button><button class="btn" data-les="${LS.les}">Review lesson</button></div></div>`}}
-$('#learn').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.dojo||(LS.path==='dojo'&&!b.dataset.back)){const r=dojoClick(b);if(r===1){learnRender();if(b.dataset.djo){const f=$('#learn .lgo');f&&f.scrollIntoView&&f.scrollIntoView({block:'nearest',behavior:'smooth'})}else window.scrollTo({top:0})}return}if(b.dataset.back&&LS.path==='dojo'){LS.path=null;DJ.mode='list';learnRender();window.scrollTo({top:0});return}const p=PATHS.find(x=>x.id===LS.path);
+$('#learn').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.dojo)DJ.from=null;if(b.dataset.djprof){DJ.from=null;LS.path=null;DJ.mode='list';ADV.view='profile';location.hash='home';homeRender();window.scrollTo({top:0});return}if(b.dataset.dojo||(LS.path==='dojo'&&!b.dataset.back)){const r=dojoClick(b);if(r===1){learnRender();if(b.dataset.djo){const f=$('#learn .lgo');f&&f.scrollIntoView&&f.scrollIntoView({block:'nearest',behavior:'smooth'})}else window.scrollTo({top:0})}return}if(b.dataset.back&&LS.path==='dojo'){LS.path=null;DJ.mode='list';learnRender();window.scrollTo({top:0});return}const p=PATHS.find(x=>x.id===LS.path);
  if(b.dataset.path){LS.path=b.dataset.path;LS.mode='list'}
  else if(b.dataset.open){LOPEN[p.id]=1;store.set('pj-lopen',LOPEN)}
  else if(b.dataset.back){if(b.dataset.back==='paths')LS.path=null;LS.mode='list'}
@@ -2091,7 +2104,7 @@ function evoShow(s,from){const f=document.createElement('div');f.className='evo'
 /* ---------- names, summon book, review dojo, daily quests, recap ---------- */
 function sumName(s){const n=ADV.nick&&ADV.nick[s.id];return n?n:evoName(s)}
 function formName(s,st){return st<2?s.n:EVN[s.id]?EVN[s.id][st-2]:s.n+(st>2?' · True form':' · Awakened')}
-function bookView(el){const nk=ADV.nick||{};el.innerHTML=`<button class="lback" data-adv="map">‹ Journey</button><div class="row2"><h2 class="lh">Summon book <span lang="ja">召喚帳</span></h2><span class="coin">${SUMS.filter(s=>ADV.owned.includes(s.id)).length} / ${SUMS.length}</span></div><p class="lsub">Every summon has three forms. Study with one at your side to build its bond: 2 hearts awakens it, 5 hearts reveals its true form. Tap a name to rename your summon.</p>
+function bookView(el){const nk=ADV.nick||{};el.innerHTML=`${advBack()}<div class="row2"><h2 class="lh">Summon book <span lang="ja">召喚帳</span></h2><span class="coin">${SUMS.filter(s=>ADV.owned.includes(s.id)).length} / ${SUMS.length}</span></div><p class="lsub">Every summon has three forms. Study with one at your side to build its bond: 2 hearts awakens it, 5 hearts reveals its true form. Tap a name to rename your summon.</p>
  <div class="bkl">${SUMS.map(s=>{const own=ADV.owned.includes(s.id),st=own?evoSt(s.id):0,b=bondOf(s.id),nx=st===1?40:st===2?100:0,need=own?'':reqOk(s);
   return `<div class="bkc ${own?'':'bklock'} ${ADV.comp===s.id?'eq':''}" style="--g:${s.c}"><div class="row2"><b>${own?AE(sumName(s)):'？？？'} <span lang="ja">${s.k}</span></b><span class="rr r-${s.r}" style="position:static">${s.r}</span></div>
   <div class="bkf">${[1,2,3].map(f=>`<div class="bkfo ${own&&f<=st?'':'sil'} ${own&&f===st?'cur':''}">${sumSVG(s,'',f)}<small>${own&&f<=st?formName(s,f):f===1&&own?s.n:'？'}</small></div>`).join('<span class="bkar">›</span>')}</div>
@@ -2112,7 +2125,7 @@ let ALLI=null;function srsOpts(c){if(!ALLI)ALLI=PATHS.flatMap(p=>p.lessons.flatM
 let DJ={mode:'list',qs:[],n:0,score:0,ans:null,wrong:[],gain:null};
 function dojoStart(early){let L=srsDue();if(!L.length&&early)L=Object.entries(SRS.c).sort((a,b)=>a[1].d-b[1].d);L=shuf(L).slice(0,10);if(!L.length)return;DJ={mode:'quiz',qs:L.map(([id,c])=>({id,c,opts:srsOpts(c)})),n:0,score:0,ans:null,wrong:[],gain:null}}
 function dojoCard(){const n=srsDue().length,a=srsAll();return `<button class="lpath djc" data-dojo="1"><span class="ljp" lang="ja">復習</span><span class="lpt"><b>Review dojo</b><small>${a?n?n+' to review today':'All caught up · '+a+' in your deck':'Words you miss land here for review'}</small></span>${n?`<span class="dbadge">${n}</span>`:''}</button>`}
-function dojoRender(el){const back='<button class="lback" data-back="paths">‹ All paths</button>';
+function dojoRender(el){const back=DJ.from==='profile'?'<button class="lback" data-djprof="1">‹ Profile</button>':'<button class="lback" data-back="paths">‹ All paths</button>';
  if(DJ.mode==='quiz'&&DJ.qs[DJ.n]){const q=DJ.qs[DJ.n],c=q.c;const fb=DJ.ans==null?'':`<div class="lfb ${DJ.ans===c.a?'ok':'no'}">${DJ.ans===c.a?'✓ Right!':'Not quite.'} <b>${AE(c.t==='ro'?c.a:c.q)}</b>${c.jp?` <span lang="ja">${AE(c.jp)}</span>`:''} = ${AE(c.t==='ro'?c.q:c.a)}${DJ.ans!==c.a&&c.h?`<br><small>${c.h}</small>`:''}</div>`;
   el.innerHTML=`${back}<div class="lprog"><i style="width:${Math.round(DJ.n/DJ.qs.length*100)}%"></i></div><p class="podl">復習 Review dojo · ${DJ.n+1} of ${DJ.qs.length} · box ${c.b+1} of 5</p><div class="lq"><p class="lqk">${c.t==='ro'?'How do you say':'What does this mean?'}</p><p class="lqp">${AE(c.q)}</p>${c.t==='en'&&c.jp?`<p class="jp" lang="ja">${AE(c.jp)}</p>`:''}</div><div class="lopts">${q.opts.map(o=>`<button class="lopt ${DJ.ans==null?'':o===c.a?'right':o===DJ.ans?'wrong':''}" data-djo="${encodeURIComponent(o)}" ${DJ.ans==null?'':'disabled'}>${AE(o)}</button>`).join('')}</div>${fb}${DJ.ans==null?'':`<button class="btn pri lgo" data-djn="1">${DJ.n+1<DJ.qs.length?'Next':'See result'}</button>`}`;return}
  if(DJ.mode==='done'){el.innerHTML=back+recapHTML({title:'Review done',score:DJ.score,total:DJ.qs.length,gain:DJ.gain,wrong:DJ.wrong.map(c=>({ro:c.t==='ro'?c.a:c.q,jp:c.jp,en:c.t==='ro'?c.q:c.a})),fresh:[],note:DJ.wrong.length?'Missed ones come back tomorrow.':'Right answers move up a box and come back later. Clear box 5 and the card is mastered.'})+`<div class="ldbtn">${srsDue().length?'<button class="btn pri" data-djs="1">Review more</button>':''}<button class="btn" data-back="paths">Back to paths</button></div>`;return}
@@ -2200,8 +2213,9 @@ const OUTDEF={haori:4,kimono:6,hakama:10,jinbaori:18,mino:12,shinobi:14,yoroi:22
 function advStats(){const lv=advLv().L,les=PATHS.reduce((n,p)=>n+p.lessons.filter(ldone).length,0),tn=TECHS.filter(tHave).length,c=ADV.cnt||{};
  return [['力','Power','Level and weapon',8+lv*4+(WEPPOW[ADV.look.wep]||0)+((ADV.forge[ADV.look.wep]||1)-1)*6],['守','Guard','Outfit and level',6+lv*2+(OUTDEF[ADV.look.out]||4)+(setOn(ADV.look)?10:0)],['知','Wisdom','Lessons passed',5+les*3],['技','Technique','Techniques and quiz answers',5+tn*8+Math.floor((c.quiz||0)/5)],['速','Speed','Number answers',5+Math.floor((c.num||0)/4)],['霊','Spirit','Your summon',5+Math.round(advComp().b*150)]].map(s=>[s[0],s[1],s[2],Math.min(99,s[3])])}
 function statsHTML(){return `<div class="mstats">${advStats().map(s=>`<div title="${s[1]}: ${s[2]}"><span>${s[0]}</span><b>${s[1]}</b><em>${s[3]}</em><i><i style="width:${s[3]}%"></i></i></div>`).join('')}</div>`}
+function advBack(){return ADV.from==='profile'?'<button class="lback" data-adv="profile">‹ Profile</button>':'<button class="lback" data-adv="map">‹ Journey</button>'}
 function pmenuHTML(tab){const d=incoming().length,j=srsDue().length,B=(n)=>n?`<span class="dbadge">${n}</span>`:'';
- return `<div class="pmenu">${[['ptab="gear"','装','Gear',tab==='gear'],['ptab="shop"','店','Shop',tab==='shop'],['adv="duels"','決','Duels'+B(d)],['mapopen="1"','地','Map'],['adv="book"','書','Summon book'],['dojo="1"','道','Review dojo'+B(j)]].map(([a,k,n,on])=>`<button class="${on?'on':''}" data-${a}><span>${k}</span>${n}</button>`).join('')}</div>`}
+ return `<div class="pmenu">${[['ptab="gear"','装','Gear',tab==='gear'],['ptab="shop"','店','Shop',tab==='shop'],['adv="duels"','決','Duels'+B(d)],['mapopen="1"','地','Map'],['adv="book"','書','Summon book'],['dojo="1"','道','Review dojo'+B(j)]].map(([a,k,n,on])=>`<button class="${on?'on':''}" data-${a}><span>${k}</span>${n}</button>`).join('')}</div><p class="pmh">Practise</p><div class="pmenu pm5">${[['learn','学','Lessons'],['phrases','語','Phrases'],['quiz','問','Quiz'],['numbers','数','Numbers'],['roleplay','劇','Role-play']].map(([h,k,n])=>`<button data-go="${h}"><span>${k}</span>${n}</button>`).join('')}</div>`}
 function advProfile(el){const lv=advLv(),tab=ADV.ptab||'gear',L={...ADV.look};if(ADV.try)L[ADV.try.s]=ADV.try.id;const T=advTech(),cp=advComp();
  el.innerHTML=`<button class="lback" data-adv="map">‹ Journey</button>
  <div class="prof"><div class="pav">${avatarSVG(L,{aura:T?T.c:null})}<span class="pcomp" style="--g:${cp.c}">${sumSVG(cp)}</span></div>
@@ -2332,7 +2346,7 @@ function forgeFx(g,r){const F=FORGE[g.id],f=document.createElement('div');f.clas
  document.body.appendChild(f);f.querySelector('button').onclick=()=>f.remove();setTimeout(()=>f.classList.add('go'),20)}
 function summonFx(s){const f=document.createElement('div');f.className='sfx';f.style.setProperty('--g',s.c);f.innerHTML=`<div class="sring"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="100" cy="100" r="70" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6"/><path d="M100 14 174 143H26Z M100 186 26 57h148Z" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="100" y="114" text-anchor="middle" font-size="40" fill="currentColor">召</text></svg></div><div class="smoke"></div><div class="sbeast">${sumSVG(s)}</div><div class="sname"><b>${s.k}</b><span>${s.n} answers your call!</span><small>${s.d}</small><button class="btn pri">Bind to me</button></div>`;
  document.body.appendChild(f);f.querySelector('button').onclick=()=>f.remove();setTimeout(()=>f.classList.add('go'),20)}
-$('#home').addEventListener('click',e=>{if(APPMODE!=='adventure')return;const b=e.target.closest('button');if(!b){if(e.target.closest('.ahero')){history.pushState({adv:1},'');ADV.view='profile';ADV.try=null;advSave();homeRender();window.scrollTo({top:0})}return}
+$('#home').addEventListener('click',e=>{if(APPMODE!=='adventure')return;const b=e.target.closest('button');if(b&&!b.dataset.go)advBackTo(ADV.view==='profile'?'profile':'map');if(b&&b.dataset.adv)ADV.from=b.closest('.pmenu')?'profile':null;if(b&&b.dataset.dojo)DJ.from=b.closest('.pmenu')?'profile':null;if(!b){if(e.target.closest('.ahero')){history.pushState({adv:1},'');ADV.view='profile';ADV.try=null;advSave();homeRender();window.scrollTo({top:0})}return}
  if(b.dataset.adv){if(b.dataset.adv!=='map'&&ADV.view==='map')history.pushState({adv:1},'');ADV.view=b.dataset.adv;ADV.try=null;if(b.dataset.adv!=='duel')DS=null;advSave();homeRender();window.scrollTo({top:0});return}
  if(b.dataset.edit){modeOpen('setup');return}
  if(b.dataset.ptab){ADV.ptab=b.dataset.ptab;ADV.try=null;advSave();homeRender();return}
@@ -2340,6 +2354,7 @@ $('#home').addEventListener('click',e=>{if(APPMODE!=='adventure')return;const b=
  if(b.dataset.visit!=null){ADV.visit=b.dataset.visit||null;advSave();homeRender();window.scrollTo({top:0});return}
  if(b.dataset.rboss){bossStart(b.dataset.rboss);return}
  if(b.dataset.mapopen){mapOpen();return}
+ if(b.dataset.go){advBackTo('profile');if(b.dataset.go==='learn'){LS.path=null;LS.mode='list'}location.hash=b.dataset.go;window.scrollTo({top:0});return}
  if(b.dataset.nick){const f=b.closest('form');nickSave(b.dataset.nick,f&&f.querySelector('input').value);homeRender();return}
  if(b.dataset.dq!=null){dqClaim(+b.dataset.dq);homeRender();return}
  if(b.dataset.dojo){LS.path='dojo';DJ.mode='list';location.hash='learn';learnRender();return}
@@ -2555,7 +2570,7 @@ function duelsView(el){const P=power(),fr=ADV.friends.filter(id=>PLAYERS[id]),bu
  <p class="podl" style="margin-top:14px">Other travellers</p>${others.length?others.map(id=>who(id)+`<button class="btn" data-addf="${AE(id)}">Add friend</button></div>`).join(''):'<p class="lsub">Nobody else is in Adventure mode yet. Share the Kanji Ronin link with friends: they pick Adventure mode and show up here.</p>'}
  ${TOP.length?`<p class="podl" style="margin-top:14px">Top travellers</p>${TOP.map((id,i)=>{const p=PLAYERS[id];return p?`<div class="aq"><div class="row2" style="justify-content:flex-start;gap:10px"><b style="width:22px">${i+1}</b><div class="fmini">${avatarSVG(cleanLook(p.look))}</div><div><b>${AE(pName(id))}${id===ME?' (you)':''}</b><br><small>Lv ${p.lv|0}</small></div></div></div>`:''}).join('')}`:''}
  ${done.length?`<p class="podl" style="margin-top:14px">Recent duels</p>${done.map(m=>card(m)).join('')}`:''}`}
- el.innerHTML=`<button class="lback" data-adv="map">‹ Journey</button><h2 class="lh">Dojo · duels</h2><p class="lsub">Turn-based duels against real players. On your turn, answer 3 questions to charge Ki, then strike, guard, heal or call your summon. Then your opponent takes their turn.</p>
+ el.innerHTML=`${advBack()}<h2 class="lh">Dojo · duels</h2><p class="lsub">Turn-based duels against real players. On your turn, answer 3 questions to charge Ki, then strike, guard, heal or call your summon. Then your opponent takes their turn.</p>
  <div class="dstats"><span>${P.w.m}<small>${Math.round(P.base)} base</small></span><span>${P.T?P.T.k+' '+P.T.n:'No technique'}<small>×${P.tm.toFixed(1)}</small></span><span>${P.cp.e} ${P.cp.n}<small>summon super</small></span></div>${body}`}
 $('#home').addEventListener('click',e=>{if(APPMODE!=='adventure')return;const b=e.target.closest('button');if(!b)return;
  if(b.dataset.addf){const f=b.dataset.addf;if(!ADV.friends.includes(f))ADV.friends.push(f);advSave();if(isId(f))sb('friends',{method:'POST',body:{friend_id:f},prefer:'resolution=ignore-duplicates,return=minimal'}).catch(()=>{});homeRender()}
@@ -2590,7 +2605,7 @@ $('#modeSheet').addEventListener('click',e=>{const b=e.target.closest('[data-m]'
 $('#modeSw').onclick=()=>modeOpen();
 
 $('#reloadBtn').onclick=()=>{toast('↻ Getting the latest version…');setTimeout(()=>{try{location.reload()}catch(e){location.href=location.href}},400)};
-(()=>{const V='202612160945';const C=window.Capacitor;if(!C)return;
+(()=>{const V='202612161000';const C=window.Capacitor;if(!C)return;
 const P=C.Plugins||{};
 function install(j){const FS=P.Filesystem,FO=P.FileOpener;
  if(!FS||!FO||!FS.downloadFile){window.open(j.apk,'_system');return}
@@ -2616,9 +2631,8 @@ const TUTC=[
  {s:'#modeSw',t:'Adventure mode',x:'Tap here any time to switch between the plain phrasebook and the Adventure quest.'},
  {s:'#tHome',a:1,t:'You’re ready',x:'Tap Home to finish. Tap ? to see this tour again.'}];
 const TUTA=[
- {t:'Welcome, traveller',x:'This is Adventure mode. Let’s walk through it. Tap the highlighted buttons as we go. You can skip any time.'},
- {s:'#tHome',a:1,t:'Your Journey',x:'Tap Journey. This is your home base in Adventure.',pre:()=>{ADV.view='map';ADV.visit=null}},
- {s:'.ahero',t:'Your traveller',x:'Your level, XP, mon (money) and hint scrolls. Tap your traveller any time to open your profile: stats, gear, shop, duels, summon book and review dojo.'},
+ {t:'Welcome, traveller',x:'This is Adventure mode. Your Journey screen is your home base. Let’s walk through it. Tap the highlighted buttons as we go. You can skip any time.',pre:()=>{ADV.view='map';ADV.visit=null;if(location.hash!=='#home')location.hash='home'}},
+ {s:'.ahero',t:'Your traveller',x:'Your level, XP, mon (money) and hint scrolls. Tap your traveller any time to open your profile: stats, gear, shop, duels, summon book, review dojo, and practice (lessons, phrases, quiz, numbers, role-play). Every screen has a ‹ back button at the top, and your phone’s back button works too.'},
  {s:'.mapbtn',a:1,t:'The map',x:'Tap the map to see the realm of old Japan.'},
  {s:'.mapfull .mfscroll',t:'Choose your road',x:'Your current province is circled in red. After every boss, gold provinces show where you can go next, with buttons to pick one at the bottom. Drag to move around, and pinch or tap + and − to zoom. Zoom in to see your road so far and the roads ahead.'},
  {s:'.mapfull [data-mclose]',a:1,t:'Close the map',x:'Tap Close to head back.'},
@@ -2693,7 +2707,7 @@ function devClick(e){const b=e.target.closest('[data-dv]');if(!b){if(e.target.id
  if(a==='bond'){ADV.bday=null;return devDone('Bond cap for today reset')}}
 if(DEV){const b=document.createElement('button');b.className='dvbadge';b.textContent='DEV';b.setAttribute('aria-label','Developer mode');b.onclick=devOpen;document.body.appendChild(b)}
 /* ---------- tabs ---------- */
-function show(v){const V={home:'#vHome',learn:'#vLearn',phrases:'#vPhr',quiz:'#vQuiz',numbers:'#vNum',roleplay:'#vRole'},T={home:'#tHome',learn:'#tLearn',phrases:'#tPhr',quiz:'#tQuiz',numbers:'#tNum',roleplay:'#tRole'};if(!V[v])v='home';if(v==='home')homeRender();if(v==='learn')learnRender();for(const k in V){$(V[k]).hidden=k!==v;$(T[k]).setAttribute('aria-selected',k===v)}if(v==='quiz'&&!Q.list.length)start();if(v==='numbers'&&!N.list.length){N.list=Array.from({length:10},genQ);N.n=0;N.score=0;N.miss=[];N.done=false;N.ans=null;nRender()}if(v==='roleplay'&&!$('#role').innerHTML)rList()}
+function show(v){document.body.classList.toggle('advm',APPMODE==='adventure');document.body.dataset.v=v||'home';const V={home:'#vHome',learn:'#vLearn',phrases:'#vPhr',quiz:'#vQuiz',numbers:'#vNum',roleplay:'#vRole'},T={home:'#tHome',learn:'#tLearn',phrases:'#tPhr',quiz:'#tQuiz',numbers:'#tNum',roleplay:'#tRole'};if(!V[v])v='home';if(v==='home')homeRender();if(v==='learn')learnRender();for(const k in V){$(V[k]).hidden=k!==v;$(T[k]).setAttribute('aria-selected',k===v)}if(v==='quiz'&&!Q.list.length)start();if(v==='numbers'&&!N.list.length){N.list=Array.from({length:10},genQ);N.n=0;N.score=0;N.miss=[];N.done=false;N.ans=null;nRender()}if(v==='roleplay'&&!$('#role').innerHTML)rList()}
 $('#tHome').onclick=()=>{location.hash='home'};$('#tLearn').onclick=()=>{location.hash='learn'};$('#tPhr').onclick=()=>{location.hash='phrases'};$('#tQuiz').onclick=()=>{location.hash='quiz'};$('#tNum').onclick=()=>{location.hash='numbers'};$('#tRole').onclick=()=>{location.hash='roleplay'};
 window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
 if(!MODES.some(m=>m[0]===Q.mode))Q.mode='say';
