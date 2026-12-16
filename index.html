@@ -300,6 +300,10 @@ html{-webkit-text-size-adjust:100%}h1{font-size:clamp(17px,5vw,22px)!important}.
 .mfhint{margin:0;padding:8px 12px;background:#f6ecd2;color:#2b1d12;font-size:14px;border-bottom:1px solid #c9b48a}.mfin{display:inline-block}.mfscroll{overscroll-behavior:contain}.mfleg .pathopt{margin-bottom:8px}
 .tutspot{position:fixed;z-index:500;border:3px solid #e0a030;border-radius:8px;box-shadow:0 0 0 9999px rgba(8,16,11,.62);pointer-events:none;transition:all .2s}
 .tuttip{position:fixed;z-index:501;width:min(92vw,380px);background:#efe4cb;color:#1b1b1f;border:3px solid #1b1b1f;border-radius:6px;padding:14px 16px}
+@keyframes krBob{0%,100%{transform:none}50%{transform:translateY(-2px) scaleY(1.025)}}@keyframes krBreath{0%,100%{transform:none}50%{transform:scaleY(1.015)}}
+.sumuk{animation:krBob 3.4s ease-in-out infinite;transform-origin:50% 96%}.avsvg{animation:krBreath 4.2s ease-in-out infinite;transform-origin:50% 98%}
+*:nth-child(2n)>.sumuk,*:nth-child(2n) .sumuk{animation-delay:-1.3s}*:nth-child(3n)>.sumuk{animation-delay:-2.2s}
+@media (prefers-reduced-motion:reduce){.sumuk,.avsvg{animation:none}}
 #modeSw{width:auto!important;padding:0 10px!important;font-size:14px!important;white-space:nowrap}
 .tuttip h3{margin:2px 0 6px;font-size:19px}.tuttip p{margin:0 0 12px;font-size:15px;line-height:1.45}.tuttip .tutn{margin:0;font-size:12px;color:#9a2a1a;font-weight:700}
 </style>
@@ -2280,7 +2284,7 @@ $('#modeSheet').addEventListener('click',e=>{const b=e.target.closest('[data-m]'
 $('#modeSw').onclick=()=>modeOpen();
 
 $('#reloadBtn').onclick=()=>{toast('↻ Getting the latest version…');setTimeout(()=>{try{location.reload()}catch(e){location.href=location.href}},400)};
-(()=>{const V='202612160530';const C=window.Capacitor;if(!C)return;
+(()=>{const V='202612160540';const C=window.Capacitor;if(!C)return;
 const P=C.Plugins||{};
 function install(j){const FS=P.Filesystem,FO=P.FileOpener;
  if(!FS||!FO||!FS.downloadFile){window.open(j.apk,'_system');return}
