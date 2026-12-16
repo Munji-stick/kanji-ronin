@@ -2036,12 +2036,9 @@ function streakNow(){if(STK.last===dKey(new Date())||STK.last===dAgo(1))return S
 function streakHit(){try{const t=dKey(new Date());if(STK.last===t)return;let n;if(STK.last===dAgo(1))n=STK.n+1;else if(STK.last===dAgo(2)&&STK.charm>0){STK.charm--;n=STK.n+1;toast('お守り <b>Your omamori charm saved your streak.</b>')}else n=1;STK.n=n;STK.last=t;STK.best=Math.max(STK.best,n);
  if(n%7===0&&STK.charm<2){STK.charm++;toast('🔥 <b>'+n+'-day streak!</b> You earned an omamori charm. It saves your streak if you miss a day.')}else toast('🔥 <b>'+(n>1?n+'-day streak':'Streak started')+'</b>. Get one answer right each day to keep it going.');
  store.set('pj-streak',STK);const h=document.querySelector('.dstrip');if(h)h.outerHTML=dailyHTML()}catch(e){}}
-function tripDays(){const t=store.get('pj-trip','');if(!/^\d{4}-\d{2}-\d{2}$/.test(t))return null;const [y,m,d]=t.split('-').map(Number),a=new Date(y,m-1,d),n=new Date();n.setHours(0,0,0,0);return Math.round((a-n)/864e5)}
-function dailyHTML(){const s=streakNow(),td=tripDays(),inp=l=>`<label class="dtrip">✈ ${l} <input type="date" id="tripIn" aria-label="Trip start date"></label>`;
- const trip=td==null||td<-30?inp(td==null?'When do you land?':'Next trip?'):td>0?`<button class="dtrip" data-trip="1" aria-label="Change trip date">✈ <b>Japan in ${td} day${td===1?'':'s'}</b></button>`:`<button class="dtrip" data-trip="1" aria-label="Change trip date">✈ <b>${td===0?'Travel day!':'In Japan'}</b> がんばって</button>`;
- return `<div class="dstrip"><span class="dfl ${s?'on':''}" title="Best ${STK.best}">🔥 <b>${s}</b> day streak${STK.charm?` · お守り ×${STK.charm}`:''}</span>${trip}</div>`}
-document.addEventListener('change',e=>{if(e.target&&e.target.id==='tripIn'&&e.target.value){store.set('pj-trip',e.target.value);homeRender()}});
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-trip]');if(b){store.set('pj-trip','');homeRender()}});
+function dailyHTML(){const s=streakNow();return `<div class="dstrip"><span class="dfl ${s?'on':''}" title="Best ${STK.best}">🔥 <b>${s}</b> day streak${STK.charm?` · お守り ×${STK.charm}`:''}</span></div>`}
+
+
 const EVN={kitsune:['Nibi','Kyūbi'],tanuki:['Bake-danuki','Tanuki-ō'],bakeneko:['Nekomata','Kasha'],fukuro:['Mimizuku','Chie-fukurō'],okami:['Okuri-ōkami','Makami'],raiju:['Inazuma-jū','Raiō'],tako:['Umi-bōzu','Akkorokamui'],shika:['Shiroshika','Kami-jika']};
 function bondOf(id){try{return (ADV.bond&&+ADV.bond[id])||0}catch(e){return 0}}
 function hearts(id){return Math.min(5,Math.floor(bondOf(id)/20))}
@@ -2431,7 +2428,7 @@ $('#modeSheet').addEventListener('click',e=>{const b=e.target.closest('[data-m]'
 $('#modeSw').onclick=()=>modeOpen();
 
 $('#reloadBtn').onclick=()=>{toast('↻ Getting the latest version…');setTimeout(()=>{try{location.reload()}catch(e){location.href=location.href}},400)};
-(()=>{const V='202612160700';const C=window.Capacitor;if(!C)return;
+(()=>{const V='202612160720';const C=window.Capacitor;if(!C)return;
 const P=C.Plugins||{};
 function install(j){const FS=P.Filesystem,FO=P.FileOpener;
  if(!FS||!FO||!FS.downloadFile){window.open(j.apk,'_system');return}
