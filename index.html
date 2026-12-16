@@ -155,7 +155,7 @@ main{max-width:760px;margin:0 auto;padding:0 max(4vw,12px) calc(150px + env(safe
 .askSheet{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.35);display:flex;align-items:flex-end;justify-content:center}.askSheet[hidden]{display:none}
 .askBox{background:var(--bg);width:min(100%,720px);height:min(88vh,760px);border-radius:20px 20px 0 0;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
 .askHead{display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid var(--line)}.askHead b{flex:1;font-size:17px}
-.askX{border:0;background:none;color:var(--mute);font-size:15px;padding:6px 8px}
+.askX{border:0;background:none;color:var(--mute);font-size:15px;padding:6px 8px}.aiset label{display:block;margin:10px 0 0;font-weight:700;font-size:14px}.aiset label a{float:right;font-weight:400}.aiset input,.aiset select{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}.aisafe{font-size:12.5px;color:var(--mute);margin-top:10px}.aibtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .askLog{flex:1;overflow:auto;padding:14px 14px 6px;display:flex;flex-direction:column;gap:10px}
 .am{max-width:88%;padding:10px 14px;border-radius:6px;line-height:1.45;font-size:15px}.am p{margin:0 0 6px}.am p:last-child{margin-bottom:0}
 .am.u{align-self:flex-end;background:var(--ai);color:var(--aiInk);border-bottom-right-radius:4px;white-space:pre-wrap}
@@ -1847,18 +1847,46 @@ Reply ONLY with JSON in this shape:
 {"answer":"1 to 3 short plain-English sentences","phrases":[{"ro":"romaji","jp":"Japanese","en":"English meaning","hook":"short memory hook or word breakdown","hear":[{"ro":"romaji","jp":"Japanese","en":"English"}]}]}
 Use 0 to 3 phrases. "hear" lists up to 2 replies they are likely to hear back (can be empty). For a photo of a menu or sign, put the key items in phrases (jp = the item as written, en = what it is, hook = what to know, e.g. price or allergy notes) and how to order in the answer.`;
 function askSave(){store.set('pj-chat',ASK.log.slice(-30))}
+/* bring your own AI: key stays in this browser only (kr-ai, never synced) */
+const AIP={anthropic:{n:'Claude (Anthropic)',m:'claude-opus-5-5',k:'https://platform.claude.com/settings/keys',ph:'sk-ant-…'},openai:{n:'ChatGPT (OpenAI)',m:'gpt-5',k:'https://platform.openai.com/api-keys',ph:'sk-…'},gemini:{n:'Gemini (Google)',m:'gemini-2.5-flash',k:'https://aistudio.google.com/apikey',ph:'AIza…'}};
+function aiCfg(){try{const c=JSON.parse(localStorage.getItem('kr-ai')||'null');return c&&AIP[c.p]&&c.key?c:null}catch(e){return null}}
+function b64(blob){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(blob)})}
+function aiJSON(t){t=String(t||'');const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<a)throw {code:'bad'};return JSON.parse(t.slice(a,b+1))}
+async function aiErr(r){let m='';try{const j=await r.json();m=(j.error&&(j.error.message||j.error))||''}catch(e){}throw {code:r.status===401||r.status===403||r.status===400&&/key/i.test(m)?'key':r.status===429?'rate_limited':'http',msg:String(m).slice(0,160)}}
+function byoSession(c){const P=AIP[c.p],model=(c.m||'').trim()||P.m;return {byo:1,json:async(msgs,o)=>{const sys=ASKSYS,img=o.images&&o.images[0]?await b64(o.images[0]):null,sig=o.signal;
+ const hist=msgs.map((m,i)=>({role:m.role,content:i===0?m.content.replace(ASKSYS+'\n\nQuestion: ',''):m.content}));const last=hist[hist.length-1];let r,t;
+ if(c.p==='anthropic'){if(img)last.content=[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:img}},{type:'text',text:last.content}];
+  r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal:sig,headers:{'content-type':'application/json','x-api-key':c.key,'anthropic-version':'2026-10-21','anthropic-beta':'server-side-fallback-2026-07-01','anthropic-dangerous-direct-browser-access':'true'},
+   body:JSON.stringify({model,max_tokens:16000,system:sys,messages:hist,output_config:{effort:'low'},fallbacks:'default'})});if(!r.ok)await aiErr(r);const j=await r.json();
+  if(j.stop_reason==='refusal')return {answer:'Sorry, I can’t help with that one. Try asking another way.',phrases:[]};t=(j.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('')}
+ else if(c.p==='openai'){if(img)last.content=[{type:'text',text:last.content},{type:'image_url',image_url:{url:'data:image/jpeg;base64,'+img}}];
+  r=await fetch('https://api.openai.com/v1/chat/completions',{method:'POST',signal:sig,headers:{'content-type':'application/json',authorization:'Bearer '+c.key},body:JSON.stringify({model,messages:[{role:'system',content:sys},...hist],response_format:{type:'json_object'}})});
+  if(!r.ok)await aiErr(r);const j=await r.json();t=j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content}
+ else{const parts=m=>typeof m.content==='string'?[{text:m.content}]:m.content;if(img)last.content=[{inline_data:{mime_type:'image/jpeg',data:img}},{text:last.content}];
+  r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent',{method:'POST',signal:sig,headers:{'content-type':'application/json','x-goog-api-key':c.key},
+   body:JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents:hist.map(m=>({role:m.role==='assistant'?'model':'user',parts:parts(m)})),generationConfig:{responseMimeType:'application/json'}})});
+  if(!r.ok)await aiErr(r);const j=await r.json();t=((j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts)||[]).map(p=>p.text||'').join('')}
+ return aiJSON(t)}}}
+function aiSetHTML(){const c=aiCfg()||JSON.parse(localStorage.getItem('kr-ai')||'{}')||{},p=AIP[c.p]?c.p:'anthropic',P=AIP[p];
+ return `<div class="am a aiset"><p><b>Connect your own AI</b></p><p>Ask works with your own Claude, ChatGPT or Gemini account. You need an <b>API key</b>: a Claude Pro or ChatGPT Plus chat subscription doesn’t include one. Keys are free to make, and you pay the AI company only for what you ask (usually a fraction of a cent per question).</p>
+ <label>AI<select id="aiP">${Object.entries(AIP).map(([k,v])=>`<option value="${k}" ${k===p?'selected':''}>${v.n}</option>`).join('')}</select></label>
+ <label>API key <a href="${P.k}" target="_blank" rel="noopener">Get a key ↗</a><input id="aiK" type="password" autocomplete="off" placeholder="${P.ph}" value="${AE(c.p===p?c.key||'':'')}"></label>
+ <label>Model <small>(optional)</small><input id="aiM" placeholder="${P.m}" value="${AE(c.p===p?c.m||'':'')}"></label>
+ <p class="aisafe">🔒 Your key is saved only on this device. It goes straight to ${P.n.split(' ')[0]}, never to Kanji Ronin’s servers or your cloud save.</p>
+ <div class="aibtns"><button class="btn pri" data-ai="save">Save</button>${aiCfg()?'<button class="btn" data-ai="forget">Remove key</button>':''}<button class="btn" data-ai="close">Back</button></div></div>`}
 function askMsgHtml(m){if(m.r==='u')return `<div class="am u">${m.img?'<span class="apic">Photo</span> ':''}${AE(m.t)}</div>`;
  if(m.err)return `<div class="am a err">${AE(m.err)}</div>`;
  const v=m.v||{};return `<div class="am a">${v.answer?`<p>${AE(v.answer)}</p>`:''}${(v.phrases||[]).map(p=>`<div class="aph"><div class="aphh"><div><p class="ro">${AE(p.ro)}</p><p class="jp" lang="ja">${AE(p.jp)}</p><p class="en">${AE(p.en)}</p></div><button class="aplay" data-say="${AE(p.jp)}" aria-label="Play">▶</button></div>${p.hook?`<p class="hook">${AE(p.hook)}</p>`:''}${(p.hear||[]).length?`<div class="rep"><div class="r2">You’ll hear</div>${p.hear.map(h=>`<div class="r1">${AE(h.ro)} <span lang="ja">(${AE(h.jp)})</span></div><div class="r2">${AE(h.en)}</div>`).join('')}</div>`:''}</div>`).join('')}</div>`}
 function askRender(){const L=$('#askLog');if(!L)return;
  const intro=`<div class="am a"><p>Ask me anything about Japanese on your trip, like how to say something, what someone meant, or snap a menu or sign.</p></div>`;
- let note='';if(ASK.s===null)note=`<div class="am a err">${!(window.claude&&claude.use)?'This saved copy works offline, so it can’t ask questions. Open the Kanji Ronin link when you have signal to ask.':'Asking questions isn’t available here. It works when the app owner opens the Kanji Ronin link while signed in to Claude.'}</div>`;
+ let note='';if(ASK.s===null)note=`<div class="am a err">Connect your AI to use Ask. It works with your own Claude, ChatGPT or Gemini API key.<br><button class="btn pri sm" data-ai="open" style="margin-top:8px">⚙ Connect your AI</button></div>`;
+ if(ASK.set){L.innerHTML=aiSetHTML();$('#askSend').disabled=true;$('#askChips').hidden=true;$('#askClear').hidden=true;return}
  L.innerHTML=intro+ASK.log.map(askMsgHtml).join('')+(ASK.busy?'<div class="am a busy"><span></span><span></span><span></span></div>':'')+note;
  L.scrollTop=L.scrollHeight;$('#askPic').hidden=!ASK.img;$('#askSend').disabled=ASK.busy||ASK.s===null;
  $('#askChips').hidden=ASK.log.length>0;$('#askPicTag').hidden=!ASK.pic;$('#askClear').hidden=!ASK.log.length}
 function askOpen(){ovPush();$('#askSheet').hidden=false;document.body.classList.add('noscroll');askRender();if(ASK.s===undefined)askInit();if(!(window.matchMedia&&matchMedia('(pointer:coarse)').matches))setTimeout(()=>$('#askIn').focus(),50)}
 function askClose(){$('#askSheet').hidden=true;document.body.classList.remove('noscroll')}
-function askInit(){if(!(window.claude&&claude.use)){ASK.s=null;askRender();return}
+function askInit(){const c=aiCfg();if(c){ASK.s=byoSession(c);ASK.img=true;askRender();return}if(!(window.claude&&claude.use)){ASK.s=null;askRender();return}
  claude.use('sample').then(s=>{ASK.s=s||null;if(s&&s.limits)s.limits().then(l=>{ASK.img=!!(l&&l.images);askRender()}).catch(()=>{});askRender()}).catch(()=>{ASK.s=null;askRender()})}
 function shrink(file){return new Promise((res,rej)=>{const im=new Image(),u=URL.createObjectURL(file);im.onload=()=>{const k=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error('img')),'image/jpeg',.85)};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('img'))};im.src=u})}
 async function askSend(text){text=(text||'').trim();const pic=ASK.pic;if((!text&&!pic)||ASK.busy)return;
@@ -1873,17 +1901,23 @@ async function askSend(text){text=(text||'').trim();const pic=ASK.pic;if((!text&
   let v=await ASK.s.json(msgs,opts);if(!ok(v))throw {code:'bad'};
   v={answer:String(v.answer||''),phrases:(Array.isArray(v.phrases)?v.phrases:[]).slice(0,4).map(p=>({ro:String(p.ro||''),jp:String(p.jp||''),en:String(p.en||''),hook:String(p.hook||''),hear:(Array.isArray(p.hear)?p.hear:[]).slice(0,3).map(h=>({ro:String(h.ro||''),jp:String(h.jp||''),en:String(h.en||'')}))}))};
   ASK.log.push({r:'a',v})}
- catch(e){const c=e&&e.code;if(c==='not_granted'){ASK.s=null}else if(!(e&&e.name==='AbortError'))ASK.log.push({r:'a',err:c==='rate_limited'?'Too many questions just now. Wait a minute and try again.':'Sorry, that didn’t come through. Check your signal and try again.'})}
+ catch(e){const c=e&&e.code;if(c==='not_granted'){ASK.s=null}else if(!(e&&e.name==='AbortError'))ASK.log.push({r:'a',err:c==='key'?'Your AI didn’t accept the key'+(e.msg?' ('+e.msg+')':'')+'. Tap ⚙ to check it.':c==='rate_limited'?'Too many questions just now, or your AI account is out of credit. Wait a minute and try again.':c==='http'?'Your AI returned an error'+(e.msg?': '+e.msg:'')+'. Tap ⚙ to check the model name.':'Sorry, that didn’t come through. Check your signal and try again.'})}
  ASK.busy=false;ASK.ctl=null;askSave();askRender()}
 document.body.insertAdjacentHTML('beforeend',`<button class="askFab" id="askFab" aria-label="Ask a question"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 5h16v10H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Ask</button>
 <div class="askSheet" id="askSheet" hidden role="dialog" aria-modal="true" aria-label="Ask a question"><div class="askBox">
- <div class="askHead"><b>Ask Claude</b><button class="askX" id="askClear" hidden>Clear</button><button class="askX" id="askClose" aria-label="Close">✕</button></div>
+ <div class="askHead"><b>Ask</b><button class="askX" id="askClear" hidden>Clear</button><button class="askX" id="askSet" aria-label="AI settings">⚙</button><button class="askX" id="askClose" aria-label="Close">✕</button></div>
  <div class="askLog" id="askLog" aria-live="polite"></div>
  <div class="askChips" id="askChips"><button data-q="How do I say: ">How do I say…</button><button data-q="Someone said “”. What did they mean?">What did they mean?</button><button data-q="What does this word mean: ">What does … mean?</button></div>
  <div class="askPicTag" id="askPicTag" hidden>Photo attached <button id="askPicX" aria-label="Remove photo">✕</button></div>
  <form class="askRow" id="askForm"><button type="button" class="askIc" id="askPic" hidden aria-label="Add a photo"></button><input type="file" id="askFile" accept="image/*" hidden><textarea id="askIn" rows="1" placeholder="Ask about a word, phrase or menu…" autocomplete="off"></textarea><button class="askGo" id="askSend" aria-label="Send"></button></form>
 </div></div>`);
-$('#askFab').onclick=askOpen;$('#askClose').onclick=()=>{askClose();ovPop()};
+$('#askFab').onclick=askOpen;$('#askSet').onclick=()=>{ASK.set=!ASK.set;askRender()};
+$('#askLog').addEventListener('click',e=>{const b=e.target.closest('[data-ai]');if(!b)return;const a=b.dataset.ai;
+ if(a==='open'){ASK.set=true;return askRender()}if(a==='close'){ASK.set=false;return askRender()}
+ if(a==='forget'){localStorage.removeItem('kr-ai');ASK.set=false;ASK.s=undefined;askInit();toast('AI key removed from this device');return}
+ if(a==='save'){const k=$('#aiK').value.trim();if(!k){$('#aiK').focus();return}localStorage.setItem('kr-ai',JSON.stringify({p:$('#aiP').value,key:k,m:$('#aiM').value.trim()}));ASK.set=false;ASK.s=undefined;askInit();toast('Your AI is connected. Ask away!')}});
+$('#askLog').addEventListener('change',e=>{if(e.target.id==='aiP'){const c=JSON.parse(localStorage.getItem('kr-ai')||'{}')||{};localStorage.setItem('kr-ai',JSON.stringify(Object.assign({},c,{p:e.target.value,key:c.p===e.target.value?c.key:'',m:c.p===e.target.value?c.m:''})));askRender()}});
+$('#askClose').onclick=()=>{askClose();ovPop()};
 /* phone back button: close what's open, else press this screen's back button */
 function navBackBtn(){return [...document.querySelectorAll('main section:not([hidden]) .lback')].find(b=>b.offsetParent)||(($('#advHomeBtn')||{}).offsetParent?$('#advHomeBtn'):null)}
 function navArm(){try{if(!(history.state&&(history.state.nav||history.state.adv||history.state.ov))&&navBackBtn())history.pushState({nav:1},'')}catch(e){}}
@@ -2860,7 +2894,7 @@ $('#modeSheet').addEventListener('click',e=>{const b=e.target.closest('[data-m]'
 $('#modeSw').onclick=()=>modeOpen();
 
 $('#reloadBtn').onclick=()=>{toast('↻ Getting the latest version…');setTimeout(()=>{try{location.reload()}catch(e){location.href=location.href}},400)};
-(()=>{const V='202612161220';const C=window.Capacitor;if(!C)return;
+(()=>{const V='202612161300';const C=window.Capacitor;if(!C)return;
 const P=C.Plugins||{};
 function install(j){const FS=P.Filesystem,FO=P.FileOpener;
  if(!FS||!FO||!FS.downloadFile){window.open(j.apk,'_system');return}
@@ -2883,6 +2917,7 @@ const TUTC=[
  {s:'#tPhr',a:1,t:'Phrases',x:'Tap Phrases. Every phrase in the app is here.'},
  {s:'#q',t:'Search',x:'Type English or Japanese to find a phrase fast, for example “water” or “toilet”. Tap a phrase for a memory hook and the replies you’ll hear.'},
  {s:'.tabs',t:'Practise',x:'Quiz drills phrases, Numbers covers prices and counting, and Role-play walks through real scenes like ordering for six.'},
+ {s:'#askFab',t:'Ask',x:'Ask how to say anything, or snap a menu or sign. Connect your own Claude, ChatGPT or Gemini API key with ⚙ the first time. The key stays on your phone.'},
  {s:'#modeSw',t:'Adventure mode',x:'Tap here any time to switch modes. Classic is a plain phrasebook. Adventure turns the same lessons into a quest.'},
  {s:'#tHome',a:1,t:'You’re ready',x:'Tap Home to finish. Tap ? to see this tour again.'}];
 const TUTA=[
