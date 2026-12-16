@@ -289,7 +289,8 @@ html[data-mode=dark] .amap{background:linear-gradient(180deg,#1c2f3a,#1a2b22)}
 @media (prefers-reduced-motion:reduce){.btfx,.btcut,.btband,.btbig{animation:none!important}}
 .dmove{font-size:15px}.dstats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:4px 0 8px}.dstats span{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 8px;font-size:13px;font-weight:700;text-align:center;display:flex;flex-direction:column;gap:2px}.dstats small{color:var(--mute);font-weight:500}
 .fmini{width:44px;height:52px;border-radius:6px;background:#1d2a22;overflow:hidden;flex:none}.fmini .avsvg{width:44px;height:52px}
-.abtns{grid-template-columns:1fr 1fr!important}.dbadge{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:4px;background:#e0472f;color:#fff;font-size:12px;margin-left:4px}
+.abtns{grid-template-columns:1fr 1fr!important}@media(max-width:420px){.top .mb2{width:34px!important;min-height:36px}.top .mbtn+.obtn,.top .mb2+.obtn{margin-left:4px!important}.top .mbtn{padding:0 8px!important}}#bellBtn{position:relative}#bellBtn .nfb{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#e0472f;color:#fff;font:700 11px/18px system-ui;text-align:center}.nfk{font:800 20px "M PLUS Rounded 1c";width:30px;text-align:center;flex:none;color:var(--ai)}
+.dbadge{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:4px;background:#e0472f;color:#fff;font-size:12px;margin-left:4px}
 html,body{max-width:100%;overflow-x:hidden}img,svg,video,canvas{max-width:100%}.btn,.obtn{white-space:normal}p,b,small,span,li,div,button{overflow-wrap:break-word;word-break:normal;hyphens:manual}.sqe:empty{display:none}@media(max-width:480px){h1 .tag{display:none}}
 .ahero{cursor:pointer}.ahero .pmore{font-size:12px;opacity:.8}
 .prof{display:flex;gap:14px;align-items:center;margin-top:8px}.pav{position:relative;width:132px;flex:none;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px}.pav svg{width:100%;height:auto}.pcomp{position:absolute;right:4px;bottom:4px;font-size:16px;background:var(--g);color:#fff;border-radius:4px;padding:2px 6px}
@@ -393,7 +394,7 @@ body.advm .tabs{display:none!important}body.advm main{padding-bottom:calc(90px +
 <div class="spl-slash"></div><div class="spl-title"><b>漢字浪人</b><span>KANJI RONIN</span><small>Learn the words. Walk the road.</small></div></div>
 <script>(()=>{const s=document.getElementById('splash');const go=()=>{if(!s.isConnected)return;s.classList.add('out');setTimeout(()=>s.remove(),600)};s.addEventListener('click',go);let seen=0;try{seen=localStorage.getItem('pj-splash');localStorage.setItem('pj-splash','1')}catch(e){}setTimeout(go,seen?700:2000)})()</script>
 <header>
- <div class="top"><svg class="logo" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="6" fill="#14241b"/><circle cx="44" cy="22" r="12" fill="#c8322a"/><path d="M8 40 32 26l24 14q-24 5-48 0z" fill="#d8b36a" stroke="#8a6a2a" stroke-width="1.2"/><path d="M25 41h14l-2 9H27z" fill="#05080a"/><path d="M12 58 56 30" stroke="#e5e8ec" stroke-width="2.6" stroke-linecap="round"/><path d="M12 58l7-5" stroke="#b86a00" stroke-width="4.5" stroke-linecap="round"/></svg><h1>Kanji Ronin<small class="tag"> 漢字浪人</small></h1><button class="obtn mbtn" id="modeSw" aria-label="Mode">書</button><button class="obtn mb2" id="cloudBtn" aria-label="Cloud save and account">☁</button><button class="obtn mb2" id="tutBtn" aria-label="How to use the app">?</button><button class="obtn mb2" id="reloadBtn" aria-label="Refresh to get the latest version">↻</button><button class="obtn mb2" id="modeBtn" aria-label="Switch to dark mode">☾</button><button class="obtn" id="offBtn" aria-expanded="false" hidden>Offline</button></div>
+ <div class="top"><svg class="logo" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="6" fill="#14241b"/><circle cx="44" cy="22" r="12" fill="#c8322a"/><path d="M8 40 32 26l24 14q-24 5-48 0z" fill="#d8b36a" stroke="#8a6a2a" stroke-width="1.2"/><path d="M25 41h14l-2 9H27z" fill="#05080a"/><path d="M12 58 56 30" stroke="#e5e8ec" stroke-width="2.6" stroke-linecap="round"/><path d="M12 58l7-5" stroke="#b86a00" stroke-width="4.5" stroke-linecap="round"/></svg><h1>Kanji Ronin<small class="tag"> 漢字浪人</small></h1><button class="obtn mbtn" id="modeSw" aria-label="Mode">書</button><button class="obtn mb2" id="bellBtn" aria-label="Notifications">🔔<span class="nfb" hidden></span></button><button class="obtn mb2" id="cloudBtn" aria-label="Cloud save and account">☁</button><button class="obtn mb2" id="tutBtn" aria-label="How to use the app">?</button><button class="obtn mb2" id="reloadBtn" aria-label="Refresh to get the latest version">↻</button><button class="obtn mb2" id="modeBtn" aria-label="Switch to dark mode">☾</button><button class="obtn" id="offBtn" aria-expanded="false" hidden>Offline</button></div>
  <div class="top"><div class="panel" id="offPanel" hidden></div></div>
 </header>
 <nav class="tabs" role="tablist" aria-label="Sections">
@@ -2445,19 +2446,21 @@ function cleanLook(L){L=L&&typeof L==='object'?L:{};const pick=(v,arr,d)=>arr.in
 let DUELS=[],TOP=[],duelPoll=0;const isId=x=>/^[0-9a-f-]{36}$/.test(x);
 function duelInit(){if(DB!==null)return;if(DEV){DB=false;return}DB=undefined;clEnsure().then(ok=>{if(!ok||!clUid()){DB=false;if(ADV.view==='duels')homeRender();return}
   DB=true;ME=clUid();pushMe(true);duelRefresh();clearInterval(duelPoll);duelPoll=setInterval(()=>{if(document.visibilityState!=='visible'||APPMODE!=='adventure')return;if(ADV.view==='duels')duelRefresh();else pvLoad()},30000)})}
+let FRIENDS=[],REQIN=[],REQOUT=[],SR=null,SRQ='';
+function frApply(Fr){Fr=Array.isArray(Fr)?Fr:[];FRIENDS=Fr.filter(f=>f.status==='accepted').map(f=>f.user_id===ME?f.friend_id:f.user_id);REQIN=Fr.filter(f=>f.status==='pending'&&f.friend_id===ME).map(f=>f.user_id);REQOUT=Fr.filter(f=>f.status==='pending'&&f.user_id===ME).map(f=>f.friend_id)}
 async function duelRefresh(){if(!DB||!ME)return;pvLast=Date.now();try{
-  const D=await sb('duels?select=id,challenger,opponent,seed,challenger_total,challenger_dmg,opponent_total&order=created_at.desc&limit=80');DUELS=Array.isArray(D)?D:[];
-  const ids=[...new Set([...ADV.friends.slice(-40),...DUELS.map(d=>d.challenger===ME?d.opponent:d.challenger)].filter(isId))];const cols='id,name,look,lv,xp,tech_n';
-  const [R,F,T]=await Promise.all([sb('profiles?select='+cols+'&order=updated_at.desc&limit=30'),ids.length?sb('profiles?select='+cols+'&id=in.('+ids.join(',')+')'):[],sb('profiles?select='+cols+'&order=xp.desc&limit=10')]);
-  const P={};[...R,...F,...T].forEach(v=>{P[v.id]={uid:v.id,name:v.name,look:v.look,lv:v.lv,xp:v.xp,techN:v.tech_n}});PLAYERS=P;TOP=T.map(v=>v.id);
+  const [Fr,P,T]=await Promise.all([sb('friends?select=user_id,friend_id,status'),sb('profiles?select=id,name,tag,look,lv,xp,tech_n,open_challenges&limit=200'),sb('rpc/leaderboard',{method:'POST',body:{}})]);frApply(Fr);
+  const M={};const put=v=>{M[v.id]={uid:v.id,name:v.name,tag:v.tag,look:v.look,lv:v.lv,xp:v.xp,techN:v.tech_n,open:v.open_challenges}};(T||[]).forEach(put);(P||[]).forEach(put);PLAYERS=M;TOP=(T||[]).map(v=>v.id);
+  if(M[ME]&&ADV.openDuel==null){ADV.openDuel=!!M[ME].open;advSave()}
   await pvLoad();if(APPMODE==='adventure'&&ADV.view==='duels'&&location.hash.replace('#','')!=='learn')homeRender()}catch(e){}}
 async function duelSync(){if(DEV)return;let ch=false;for(const c of ADV.out)if(!c.sent&&c.to&&isId(c.to)){try{await sb('duels',{method:'POST',body:{id:c.id,opponent:c.to,seed:c.seed>>>0,challenger_total:c.total|0,challenger_dmg:(c.dmg||[]).slice(0,20).map(x=>x|0)},prefer:'return=minimal'});c.sent=1;ch=true}catch(e){if(e.status===409||e.status===400){c.sent=1;ch=true}}}
  for(const id in ADV.res){const r=ADV.res[id];if(r.sent)continue;try{await sb('duels?id=eq.'+encodeURIComponent(id),{method:'PATCH',body:{opponent_total:r.total|0},prefer:'return=minimal'});r.sent=1;ch=true}catch(e){if(e.status===400){r.sent=1;ch=true}}}if(ch)advSave()}
 const RES=id=>{const d=DUELS.find(x=>x.id===id);return d&&d.opponent_total!=null?{total:d.opponent_total}:null};
-function myDoc(){return {id:ME,name:String(ADV.name||'Traveller').trim().slice(0,18)||'Traveller',look:cleanLook(ADV.look),lv:Math.min(999,advLv().L),xp:Math.min(1e7,Math.max(0,Math.floor(+ADV.xp||0))),comp:ADV.comp?String(ADV.comp).slice(0,32):null,tech:ADV.tech?String(ADV.tech).slice(0,32):null,tech_n:Math.min(200,TECHS.filter(tHave).length)}}
+function myDoc(){return {id:ME,name:String(ADV.name||'Traveller').trim().slice(0,18)||'Traveller',look:cleanLook(ADV.look),lv:Math.min(999,advLv().L),xp:Math.min(1e7,Math.max(0,Math.floor(+ADV.xp||0))),comp:ADV.comp?String(ADV.comp).slice(0,32):null,tech:ADV.tech?String(ADV.tech).slice(0,32):null,tech_n:Math.min(200,TECHS.filter(tHave).length),open_challenges:!!ADV.openDuel}}
 function pushMe(now){if(DEV||!DB||!ME||APPMODE!=='adventure')return;clearTimeout(pushT);pushT=setTimeout(()=>{const d=myDoc(),k=JSON.stringify(d);if(k===lastPush)return;lastPush=k;sb('profiles',{method:'POST',body:d,prefer:'resolution=merge-duplicates,return=minimal'}).then(()=>duelSync()).catch(()=>{lastPush=''})},now?50:2500)}
 function pName(id){const p=PLAYERS[id];return p?String(p.name||'Traveller').slice(0,18):'Traveller'}
-function incoming(){return MATCHES.filter(pvNeedsMe)}
+function pTag(id){const p=PLAYERS[id];return p&&p.tag!=null?'#'+String(p.tag).padStart(4,'0'):''}
+function incoming(){return [...MATCHES.filter(pvNeedsMe),...REQIN]}
 function duelSettle(){let ch=false;ADV.out.forEach(c=>{if(ADV.settled[c.id])return;const r=RES(c.id);if(r&&Number.isFinite(r.total)){ADV.settled[c.id]=1;ch=true;const win=c.total>r.total,tie=c.total===r.total;c.opp=r.total;advSave();advGain(win?120:40,win?80:tie?40:20,(win?'<b>Victory</b> over ':tie?'Draw with ':'Defeated by ')+AE(pName(c.to))+' ('+c.total+' vs '+r.total+')')}});if(ch)pushMe()}
 function rng(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
 function duelQs(seed){const R=rng(seed),L=PATHS.flatMap(p=>p.lessons.map(l=>l)),qs=[];const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -2508,6 +2511,7 @@ function btQ(){const B=BT,L=B.pool,l=L[Math.floor(Math.random()*L.length)],it=l.
  B.q={ty,it,opts:sh([it[key],...wrong]),ans:it[key]};B.ans=null;B.hint=false;B.t0=Date.now()}
 function btStart(kind,id){const P=power(),U=Math.max(6,Math.round(P.base*P.tm)),L=advLv().L;let name,look,pool,mul,c=null,ready=true;
  if(kind==='city'){c=CITIES.find(x=>x.boss===id||x.id===id);const r=REGIONS.find(r=>r.cities.includes(c.id))||REGIONS[0],heads=['oni','kitsune','kasa','oni'];name=c.bn;look=Object.assign({},r.look,{head:heads[CITIES.indexOf(c)%4],hao:(CITIES.indexOf(c)+1)%5});const p=PATHS.find(x=>x.id===c.train);pool=p?p.lessons:PATHS.flatMap(p=>p.lessons);mul=16;const g=nextGoal();ready=g.t==='city'&&g.c===c&&!bossReady(c).length}
+ else if(kind==='wild'){const W=ADV.wild||{},r=REGIONS[W.r|0]||REGIONS[0];name=(W.k?W.k+' ':'')+(W.n||'Wandering ronin');look=Object.assign({},r.look,{head:['oni','kitsune','kasa'][(W.r|0)%3]});pool=PATHS.flatMap(p=>p.lessons).filter(ldone);if(pool.length<2)pool=PATHS.flatMap(p=>p.lessons);mul=10}
  else{const r=id==='final'?FINAL:REGIONS.find(x=>x.id===id);name=id==='final'?r.n:r.bn;look=r.look;pool=id==='final'?PATHS.flatMap(p=>p.lessons):PATHS.filter(p=>r.cities.some(ci=>{const cc=CITIES.find(x=>x.id===ci);return cc&&cc.train===p.id})).flatMap(p=>p.lessons);if(!pool.length)pool=PATHS.flatMap(p=>p.lessons);mul=id==='final'?30:24}
  pool=pool.filter(l=>l.items&&l.items.length>=4);if(!pool.length)pool=PATHS.flatMap(p=>p.lessons).filter(l=>l.items&&l.items.length>=4);
  const mmax=100+L*10,seen=ADV.mvs|0,nw=BMOVES.filter(m=>m.lv<=L&&m.lv>seen&&m.lv>1);ADV.mvs=Math.max(seen,L);advSave();
@@ -2541,6 +2545,7 @@ function btCut(s,st,S,d){const f=document.createElement('div');f.className='btcu
 function btCheck(){const B=BT;if(B.hp<=0){B.done=true;B.win=true;btReward();if(B.drop)setTimeout(()=>dropFx(B.drop),B.cut?2000:700)}else if(B.me<=0){B.done=true;B.win=false;advGain(10+B.right*3,5,'')}}
 function btRank(){return BT.wrong===0?['金','Gold']:BT.wrong<=3?['銀','Silver']:['銅','Bronze']}
 function btReward(){const B=BT,gold=B.wrong===0;bondAdd(3);ADV.cnt=ADV.cnt||{};ADV.cnt.win=(ADV.cnt.win||0)+1;
+ if(B.kind==='wild'){ADV.wild=null;ADV.mon+=60+(gold?40:0);ADV.hints+=1;advSave();advGain(120,20,'野 <b>Surprise foe defeated!</b> +'+(60+(gold?40:0))+' mon, +1 hint scroll');return}
  if(B.kind==='city'){const c=B.c;if(B.ready&&!ADV.beat[c.id]){ADV.beat[c.id]=1;B.drop=dropGive('c:'+c.id);ADV.at=null;ADV.mon+=150+(gold?50:0);ADV.hints+=3;advSave();B.won=c;advGain(200,15,'城 <b>Boss defeated!</b> '+c.n+' ('+c.now+') is yours. +150 mon, +3 hint scrolls')}else advGain(40,10,'Practice win against '+c.bn)}
  else{ADV.rbeat[B.id]=1;B.drop=dropGive('r:'+B.id);ADV.hints+=5;if(gold)ADV.mon+=100;advSave();advGain(B.id==='final'?600:300,B.id==='final'?500:250,'<b>'+AE(B.name)+' defeated!</b> +5 hints')}}
 function btBar(v,m,cl){return `<div class="bthb ${cl||''}"><i style="width:${Math.max(0,v/m*100)}%"></i></div>`}
@@ -2576,8 +2581,8 @@ const pvMe=m=>m.p1===ME?'p1':'p2',pvOp=m=>m.p1===ME?'p2':'p1',pvOpId=m=>m.p1===M
 const pvNeedsMe=m=>(m.status==='active'&&m.turn===ME)||(m.status==='pending'&&m.p2===ME);
 function pvMine(){const s=advComp(),P=power();return {p_u:Math.max(6,Math.round(P.base*P.tm)),p_st:evoSt(s.id),p_sup:(BSUP[s.id]||[0,0,'dmg'])[2]}}
 function pvOpName(m){const f=m.state&&m.state[pvOp(m)];return f&&f.name?String(f.name).slice(0,18):pName(pvOpId(m))}
-async function pvLoad(){if(!DB||!ME||DEV)return;try{const r=await sb('matches?select=*&order=updated_at.desc&limit=40');const old=JSON.stringify(MATCHES);MATCHES=Array.isArray(r)?r:[];pvSettle();
- const n=MATCHES.filter(pvNeedsMe).length;if(pvSeen>=0&&n>pvSeen&&ADV.view!=='pvp')toast('決 <b>Your turn!</b> A duel is waiting in the dojo.');pvSeen=n;
+async function pvLoad(){if(!DB||!ME||DEV)return;try{const [r,Fr]=await Promise.all([sb('matches?select=*&order=updated_at.desc&limit=40'),sb('friends?select=user_id,friend_id,status')]);const rq=REQIN.length;frApply(Fr);if(REQIN.length>rq&&pvSeen>=0)toast('友 <b>New friend request</b> in Duels');const old=JSON.stringify(MATCHES);MATCHES=Array.isArray(r)?r:[];pvSettle();
+ nfBadge();const n=MATCHES.filter(pvNeedsMe).length;if(pvSeen>=0&&n>pvSeen&&ADV.view!=='pvp')toast('決 <b>Your turn!</b> A duel is waiting in the dojo.');pvSeen=n;
  if(old!==JSON.stringify(MATCHES)&&APPMODE==='adventure'&&(ADV.view==='pvp'||ADV.view==='duels'||ADV.view==='profile')&&location.hash.replace('#','')!=='learn'&&!(PV&&PV.i>0&&PV.i<3))homeRender()}catch(e){}}
 function pvSettle(){MATCHES.forEach(m=>{const k='m:'+m.id;if(ADV.settled[k])return;
  if(m.status==='declined'){ADV.settled[k]=1;advSave();return}if(m.status!=='done'||!m.state.p2)return;ADV.settled[k]=1;advSave();const win=m.winner===ME;
@@ -2620,29 +2625,68 @@ $('#home').addEventListener('click',e=>{if(APPMODE!=='adventure')return;const b=
  else if(d.pvf)pvCall('pvp_forfeit',{p_match:d.pvf});
  else if(d.pvr)pvLoad();
  else if(d.pvopen)pvOpen(d.pvopen)});
-function duelsView(el){const P=power(),fr=ADV.friends.filter(id=>PLAYERS[id]),busy=new Set(MATCHES.filter(m=>m.status==='pending'||m.status==='active').map(pvOpId)),others=Object.keys(PLAYERS).filter(id=>id!==ME&&!ADV.friends.includes(id));
+function duelsView(el){const P=power(),fr=FRIENDS,busy=new Set(MATCHES.filter(m=>m.status==='pending'||m.status==='active').map(pvOpId));
  const card=(m,btn)=>`<div class="aq"><div class="row2" style="justify-content:flex-start;gap:10px"><div class="fmini">${avatarSVG(cleanLook((m.state[pvOp(m)]||PLAYERS[pvOpId(m)]||{}).look))}</div><div><b>${AE(pvOpName(m))}</b><br><small>${m.status==='pending'?(m.p2===ME?'Challenged you':'Waiting for them to accept'):m.status==='done'?(m.winner===ME?'You won':'You lost'):m.state[pvMe(m)].hp+' HP vs '+m.state[pvOp(m)].hp+' HP · turn '+m.turn_no}</small></div></div><button class="btn ${btn?'pri':''}" data-pvopen="${m.id}">${btn||'View'}</button></div>`;
+ const who=(id,v,extra,btns)=>`<div class="aq"><div class="row2" style="justify-content:flex-start;gap:10px"><div class="fmini">${avatarSVG(cleanLook(v.look))}</div><div><b>${AE(String(v.name||'Traveller').slice(0,18))}</b> <small>${v.tag!=null?'#'+String(v.tag).padStart(4,'0'):''}</small><br><small>Lv ${v.lv|0}${extra||''}</small></div></div><div class="row2" style="gap:6px">${btns}</div></div>`;
  let body='';
  if(DB===false)body=`<div class="aq"><div><b>${DEV?'Duels are off in developer mode':'Duels need an internet connection'}</b><br><small>${DEV?'Exit developer mode to duel friends.':'Connect to the internet, then open the dojo again.'}</small></div><button class="btn" data-dretry="1">Retry</button><div></div></div>`;
  else if(!DB||!ME)body='<p class="lsub">Connecting to the dojo…</p>';
  else{const mine=MATCHES.filter(pvNeedsMe),wait=MATCHES.filter(m=>(m.status==='active'||m.status==='pending')&&!pvNeedsMe(m)),done=MATCHES.filter(m=>m.status==='done').slice(0,5);
- const who=(id,extra)=>{const p=PLAYERS[id];return `<div class="aq"><div class="row2" style="justify-content:flex-start;gap:10px"><div class="fmini">${avatarSVG(cleanLook(p.look))}</div><div><b>${AE(pName(id))}</b><br><small>Lv ${p.lv|0}${extra||''}</small></div></div>`};
- body=`${mine.length?`<p class="podl">Your turn</p>${mine.map(m=>card(m,m.status==='pending'?'Answer':'Play')).join('')}`:''}
+ const chal=(id,open)=>busy.has(id)?'<small>In a duel</small>':(FRIENDS.includes(id)||open)?`<button class="btn" data-chal="${AE(id)}">Challenge</button>`:'';
+ const srBtns=v=>FRIENDS.includes(v.id)?chal(v.id,true):REQIN.includes(v.id)?`<button class="btn pri" data-facc="${v.id}">Accept</button>`:REQOUT.includes(v.id)?'<small>Request sent</small>'+chal(v.id,v.open_challenges):`<button class="btn" data-freq="${v.id}">Add friend</button>`+chal(v.id,v.open_challenges);
+ body=`<div class="abtns" style="margin:6px 0 12px"><button class="btn pri" data-prand="1">⚔ Random match</button><button class="btn" data-dopen="1">${ADV.openDuel?'✓ Anyone can challenge me':'Friends only can challenge me'}</button></div>
+ <p class="lsub" style="margin:-4px 0 10px"><small>${ADV.openDuel?'You’re open to challenges from anyone and can be picked for random matches. Tap to make it friends only.':'Only friends can challenge you. Tap to let anyone challenge you and join random matches.'}</small></p>
+ ${mine.length?`<p class="podl">Your turn</p>${mine.map(m=>card(m,m.status==='pending'?'Answer':'Play')).join('')}`:''}
+ ${REQIN.length?`<p class="podl" style="margin-top:14px">Friend requests</p>${REQIN.map(id=>who(id,PLAYERS[id]||{},'',`<button class="btn" data-fdec="${id}">Decline</button><button class="btn pri" data-facc="${id}">Accept</button>`)).join('')}`:''}
  ${wait.length?`<p class="podl" style="margin-top:14px">Waiting for opponent</p>${wait.map(m=>card(m)).join('')}`:''}
- <p class="podl" style="margin-top:14px">Friends</p>${fr.length?fr.map(id=>who(id,` · ${(PLAYERS[id].techN|0)} techniques`)+(busy.has(id)?'<small>In a duel</small></div>':`<button class="btn" data-chal="${AE(id)}">Challenge</button></div>`)).join(''):'<p class="lsub">No friends yet. Add a traveller below.</p>'}
- <p class="podl" style="margin-top:14px">Other travellers</p>${others.length?others.map(id=>who(id)+`<button class="btn" data-addf="${AE(id)}">Add friend</button></div>`).join(''):'<p class="lsub">Nobody else is in Adventure mode yet. Share the Kanji Ronin link with friends: they pick Adventure mode and show up here.</p>'}
+ <p class="podl" style="margin-top:14px">Find a traveller</p><div class="row2" style="gap:6px"><input id="dSearch" class="search" maxlength="24" placeholder="Name, or Name#1234" value="${AE(SRQ)}" style="flex:1;margin:0"><button class="btn" data-dsearch="1">Search</button></div>
+ ${SR?SR.length?SR.map(v=>who(v.id,v,v.open_challenges?' · open to duels':'',srBtns(v))).join(''):'<p class="lsub">No travellers found with that name.</p>':''}
+ <p class="podl" style="margin-top:14px">Friends</p>${fr.length?fr.map(id=>who(id,PLAYERS[id]||{},` · ${((PLAYERS[id]||{}).techN|0)} techniques`,chal(id,true)+`<button class="btn" data-frem="${id}" aria-label="Remove friend">✕</button>`)).join(''):'<p class="lsub">No friends yet. Search for a traveller by name and send a friend request.</p>'}
  ${TOP.length?`<p class="podl" style="margin-top:14px">Top travellers</p>${TOP.map((id,i)=>{const p=PLAYERS[id];return p?`<div class="aq"><div class="row2" style="justify-content:flex-start;gap:10px"><b style="width:22px">${i+1}</b><div class="fmini">${avatarSVG(cleanLook(p.look))}</div><div><b>${AE(pName(id))}${id===ME?' (you)':''}</b><br><small>Lv ${p.lv|0}</small></div></div></div>`:''}).join('')}`:''}
  ${done.length?`<p class="podl" style="margin-top:14px">Recent duels</p>${done.map(m=>card(m)).join('')}`:''}`}
- el.innerHTML=`${advBack()}<h2 class="lh">Dojo · duels</h2><p class="lsub">Turn-based duels against real players. On your turn, answer 3 questions to charge Ki, then strike, guard, heal or call your summon. Then your opponent takes their turn.</p>
+ el.innerHTML=`<button class="lback" data-adv="map">‹ Journey</button><h2 class="lh">Dojo · duels</h2><p class="lsub">Turn-based duels against real players. On your turn, answer 3 questions to charge Ki, then strike, guard, heal or call your summon. Then your opponent takes their turn.</p>
  <div class="dstats"><span>${P.w.m}<small>${Math.round(P.base)} base</small></span><span>${P.T?P.T.k+' '+P.T.n:'No technique'}<small>×${P.tm.toFixed(1)}</small></span><span>${P.cp.e} ${P.cp.n}<small>summon super</small></span></div>${body}`}
+async function frCall(fn,body,msg){try{const r=await sb('rpc/'+fn,{method:'POST',body});if(msg)toast(msg(r));await duelRefresh()}catch(e){toast(AE(e.message))}}
+async function dSearch(){const q=(($('#dSearch')||{}).value||'').trim();SRQ=q;if(q.replace(/#\d*$/,'').length<2){toast('Type at least 2 letters of their name');return}try{SR=await sb('rpc/search_players',{method:'POST',body:{p_q:q}})||[]}catch(e){SR=[];toast(AE(e.message))}homeRender();setTimeout(()=>{const i=$('#dSearch');if(i)i.focus()},0)}
+$('#home').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='dSearch'){e.preventDefault();dSearch()}});
+$('#home').addEventListener('click',e=>{if(APPMODE!=='adventure')return;const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.dsearch)dSearch();
+ else if(d.freq)frCall('friend_request',{p_to:d.freq},r=>r==='accepted'?'You’re now friends!':'Friend request sent');
+ else if(d.facc)frCall('friend_respond',{p_from:d.facc,p_accept:true},()=>'Friend added');
+ else if(d.fdec)frCall('friend_respond',{p_from:d.fdec,p_accept:false});
+ else if(d.frem){if(b.dataset.sure){frCall('friend_remove',{p_other:d.frem},()=>'Friend removed')}else{b.dataset.sure=1;b.textContent='Remove?'}}
+ else if(d.dopen){ADV.openDuel=!ADV.openDuel;advSave();lastPush='';pushMe(true);homeRender()}
+ else if(d.prand){PV=null;pushMe(true);setTimeout(()=>pvCall('pvp_random',pvMine(),true),300)}});
 $('#home').addEventListener('click',e=>{if(APPMODE!=='adventure')return;const b=e.target.closest('button');if(!b)return;
  if(b.dataset.addf){const f=b.dataset.addf;if(!ADV.friends.includes(f))ADV.friends.push(f);advSave();if(isId(f))sb('friends',{method:'POST',body:{friend_id:f},prefer:'resolution=ignore-duplicates,return=minimal'}).catch(()=>{});homeRender()}
  else if(b.dataset.dretry){DB=null;duelInit();homeRender()}
- else if(b.dataset.chal){if(!ADV.friends.includes(b.dataset.chal)){ADV.friends.push(b.dataset.chal);advSave()}PV=null;pushMe(true);setTimeout(()=>pvCall('pvp_challenge',{p_opponent:b.dataset.chal,...pvMine()},true),300)}
+ else if(b.dataset.chal){PV=null;pushMe(true);setTimeout(()=>pvCall('pvp_challenge',{p_opponent:b.dataset.chal,...pvMine()},true),300)}
  else if(b.dataset.accept){const c=incoming().find(x=>x.id===b.dataset.accept);if(c){if(!ADV.friends.includes(c.from))ADV.friends.push(c.from);duelStart(c,'def')}}
  else if(b.dataset.dopt!=null&&DS){duelAnswer(decodeURIComponent(b.dataset.dopt))}
  else if(b.dataset.dnext&&DS){duelNext()}});
 document.body.insertAdjacentHTML('beforeend','<div class="modeSheet" id="cloudSheet" hidden role="dialog" aria-modal="true" aria-label="Cloud save"></div>');
+/* ---------- notifications bell ---------- */
+const WILDN=[['野良侍','Stray samurai'],['天狗','Mountain tengu'],['河童','River kappa'],['鬼','Oni bandit'],['狐火','Fox spirit'],['山姥','Mountain hag']];
+function wildTick(){if(APPMODE!=='adventure'||!ADV.setup)return;const now=Date.now();let ch=false;if(ADV.wild&&ADV.wild.exp<now){ADV.wild=null;ch=true}
+ if(!ADV.wild&&now-(ADV.wildT||0)>4*36e5){ADV.wildT=now;ch=true;if(Math.random()<.6){const w=WILDN[Math.floor(Math.random()*WILDN.length)];ADV.wild={k:w[0],n:w[1],r:Math.floor(Math.random()*REGIONS.length),exp:now+3*36e5};toast(w[0]+' <b>Surprise battle!</b> Check the 🔔 bell.')}}if(ch)advSave()}
+function nfItems(){const it=[];if(APPMODE==='adventure'&&ADV.setup){
+ MATCHES.filter(pvNeedsMe).forEach(m=>it.push({u:1,k:'決',t:m.status==='pending'?`<b>${AE(pvOpName(m))}</b> challenged you to a duel`:`Your turn against <b>${AE(pvOpName(m))}</b>`,b:m.status==='pending'?'Answer':'Play',a:'pv:'+m.id}));
+ REQIN.forEach(id=>it.push({u:1,k:'友',t:`<b>${AE(pName(id))}</b> sent you a friend request`,b:'View',a:'duels'}));
+ if(ADV.wild)it.push({u:1,k:ADV.wild.k[0],t:`<b>Surprise battle!</b> A ${AE(ADV.wild.n)} blocks the road. Leaves in ${Math.max(1,Math.round((ADV.wild.exp-Date.now())/6e4))} min.`,b:'Fight',a:'wild'});
+ try{const D=dqGet(),ready=D.q.filter(x=>!x.c&&dqProg(x)>=DQT[x.i].n).length,left=D.q.filter(x=>!x.c).length;if(left)it.push({u:ready?1:0,k:'今',t:ready?`${ready} daily quest${ready>1?'s':''} ready to claim`:`${left} daily quest${left>1?'s':''} left today`,b:ready?'Claim':'Open',a:'home'})}catch(e){}}
+ try{const r=srsDue().length;if(r)it.push({u:0,k:'復',t:`${r} word${r>1?'s':''} due in your review dojo`,b:'Review',a:'review'})}catch(e){}
+ return it}
+function nfBadge(){const n=nfItems().filter(x=>x.u).length,b=document.querySelector('#bellBtn .nfb');if(!b)return;b.hidden=!n;b.textContent=n>9?'9+':n;$('#bellBtn').setAttribute('aria-label','Notifications'+(n?', '+n+' new':''))}
+function nfOpen(){wildTick();const m=$('#bellSheet'),it=nfItems();m.hidden=false;document.body.classList.add('noscroll');
+ m.innerHTML=`<div class="mbox"><h2>🔔 Notifications</h2>${it.length?it.map(x=>`<div class="aq"><div class="row2" style="justify-content:flex-start;gap:10px"><span class="nfk" lang="ja">${x.k}</span><div>${x.t}</div></div><button class="btn ${x.u?'pri':''}" data-nf="${AE(x.a)}">${x.b}</button></div>`).join(''):'<p class="lsub" style="text-align:center">All caught up. Duel turns, friend requests, surprise battles and quests show up here.</p>'}<button class="lpeek" data-nf="close" style="display:block;margin:10px auto 0">Close</button></div>`;nfBadge()}
+function nfClose(){$('#bellSheet').hidden=true;document.body.classList.remove('noscroll')}
+document.body.insertAdjacentHTML('beforeend','<div class="modeSheet" id="bellSheet" hidden role="dialog" aria-modal="true" aria-label="Notifications"></div>');
+$('#bellSheet').addEventListener('click',e=>{const b=e.target.closest('[data-nf]');if(!b){if(e.target.id==='bellSheet')nfClose();return}const a=b.dataset.nf;nfClose();if(a==='close')return;
+ const adv=()=>{if(APPMODE!=='adventure'){APPMODE='adventure';store.set('pj-appmode',APPMODE);modeUI()}location.hash='home'};
+ if(a.startsWith('pv:')){adv();pvOpen(a.slice(3))}else if(a==='duels'){adv();ADV.view='duels';homeRender()}else if(a==='wild'){adv();if(ADV.wild)btStart('wild','wild')}
+ else if(a==='home'){adv();ADV.view='map';homeRender();window.scrollTo({top:0})}else if(a==='review'){location.hash='learn';setTimeout(()=>{LS.path='dojo';DJ.mode='list';learnRender();window.scrollTo({top:0})},60)}});
+$('#bellBtn').addEventListener('click',nfOpen);
+setTimeout(()=>{wildTick();nfBadge()},2500);setInterval(()=>{if(document.visibilityState==='visible'){wildTick();nfBadge()}},20000);
 $('#cloudSheet').addEventListener('click',e=>{const b=e.target.closest('[data-cl]');if(b)clAct(b.dataset.cl)});$('#cloudBtn').addEventListener('click',()=>clRender(true));
 clStart();
 
@@ -2668,7 +2712,7 @@ $('#modeSheet').addEventListener('click',e=>{const b=e.target.closest('[data-m]'
 $('#modeSw').onclick=()=>modeOpen();
 
 $('#reloadBtn').onclick=()=>{toast('↻ Getting the latest version…');setTimeout(()=>{try{location.reload()}catch(e){location.href=location.href}},400)};
-(()=>{const V='202612161030';const C=window.Capacitor;if(!C)return;
+(()=>{const V='202612161045';const C=window.Capacitor;if(!C)return;
 const P=C.Plugins||{};
 function install(j){const FS=P.Filesystem,FO=P.FileOpener;
  if(!FS||!FO||!FS.downloadFile){window.open(j.apk,'_system');return}
@@ -2702,7 +2746,8 @@ const TUTA=[
  {s:'.qlist',t:'Your quests',x:'Each province has quests to do in order. Finish them and reach the level shown to fight the boss.'},
  {s:'.qlist li.on .btn',a:1,t:'Start your first quest',x:'Tap Go.'},
  {s:'.lgo',t:'Your first lesson',x:'Read the phrases and hooks, then Start practice. In Adventure, new lessons unlock as you travel, so you always learn in the right order.'},
- {s:'#tutBtn',t:'Replay any time',x:'Tap ? to see this tour again. Side quests on the Journey screen give extra XP and mon. In your profile, Duels lets you fight real players turn by turn; a red badge shows when it’s your move. Good luck!'}];
+ {s:'#bellBtn',t:'Notifications',x:'The bell shows duel turns, friend requests, daily quests, reviews due and surprise battles. A red number means something is waiting for you.'},
+ {s:'#tutBtn',t:'Replay any time',x:'Tap ? to see this tour again. Side quests on the Journey screen give extra XP and mon. In your profile, Duels lets you search for friends by name and fight them turn by turn, or find a random opponent near your level; a red badge shows when it’s your move. Good luck!'}];
 let TU=null;
 function tutSteps(){return APPMODE==='adventure'?TUTA:TUTC}
 function tutEnd(){store.set('pj-tut',1);TU=null;document.querySelectorAll('.tutspot,.tuttip,.tutov').forEach(x=>x.remove())}
