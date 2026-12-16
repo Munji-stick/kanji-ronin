@@ -260,6 +260,13 @@ html[data-mode=dark] .amap{background:linear-gradient(180deg,#1c2f3a,#1a2b22)}
 .btme{position:absolute;left:12px;top:142px;width:100px;z-index:1}.btme .avsvg{width:100%;height:auto}
 .btsm{position:absolute;left:104px;top:196px;width:80px;z-index:1}.btsm .sumi{width:100%!important;height:auto!important}
 .btgr{position:absolute;left:0;right:0;bottom:12px;height:3px;background:#1a1612;opacity:.6}
+.btar.kaiju{background:linear-gradient(#e9b27a,#efe6d2 70%)}.kjsky{position:absolute;left:0;right:0;bottom:12px;width:100%;height:70px;z-index:1;opacity:.9}
+.btar.kaiju .btop{right:-14px;top:22px;width:250px;z-index:0}.btar.kaiju .btop .kjsvg{width:100%;height:auto;display:block;animation:kjidle 3s ease-in-out infinite;transform-origin:50% 100%}
+.btar.kaiju.enter .btop .kjsvg{animation:kjrise 1.6s cubic-bezier(.2,.8,.3,1) both}.btar.kaiju.enter{animation:btshk .5s .9s linear 2}
+.btar.kaiju .bthd{z-index:3}.btar.kaiju .btme,.btar.kaiju .btsm{z-index:2}.btar.kaiju.rage .kjsvg{filter:drop-shadow(0 0 10px #c8322a)}
+@keyframes kjrise{0%{transform:translateY(80%) scale(.9);opacity:0}60%{transform:translateY(-4%) scale(1.04);opacity:1}100%{transform:none}}@keyframes kjidle{50%{transform:translateY(-4px) scaleY(1.02)}}
+.btcut .kjsvg{width:100%;height:auto}
+@media (prefers-reduced-motion:reduce){.btar.kaiju .kjsvg,.btar.kaiju.enter{animation:none!important}}
 .btfx{position:absolute;left:30%;top:20%;font:800 26px "M PLUS Rounded 1c",sans-serif;color:#a3301a;-webkit-text-stroke:1.2px #1a1612;animation:btfx 1.3s ease-out both;pointer-events:none}.btfx.g{color:#5aa06a}.btfx.y{color:#f0b84a}.btfx.r{color:#e2542e}
 @keyframes btfx{0%{opacity:0;transform:translateY(10px) scale(.7)}15%{opacity:1;transform:translateY(0) scale(1.15)}80%{opacity:1}100%{opacity:0;transform:translateY(-26px)}}
 .btwarn{position:absolute;left:10px;right:10px;bottom:20px;z-index:3;background:#7a1a10;color:#efe6d2;border:2px solid #1a1612;padding:6px 10px;font-size:13px;box-shadow:3px 3px 0 #1a1612}.btwarn b{display:block;font-size:15px}
@@ -2668,14 +2675,14 @@ function btQ(){const B=BT,L=B.pool,l=L[Math.floor(Math.random()*L.length)],it=l.
  let ty=Math.random()<.5?'jp2en':'en2jp';if(ty==='en2jp'&&/[\/(]/.test(it.en))ty='jp2en';const key=ty==='en2jp'?'ro':'en',sh=a=>a.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]);
  const wrong=sh([...new Set(l.items.map(x=>x[key]).filter(v=>v!==it[key]))]).slice(0,3);if(B.last===it[key]&&l.items.length>1)return btQ();B.last=it[key];
  B.q={ty,it,opts:sh([it[key],...wrong]),ans:it[key]};B.ans=null;B.hint=false;B.t0=Date.now()}
-function btStart(kind,id){const P=power(),U=Math.max(6,Math.round(P.base*P.tm)),L=advLv().L;let name,look,pool,mul,c=null,ready=true;
+function btStart(kind,id){const P=power(),U=Math.max(6,Math.round(P.base*P.tm)),L=advLv().L;let name,look,pool,mul,c=null,ready=true,kj=null;
  if(kind==='city'){c=CITIES.find(x=>x.boss===id||x.id===id);const r=REGIONS.find(r=>r.cities.includes(c.id))||REGIONS[0],heads=['oni','kitsune','kasa','oni'];name=c.bn;look=Object.assign({},r.look,{head:heads[CITIES.indexOf(c)%4],hao:(CITIES.indexOf(c)+1)%5});const p=PATHS.find(x=>x.id===c.train);pool=p?p.lessons:PATHS.flatMap(p=>p.lessons);mul=16;const g=nextGoal();ready=g.t==='city'&&g.c===c&&!bossReady(c).length}
- else if(kind==='wild'){const W=ADV.wild||{},r=REGIONS[W.r|0]||REGIONS[0];name=(W.k?W.k+' ':'')+(W.n||'Wandering ronin');look=Object.assign({},r.look,{head:['oni','kitsune','kasa'][(W.r|0)%3]});pool=PATHS.flatMap(p=>p.lessons).filter(ldone);if(pool.length<2)pool=PATHS.flatMap(p=>p.lessons);mul=10}
+ else if(kind==='wild'){const W=ADV.wild||{},r=REGIONS[W.r|0]||REGIONS[0];kj=KJ[W.kj]?W.kj:Object.keys(KJ)[(W.r|0)%4];name=KJ[kj].k+' '+KJ[kj].n.split(',')[0];look=Object.assign({},r.look,{head:['oni','kitsune','kasa'][(W.r|0)%3]});pool=PATHS.flatMap(p=>p.lessons).filter(ldone);if(pool.length<2)pool=PATHS.flatMap(p=>p.lessons);mul=14}
  else{const r=id==='final'?FINAL:REGIONS.find(x=>x.id===id);name=id==='final'?r.n:r.bn;look=r.look;pool=id==='final'?PATHS.flatMap(p=>p.lessons):PATHS.filter(p=>r.cities.some(ci=>{const cc=CITIES.find(x=>x.id===ci);return cc&&cc.train===p.id})).flatMap(p=>p.lessons);if(!pool.length)pool=PATHS.flatMap(p=>p.lessons);mul=id==='final'?30:24}
  pool=pool.filter(l=>l.items&&l.items.length>=4);if(!pool.length)pool=PATHS.flatMap(p=>p.lessons).filter(l=>l.items&&l.items.length>=4);
  const mmax=100+L*10,seen=ADV.mvs|0,nw=BMOVES.filter(m=>!m.p&&!m.r&&m.lv<=L&&m.lv>seen&&m.lv>1);ADV.mvs=Math.max(seen,L);advSave();
- BT={kind,id,c,ready,name,look,pool,U,hp:U*mul,max:U*mul,me:mmax,mmax,ki:0,bond:0,CLK:4,clock:4,tele:null,phase:1,guard:false,stun:0,burn:0,shield:0,oni:2,miss:[],wrong:0,right:0,streak:0,cyc:0,menu:false,done:false,fx:[],log:nw.length?'<b>New move'+(nw.length>1?'s':'')+' learned:</b> '+nw.map(m=>m.k+' '+btMoveName(m)).join(', '):'Answer to charge Ki. Attack whenever you like.'};
- btQ();ADV.view='battle';homeRender();window.scrollTo({top:0})}
+ BT={kind,id,c,ready,name,look,kj,t0:Date.now(),pool,U,hp:U*mul,max:U*mul,me:mmax,mmax,ki:0,bond:0,CLK:4,clock:4,tele:null,phase:1,guard:false,stun:0,burn:0,shield:0,oni:2,miss:[],wrong:0,right:0,streak:0,cyc:0,menu:false,done:false,fx:[],log:nw.length?'<b>New move'+(nw.length>1?'s':'')+' learned:</b> '+nw.map(m=>m.k+' '+btMoveName(m)).join(', '):'Answer to charge Ki. Attack whenever you like.'};
+ btQ();ADV.view='battle';homeRender();window.scrollTo({top:0});if(kj)setTimeout(()=>cutIn({art:kaijuSVG(kj),k:'怪獣',who:KJ[kj].n,n:'A kaiju rises over the city!',foe:1,t:'s'}),350)}
 function btFx(t,c,side){BT.fx.push({t,c,side})}
 function btHitMe(d,why){const B=BT;if(B.shield){d=Math.round(d*.3);B.shield--}if(B.guard){d=Math.round(d/2);B.guard=false;why+=' (guarded)'}B.me=Math.max(0,B.me-d);btFx('−'+d,'r','me');return why+': −'+d+' HP'}
 function btHitBoss(d){const B=BT;d=Math.round(d);B.hp=Math.max(0,B.hp-d);btFx('−'+d,'',"op");if(B.phase===1&&B.hp>0&&B.hp<=B.max/2){B.phase=2;B.CLK=3;B.clock=Math.min(B.clock,3);B.tele={left:3,got:0,dmg:.34,nm:'怒 Fury strike'};return '<br><b>'+AE(B.name)+' is enraged!</b> Phase 2: it attacks faster.'}return ''}
@@ -2711,7 +2718,7 @@ function btCut(s,st,S,d){cutIn({art:sumSVG(s,'',st),k:S[0],who:sumName(s),n:S[1]
 function btCheck(){const B=BT;if(B.hp<=0){B.done=true;B.win=true;btReward();if(B.drop)setTimeout(()=>dropFx(B.drop),B.cut?2000:700);const nm=B.kind==='region'&&BMOVES.find(x=>x.r===B.id);if(nm)setTimeout(()=>toast('武 <b>New move learned:</b> '+nm.k+' '+nm.n),B.cut?2100:800)}else if(B.me<=0){B.done=true;B.win=false;advGain(10+B.right*3,5,'')}}
 function btRank(){return BT.wrong===0?['金','Gold']:BT.wrong<=3?['銀','Silver']:['銅','Bronze']}
 function btReward(){const B=BT,gold=B.wrong===0;bondAdd(3);ADV.cnt=ADV.cnt||{};ADV.cnt.win=(ADV.cnt.win||0)+1;
- if(B.kind==='wild'){ADV.wild=null;ADV.mon+=60+(gold?40:0);ADV.hints+=1;advSave();advGain(120,20,'野 <b>Surprise foe defeated!</b> +'+(60+(gold?40:0))+' mon, +1 hint scroll');return}
+ if(B.kind==='wild'){ADV.wild=null;ADV.mon+=60+(gold?40:0);ADV.hints+=1;advSave();advGain(120,20,'怪 <b>Kaiju defeated!</b> +'+(60+(gold?40:0))+' mon, +1 hint scroll');return}
  if(B.kind==='city'){const c=B.c;if(B.ready&&!ADV.beat[c.id]){ADV.beat[c.id]=1;B.drop=dropGive('c:'+c.id);ADV.at=null;ADV.mon+=150+(gold?50:0);ADV.hints+=3;advSave();B.won=c;advGain(200,15,'城 <b>Boss defeated!</b> '+c.n+' ('+c.now+') is yours. +150 mon, +3 hint scrolls')}else advGain(40,10,'Practice win against '+c.bn)}
  else{ADV.rbeat[B.id]=1;B.drop=dropGive('r:'+B.id);ADV.hints+=5;if(gold)ADV.mon+=100;advSave();advGain(B.id==='final'?600:300,B.id==='final'?500:250,'<b>'+AE(B.name)+' defeated!</b> +5 hints')}}
 function mvActs(L,ki,guard,dk,opp){return mvList(L).map(m=>{const lk=!mvOwn(m,L),no=!lk&&(ki<m.ki||((m.id==='guard'||m.g)&&guard));return `<button class="btact" data-${dk}="${m.id}" ${lk||no?'disabled':''}><span class="k">${m.k}</span><span><b>${lk?'Locked':btMoveName(m)}</b><small>${lk?mvNeed(m,L):opp?m.x.replace('boss','opponent'):m.x}</small></span><span class="c">${m.ki} 気</span></button>`}).join('')}
@@ -2719,12 +2726,12 @@ function sumActs(s,st,bond,dk){return `<div class="btacts">${sMoves(s,st).map(m=
 function btBar(v,m,cl){return `<div class="bthb ${cl||''}"><i style="width:${Math.max(0,v/m*100)}%"></i></div>`}
 function btView(el){const B=BT,s=advComp(),st=evoSt(s.id),L=advLv().L,fx=B.fx.splice(0);
  const fxh=side=>fx.filter(f=>f.side===side).map((f,i)=>`<b class="btfx ${f.c}" style="animation-delay:${i*.15}s">${f.t}</b>`).join('');
- const arena=`<div class="btar ${B.phase>1?'rage':''}"><div class="bthd"><div class="btnmr"><b>${AE(B.name)}</b><span>${B.phase>1?'Phase 2 · enraged':'Phase 1'}${B.stun?' · stunned':''}${B.burn?' · 🔥':''}</span></div>${btBar(B.hp,B.max)}<small>${B.hp} / ${B.max}</small></div>
-  <div class="btop">${avatarSVG(cleanLook(B.look))}${fxh('op')}</div><div class="btme">${avatarSVG(cleanLook(ADV.look))}${fxh('me')}</div><div class="btsm">${sumSVG(s,'',st)}</div><div class="btgr"></div>
+ const kjv=B.kj?` kaiju${Date.now()-B.t0<2500?' enter':''}`:'';const arena=`<div class="btar ${B.phase>1?'rage':''}${kjv}">${B.kj?KJSKY:''}<div class="bthd"><div class="btnmr"><b>${AE(B.name)}</b><span>${B.phase>1?'Phase 2 · enraged':'Phase 1'}${B.stun?' · stunned':''}${B.burn?' · 🔥':''}</span></div>${btBar(B.hp,B.max)}<small>${B.hp} / ${B.max}</small></div>
+  <div class="btop">${B.kj?kaijuSVG(B.kj):avatarSVG(cleanLook(B.look))}${fxh('op')}</div><div class="btme">${avatarSVG(cleanLook(ADV.look))}${fxh('me')}</div><div class="btsm">${sumSVG(s,'',st)}</div><div class="btgr"></div>
   ${B.tele&&!B.done?`<div class="btwarn"><b>⚠ ${B.tele.nm} incoming!</b>Get 2 of the next ${B.tele.left} right to parry it.</div>`:''}</div>
  <div class="btme2"><span>You</span>${btBar(B.me,B.mmax,'g')}<small>${B.me}/${B.mmax}</small></div>
  <div class="btki"><span>気 Ki</span>${Array.from({length:BKI},(_,i)=>`<i class="${i<B.ki?'on':''}"></i>`).join('')}<span class="btbond">${s.e} Bond</span>${btBar(B.bond,100,'o')}</div>`;
- if(B.done){const R=btRank();el.innerHTML=`<button class="lback" data-btx="1">‹ Journey</button>${arena}<div class="ldone"><h2 class="lh">${B.win?'勝利 Victory':'敗北 Defeated'}</h2><p class="lsub">${B.win?AE(B.name)+' falls. Rank '+R[0]+' '+R[1]+(R[1]==='Gold'?' (perfect, bonus mon!)':'. Win with no wrong answers for Gold.'):'You fell with '+AE(B.name)+' at '+B.hp+' HP. Train, level up for new moves, and try again.'}</p>
+ if(B.done){const R=btRank();el.innerHTML=`<button class="lback" data-btx="1">‹ Journey</button>${arena}<div class="ldone"><h2 class="lh">${B.win?'勝利 Victory':'敗北 Defeated'}</h2><p class="lsub">${B.win?AE(B.name)+(B.kj?' sinks back into the sea.':' falls.')+' Rank '+R[0]+' '+R[1]+(R[1]==='Gold'?' (perfect, bonus mon!)':'. Win with no wrong answers for Gold.'):'You fell with '+AE(B.name)+' at '+B.hp+' HP. Train, level up for new moves, and try again.'}</p>
   ${B.miss.length?`<div class="btrev"><small>Words to review</small>${[...new Map(B.miss.map(x=>[x.ro,x])).values()].slice(0,8).map(x=>`<p><b>${AE(x.ro)}</b> <span lang="ja">${AE(x.jp||'')}</span> = ${AE(x.en)}</p>`).join('')}</div>`:''}
   <div class="abtns">${B.win?'':`<button class="btn" data-btagain="1">Fight again</button>`}<button class="btn pri" data-btx="1">Back to journey</button></div></div>`;return}
  const q=B.q,dead=B.hint?q.opts.filter(o=>o!==q.ans).slice(0,2):[];
@@ -2851,13 +2858,68 @@ $('#home').addEventListener('click',e=>{if(APPMODE!=='adventure')return;const b=
  else if(b.dataset.dnext&&DS){duelNext()}});
 document.body.insertAdjacentHTML('beforeend','<div class="modeSheet" id="cloudSheet" hidden role="dialog" aria-modal="true" aria-label="Cloud save"></div>');
 /* ---------- notifications bell ---------- */
-const WILDN=[['野良侍','Stray samurai'],['天狗','Mountain tengu'],['河童','River kappa'],['鬼','Oni bandit'],['狐火','Fox spirit'],['山姥','Mountain hag']];
+/* surprise bosses: original kaiju in the ink-cut style */
+const KJ={
+kani:{k:'甲殻王',n:'Kōkaku-ō, the Shell Titan',c:'#c8552b',svg:`
+<g stroke="#1a1612" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<path d="M70 150 40 175 30 200M60 140 22 160 12 200M150 150 180 175 190 200M160 140 198 160 208 200" fill="none" stroke-width="7"/>
+<path d="M62 112 30 70 18 30M158 112 190 70 202 30" fill="none" stroke-width="9"/>
+<path d="M2 38 18 8 40 22 30 44 18 30zM218 38 202 8 180 22 190 44 202 30z" fill="#c8552b"/>
+<path d="M36 128 58 84 110 70 162 84 184 128 160 160 60 160z" fill="#c8552b"/>
+<path d="M58 84 110 98 162 84M110 98v62M48 122l62-6 62 6" fill="none" stroke-width="3"/>
+<path d="M78 72 76 46 92 30 108 46 106 74zM118 74 120 52 132 40 144 52 142 78z" fill="#efe6d2"/>
+<path d="M84 46h16M126 52h12M90 30v-8M132 40v-6" fill="none" stroke-width="3"/>
+<path d="M92 60v-6M134 64v-6" stroke="#e7c24a" stroke-width="4"/>
+<path d="M94 150 102 140 118 140 126 150" fill="none"/>
+<path d="M88 120 80 102M132 120 140 102" fill="none" stroke-width="6"/>
+<circle cx="80" cy="98" r="7" fill="#e7c24a"/><circle cx="140" cy="98" r="7" fill="#e7c24a"/></g>`},
+namazu:{k:'雷鯰',n:'Raiden-namazu, the Thunder Catfish',c:'#2f4a6b',svg:`
+<g stroke="#1a1612" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<path d="M150 170 196 190 214 160 186 150z" fill="#2f4a6b"/>
+<path d="M60 200 52 176M150 200 158 176" stroke-width="12"/>
+<path d="M52 186 40 120 60 60 110 34 160 60 178 120 168 186z" fill="#2f4a6b"/>
+<path d="M74 186 70 130 110 112 150 130 146 186z" fill="#d8b36a"/>
+<path d="M60 98 150 98 140 118 110 124 80 118z" fill="#1a1612"/>
+<path d="M76 98l4 9 4-9M136 98l-4 9-4-9" fill="#efe6d2" stroke-width="2"/>
+<path d="M62 100 34 92 22 106 6 98M158 100 186 92 198 106 214 98" fill="none" stroke="#e7c24a" stroke-width="5"/>
+<path d="M66 110 40 128 30 146 12 150M154 110 180 128 190 146 208 150" fill="none" stroke="#e7c24a" stroke-width="4"/>
+<path d="M44 140 20 150 26 166M176 140 200 150 194 166" fill="none" stroke-width="7"/>
+<path d="M74 70 92 64 94 78zM146 70 128 64 126 78z" fill="#efe6d2"/><circle cx="88" cy="71" r="3" fill="#c8322a" stroke="none"/><circle cx="132" cy="71" r="3" fill="#c8322a" stroke="none"/>
+<path d="M96 42 110 22 124 42" fill="#e7c24a"/></g>`},
+kawara:{k:'瓦竜',n:'Kawara-ryū, the Roof-Tile Wyrm',c:'#3d5a3a',svg:`
+<g stroke="#1a1612" stroke-linejoin="round" stroke-linecap="round">
+<path d="M30 200 C20 150 90 150 80 110 C70 70 150 80 150 40" fill="none" stroke="#1a1612" stroke-width="44"/>
+<path d="M30 200 C20 150 90 150 80 110 C70 70 150 80 150 40" fill="none" stroke="#3d5a3a" stroke-width="36"/>
+<path d="M30 200 C20 150 90 150 80 110 C70 70 150 80 150 40" fill="none" stroke="#2a3f28" stroke-width="36" stroke-dasharray="3 11"/>
+<path d="M34 196 C26 156 82 152 74 112" fill="none" stroke="#d8b36a" stroke-width="8" stroke-dasharray="10 8"/>
+<path d="M96 70 90 50 104 60 102 40 116 54 118 34 130 52" fill="#c8322a" stroke-width="3"/>
+<path d="M128 30 168 14 208 30 200 48 170 52 140 56z" fill="#3d5a3a" stroke-width="4"/>
+<path d="M170 52 206 48 196 64 168 62z" fill="#efe6d2" stroke-width="3"/>
+<path d="M176 52l4 8 4-8 4 8 4-8" fill="none" stroke-width="2"/>
+<path d="M150 28 162 22 166 32z" fill="#e7c24a" stroke-width="3"/>
+<path d="M134 22 120 4M148 18 144 0" fill="none" stroke-width="5"/>
+<path d="M206 34 220 30M206 40 218 44" fill="none" stroke-width="3"/></g>`},
+tako:{k:'墨蛸',n:'Sumidako, the Ink Octopus',c:'#7a2a4a',svg:`
+<g stroke="#1a1612" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<path d="M30 200 C10 150 50 130 20 96M70 200 C60 170 40 160 46 130M150 200 C160 170 180 160 174 130M190 200 C210 150 170 130 200 96" fill="none" stroke="#1a1612" stroke-width="22"/>
+<path d="M30 200 C10 150 50 130 20 96M70 200 C60 170 40 160 46 130M150 200 C160 170 180 160 174 130M190 200 C210 150 170 130 200 96" fill="none" stroke="#7a2a4a" stroke-width="15"/>
+<path d="M22 100 10 84 24 80zM198 100 210 84 196 80z" fill="#7a2a4a"/>
+<path d="M60 150 46 90 70 30 110 14 150 30 174 90 160 150z" fill="#7a2a4a"/>
+<path d="M78 40 96 30M122 30 142 40" fill="none" stroke="#a8456a" stroke-width="5"/>
+<path d="M70 98 98 88 100 104 76 108zM150 98 122 88 120 104 144 108z" fill="#efe6d2"/>
+<circle cx="88" cy="99" r="4" fill="#1a1612" stroke="none"/><circle cx="132" cy="99" r="4" fill="#1a1612" stroke="none"/>
+<path d="M64 80 102 90M156 80 118 90" fill="none" stroke-width="6"/>
+<path d="M92 124 128 124 120 140 100 140z" fill="#1a1612"/><path d="M100 124l3 6 3-6M114 124l3 6 3-6" fill="#efe6d2" stroke-width="1.5"/>
+<circle cx="200" cy="92" r="3" fill="#efe6d2"/><circle cx="20" cy="92" r="3" fill="#efe6d2"/></g>`}};
+const KJSKY=`<svg class="kjsky" viewBox="0 0 400 80" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#1a1612"><path d="M0 80V58h24v-8h18v8h14V46h20v34zM70 80V40l10-6 10 6v40zM96 80V56h30V44h16v36zM150 80V62h24V50l8-8 8 8v30zM196 80V30l6-4 6 4v6l6-4 6 4v6l6-4 6 4v50zM240 80V54h22v-6h20v32zM290 80V60h16l10-10 10 10h12v20zM346 80V44h12v-6h10v6h12v36zM384 80V58h16v22z"/><path d="M200 30l12-8 12 8M196 42h40M196 54h40" stroke="#1a1612" stroke-width="2" fill="none"/></g><g fill="#e7c24a" opacity=".85"><rect x="102" y="62" width="4" height="4"/><rect x="112" y="62" width="4" height="4"/><rect x="250" y="62" width="4" height="4"/><rect x="300" y="66" width="4" height="4"/><rect x="352" y="52" width="3" height="4"/><rect x="10" y="64" width="4" height="4"/></g></svg>`;
+function kaijuSVG(id,cls){const K=KJ[id]||KJ.kani;return `<svg class="kjsvg ${cls||''}" viewBox="0 0 220 210" aria-hidden="true"><g filter="url(#inkcut)">${K.svg}</g></svg>`}
+const WILDN=Object.entries(KJ).map(([id,K])=>[K.k,K.n,id]);
 function wildTick(){if(APPMODE!=='adventure'||!ADV.setup)return;const now=Date.now();let ch=false;if(ADV.wild&&ADV.wild.exp<now){ADV.wild=null;ch=true}
- if(!ADV.wild&&now-(ADV.wildT||0)>4*36e5){ADV.wildT=now;ch=true;if(Math.random()<.6){const w=WILDN[Math.floor(Math.random()*WILDN.length)];ADV.wild={k:w[0],n:w[1],r:Math.floor(Math.random()*REGIONS.length),exp:now+3*36e5};toast(w[0]+' <b>Surprise battle!</b> Check the 🔔 bell.')}}if(ch)advSave()}
+ if(!ADV.wild&&now-(ADV.wildT||0)>4*36e5){ADV.wildT=now;ch=true;if(Math.random()<.6){const w=WILDN[Math.floor(Math.random()*WILDN.length)];ADV.wild={k:w[0],n:w[1],kj:w[2],r:Math.floor(Math.random()*REGIONS.length),exp:now+3*36e5};toast(w[0]+' <b>Surprise battle!</b> Check the 🔔 bell.')}}if(ch)advSave()}
 function nfItems(){const it=[];if(APPMODE==='adventure'&&ADV.setup){
  MATCHES.filter(pvNeedsMe).forEach(m=>it.push({u:1,k:'決',t:m.status==='pending'?`<b>${AE(pvOpName(m))}</b> challenged you to a duel`:`Your turn against <b>${AE(pvOpName(m))}</b>`,b:m.status==='pending'?'Answer':'Play',a:'pv:'+m.id}));
  REQIN.forEach(id=>it.push({u:1,k:'友',t:`<b>${AE(pName(id))}</b> sent you a friend request`,b:'View',a:'duels'}));
- if(ADV.wild)it.push({u:1,k:ADV.wild.k[0],t:`<b>Surprise battle!</b> A ${AE(ADV.wild.n)} blocks the road. Leaves in ${Math.max(1,Math.round((ADV.wild.exp-Date.now())/6e4))} min.`,b:'Fight',a:'wild'});
+ if(ADV.wild)it.push({u:1,k:ADV.wild.k[0],t:`<b>Kaiju attack!</b> ${AE(ADV.wild.n)} looms over the road. Leaves in ${Math.max(1,Math.round((ADV.wild.exp-Date.now())/6e4))} min.`,b:'Fight',a:'wild'});
  try{const D=dqGet(),ready=D.q.filter(x=>!x.c&&dqProg(x)>=DQT[x.i].n).length,left=D.q.filter(x=>!x.c).length;if(left)it.push({u:ready?1:0,k:'今',t:ready?`${ready} daily quest${ready>1?'s':''} ready to claim`:`${left} daily quest${left>1?'s':''} left today`,b:ready?'Claim':'Open',a:'home'})}catch(e){}}
  try{const r=srsDue().length;if(r)it.push({u:0,k:'復',t:`${r} word${r>1?'s':''} due in your review dojo`,b:'Review',a:'review'})}catch(e){}
  return it}
@@ -2897,7 +2959,7 @@ $('#modeSheet').addEventListener('click',e=>{const b=e.target.closest('[data-m]'
 $('#modeSw').onclick=()=>modeOpen();
 
 $('#reloadBtn').onclick=()=>{toast('↻ Getting the latest version…');setTimeout(()=>{try{location.reload()}catch(e){location.href=location.href}},400)};
-(()=>{const V='202612161320';const C=window.Capacitor;if(!C)return;
+(()=>{const V='202612161340';const C=window.Capacitor;if(!C)return;
 const P=C.Plugins||{};
 function install(j){const FS=P.Filesystem,FO=P.FileOpener;
  if(!FS||!FO||!FS.downloadFile){window.open(j.apk,'_system');return}
@@ -2932,7 +2994,7 @@ const TUTA=[
  {s:'.qlist',t:'Your quests',x:'Each province has quests to do in order. Finish them and reach the level shown to fight the boss.'},
  {s:'.qlist li.on .btn',a:1,t:'Start your first quest',x:'Tap Go.'},
  {s:'.lgo',t:'Your first lesson',x:'Read the phrases and hooks, then Start practice. In Adventure, new lessons unlock as you travel, so you always learn in the right order.'},
- {s:'#bellBtn',t:'Notifications',x:'The bell shows duel turns, friend requests, daily quests, reviews due and surprise battles. A red number means something is waiting for you.'},
+ {s:'#bellBtn',t:'Notifications',x:'The bell shows duel turns, friend requests, daily quests, reviews due and surprise kaiju attacks. A red number means something is waiting for you.'},
  {s:'#tutBtn',t:'Replay any time',x:'Tap ? to see this tour again. Side quests on the Journey screen give extra XP and mon. In your profile, Duels lets you search for friends by name and fight them turn by turn, or find a random opponent near your level; a red badge shows when it’s your move. On your turn, answer 3 questions for Ki, then use as many moves as your Ki allows and tap End turn. Buy new moves in the Market’s Moves tab, win gold ones from region bosses, and tap Summon in a fight to see the moves your summon has learned. Good luck!'}];
 let TU=null;
 function tutSteps(){return APPMODE==='adventure'?TUTA:TUTC}
