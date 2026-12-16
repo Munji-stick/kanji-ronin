@@ -284,6 +284,9 @@ html[data-mode=dark] .amap{background:linear-gradient(180deg,#1c2f3a,#1a2b22)}
 .btbig{position:absolute;top:24%;left:50%;width:min(80vw,340px);transform:translateX(-50%);animation:btzm 1.9s ease-out}.btbig .sumi{width:100%!important;height:auto!important}
 .btkj{position:absolute;right:6%;top:8%;font:900 64px serif;color:#efe6d2;text-shadow:4px 4px 0 #7a2a12}
 .btnm{position:absolute;left:6%;bottom:18%;color:#efe6d2;font-weight:700}.btnm b{display:block;font:800 26px "M PLUS Rounded 1c",sans-serif}.btnm span{color:#e7c24a;letter-spacing:2px}
+.btcut.sm{background:rgba(26,22,18,.86)}.btcut.sm .btbig{width:min(56vw,230px);top:26%}.btcut.foe .btband{background:#2f4a6b;transform:rotate(9deg)}.btdd.g{color:#8fd18a}
+.pvq{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 8px;font-size:13px}.pvq span{background:#f6ecd2;border:1px solid #d8c9a3;border-radius:12px;padding:3px 9px;font-weight:700}.pvq span.no{font-weight:400;color:#8a7a60}
+.bkmv{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}.bkmv span{font-size:12px;background:#f6ecd2;border-radius:10px;padding:2px 8px;font-weight:700}.bkmv span.lk{color:#9a8b70;font-weight:400}
 .btdd{position:absolute;left:6%;bottom:6%;font:800 52px "M PLUS Rounded 1c",sans-serif;color:#e7c24a;-webkit-text-stroke:2px #efe6d2}
 @keyframes btcin{from{opacity:0}}@keyframes btsl{from{transform:translateX(-100%) rotate(-9deg)}}@keyframes btzm{0%{transform:translateX(-50%) scale(.6);opacity:0}20%{transform:translateX(-50%) scale(1.05);opacity:1}100%{transform:translateX(-50%) scale(1)}}
 @media (prefers-reduced-motion:reduce){.btfx,.btcut,.btband,.btbig{animation:none!important}}
@@ -2209,7 +2212,7 @@ function bookView(el){const nk=ADV.nick||{};el.innerHTML=`${advBack()}<div class
  <div class="bkl">${SUMS.map(s=>{const own=ADV.owned.includes(s.id),st=own?evoSt(s.id):0,b=bondOf(s.id),nx=st===1?40:st===2?100:0,need=own?'':reqOk(s);
   return `<div class="bkc ${own?'':'bklock'} ${ADV.comp===s.id?'eq':''}" style="--g:${s.c}"><div class="row2"><b>${own?AE(sumName(s)):'？？？'} <span lang="ja">${s.k}</span></b><span class="rr r-${s.r}" style="position:static">${s.r}</span></div>
   <div class="bkf">${[1,2,3].map(f=>`<div class="bkfo ${own&&f<=st?'':'sil'} ${own&&f===st?'cur':''}">${sumSVG(s,'',f)}<small>${own&&f<=st?formName(s,f):f===1&&own?s.n:'？'}</small></div>`).join('<span class="bkar">›</span>')}</div>
-  ${own?`${heartsHTML(s.id)} <small class="bkb">${nx?'Bond '+b+' / '+nx+' to '+formName(s,st+1):'Fully evolved'} · +${Math.round((s.b+hearts(s.id)*.01)*100)}% XP</small>
+  ${own?`<div class="bkmv">${sMoves(s,st).map(m=>`<span class="${m.lk?'lk':''}" title="${AE(m.x)}">${m.lk?'🔒 stage '+m.st:m.k+' '+AE(m.n)}</span>`).join('')}</div>${heartsHTML(s.id)} <small class="bkb">${nx?'Bond '+b+' / '+nx+' to '+formName(s,st+1):'Fully evolved'} · +${Math.round((s.b+hearts(s.id)*.01)*100)}% XP</small>
   <form class="bkn" data-nickf="${s.id}"><input maxlength="16" placeholder="Give ${AE(s.n)} a name" value="${AE(nk[s.id]||'')}" aria-label="Name for ${AE(s.n)}"><button type="button" class="btn sm" data-nick="${s.id}">Save</button></form>
   ${ADV.comp===s.id?'<span class="coin ok">At your side</span>':`<button class="btn sm pri" data-eq="${s.id}">Call to your side</button>`}`:`<small class="bkb">${AE(s.d)}</small><small class="bkb">${need?need:'Summon it at the shrine for '+s.p+' mon'}</small>`}</div>`}).join('')}</div>`}
 document.addEventListener('submit',e=>{const f=e.target.closest&&e.target.closest('[data-nickf]');if(!f)return;e.preventDefault();nickSave(f.dataset.nickf,f.querySelector('input').value);homeRender()});
@@ -2434,34 +2437,37 @@ function advArmory(el,inner){dropSweep();const lv=advLv().L,slot=ADV.aslot||'wep
 function advShop(el,inner){el.innerHTML=`${inner?'':'<button class="lback" data-adv="map">‹ Journey</button>'}<div class="row2"><h2 class="lh">${inner?'Shop':'Summoning shrine'}</h2><span class="coin">${ADV.mon} mon</span></div><div class="aq" style="margin-bottom:14px"><div><p class="podl">Hint scrolls · you have ${ADV.hints}</p><small>Each one reveals English, romaji or the words of a listening question once.</small></div><div style="display:flex;flex-direction:column;gap:6px"><button class="coin" data-hbuy="3" ${ADV.mon<40?'disabled':''}>×3 · 40</button><button class="coin" data-hbuy="10" ${ADV.mon<120?'disabled':''}>×10 · 120</button></div></div><p class="lsub">Bind a spirit to fight at your side. Your active summon boosts all XP you earn. Study with it at your side to build its bond ♥: at 2 hearts it evolves, at 5 it reaches its true form.</p>
  <div class="smg">${SUMS.map(s=>{const own=ADV.owned.includes(s.id),need=own?'':reqOk(s);return `<div class="smc sum r-${s.r} ${ADV.comp===s.id?'eq':''}" style="--g:${s.c}"><span class="rr">${s.r}</span><span class="se">${sumSVG(s)}</span><b>${evoName(s)} <span lang="ja">${s.k}</span></b><small>${s.d}</small>${own?heartsHTML(s.id):''}<small><b>+${Math.round((s.b+hearts(s.id)*.01)*100)}% XP</b></small>${own?(ADV.comp===s.id?'<span class="coin ok">At your side</span>':`<button class="coin ok" data-eq="${s.id}">Call</button>`):need?`<span class="coin">${need}</span>`:`<button class="coin" data-buy="${s.id}" ${ADV.mon<s.p?'disabled':''}>${s.p}</button>`}</div>`}).join('')}</div>`}
 /* ---------- market: shopkeeper + dressing room + tabs with price tags ---------- */
-const MTABS=[['picks','市','Picks'],['wep','刀','Weapons'],['out','衣','Outfits'],['head','笠','Hats'],['pat','紋','Patterns'],['tech','技','Techniques'],['sum','霊','Summons'],['hint','巻','Hints']];
+const MTABS=[['picks','市','Picks'],['wep','刀','Weapons'],['out','衣','Outfits'],['head','笠','Hats'],['pat','紋','Patterns'],['mv','武','Moves'],['tech','技','Techniques'],['sum','霊','Summons'],['hint','巻','Hints']];
 const MKEEP={skin:2,hair:'long',hc:1,hao:4,pat:'uroko',wep:'tanto',head:'kasa',out:'hakama'};
 const scrollSVG='<svg viewBox="0 0 100 100" class="mscroll"><rect x="25" y="18" width="50" height="64" rx="6" fill="#f6ecd2" stroke="#2b1d12" stroke-width="3"/><path d="M35 34h30M35 46h30M35 58h20" stroke="#9a2a1a" stroke-width="3"/></svg>';
 function mItems(tab){const L=ADV.look,out=[];
  const gear=g=>{const own=gearOwned(g),rk=g.s==='wep'?(g.drop?3:ADV.forge[g.id]||1):0,tl={...L,[g.s]:g.id};if(rk)tl.wr=rk;return {key:'g:'+g.id,kind:'g',g,name:rk===3&&FORGE[g.id]?FORGE[g.id].n:g.n,rar:rk===3?'Legendary':gRar(g),p:g.p,own,on:L[g.s]===g.id,need:own?'':reqOk(g),thumb:avatarSVG(tl)}};
  const sum=s=>{const own=ADV.owned.includes(s.id);return {key:'s:'+s.id,kind:'s',s,name:evoName(s),rar:s.r,p:s.p,own,on:ADV.comp===s.id,need:own?'':reqOk(s),thumb:sumSVG(s)}};
  const tech=t=>{const have=tHave(t);return {key:'t:'+t.id,kind:'t',t,name:t.n,rar:'Common',p:t.p,own:have,on:ADV.tech===t.id,need:'',thumb:`<span class="mtk" style="--g:${t.c}">${t.k}</span>`}};
+ const mvi=m=>{const Lv=advLv().L,own=mvOwn(m,Lv);return {key:'m:'+m.id,kind:'m',m,name:m.n,rar:m.r?'Legendary':m.p?'Rare':'Common',p:m.p||0,own,on:false,need:own?'':m.p&&Lv>=m.lv?'':mvNeed(m,Lv),thumb:`<span class="mtk" style="--g:${m.r?'#c9a227':'#9a2a1a'}">${m.k}</span>`}};
  const hint=n=>({key:'h:'+n,kind:'h',n,name:n+' hint scrolls',rar:'Common',p:n===3?40:120,own:false,on:false,need:'',thumb:scrollSVG});
  if(['wep','out','head','pat'].includes(tab))return GEAR.filter(g=>g.s===tab).map(gear);
- if(tab==='sum')return SUMS.map(sum);if(tab==='tech')return TECHS.map(tech);if(tab==='hint')return [hint(3),hint(10)];
- return [...GEAR.map(gear),...SUMS.map(sum),...TECHS.map(tech),hint(3),hint(10)]}
+ if(tab==='sum')return SUMS.map(sum);if(tab==='mv')return BMOVES.map(mvi);if(tab==='tech')return TECHS.map(tech);if(tab==='hint')return [hint(3),hint(10)];
+ return [...GEAR.map(gear),...SUMS.map(sum),...TECHS.map(tech),...BMOVES.filter(m=>m.p).map(mvi),hint(3),hint(10)]}
 function mFind(key){return key?mItems('all').find(i=>i.key===key):null}
 function mGoal(){return mItems('all').filter(i=>!i.own&&!i.need&&i.kind!=='h'&&i.p>ADV.mon).sort((a,b)=>a.p-b.p)[0]}
 function mStat(i){if(i.kind!=='g')return '';const L=ADV.look;if(i.g.s==='wep'){const a=WEPPOW[L.wep]||0,b=WEPPOW[i.g.id]||0;return b===a?'':`Power ${b>a?'+':''}${b-a}`}
  if(i.g.s==='out'){const a=OUTDEF[L.out]||4,b=OUTDEF[i.g.id]||4;return b===a?'':`Guard ${b>a?'+':''}${b-a}`}return ''}
-function mDesc(i){if(i.kind==='s')return i.s.d+' +'+Math.round(i.s.b*100)+'% XP.';if(i.kind==='t')return i.t.en+(i.t.xp?' · +'+Math.round(i.t.xp*100)+'% XP':'')+(i.t.mon?' · +'+Math.round(i.t.mon*100)+'% mon':'')+'.';if(i.kind==='h')return 'Each one reveals English, romaji or the words of a question once. You have '+ADV.hints+'.';
+function mDesc(i){if(i.kind==='m')return i.m.x+'. Costs '+i.m.ki+' Ki in battles and duels.';if(i.kind==='s')return i.s.d+' +'+Math.round(i.s.b*100)+'% XP.';if(i.kind==='t')return i.t.en+(i.t.xp?' · +'+Math.round(i.t.xp*100)+'% XP':'')+(i.t.mon?' · +'+Math.round(i.t.mon*100)+'% mon':'')+'.';if(i.kind==='h')return 'Each one reveals English, romaji or the words of a question once. You have '+ADV.hints+'.';
  return (mStat(i)?mStat(i)+' · ':'')+(i.g.s==='wep'?'Weapon':i.g.s==='out'?'Outfit':i.g.s==='head'?'Hat':'Pattern')}
 function mSay(i){const m=ADV.mon;if(!i){const g=mGoal();return `Welcome back, ${AE(ADV.name||'traveller')}! You have <b>${m} mon</b> to spend.${g?` Save <b>${g.p-m}</b> more for the ${AE(g.name)}.`:''} Tap anything to try it on.`}
+ if(i.kind==='m'&&i.own)return `You know <b>${AE(i.name)}</b>. Find it under Attack in battles and duels.`;
  if(i.own)return i.on?`The ${AE(i.name)} is already yours and in use.`:`You own the ${AE(i.name)}. Tap Use to wear it.`;
  if(i.need)return `The ${AE(i.name)} is locked. ${AE(i.need)} first.`;
  return m>=i.p?`The ${AE(i.name)}, a fine choice! It costs <b>${i.p} mon</b>. You’d have <b>${m-i.p}</b> left.`:`The ${AE(i.name)} costs <b>${i.p} mon</b>. You need <b>${i.p-m} more</b>. Lessons, quests and bosses earn mon.`}
 function mTag(i){return i.own?(i.on?'<span class="mprice ok">In use</span>':'<span class="mprice ok">Owned</span>'):i.need?`<span class="mprice lk">🔒 ${AE(i.need)}</span>`:`<span class="mprice ${ADV.mon<i.p?'no':''}"><i>文</i> ${i.p}</span>${ADV.mon<i.p?`<span class="mneed">Need ${i.p-ADV.mon} more</span>`:''}`}
 function mAct(i){if(i.kind==='h')return `<button class="btn pri mbuy" data-hbuy="${i.n}" ${ADV.mon<i.p?'disabled':''}>${ADV.mon<i.p?'Need '+(i.p-ADV.mon)+' more mon':'Buy for 文 '+i.p}</button>`;
+ if(i.kind==='m'&&i.own)return '<button class="btn mbuy" disabled>Learned</button>';
  if(i.own){if(i.kind==='g'){const rk=i.g.s==='wep'&&!i.g.drop?ADV.forge[i.g.id]||1:0,nx=rk+1,fq=rk&&rk<3&&FORGE[i.g.id];return `${i.on?'<button class="btn mbuy" disabled>Wearing it</button>':`<button class="btn pri mbuy" data-wear="${i.g.id}">Use</button>`}${fq?(advLv().L<FLV[nx]?`<p class="msm">Forge to ★${nx} at Lv ${FLV[nx]}</p>`:`<button class="btn mbuy" data-forge="${i.g.id}" ${ADV.mon<FCOST[nx]?'disabled':''}>Forge ★${nx} · 文 ${FCOST[nx]}</button>`):''}`}
   if(i.kind==='s')return i.on?'<button class="btn mbuy" disabled>At your side</button>':`<button class="btn pri mbuy" data-eq="${i.s.id}">Call to your side</button>`;
   return i.on?'<button class="btn mbuy" data-tech="">Stop using</button>':`<button class="btn pri mbuy" data-tech="${i.t.id}">Use</button>`}
  if(i.need)return `<button class="btn mbuy" disabled>🔒 ${AE(i.need)}</button>`;
- const a=i.kind==='g'?`data-gbuy="${i.g.id}"`:i.kind==='s'?`data-buy="${i.s.id}"`:`data-tbuy="${i.t.id}"`;
+ const a=i.kind==='m'?`data-mvbuy="${i.m.id}"`:i.kind==='g'?`data-gbuy="${i.g.id}"`:i.kind==='s'?`data-buy="${i.s.id}"`:`data-tbuy="${i.t.id}"`;
  return `<button class="btn pri mbuy" ${a} ${ADV.mon<i.p?'disabled':''}>${ADV.mon<i.p?'Need '+(i.p-ADV.mon)+' more mon':'Buy for 文 '+i.p}</button>`}
 function purseHTML(){return `<span class="purse" title="Your mon"><i>文</i><b>${ADV.mon}</b> mon</span>`}
 function marketView(el){const tab=ADV.mtab||'picks',sel=mFind(ADV.msel),L={...ADV.look},T=advTech();let cp=advComp();
@@ -2472,7 +2478,7 @@ function marketView(el){const tab=ADV.mtab||'picks',sel=mFind(ADV.msel),L={...AD
  <div class="mroom"><div class="mkdv">${avatarSVG(L,{aura:T?T.c:null})}<span class="mcomp" style="--g:${cp.c}">${sumSVG(cp)}</span></div>
  <div class="mkeep"><div class="mkav">${avatarSVG(MKEEP)}</div><div class="mbub">${mSay(sel)}</div></div></div>
  <div class="mtabs">${MTABS.map(([k,j,n])=>`<button class="${tab===k?'on':''}" data-mtab="${k}"><span>${j}</span>${n}</button>`).join('')}</div>
- ${tab==='picks'?`<p class="mh">${list.length?'You can afford these now':'Nothing new you can afford yet'}</p>`:tab==='out'||tab==='head'?'<p class="mh">Set bonus: samurai armor with the horned kabuto gives +10 Guard</p>':tab==='wep'?'<p class="mh">Forge weapons you own to make them stronger</p>':''}
+ ${tab==='picks'?`<p class="mh">${list.length?'You can afford these now':'Nothing new you can afford yet'}</p>`:tab==='out'||tab==='head'?'<p class="mh">Set bonus: samurai armor with the horned kabuto gives +10 Guard</p>':tab==='wep'?'<p class="mh">Forge weapons you own to make them stronger</p>':tab==='mv'?'<p class="mh">Buy moves here. Gold moves come from beating region bosses, the rest from levelling up</p>':''}
  <div class="mgrid">${list.map(i=>`<button class="mit ${sel&&sel.key===i.key?'sel':''} ${i.on?'on':''}" data-msel="${i.key}"><span class="mr r-${i.rar}">${i.rar}</span><span class="mth">${i.thumb}</span><b>${AE(i.name)}</b>${mTag(i)}</button>`).join('')}</div>
  ${tab==='picks'&&g?`<div class="mgoal"><small>Next goal · <b>${AE(g.name)}</b> 文 ${g.p} · you need ${g.p-ADV.mon} more</small><div><i style="width:${Math.round(ADV.mon/g.p*100)}%"></i></div></div>`:''}
  ${sel?`<div class="msheet"><div class="row2"><b>${AE(sel.name)}</b><button class="mx" data-msel="" aria-label="Close">✕</button></div><small>${sel.rar} · ${AE(mDesc(sel))}</small>
@@ -2507,6 +2513,7 @@ $('#home').addEventListener('click',e=>{if(APPMODE!=='adventure')return;const b=
  else if(b.dataset.gbuy){const g=GEAR.find(x=>x.id===b.dataset.gbuy);if(!g||ADV.mon<g.p||reqOk(g))return;ADV.mon-=g.p;ADV.owned.push('g:'+g.id);ADV.look[g.s]=g.id;if(g.s==='wep')ADV.look.wr=ADV.forge[g.id]||1;advSave();toast('New gear: <b>'+g.n+'</b>'+(setOn(ADV.look)?'<br>Armor set complete: +10 Guard!':''))}
  else if(b.dataset.wear){const g=GEAR.find(x=>x.id===b.dataset.wear);ADV.look[g.s]=g.id;if(g.s==='wep')ADV.look.wr=g.drop?3:ADV.forge[g.id]||1;advSave()}
  else if(b.dataset.forge){const id=b.dataset.forge,F=FORGE[id],g=GEAR.find(x=>x.id===id),nx=(ADV.forge[id]||1)+1;if(!F||!g||!gearOwned(g)||nx>3||ADV.mon<FCOST[nx]||advLv().L<FLV[nx])return;ADV.mon-=FCOST[nx];ADV.forge[id]=nx;ADV.look.wep=id;ADV.look.wr=nx;advSave();forgeFx(g,nx)}
+ else if(b.dataset.mvbuy){const m=BMOVES.find(x=>x.id===b.dataset.mvbuy);if(!m||!m.p||ADV.mon<m.p||advLv().L<m.lv)return;ADV.mon-=m.p;ADV.mv=ADV.mv||{};ADV.mv[m.id]=1;advSave();toast('武 Move learned: <b>'+m.k+' '+m.n+'</b>')}
  else if(b.dataset.tbuy){const t=TECHS.find(x=>x.id===b.dataset.tbuy);if(!t||ADV.mon<t.p)return;ADV.mon-=t.p;ADV.techs.push(t.id);ADV.tech=t.id;advSave();toast('Technique learned: <b>'+t.n+'</b> ('+t.en+')')}
  else if(b.dataset.tech!=null){ADV.tech=b.dataset.tech||null;advSave()}
  else return;homeRender()});
@@ -2577,7 +2584,29 @@ const BMOVES=[
  {id:'herb',k:'薬',n:'Herbal remedy',lv:7,ki:3,h:.55,x:'Heal 55% HP'},
  {id:'break',k:'破',n:'Guard break',lv:9,ki:4,d:4.6,stun:1,x:'Damage + boss skips its next attack'},
  {id:'ougi',k:'奥',n:'Secret art',lv:11,ki:6,d:8,x:'Your weapon’s finishing move'},
- {id:'mushin',k:'無',n:'Mushin',lv:13,ki:8,d:11,h:.2,x:'No-mind strike: huge damage, heal 20%'}];
+ {id:'mushin',k:'無',n:'Mushin',lv:13,ki:8,d:11,h:.2,x:'No-mind strike: huge damage, heal 20%'},
+ {id:'thrust',k:'突',n:'Thrust',p:120,lv:2,ki:2,d:2.6,x:'A sharp lunge'},
+ {id:'parry',k:'払',n:'Parry stance',p:150,lv:3,ki:1,d:.6,g:1,x:'Small hit, and halve the next attack'},
+ {id:'bento',k:'弁',n:'Bento break',p:200,lv:4,ki:2,h:.4,x:'Heal 40% HP'},
+ {id:'smoke',k:'煙',n:'Smoke bomb',p:300,lv:6,ki:3,d:1,stun:1,x:'Small hit, and the foe skips its next attack'},
+ {id:'iai',k:'居',n:'Iaijutsu',p:450,lv:8,ki:4,d:5.2,x:'A lightning-fast draw'},
+ {id:'wind',k:'風',n:'Wind cut',r:'north',lv:1,ki:3,d:4.5,x:'A blade of northern wind'},
+ {id:'kana',k:'仮',n:'Kana storm',r:'kana',lv:1,ki:5,d:6,h:.1,x:'Big damage, heal 10%'},
+ {id:'moon',k:'月',n:'Moon slash',r:'kinki',lv:1,ki:5,d:7,x:'The old capitals’ secret cut'},
+ {id:'whirl',k:'渦',n:'Whirlpool',r:'shikoku',lv:1,ki:4,d:3.5,stun:1,x:'Damage, and the foe skips its next attack'},
+ {id:'volcano',k:'炎',n:'Volcano strike',r:'kyushu',lv:1,ki:7,d:10,x:'Kyushu’s fiery finisher'}];
+function mvOwn(m,L){return m.r?!!(ADV.rbeat||{})[m.r]:m.p?!!(ADV.mv||{})[m.id]&&L>=m.lv:m.lv<=L}
+function mvNeed(m,L){if(m.r){const r=REGIONS.find(x=>x.id===m.r);return 'Beat '+(r?r.bn:'a region boss')}return m.p?(L<m.lv?'Reach Lv '+m.lv:'Buy in the Market'):'Learn at Lv '+m.lv}
+function mvList(L){const nx=BMOVES.find(x=>!x.p&&!x.r&&x.lv>L);return BMOVES.filter(m=>mvOwn(m,L)||m===nx)}
+const SKX={burn:['火','Ember','Small hit + burns 2 turns'],heal:['癒','Soothe','Heal 20%'],stun:['眩','Daze','Small hit + stun'],shield:['護','Ward','Shield the next hit'],dmg:['裂','Rend','Big hit']};
+function sMoves(s,st){const S=BSUP[s.id]||['技','Spirit strike','dmg'],K=SKX[S[2]]||SKX.dmg;return [
+ {id:'sa',k:'援',n:'Assist',st:1,b:30,x:'Quick help: small hit'},
+ {id:'sb',k:K[0],n:K[1],st:2,b:60,x:K[2]},
+ {id:'super',k:S[0][0],n:S[1],st:1,b:100,x:'Summon super move'},
+ {id:'sc',k:'覚',n:'Awakened '+S[1],st:3,b:100,x:'Super ×1.5 and heal 15%'}].map(m=>Object.assign(m,{lk:st<m.st}))}
+function cutIn(o){const f=document.createElement('div');f.className='btcut'+(o.sm?' sm':'')+(o.foe?' foe':'');f.setAttribute('aria-hidden','true');
+ f.innerHTML=`<div class="btband"></div><div class="btbig">${o.art}</div><div class="btkj">${AE(o.k)}</div><div class="btnm">${o.sub?`<span>${o.sub}</span>`:''}<b>${AE(o.who)}</b>${AE(o.n)}</div>${o.d?`<div class="btdd">−${o.d}</div>`:o.h?`<div class="btdd g">+${o.h}</div>`:''}`;
+ document.body.appendChild(f);const k=()=>f.remove();f.onclick=k;setTimeout(k,o.sm?1150:1900)}
 const BSUP={kitsune:['狐火','Foxfire','burn'],tanuki:['腹鼓','Belly drum','heal'],bakeneko:['猫火','Cat flame','burn'],fukuro:['夜目','Night eye','stun'],okami:['狼牙','Wolf fang','dmg'],raiju:['雷','Thunderclap','stun'],tako:['墨','Ink storm','stun'],shika:['鹿角','Antler rush','dmg'],genbu:['玄武','Tortoise wall','shield'],seiryu:['龍','Azure dragon','dmg'],suzaku:['朱雀','Vermilion fire','burn'],byakko:['白虎','White tiger','dmg']};
 const BKI=8;let BT=null;
 function btMoveName(m){return m.id==='ougi'?(WEPS[ADV.look.wep]||WEPS.katana).m:m.n}
@@ -2590,7 +2619,7 @@ function btStart(kind,id){const P=power(),U=Math.max(6,Math.round(P.base*P.tm)),
  else if(kind==='wild'){const W=ADV.wild||{},r=REGIONS[W.r|0]||REGIONS[0];name=(W.k?W.k+' ':'')+(W.n||'Wandering ronin');look=Object.assign({},r.look,{head:['oni','kitsune','kasa'][(W.r|0)%3]});pool=PATHS.flatMap(p=>p.lessons).filter(ldone);if(pool.length<2)pool=PATHS.flatMap(p=>p.lessons);mul=10}
  else{const r=id==='final'?FINAL:REGIONS.find(x=>x.id===id);name=id==='final'?r.n:r.bn;look=r.look;pool=id==='final'?PATHS.flatMap(p=>p.lessons):PATHS.filter(p=>r.cities.some(ci=>{const cc=CITIES.find(x=>x.id===ci);return cc&&cc.train===p.id})).flatMap(p=>p.lessons);if(!pool.length)pool=PATHS.flatMap(p=>p.lessons);mul=id==='final'?30:24}
  pool=pool.filter(l=>l.items&&l.items.length>=4);if(!pool.length)pool=PATHS.flatMap(p=>p.lessons).filter(l=>l.items&&l.items.length>=4);
- const mmax=100+L*10,seen=ADV.mvs|0,nw=BMOVES.filter(m=>m.lv<=L&&m.lv>seen&&m.lv>1);ADV.mvs=Math.max(seen,L);advSave();
+ const mmax=100+L*10,seen=ADV.mvs|0,nw=BMOVES.filter(m=>!m.p&&!m.r&&m.lv<=L&&m.lv>seen&&m.lv>1);ADV.mvs=Math.max(seen,L);advSave();
  BT={kind,id,c,ready,name,look,pool,U,hp:U*mul,max:U*mul,me:mmax,mmax,ki:0,bond:0,CLK:4,clock:4,tele:null,phase:1,guard:false,stun:0,burn:0,shield:0,oni:2,miss:[],wrong:0,right:0,streak:0,cyc:0,menu:false,done:false,fx:[],log:nw.length?'<b>New move'+(nw.length>1?'s':'')+' learned:</b> '+nw.map(m=>m.k+' '+btMoveName(m)).join(', '):'Answer to charge Ki. Attack whenever you like.'};
  btQ();ADV.view='battle';homeRender();window.scrollTo({top:0})}
 function btFx(t,c,side){BT.fx.push({t,c,side})}
@@ -2607,23 +2636,31 @@ function btAnswer(o){const B=BT;if(B.ans!=null||B.done)return;B.ans=o;const ok=o
  else{B.clock--;if(B.clock<=0)m+=btBossTurn()}
  B.log=m;btCheck();homeRender()}
 function btUse(id){const B=BT;if(B.done)return;let m='';
- if(id==='super'){if(B.bond<100)return;const s=advComp(),st=evoSt(s.id),S=BSUP[s.id]||['技','Spirit strike','dmg'],d=B.U*(2.5+2*st)+(S[2]==='dmg'?B.U*2:0);B.bond=0;
-  m=`${S[0]} <b>${AE(sumName(s))}: ${S[1]}!</b> `;const ex=btHitBoss(d);m+='−'+Math.round(d);
+ if(id==='super'||id==='sc'){if(B.bond<100)return;const s=advComp(),st=evoSt(s.id);if(id==='sc'&&st<3)return;const S=BSUP[s.id]||['技','Spirit strike','dmg'],d=(B.U*(2.5+2*st)+(S[2]==='dmg'?B.U*2:0))*(id==='sc'?1.5:1);B.bond=0;
+  m=`${S[0]} <b>${AE(sumName(s))}: ${id==='sc'?'Awakened ':''}${S[1]}!</b> `;const ex=btHitBoss(d);m+='−'+Math.round(d);
   if(S[2]==='burn'){B.burn=2+(st>2?1:0);m+=' · burns for '+B.burn+' turns'}if(S[2]==='heal'){const h=Math.round(B.mmax*(.2+.1*st));B.me=Math.min(B.mmax,B.me+h);btFx('+'+h,'g','me');m+=' · heals '+h}
-  if(S[2]==='stun'){B.stun++;B.tele=null;m+=' · the boss is stunned'}if(S[2]==='shield'){B.shield=2;m+=' · shields you from the next 2 hits'}m+=ex;btCut(s,st,S,Math.round(d));B.cut=1}
+  if(S[2]==='stun'){B.stun++;B.tele=null;m+=' · the boss is stunned'}if(S[2]==='shield'){B.shield=2;m+=' · shields you from the next 2 hits'}
+  if(id==='sc'){const h=Math.round(B.mmax*.15);B.me=Math.min(B.mmax,B.me+h);btFx('+'+h,'g','me');m+=' · +'+h+' HP'}m+=ex;btCut(s,st,S,Math.round(d));B.cut=1}
+ else if(id==='sa'||id==='sb'){const s=advComp(),st=evoSt(s.id),M=sMoves(s,st).find(x=>x.id===id);if(M.lk||B.bond<M.b)return;B.bond-=M.b;const S=BSUP[s.id]||['技','Spirit strike','dmg'];let d=0;
+  m=`${M.k} <b>${AE(sumName(s))}: ${M.n}</b>`;if(id==='sa')d=B.U*(1.2+.4*st);else if(S[2]==='burn'){d=B.U;B.burn=Math.max(B.burn,2);m+=' · burns 2 turns'}else if(S[2]==='heal'){const h=Math.round(B.mmax*.2);B.me=Math.min(B.mmax,B.me+h);btFx('+'+h,'g','me');m+=' · +'+h+' HP'}
+  else if(S[2]==='stun'){d=B.U*.8;B.stun++;B.tele=null;m+=' · stunned'}else if(S[2]==='shield'){B.shield=Math.max(B.shield,1);m+=' · shielded'}else d=B.U*3;
+  if(d)m+=' −'+Math.round(d)+btHitBoss(d);cutIn({art:sumSVG(s,'',st),k:M.k,who:sumName(s),n:M.n,d:Math.round(d),sm:1});B.cut=1}
  else if(id==='oni'){if(B.oni<=0)return;B.oni--;const h=Math.round(B.mmax*.4);B.me=Math.min(B.mmax,B.me+h);btFx('+'+h,'g','me');m='握 Onigiri: +'+h+' HP'}
  else if(id==='hint'){if(!ADV.hints||B.hint||B.ans!=null)return;ADV.hints--;advSave();B.hint=true;m='巻 Hint scroll: two wrong answers fade.'}
- else{const mv=BMOVES.find(x=>x.id===id);if(!mv||mv.lv>advLv().L||B.ki<mv.ki)return;if(id==='guard'&&B.guard)return;B.ki-=mv.ki;m=`${mv.k} <b>${btMoveName(mv)}</b>`;
-  if(id==='guard'){B.guard=true;m+=': the next attack is halved.'}
-  if(mv.d){m+=' −'+Math.round(B.U*mv.d)+btHitBoss(B.U*mv.d)}if(mv.h){const h=Math.round(B.mmax*mv.h);B.me=Math.min(B.mmax,B.me+h);btFx('+'+h,'g','me');m+=' · +'+h+' HP'}if(mv.stun){B.stun++;m+=' · stunned'}}
+ else{const mv=BMOVES.find(x=>x.id===id);if(!mv||!mvOwn(mv,advLv().L)||B.ki<mv.ki)return;if((id==='guard'||mv.g)&&B.guard)return;B.ki-=mv.ki;m=`${mv.k} <b>${btMoveName(mv)}</b>`;
+  if(id==='guard'||mv.g){B.guard=true;m+=': the next attack is halved.'}
+  if(mv.d){m+=' −'+Math.round(B.U*mv.d)+btHitBoss(B.U*mv.d)}let h=0;if(mv.h){h=Math.round(B.mmax*mv.h);B.me=Math.min(B.mmax,B.me+h);btFx('+'+h,'g','me');m+=' · +'+h+' HP'}if(mv.stun){B.stun++;m+=' · stunned'}
+  cutIn({art:avatarSVG(cleanLook(ADV.look)),k:mv.k,who:ADV.name||'You',n:btMoveName(mv),d:mv.d?Math.round(B.U*mv.d):0,h,sm:1});B.cut=1}
  B.menu=false;B.log=m;btCheck();homeRender()}
-function btCut(s,st,S,d){const f=document.createElement('div');f.className='btcut';f.setAttribute('aria-hidden','true');f.innerHTML=`<div class="btband"></div><div class="btbig">${sumSVG(s,'',st)}</div><div class="btkj">${S[0]}</div><div class="btnm"><span>${'★'.repeat(st)}${'☆'.repeat(3-st)}</span><b>${AE(sumName(s))}</b>${S[1]}</div><div class="btdd">−${d}</div>`;document.body.appendChild(f);const k=()=>f.remove();f.onclick=k;setTimeout(k,1900)}
-function btCheck(){const B=BT;if(B.hp<=0){B.done=true;B.win=true;btReward();if(B.drop)setTimeout(()=>dropFx(B.drop),B.cut?2000:700)}else if(B.me<=0){B.done=true;B.win=false;advGain(10+B.right*3,5,'')}}
+function btCut(s,st,S,d){cutIn({art:sumSVG(s,'',st),k:S[0],who:sumName(s),n:S[1],sub:'★'.repeat(st)+'☆'.repeat(3-st),d})}
+function btCheck(){const B=BT;if(B.hp<=0){B.done=true;B.win=true;btReward();if(B.drop)setTimeout(()=>dropFx(B.drop),B.cut?2000:700);const nm=B.kind==='region'&&BMOVES.find(x=>x.r===B.id);if(nm)setTimeout(()=>toast('武 <b>New move learned:</b> '+nm.k+' '+nm.n),B.cut?2100:800)}else if(B.me<=0){B.done=true;B.win=false;advGain(10+B.right*3,5,'')}}
 function btRank(){return BT.wrong===0?['金','Gold']:BT.wrong<=3?['銀','Silver']:['銅','Bronze']}
 function btReward(){const B=BT,gold=B.wrong===0;bondAdd(3);ADV.cnt=ADV.cnt||{};ADV.cnt.win=(ADV.cnt.win||0)+1;
  if(B.kind==='wild'){ADV.wild=null;ADV.mon+=60+(gold?40:0);ADV.hints+=1;advSave();advGain(120,20,'野 <b>Surprise foe defeated!</b> +'+(60+(gold?40:0))+' mon, +1 hint scroll');return}
  if(B.kind==='city'){const c=B.c;if(B.ready&&!ADV.beat[c.id]){ADV.beat[c.id]=1;B.drop=dropGive('c:'+c.id);ADV.at=null;ADV.mon+=150+(gold?50:0);ADV.hints+=3;advSave();B.won=c;advGain(200,15,'城 <b>Boss defeated!</b> '+c.n+' ('+c.now+') is yours. +150 mon, +3 hint scrolls')}else advGain(40,10,'Practice win against '+c.bn)}
  else{ADV.rbeat[B.id]=1;B.drop=dropGive('r:'+B.id);ADV.hints+=5;if(gold)ADV.mon+=100;advSave();advGain(B.id==='final'?600:300,B.id==='final'?500:250,'<b>'+AE(B.name)+' defeated!</b> +5 hints')}}
+function mvActs(L,ki,guard,dk,opp){return mvList(L).map(m=>{const lk=!mvOwn(m,L),no=!lk&&(ki<m.ki||((m.id==='guard'||m.g)&&guard));return `<button class="btact" data-${dk}="${m.id}" ${lk||no?'disabled':''}><span class="k">${m.k}</span><span><b>${lk?'Locked':btMoveName(m)}</b><small>${lk?mvNeed(m,L):opp?m.x.replace('boss','opponent'):m.x}</small></span><span class="c">${m.ki} 気</span></button>`}).join('')}
+function sumActs(s,st,bond,dk){return `<div class="btacts">${sMoves(s,st).map(m=>`<button class="btact sup" data-${dk}="${m.id}" ${m.lk||bond<m.b?'disabled':''}><span class="k">${m.k}</span><span><b>${m.lk?'Not learned yet':AE(m.n)}</b><small>${m.lk?'Learned at stage '+m.st+' ('+(m.st===2?'2':'5')+' hearts)':m.x}</small></span><span class="c">${m.b}%</span></button>`).join('')}</div>`}
 function btBar(v,m,cl){return `<div class="bthb ${cl||''}"><i style="width:${Math.max(0,v/m*100)}%"></i></div>`}
 function btView(el){const B=BT,s=advComp(),st=evoSt(s.id),L=advLv().L,fx=B.fx.splice(0);
  const fxh=side=>fx.filter(f=>f.side===side).map((f,i)=>`<b class="btfx ${f.c}" style="animation-delay:${i*.15}s">${f.t}</b>`).join('');
@@ -2636,18 +2673,19 @@ function btView(el){const B=BT,s=advComp(),st=evoSt(s.id),L=advLv().L,fx=B.fx.sp
   ${B.miss.length?`<div class="btrev"><small>Words to review</small>${[...new Map(B.miss.map(x=>[x.ro,x])).values()].slice(0,8).map(x=>`<p><b>${AE(x.ro)}</b> <span lang="ja">${AE(x.jp||'')}</span> = ${AE(x.en)}</p>`).join('')}</div>`:''}
   <div class="abtns">${B.win?'':`<button class="btn" data-btagain="1">Fight again</button>`}<button class="btn pri" data-btx="1">Back to journey</button></div></div>`;return}
  const q=B.q,dead=B.hint?q.opts.filter(o=>o!==q.ans).slice(0,2):[];
- const menu=B.menu?`<div class="btacts">${BMOVES.filter(m=>m.lv<=L||m===BMOVES.find(x=>x.lv>L)).map(m=>{const lk=m.lv>L,no=!lk&&(B.ki<m.ki||(m.id==='guard'&&B.guard));return `<button class="btact" data-btm="${m.id}" ${lk||no?'disabled':''}><span class="k">${m.k}</span><span><b>${lk?'Locked':btMoveName(m)}</b><small>${lk?'Learn at Lv '+m.lv:m.x}</small></span><span class="c">${m.ki} 気</span></button>`}).join('')}
-  <button class="btact sup" data-btm="super" ${B.bond<100?'disabled':''}><span class="k">${(BSUP[s.id]||['技'])[0][0]}</span><span><b>${AE(sumName(s))}: ${(BSUP[s.id]||[0,'Spirit strike'])[1]}</b><small>${B.bond<100?'Bond '+B.bond+'%. Fill it with right answers.':'Summon super move · stage '+st+' power'}</small></span><span class="c">BOND</span></button>
+ const menu=B.menu==='sum'?`<p class="podl">${s.e} ${AE(sumName(s))}’s moves · bond ${B.bond}%</p>${sumActs(s,st,B.bond,'btm')}<button class="btn" data-btmenu="1" style="width:100%;margin-top:8px">‹ Back to your moves</button>`
+ :B.menu?`<div class="btacts">${mvActs(L,B.ki,B.guard,'btm')}
+  <button class="btact sup" data-btmenu="sum"><span class="k">${s.e}</span><span><b>Summon: ${AE(sumName(s))}</b><small>${sMoves(s,st).filter(x=>!x.lk).length} moves learned · bond ${B.bond}%</small></span><span class="c">›</span></button>
   <button class="btact" data-btm="oni" ${B.oni?'':'disabled'}><span class="k">握</span><span><b>Onigiri ×${B.oni}</b><small>Free heal 40%</small></span><span class="c">item</span></button></div><button class="btn" data-btmenu="0" style="width:100%;margin-top:8px">Keep answering to bank more Ki</button>`
  :`<div class="lq">${q.ty==='en2jp'?`<p class="lqk">How do you say</p><p class="lqp">${q.it.en}</p>`:`<p class="lqk">What does this mean?</p><p class="lqp">${q.it.ro}</p><p class="jp" lang="ja">${q.it.jp}</p>`}</div>
   <div class="lopts">${q.opts.map(o=>`<button class="lopt ${B.ans==null?(dead.includes(o)?'btdead':''):o===q.ans?'right':o===B.ans?'wrong':''}" data-bto="${encodeURIComponent(o)}" ${B.ans==null&&!dead.includes(o)?'':'disabled'}>${o}</button>`).join('')}</div>
   ${B.ans!=null?`<button class="btn pri lgo" data-btn="1">Next question</button>`:''}
-  <div class="btrow"><button class="btn pri" data-btmenu="1" ${B.ki||B.bond>=100?'':'disabled'}>⚔ Attack (${B.ki} 気)</button><button class="btn" data-btm="hint" ${ADV.hints&&!B.hint&&B.ans==null?'':'disabled'}>巻 Hint ×${ADV.hints|0}</button></div>
+  <div class="btrow"><button class="btn pri" data-btmenu="1" ${B.ki||B.bond>=30||B.oni?'':'disabled'}>⚔ Attack (${B.ki} 気)</button><button class="btn" data-btm="hint" ${ADV.hints&&!B.hint&&B.ans==null?'':'disabled'}>巻 Hint ×${ADV.hints|0}</button></div>
   <p class="lsub btclk">${B.tele?'Parry window: '+B.tele.left+' answers left':`${AE(B.name)} attacks in ${B.clock} answer${B.clock>1?'s':''}`}${B.guard?' · guarding':''}${B.shield?' · shielded':''}</p>`;
  el.innerHTML=`<button class="lback" data-btx="1">‹ Flee</button>${arena}<div class="lfb btlog">${B.log}</div>${menu}`}
 $('#home').addEventListener('click',e=>{if(APPMODE!=='adventure'||!BT)return;const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.bto!=null)btAnswer(decodeURIComponent(d.bto));else if(d.btn){btQ();BT.log=BT.tele?'Parry it!':'Charge more Ki, or attack.';homeRender()}
- else if(d.btmenu!=null){BT.menu=d.btmenu==='1';homeRender()}else if(d.btm)btUse(d.btm);
+ else if(d.btmenu!=null){BT.menu=d.btmenu==='sum'?'sum':d.btmenu==='1';homeRender()}else if(d.btm)btUse(d.btm);
  else if(d.btagain){const k=BT.kind,i=BT.kind==='city'?BT.c.id:BT.id;btStart(k,i)}
  else if(d.btx){const won=BT.done&&BT.win,cw=won&&BT.won,rw=won&&BT.kind==='region'&&BT.id!=='final';BT=null;ADV.view='map';homeRender();window.scrollTo({top:0});if(cw)mapOpen({won:cw});else if(rw)mapOpen()}});
 
@@ -2659,22 +2697,28 @@ function pvMine(){const s=advComp(),P=power();return {p_u:Math.max(6,Math.round(
 function pvOpName(m){const f=m.state&&m.state[pvOp(m)];return f&&f.name?String(f.name).slice(0,18):pName(pvOpId(m))}
 async function pvLoad(){if(!DB||!ME||DEV)return;try{const [r,Fr]=await Promise.all([sb('matches?select=*&order=updated_at.desc&limit=40'),sb('friends?select=user_id,friend_id,status')]);const rq=REQIN.length;frApply(Fr);if(REQIN.length>rq&&pvSeen>=0)toast('友 <b>New friend request</b> in Duels');const old=JSON.stringify(MATCHES);MATCHES=Array.isArray(r)?r:[];pvSettle();
  nfBadge();const n=MATCHES.filter(pvNeedsMe).length;if(pvSeen>=0&&n>pvSeen&&ADV.view!=='pvp')toast('決 <b>Your turn!</b> A duel is waiting in the dojo.');pvSeen=n;
- if(old!==JSON.stringify(MATCHES)&&APPMODE==='adventure'&&(ADV.view==='pvp'||ADV.view==='duels'||ADV.view==='profile')&&location.hash.replace('#','')!=='learn'&&!(PV&&PV.i>0&&PV.i<3))homeRender()}catch(e){}}
+ if(old!==JSON.stringify(MATCHES)&&APPMODE==='adventure'&&(ADV.view==='pvp'||ADV.view==='duels'||ADV.view==='profile')&&location.hash.replace('#','')!=='learn'&&!(PV&&PV.i>0&&PV.i<3)&&!(PV&&PV.q&&PV.q.length)){homeRender();pvCutCheck()}}catch(e){}}
 function pvSettle(){MATCHES.forEach(m=>{const k='m:'+m.id;if(ADV.settled[k])return;
  if(m.status==='declined'){ADV.settled[k]=1;advSave();return}if(m.status!=='done'||!m.state.p2)return;ADV.settled[k]=1;advSave();const win=m.winner===ME;
  advGain(win?150:40,win?100:20,(win?'<b>Victory</b> over ':'Defeated by ')+AE(pvOpName(m)),'duel')})}
 function pvHash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
-function pvPrep(m){if(!PV||PV.id!==m.id||PV.turn!==m.turn_no)PV={id:m.id,turn:m.turn_no,qs:duelQs((pvHash(m.id)+m.turn_no*7919)>>>0).slice(0,3),i:0,right:0,fast:0,wrong:0,ans:null,t0:Date.now(),busy:false,err:''}}
-async function pvCall(fn,body,open){if(PV)PV.busy=true;homeRender();try{const m=await sb('rpc/'+fn,{method:'POST',body});const i=MATCHES.findIndex(x=>x.id===m.id);if(i>=0)MATCHES[i]=m;else MATCHES.unshift(m);pvSettle();if(open){PV=null;pvPrep(m);ADV.view='pvp'}homeRender();window.scrollTo({top:0})}
+function pvPrep(m){if(!PV||PV.id!==m.id||PV.turn!==m.turn_no)PV={id:m.id,turn:m.turn_no,qs:duelQs((pvHash(m.id)+m.turn_no*7919)>>>0).slice(0,3),i:0,right:0,fast:0,wrong:0,ans:null,t0:Date.now(),busy:false,err:'',q:[],sm:false}}
+async function pvCall(fn,body,open){if(PV)PV.busy=true;homeRender();try{const m=await sb('rpc/'+fn,{method:'POST',body});const i=MATCHES.findIndex(x=>x.id===m.id);if(i>=0)MATCHES[i]=m;else MATCHES.unshift(m);pvSettle();if(open){PV=null;pvPrep(m);ADV.view='pvp'}homeRender();window.scrollTo({top:0});pvCutCheck()}
  catch(e){if(PV){PV.busy=false;PV.err=e.message}else toast(AE(e.message));homeRender()}}
-function pvOpen(id){const m=MATCHES.find(x=>x.id===id);if(!m)return;PV=null;pvPrep(m);ADV.view='pvp';homeRender();window.scrollTo({top:0})}
-function pvMvName(id){const mv=BMOVES.find(x=>x.id===id);return mv?mv.k+' '+btMoveName(mv):id==='super'?'Summon super':id==='oni'?'握 Onigiri':id==='stunned'?'Stunned, no attack':'Banked Ki'}
+const PVCUT={};
+function pvCutKey(m){const L=m.log||[],e=L[L.length-1];return e?[m.id+':'+e.n+e.by,e]:[]}
+function pvCutCheck(){if(ADV.view!=='pvp'||!PV)return;const m=MATCHES.find(x=>x.id===PV.id);if(!m)return;const [k,e]=pvCutKey(m);if(!k||PVCUT[k])return;PVCUT[k]=1;if(!e.mv||e.mv==='bank'||e.mv==='stunned')return;
+ const mine=e.by===pvMe(m),f=m.state[e.by]||{},ids=String(e.mv).split(','),last=ids[ids.length-1],mv=BMOVES.find(x=>x.id===last),s=advComp();
+ cutIn({art:mine&&!mv&&last!=='oni'?sumSVG(s,'',evoSt(s.id)):avatarSVG(cleanLook(mine?ADV.look:f.look)),k:mv?mv.k:last==='oni'?'握':'霊',who:mine?(ADV.name||'You'):pvOpName(m),n:pvMvName(e.mv),d:e.d,h:e.h,sm:ids.length<2,foe:!mine})}
+function pvOpen(id){const m=MATCHES.find(x=>x.id===id);if(!m)return;const [k]=pvCutKey(m);if(k)PVCUT[k]=1;PV=null;pvPrep(m);ADV.view='pvp';homeRender();window.scrollTo({top:0})}
+const SMN={sa:'援 Summon assist',sb:'霊 Summon skill',super:'Summon super',sc:'覚 Awakened super',oni:'握 Onigiri',stunned:'Stunned, no attack',bank:'Banked Ki'};
+function pvMvName(id){return String(id||'bank').split(',').map(x=>{const mv=BMOVES.find(y=>y.id===x);return mv?mv.k+' '+btMoveName(mv):SMN[x]||'Banked Ki'}).join(' → ')}
 function pvLogLine(m,e){const who=e.by===pvMe(m)?'You':AE(pvOpName(m));return `<p><b>${who}</b> ${e.burn?'took 🔥'+e.burn+' burn, ':''}answered ${e.r}/3 · ${pvMvName(e.mv)}${e.d?' · <b>−'+e.d+'</b>':''}${e.h?' · +'+e.h+' HP':''}${e.fx==='stun'?' · stun':e.fx==='burn'?' · burn':e.fx==='shield'?' · shield':''}</p>`}
 function pvView(el){const m=PV&&MATCHES.find(x=>x.id===PV.id);if(!m){ADV.view='duels';return duelsView(el)}
  const me=pvMe(m),a=m.state[me]||{},b=m.state[pvOp(m)],opn=AE(pvOpName(m)),s=advComp(),st=evoSt(s.id);
  const back=`<button class="lback" data-adv="duels">‹ Dojo</button>`;
  if(m.status==='pending'||m.status==='declined'||!b){el.innerHTML=`${back}<h2 class="lh">Duel with ${opn}</h2>${m.status==='declined'?'<p class="lsub">This duel was declined.</p>':m.p2===ME?`<p class="lsub">${opn} challenged you to a turn-based duel. They move first, then it’s your turn.</p><div class="abtns"><button class="btn" data-pvd="${m.id}">Decline</button><button class="btn pri" data-pva="${m.id}">Accept</button></div>`:`<p class="lsub">Waiting for ${opn} to accept. You’ll get a badge on Duels when it’s your turn. ${AUTOREF}</p><div class="abtns"><button class="btn" data-pvf="${m.id}">Cancel challenge</button></div>`}`;return}
- if(m.turn===ME)pvPrep(m);const mine=m.status==='active'&&m.turn===ME,P=PV,ki=mine?Math.min(BKI,(a.ki|0)+P.right+P.fast):a.ki|0,bond=mine?Math.min(100,(a.bond|0)+P.right*12+P.fast*4):a.bond|0;
+ if(m.turn===ME)pvPrep(m);const mine=m.status==='active'&&m.turn===ME,P=PV,Q=pvQ(a);let ki=mine?Q.ki:a.ki|0,bond=mine?Q.bond:a.bond|0;
  const arena=`<div class="btar"><div class="bthd"><div class="btnmr"><b>${opn}</b><span>Lv ${b.lv|0}${b.stun?' · stunned':''}${b.burn?' · 🔥':''}${b.guard?' · guarding':''}${b.shield?' · shielded':''}</span></div>${btBar(b.hp,b.max)}<small>${b.hp} / ${b.max}</small></div>
   <div class="btop">${avatarSVG(cleanLook(b.look))}</div><div class="btme">${avatarSVG(cleanLook(ADV.look))}</div><div class="btsm">${sumSVG(s,'',st)}</div><div class="btgr"></div></div>
   <div class="btme2"><span>You</span>${btBar(a.hp,a.max,'g')}<small>${a.hp}/${a.max}</small></div>
@@ -2686,16 +2730,26 @@ function pvView(el){const m=PV&&MATCHES.find(x=>x.id===PV.id);if(!m){ADV.view='d
  if(P.i<3){const q=P.qs[P.i];body=`<p class="podl">Your turn · question ${P.i+1} of 3${a.stun?' · you are stunned: no attack this turn':''}</p><div class="lq">${q.ty==='en2jp'?`<p class="lqk">How do you say</p><p class="lqp">${q.it.en}</p>`:`<p class="lqk">What does this mean?</p><p class="lqp">${q.it.ro}</p><p class="jp" lang="ja">${q.it.jp}</p>`}</div>
   <div class="lopts">${q.opts.map(o=>`<button class="lopt ${P.ans==null?'':o===q.ans?'right':o===P.ans?'wrong':''}" data-pvo="${encodeURIComponent(o)}" ${P.ans==null?'':'disabled'}>${o}</button>`).join('')}</div>
   ${P.ans!=null?`<div class="lfb ${P.ans===q.ans?'ok':'no'}">${P.ans===q.ans?'<b>正解!</b> +'+(P.lastFast?2:1)+' 気':'<b>Wrong.</b> −'+Math.round(a.max*.04)+' HP · '+AE(q.it.ro)+' = '+AE(q.it.en)}</div><button class="btn pri lgo" data-pvn="1">${P.i<2?'Next question':'Choose your move'}</button>`:'<p class="lsub">Fast answers (under 6s) give double Ki.</p>'}`}
- else{const L=a.lv|0,stun=a.stun>0;body=`<p class="podl">Your turn · choose a move</p>${P.err?`<div class="lfb no">${AE(P.err)}</div>`:''}<div class="btacts">${stun?'':BMOVES.filter(mv=>mv.lv<=L||mv===BMOVES.find(x=>x.lv>L)).map(mv=>{const lk=mv.lv>L,no=!lk&&(ki<mv.ki||(mv.id==='guard'&&a.guard));return `<button class="btact" data-pvm="${mv.id}" ${lk||no||P.busy?'disabled':''}><span class="k">${mv.k}</span><span><b>${lk?'Locked':btMoveName(mv)}</b><small>${lk?'Learn at Lv '+mv.lv:mv.x.replace('boss','opponent')}</small></span><span class="c">${mv.ki} 気</span></button>`}).join('')}
-  ${stun?'':`<button class="btact sup" data-pvm="super" ${bond<100||P.busy?'disabled':''}><span class="k">${(BSUP[s.id]||['技'])[0][0]}</span><span><b>${AE(sumName(s))}: ${(BSUP[s.id]||[0,'Spirit strike'])[1]}</b><small>${bond<100?'Bond '+bond+'%':'Summon super move'}</small></span><span class="c">BOND</span></button>
-  <button class="btact" data-pvm="oni" ${a.oni&&!P.busy?'':'disabled'}><span class="k">握</span><span><b>Onigiri ×${a.oni|0}</b><small>Heal 40%</small></span><span class="c">item</span></button>`}</div>
-  <button class="btn" data-pvm="bank" ${P.busy?'disabled':''} style="width:100%;margin-top:8px">${stun?'End turn (stunned)':'End turn and bank Ki'}</button>`}
+ else{const L=a.lv|0,stun=a.stun>0,sst=a.st|0||st,qd=`<div class="pvq"><small>This turn:</small>${P.q.length?P.q.map(x=>`<span>${pvMvName(x)}</span>`).join('')+`<button class="linkbtn" data-pvu="1" ${P.busy?'disabled':''}>Undo</button>`:'<span class="no">no moves yet</span>'}</div>`;
+  body=`<p class="podl">Your turn · use as many moves as your Ki allows, then End turn</p>${P.err?`<div class="lfb no">${AE(P.err)}</div>`:''}${stun?'<p class="lsub">You are stunned: no moves this turn.</p>':qd+(P.sm?`<p class="podl">${s.e} ${AE(sumName(s))}’s moves · bond ${bond}%</p>${sumActs(s,sst,bond,'pvm')}<button class="btn" data-pvs="0" style="width:100%;margin-top:8px">‹ Back to your moves</button>`
+  :`<div class="btacts">${mvActs(L,ki,a.guard||Q.guard,'pvm',1)}
+  <button class="btact sup" data-pvs="1"><span class="k">${s.e}</span><span><b>Summon: ${AE(sumName(s))}</b><small>${sMoves(s,sst).filter(x=>!x.lk).length} moves learned · bond ${bond}%</small></span><span class="c">›</span></button>
+  <button class="btact" data-pvm="oni" ${Q.oni>0?'':'disabled'}><span class="k">握</span><span><b>Onigiri ×${Q.oni}</b><small>Heal 40%</small></span><span class="c">item</span></button></div>`)}
+  <button class="btn pri" data-pve="1" ${P.busy?'disabled':''} style="width:100%;margin-top:8px">${stun?'End turn (stunned)':P.q.length?'End turn ('+P.q.length+' move'+(P.q.length>1?'s':'')+')':'End turn and bank Ki'}</button>`}
  el.innerHTML=`${back}${arena}${log?`<div class="lfb btlog">${log}</div>`:''}${body}`}
+function pvQ(a){const P=PV||{q:[]},q=P.q||[];let ki=Math.min(BKI,(a.ki|0)+(P.right|0)+(P.fast|0)),bond=Math.min(100,(a.bond|0)+(P.right|0)*12+(P.fast|0)*4),oni=a.oni|0,guard=false;
+ q.forEach(id=>{const mv=BMOVES.find(x=>x.id===id);if(mv){ki-=mv.ki;if(id==='guard'||mv.g)guard=true}else if(id==='oni')oni--;else{const b={sa:30,sb:60,super:100,sc:100}[id]||0;bond-=b}});return {ki,bond,oni,guard}}
+function pvAdd(id){const m=MATCHES.find(x=>x.id===PV.id);if(!m)return;const a=m.state[pvMe(m)],Q=pvQ(a),s=advComp(),st=a.st|0||evoSt(s.id);if(PV.q.length>=10)return;
+ const mv=BMOVES.find(x=>x.id===id);if(mv){if(!mvOwn(mv,a.lv|0)||Q.ki<mv.ki||((id==='guard'||mv.g)&&(a.guard||Q.guard)))return}else if(id==='oni'){if(Q.oni<=0)return}else{const M=sMoves(s,st).find(x=>x.id===id);if(!M||M.lk||Q.bond<M.b)return;PV.sm=false}
+ PV.q.push(id);homeRender()}
 function pvAnswer(o){const P=PV,q=P.qs[P.i];if(P.ans!=null)return;P.ans=o;P.lastFast=false;if(o===q.ans){P.right++;if(Date.now()-P.t0<6000){P.fast++;P.lastFast=true}}else P.wrong++;homeRender()}
 $('#home').addEventListener('click',e=>{if(APPMODE!=='adventure')return;const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.pvo!=null&&PV)pvAnswer(decodeURIComponent(d.pvo));
  else if(d.pvn&&PV){PV.i++;PV.ans=null;PV.t0=Date.now();homeRender()}
- else if(d.pvm&&PV&&!PV.busy){PV.err='';pvCall('pvp_turn',{p_match:PV.id,p_right:PV.right,p_fast:PV.fast,p_wrong:PV.wrong,p_move:d.pvm})}
+ else if(d.pvm&&PV&&!PV.busy){PV.err='';pvAdd(d.pvm)}
+ else if(d.pvu&&PV&&!PV.busy){PV.q.pop();homeRender()}
+ else if(d.pvs!=null&&PV){PV.sm=d.pvs==='1';homeRender()}
+ else if(d.pve&&PV&&!PV.busy){PV.err='';pvCall('pvp_turn2',{p_match:PV.id,p_right:PV.right,p_fast:PV.fast,p_wrong:PV.wrong,p_moves:PV.q})}
  else if(d.pva)pvCall('pvp_respond',{p_match:d.pva,p_accept:true,...pvMine()},true);
  else if(d.pvd)pvCall('pvp_respond',{p_match:d.pvd,p_accept:false,...pvMine()});
  else if(d.pvf)pvCall('pvp_forfeit',{p_match:d.pvf});
@@ -2788,7 +2842,7 @@ $('#modeSheet').addEventListener('click',e=>{const b=e.target.closest('[data-m]'
 $('#modeSw').onclick=()=>modeOpen();
 
 $('#reloadBtn').onclick=()=>{toast('↻ Getting the latest version…');setTimeout(()=>{try{location.reload()}catch(e){location.href=location.href}},400)};
-(()=>{const V='202612161140';const C=window.Capacitor;if(!C)return;
+(()=>{const V='202612161200';const C=window.Capacitor;if(!C)return;
 const P=C.Plugins||{};
 function install(j){const FS=P.Filesystem,FO=P.FileOpener;
  if(!FS||!FO||!FS.downloadFile){window.open(j.apk,'_system');return}
@@ -2823,7 +2877,7 @@ const TUTA=[
  {s:'.qlist li.on .btn',a:1,t:'Start your first quest',x:'Tap Go.'},
  {s:'.lgo',t:'Your first lesson',x:'Read the phrases and hooks, then Start practice. In Adventure, new lessons unlock as you travel, so you always learn in the right order.'},
  {s:'#bellBtn',t:'Notifications',x:'The bell shows duel turns, friend requests, daily quests, reviews due and surprise battles. A red number means something is waiting for you.'},
- {s:'#tutBtn',t:'Replay any time',x:'Tap ? to see this tour again. Side quests on the Journey screen give extra XP and mon. In your profile, Duels lets you search for friends by name and fight them turn by turn, or find a random opponent near your level; a red badge shows when it’s your move. Good luck!'}];
+ {s:'#tutBtn',t:'Replay any time',x:'Tap ? to see this tour again. Side quests on the Journey screen give extra XP and mon. In your profile, Duels lets you search for friends by name and fight them turn by turn, or find a random opponent near your level; a red badge shows when it’s your move. On your turn, answer 3 questions for Ki, then use as many moves as your Ki allows and tap End turn. Buy new moves in the Market’s Moves tab, win gold ones from region bosses, and tap Summon in a fight to see the moves your summon has learned. Good luck!'}];
 let TU=null;
 function tutSteps(){return APPMODE==='adventure'?TUTA:TUTC}
 function tutEnd(){store.set('pj-tut',1);TU=null;document.querySelectorAll('.tutspot,.tuttip,.tutov').forEach(x=>x.remove())}
@@ -2855,10 +2909,10 @@ function devOpen(){let m=$('#devSheet');if(!m){m=document.createElement('div');m
  const O=(a)=>a.map(([v,n])=>`<option value="${v}">${AE(n)}</option>`).join(''),L=advLv().L;
  m.innerHTML=`<div class="mbox"><h2>Developer mode</h2><p class="lsub">Sandbox: changes stay on this device and never reach the cloud, profiles or duels. Lv ${L} · ${ADV.xp} XP · ${ADV.mon} mon</p>
  <h3>Progress</h3><div class="dvg"><button class="btn" data-dv="xp">+1,000 XP</button><button class="btn" data-dv="lv">+5 levels</button><button class="btn" data-dv="mon">+5,000 mon</button><button class="btn" data-dv="hint">+20 hints</button></div>
- <h3>Unlock</h3><div class="dvg"><button class="btn" data-dv="lessons">All lessons done</button><button class="btn" data-dv="prov">All provinces</button><button class="btn" data-dv="regions">All region bosses</button><button class="btn" data-dv="gear">All gear, weapons, techniques</button><button class="btn" data-dv="sums">All summons</button></div>
+ <h3>Unlock</h3><div class="dvg"><button class="btn" data-dv="lessons">All lessons done</button><button class="btn" data-dv="prov">All provinces</button><button class="btn" data-dv="regions">All region bosses</button><button class="btn" data-dv="moves">All shop moves</button><button class="btn" data-dv="gear">All gear, weapons, techniques</button><button class="btn" data-dv="sums">All summons</button></div>
  <h3>Boss fight</h3><div class="dvg"><select id="dvBoss">${O(CITIES.map(c=>['city:'+c.boss,c.n+' · '+c.bn]).concat(REGIONS.map(r=>['region:'+r.id,'Region · '+r.bn]),[['region:final','Final · '+FINAL.n]]))}</select><button class="btn pri" data-dv="fight">Fight now</button></div>
  <h3>Summons</h3><div class="dvg"><select id="dvSum">${O(SUMS.map(s=>[s.id,s.n+' · stage '+evoSt(s.id)+' · bond '+bondOf(s.id)]))}</select><button class="btn" data-dv="st1">Stage 1</button><button class="btn" data-dv="st2">Stage 2</button><button class="btn" data-dv="st3">Stage 3</button><button class="btn" data-dv="evo">Play evolution</button><button class="btn" data-dv="comp">Make companion</button></div>
- <h3>Popups</h3><div class="dvg"><select id="dvDrop">${O(DROPS.map(d=>[d.id,d.n+' · '+dropBoss(d)]))}</select><button class="btn" data-dv="drop">Show drop popup</button><button class="btn" data-dv="tut">Replay tutorial</button></div>
+ <h3>Popups</h3><div class="dvg"><select id="dvDrop">${O(DROPS.map(d=>[d.id,d.n+' · '+dropBoss(d)]))}</select><button class="btn" data-dv="drop">Show drop popup</button><button class="btn" data-dv="cut">Show attack cut-in</button><button class="btn" data-dv="tut">Replay tutorial</button></div>
  <h3>Reset</h3><div class="dvg"><button class="btn" data-dv="streak">Streak</button><button class="btn" data-dv="quests">Daily quests</button><button class="btn" data-dv="dojo">Review dojo</button><button class="btn" data-dv="bond">Bond cap today</button><button class="btn" data-dv="wipe">All progress</button></div>
  <h3>Leave</h3><div class="dvg"><button class="btn pri" data-dv="exit">Exit and restore my real progress</button></div>
  <button class="lpeek" data-dv="close" style="display:block;margin:12px auto 0">Close</button></div>`;
@@ -2867,6 +2921,8 @@ function devClose(){const m=$('#devSheet');if(m)m.hidden=true;document.body.clas
 function devSt(id,st){if(!ADV.bond||typeof ADV.bond!=='object')ADV.bond={};ADV.bond[id]=st===3?100:st===2?40:0;if(!ADV.owned.includes(id))ADV.owned.push(id)}
 function devClick(e){const b=e.target.closest('[data-dv]');if(!b){if(e.target.id==='devSheet')devClose();return}const a=b.dataset.dv,v=id=>($('#'+id)||{}).value;
  if(a==='close')return devClose();if(a==='exit')return devExit();
+ if(a==='moves'){ADV.mv={};BMOVES.forEach(m=>{if(m.p)ADV.mv[m.id]=1});advSave();toast('All shop moves learned');return devOpen()}
+ if(a==='cut'){devClose();const mv=BMOVES[Math.floor(Math.random()*BMOVES.length)];return cutIn({art:avatarSVG(cleanLook(ADV.look)),k:mv.k,who:ADV.name||'You',n:mv.n,d:123,sm:1})}
  if(a==='wipe'){if(!confirm('Wipe all progress inside the sandbox? Your real progress still comes back when you exit.'))return;Object.keys(localStorage).filter(k=>k.startsWith('pj-')&&k!=='pj-mode').forEach(k=>localStorage.removeItem(k));return location.reload()}
  if(a==='streak'){localStorage.removeItem('pj-streak');return location.reload()}
  if(a==='dojo'){localStorage.removeItem('pj-srs');return location.reload()}
