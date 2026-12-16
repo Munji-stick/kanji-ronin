@@ -308,7 +308,7 @@ html{-webkit-text-size-adjust:100%}h1{font-size:clamp(17px,5vw,22px)!important}.
 <div class="spl-slash"></div><div class="spl-title"><b>漢字浪人</b><span>KANJI RONIN</span><small>Learn the words. Walk the road.</small></div></div>
 <script>(()=>{const s=document.getElementById('splash');const go=()=>{if(!s.isConnected)return;s.classList.add('out');setTimeout(()=>s.remove(),600)};s.addEventListener('click',go);setTimeout(go,2400)})()</script>
 <header>
- <div class="top"><svg class="logo" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="6" fill="#14241b"/><circle cx="44" cy="22" r="12" fill="#c8322a"/><path d="M8 40 32 26l24 14q-24 5-48 0z" fill="#d8b36a" stroke="#8a6a2a" stroke-width="1.2"/><path d="M25 41h14l-2 9H27z" fill="#05080a"/><path d="M12 58 56 30" stroke="#e5e8ec" stroke-width="2.6" stroke-linecap="round"/><path d="M12 58l7-5" stroke="#b86a00" stroke-width="4.5" stroke-linecap="round"/></svg><h1>Kanji Ronin<small class="tag"> 漢字浪人</small></h1><button class="obtn mbtn" id="modeSw" aria-label="Mode">書</button><button class="obtn mb2" id="tutBtn" aria-label="How to use the app">?</button><button class="obtn mb2" id="reloadBtn" aria-label="Refresh to get the latest version">↻</button><button class="obtn mb2" id="modeBtn" aria-label="Switch to dark mode">☾</button><button class="obtn" id="offBtn" aria-expanded="false" hidden>Offline</button></div>
+ <div class="top"><svg class="logo" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="6" fill="#14241b"/><circle cx="44" cy="22" r="12" fill="#c8322a"/><path d="M8 40 32 26l24 14q-24 5-48 0z" fill="#d8b36a" stroke="#8a6a2a" stroke-width="1.2"/><path d="M25 41h14l-2 9H27z" fill="#05080a"/><path d="M12 58 56 30" stroke="#e5e8ec" stroke-width="2.6" stroke-linecap="round"/><path d="M12 58l7-5" stroke="#b86a00" stroke-width="4.5" stroke-linecap="round"/></svg><h1>Kanji Ronin<small class="tag"> 漢字浪人</small></h1><button class="obtn mbtn" id="modeSw" aria-label="Mode">書</button><button class="obtn mb2" id="cloudBtn" aria-label="Cloud save and account">☁</button><button class="obtn mb2" id="tutBtn" aria-label="How to use the app">?</button><button class="obtn mb2" id="reloadBtn" aria-label="Refresh to get the latest version">↻</button><button class="obtn mb2" id="modeBtn" aria-label="Switch to dark mode">☾</button><button class="obtn" id="offBtn" aria-expanded="false" hidden>Offline</button></div>
  <div class="top"><div class="panel" id="offPanel" hidden></div></div>
 </header>
 <nav class="tabs" role="tablist" aria-label="Sections">
@@ -509,6 +509,75 @@ const P=[
 ];
 const $=s=>document.querySelector(s);
 const store={get(k,d){try{const r=localStorage.getItem(k);if(!r)return d;const v=JSON.parse(r);if(d!==undefined&&d!==null&&(v===null||typeof v!==typeof d||Array.isArray(v)!==Array.isArray(d)))return d;return v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+/* ---------- cloud save & account (Supabase) ---------- */
+const SB={url:'https://vqrhavuwnwfzgvyhduqr.supabase.co',key:'sb_publishable_PEIn6b0tLCUUh5lGH7bZLQ_MNRCHZSv'};
+const CL={s:null,rev:0,dirty:false,gen:0,pushing:false,pushT:0,at:0,err:'',conflict:null,mail:null,step:'',del:0};
+const lsG=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},lsS=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+CL.s=lsG('kr-auth');{const m=lsG('kr-sync')||{};CL.rev=m.rev|0;CL.dirty=!!m.dirty;CL.at=m.at|0}
+function clMeta(){lsS('kr-sync',{rev:CL.rev,dirty:CL.dirty,at:CL.at})}
+function clSetS(s){if(s&&s.access_token){const u=s.user||(CL.s&&CL.s.user)||{};CL.s={access_token:s.access_token,refresh_token:s.refresh_token,expires_at:s.expires_at||Math.floor(Date.now()/1000)+(s.expires_in||3600),user:{id:u.id,email:u.email||null,is_anonymous:!!u.is_anonymous}}}else CL.s=null;lsS('kr-auth',CL.s)}
+async function sbReq(url,o){const r=await fetch(SB.url+url,{method:o.method||'GET',headers:{apikey:SB.key,'Content-Type':'application/json',...(o.tok?{Authorization:'Bearer '+o.tok}:{}),...(o.prefer?{Prefer:o.prefer}:{})},body:o.body!==undefined?JSON.stringify(o.body):undefined});
+ const j=r.status===204?null:await r.json().catch(()=>null);if(!r.ok){const e=new Error((j&&(j.msg||j.error_description||j.message))||'Error '+r.status);e.status=r.status;e.code=j&&(j.error_code||j.code);throw e}return j}
+let clRefP=null;
+async function clToken(){if(!CL.s)return null;if(CL.s.expires_at-60>Date.now()/1000)return CL.s.access_token;
+ if(!clRefP)clRefP=sbReq('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:CL.s.refresh_token}}).then(clSetS).catch(e=>{if(e.status>=400&&e.status<500)clSetS(null);throw e}).finally(()=>{clRefP=null});
+ await clRefP;return CL.s&&CL.s.access_token}
+async function sb(path,o={}){const tok=await clToken();if(!tok)throw new Error('Not signed in');return sbReq('/rest/v1/'+path,{...o,tok})}
+let clEnsP=null;
+function clEnsure(){if(CL.s)return Promise.resolve(true);if(navigator.onLine===false)return Promise.resolve(false);
+ if(!clEnsP)clEnsP=sbReq('/auth/v1/signup',{method:'POST',body:{data:{}}}).then(s=>{clSetS(s);CL.rev=0;CL.dirty=true;clMeta();return true}).catch(e=>{CL.err=e.message;return false}).finally(()=>{clEnsP=null});return clEnsP}
+const clUid=()=>CL.s&&CL.s.user&&CL.s.user.id;
+function clSnap(){const d={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('pj-')){try{d[k]=JSON.parse(localStorage.getItem(k))}catch(e){}}}return d}
+function clApply(row){Object.keys(localStorage).filter(k=>k.startsWith('pj-')).forEach(k=>localStorage.removeItem(k));Object.entries(row.data||{}).forEach(([k,v])=>{if(k.startsWith('pj-'))lsS(k,v)});CL.rev=row.rev;CL.dirty=false;CL.at=Date.now();clMeta();location.reload()}
+function clLv(d){let x=Math.min(1e7,+(d&&d['pj-adv']&&d['pj-adv'].xp)||0),L=1,need=100;while(x>=need){x-=need;L++;need=100+(L-1)*75}return L}
+function clMark(){CL.dirty=true;CL.gen++;clMeta();clearTimeout(CL.pushT);CL.pushT=setTimeout(clPush,4000)}
+async function clPush(){if(!CL.s||CL.pushing||CL.conflict||!CL.dirty)return;CL.pushing=true;const g=CL.gen,data=clSnap(),uid=clUid(),device=(navigator.userAgent.match(/\(([^;)]+)/)||[])[1]||'web';
+ try{if(CL.rev===0){await sb('saves',{method:'POST',body:{user_id:uid,data,rev:1,device:device.slice(0,64)},prefer:'return=minimal'});CL.rev=1}
+  else{const r=await sb('saves?user_id=eq.'+uid+'&rev=eq.'+CL.rev,{method:'PATCH',body:{data,rev:CL.rev+1,device:device.slice(0,64)},prefer:'return=representation'});if(!r||!r.length){CL.pushing=false;return clPull()}CL.rev++}
+  if(g===CL.gen)CL.dirty=false;CL.at=Date.now();CL.err='';clMeta()}
+ catch(e){CL.err=e.message;if(e.status===409){CL.pushing=false;return clPull()}}
+ CL.pushing=false;clRender()}
+async function clPull(){if(!CL.s)return;try{const rows=await sb('saves?select=data,rev,updated_at&user_id=eq.'+clUid()),row=rows&&rows[0];
+ if(!row){CL.rev=0;CL.dirty=true;clMeta();return clPush()}
+ if(row.rev===CL.rev){if(CL.dirty)clPush();return}
+ if(!CL.dirty||!Object.keys(clSnap()).some(k=>k!=='pj-mode'))return clApply(row);
+ CL.conflict=row;clRender(true)}catch(e){CL.err=e.message;clRender()}}
+function clStart(){clEnsure().then(ok=>{if(ok)clPull()})}
+window.addEventListener('online',clStart);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&CL.dirty){clearTimeout(CL.pushT);clPush()}else if(document.visibilityState==='visible'&&CL.s)clPull()});
+{const _set=store.set;store.set=(k,v)=>{const o=localStorage.getItem(k);_set(k,v);if(localStorage.getItem(k)!==o)clMark()}}
+/* magic link return (web): #access_token=... */
+if(/access_token=/.test(location.hash)){const p=new URLSearchParams(location.hash.slice(1));if(p.get('access_token')&&p.get('refresh_token')){const tok=p.get('access_token');sbReq('/auth/v1/user',{tok}).then(u=>{clSetS({access_token:tok,refresh_token:p.get('refresh_token'),expires_in:+p.get('expires_in')||3600,user:u});CL.rev=0;clMeta();clPull()}).catch(()=>{})}history.replaceState(null,'',location.pathname+location.search)}
+function clWhen(t){if(!t)return 'not yet';const m=Math.round((Date.now()-t)/60000);return m<1?'just now':m<60?m+' min ago':new Date(t).toLocaleString()}
+function clRender(open){const m=$('#cloudSheet');if(!m)return;if(open){m.hidden=false;document.body.classList.add('noscroll')}if(m.hidden)return;
+ const u=CL.s&&CL.s.user,E=AE,c=CL.conflict;let b='';
+ if(c){b=`<h2>Two saves found</h2><p class="lsub">Your account has a cloud save from another device. Which one do you want to keep? The other is replaced.</p>
+  <button class="mch cl" data-cl="cloud"><span class="mtag">CLOUD</span><b>Use cloud save · Lv ${clLv(c.data)}</b><span>Last saved ${E(new Date(c.updated_at).toLocaleString())}</span></button>
+  <button class="mch ad" data-cl="local"><span class="mtag">THIS DEVICE</span><b>Keep this device · Lv ${clLv(clSnap())}</b><span>Upload this device's progress to the cloud</span></button>`}
+ else{b=`<h2>Cloud save</h2>${!u?`<p class="lsub">${navigator.onLine===false?'You’re offline. Progress is saved on this device and backs up when you’re online.':'Can’t reach the cloud right now. Progress is saved on this device.'}${CL.err?'<br><small>'+E(CL.err)+'</small>':''}</p><button class="btn pri" data-cl="retry" style="width:100%;padding:12px">Try again</button>`
+  :`<p class="lsub">${CL.dirty?'Backing up…':'Backed up '+clWhen(CL.at)}${CL.err?'<br><small>'+E(CL.err)+'</small>':''}</p>
+  ${u.is_anonymous?`<p class="swl">Protect your progress</p><p class="lsub">Add your email to keep your save if you lose this phone, and to load it on another device.</p>`:`<p class="lsub">Signed in as <b>${E(u.email)}</b></p>`}
+  ${CL.step==='code'?`<p class="lsub">We sent a 6-digit code to <b>${E(CL.mail.email)}</b>. Enter it below (or tap the link in the email on this device).</p><input id="clCode" class="search" inputmode="numeric" maxlength="10" placeholder="Code" style="margin:6px 0"><button class="btn pri" data-cl="verify" style="width:100%;padding:12px">Confirm</button><button class="lpeek" data-cl="back">Use a different email</button>`
+   :u.is_anonymous?`<input id="clMail" class="search" type="email" placeholder="you@example.com" style="margin:6px 0"><button class="btn pri" data-cl="link" style="width:100%;padding:12px">Save my progress to this email</button><button class="lpeek" data-cl="signin" style="display:block;margin:8px auto 0">Already have an account? Sign in</button>`
+   :`<button class="btn" data-cl="signout" style="width:100%;padding:12px">Sign out</button>`}
+  <p style="margin-top:18px;text-align:center"><button class="lpeek" data-cl="delete">${CL.del?'Tap again to permanently delete your cloud account':'Delete my cloud account'}</button></p>`}`}
+ m.innerHTML=`<div class="mbox">${b}<button class="lpeek" data-cl="close" style="display:block;margin:10px auto 0">Close</button></div>`}
+function clClose(){$('#cloudSheet').hidden=true;document.body.classList.remove('noscroll');CL.del=0}
+async function clAct(a){const u=CL.s&&CL.s.user;CL.err='';
+ try{if(a==='close')return clClose();
+  if(a==='retry'){await clEnsure();if(CL.s)await clPull()}
+  else if(a==='cloud'){const r=CL.conflict;CL.conflict=null;return clApply(r)}
+  else if(a==='local'){CL.rev=CL.conflict.rev;CL.conflict=null;CL.dirty=true;clMeta();await clPush()}
+  else if(a==='link'||a==='signin'){const em=($('#clMail')||{}).value||'';if(!/^\S+@\S+\.\S+$/.test(em)){CL.err='Enter your email first';return clRender()}
+   if(a==='link'){await sbReq('/auth/v1/user',{method:'PUT',tok:await clToken(),body:{email:em}});CL.mail={email:em,type:'email_change'}}
+   else{await sbReq('/auth/v1/otp?redirect_to='+encodeURIComponent(location.origin+location.pathname),{method:'POST',body:{email:em,create_user:true}});CL.mail={email:em,type:'email'}}CL.step='code'}
+  else if(a==='verify'){const code=(($('#clCode')||{}).value||'').trim();const s=await sbReq('/auth/v1/verify',{method:'POST',body:{type:CL.mail.type,email:CL.mail.email,token:code}});
+   const was=clUid();if(s&&s.access_token)clSetS(s);else if(was){const uu=await sbReq('/auth/v1/user',{tok:await clToken()});CL.s.user={id:uu.id,email:uu.email,is_anonymous:!!uu.is_anonymous};lsS('kr-auth',CL.s)}
+   CL.step='';CL.mail=null;if(clUid()!==was){CL.rev=0;CL.dirty=true;clMeta();DB=null;await clPull()}toast('Progress saved to your email')}
+  else if(a==='back'){CL.step='';CL.mail=null}
+  else if(a==='signout'){await sbReq('/auth/v1/logout',{method:'POST',tok:await clToken()}).catch(()=>{});clSetS(null);CL.rev=0;clMeta();DB=null;await clEnsure()}
+  else if(a==='delete'){if(!CL.del){CL.del=1;return clRender()}await sb('rpc/delete_my_account',{method:'POST',body:{}});clSetS(null);CL.rev=0;CL.del=0;clMeta();DB=null;toast('Cloud account deleted. Progress stays on this device.');clClose();return}
+ }catch(e){CL.err=e.code==='otp_expired'?'That code is wrong or expired':e.message}clRender()}
 let stars=new Set(store.get('pj-stars',[])),cur=store.get('pj-sc','all'),open=new Set();
 const plain=h=>h.replace(/<[^>]+>/g,'');
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
@@ -2167,16 +2236,23 @@ let DB=null,ME=null,PLAYERS={},DS=null,pushT=0,lastPush='';
 const WEPS={katana:{d:10,m:'Iai Slash'},tanto:{d:9,sp:1.45,m:'Twin Fang'},yumi:{d:9,m:'Hawk Arrow'},nodachi:{d:13,m:'Mountain Cleave'},naginata:{d:12,m:'Crescent Sweep'},kusarigama:{d:12,m:'Chain Reaper'}};
 function cleanLook(L){L=L&&typeof L==='object'?L:{};const pick=(v,arr,d)=>arr.includes(v)?v:d,num=(v,n)=>Number.isInteger(v)&&v>=0&&v<n?v:0;
  return {skin:num(L.skin,SKINS.length),hair:pick(L.hair,HAIRS,'spiky'),hc:num(L.hc,HAIRC.length),hao:num(L.hao,HAOC.length),pat:pick(L.pat,GEAR.filter(g=>g.s==='pat').map(g=>g.id),'plain'),wep:pick(L.wep,Object.keys(WEPS),'katana'),head:pick(L.head,GEAR.filter(g=>g.s==='head').map(g=>g.id),'none'),out:pick(L.out,OUTS,'haori'),wr:[1,2,3].includes(L.wr)?L.wr:1}}
-function duelInit(){if(DB!==null)return;if(!(window.claude&&claude.use)){DB=false;return}DB=undefined;
- Promise.all([claude.use('db'),claude.use('user')]).then(async([db,u])=>{if(!db||!u){DB=false;if(ADV.view==='duels')homeRender();return}
-  DB=db;try{ME=await u.id()}catch(e){DB=false;return}
-  db.collection('players').onSnapshot(snap=>{const P={};(snap.docs||[]).forEach(d=>{const v=d.data&&d.data();if(v&&typeof v.uid==='string')P[v.uid]=v});PLAYERS=P;duelSettle();if(APPMODE==='adventure'&&ADV.view==='duels'&&location.hash.replace('#','')!=='learn')homeRender()},()=>{});
-  pushMe(true);if(ADV.view==='duels')homeRender()}).catch(()=>{DB=false})}
-function myDoc(){const lv=advLv().L;return {uid:ME,name:String(ADV.name||'Traveller').slice(0,18),look:ADV.look,lv,comp:ADV.comp,tech:ADV.tech||null,techN:TECHS.filter(tHave).length,friends:ADV.friends.slice(-40),out:ADV.out.slice(-15).map(c=>({id:c.id,to:c.to,seed:c.seed,at:c.at,total:c.total,dmg:c.dmg})),res:Object.fromEntries(Object.entries(ADV.res).slice(-30)),t:Date.now()}}
-function pushMe(now){if(!DB||!ME||APPMODE!=='adventure')return;clearTimeout(pushT);pushT=setTimeout(()=>{const d=myDoc(),k=JSON.stringify({...d,t:0});if(k===lastPush)return;lastPush=k;DB.doc('players/'+ME).set(d).catch(()=>{lastPush=''})},now?50:2500)}
+let DUELS=[],TOP=[],duelPoll=0;const isId=x=>/^[0-9a-f-]{36}$/.test(x);
+function duelInit(){if(DB!==null)return;DB=undefined;clEnsure().then(ok=>{if(!ok||!clUid()){DB=false;if(ADV.view==='duels')homeRender();return}
+  DB=true;ME=clUid();pushMe(true);duelRefresh();clearInterval(duelPoll);duelPoll=setInterval(()=>{if(document.visibilityState==='visible'&&APPMODE==='adventure'&&ADV.view==='duels')duelRefresh()},30000)})}
+async function duelRefresh(){if(!DB||!ME)return;try{
+  const D=await sb('duels?select=id,challenger,opponent,seed,challenger_total,challenger_dmg,opponent_total&order=created_at.desc&limit=80');DUELS=Array.isArray(D)?D:[];
+  const ids=[...new Set([...ADV.friends.slice(-40),...DUELS.map(d=>d.challenger===ME?d.opponent:d.challenger)].filter(isId))];const cols='id,name,look,lv,xp,tech_n';
+  const [R,F,T]=await Promise.all([sb('profiles?select='+cols+'&order=updated_at.desc&limit=30'),ids.length?sb('profiles?select='+cols+'&id=in.('+ids.join(',')+')'):[],sb('profiles?select='+cols+'&order=xp.desc&limit=10')]);
+  const P={};[...R,...F,...T].forEach(v=>{P[v.id]={uid:v.id,name:v.name,look:v.look,lv:v.lv,xp:v.xp,techN:v.tech_n}});PLAYERS=P;TOP=T.map(v=>v.id);
+  await duelSync();duelSettle();if(APPMODE==='adventure'&&ADV.view==='duels'&&location.hash.replace('#','')!=='learn')homeRender()}catch(e){}}
+async function duelSync(){let ch=false;for(const c of ADV.out)if(!c.sent&&c.to&&isId(c.to)){try{await sb('duels',{method:'POST',body:{id:c.id,opponent:c.to,seed:c.seed>>>0,challenger_total:c.total|0,challenger_dmg:(c.dmg||[]).slice(0,20).map(x=>x|0)},prefer:'return=minimal'});c.sent=1;ch=true}catch(e){if(e.status===409||e.status===400){c.sent=1;ch=true}}}
+ for(const id in ADV.res){const r=ADV.res[id];if(r.sent)continue;try{await sb('duels?id=eq.'+encodeURIComponent(id),{method:'PATCH',body:{opponent_total:r.total|0},prefer:'return=minimal'});r.sent=1;ch=true}catch(e){if(e.status===400){r.sent=1;ch=true}}}if(ch)advSave()}
+const RES=id=>{const d=DUELS.find(x=>x.id===id);return d&&d.opponent_total!=null?{total:d.opponent_total}:null};
+function myDoc(){return {id:ME,name:String(ADV.name||'Traveller').trim().slice(0,18)||'Traveller',look:cleanLook(ADV.look),lv:Math.min(999,advLv().L),xp:Math.min(1e7,Math.max(0,Math.floor(+ADV.xp||0))),comp:ADV.comp?String(ADV.comp).slice(0,32):null,tech:ADV.tech?String(ADV.tech).slice(0,32):null,tech_n:Math.min(200,TECHS.filter(tHave).length)}}
+function pushMe(now){if(!DB||!ME||APPMODE!=='adventure')return;clearTimeout(pushT);pushT=setTimeout(()=>{const d=myDoc(),k=JSON.stringify(d);if(k===lastPush)return;lastPush=k;sb('profiles',{method:'POST',body:d,prefer:'resolution=merge-duplicates,return=minimal'}).then(()=>duelSync()).catch(()=>{lastPush=''})},now?50:2500)}
 function pName(id){const p=PLAYERS[id];return p?String(p.name||'Traveller').slice(0,18):'Traveller'}
-function incoming(){const o=[];for(const id in PLAYERS){if(id===ME)continue;const p=PLAYERS[id];(Array.isArray(p.out)?p.out:[]).forEach(c=>{if(c&&c.to===ME&&typeof c.id==='string'&&!ADV.res[c.id]&&Number.isFinite(c.total))o.push({...c,from:id})})}return o}
-function duelSettle(){let ch=false;ADV.out.forEach(c=>{if(ADV.settled[c.id])return;const p=PLAYERS[c.to],r=p&&p.res&&p.res[c.id];if(r&&Number.isFinite(r.total)){ADV.settled[c.id]=1;ch=true;const win=c.total>r.total,tie=c.total===r.total;c.opp=r.total;advSave();advGain(win?120:40,win?80:tie?40:20,(win?'<b>Victory</b> over ':tie?'Draw with ':'Defeated by ')+AE(pName(c.to))+' ('+c.total+' vs '+r.total+')')}});if(ch)pushMe()}
+function incoming(){return DUELS.filter(d=>d.opponent===ME&&d.opponent_total==null&&!ADV.res[d.id]).map(d=>({id:d.id,from:d.challenger,seed:d.seed,total:d.challenger_total,dmg:d.challenger_dmg||[]}))}
+function duelSettle(){let ch=false;ADV.out.forEach(c=>{if(ADV.settled[c.id])return;const r=RES(c.id);if(r&&Number.isFinite(r.total)){ADV.settled[c.id]=1;ch=true;const win=c.total>r.total,tie=c.total===r.total;c.opp=r.total;advSave();advGain(win?120:40,win?80:tie?40:20,(win?'<b>Victory</b> over ':tie?'Draw with ':'Defeated by ')+AE(pName(c.to))+' ('+c.total+' vs '+r.total+')')}});if(ch)pushMe()}
 function rng(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
 function duelQs(seed){const R=rng(seed),L=PATHS.flatMap(p=>p.lessons.map(l=>l)),qs=[];const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
  for(let k=0;k<8;k++){const l=L[Math.floor(R()*L.length)],it=l.items[Math.floor(R()*l.items.length)];let ty=k%2?'jp2en':'en2jp';if(ty==='en2jp'&&/[\/(]/.test(it.en))ty='jp2en';const key=ty==='en2jp'?'ro':'en';
@@ -2193,8 +2269,8 @@ function duelAnswer(o){const q=DS.qs[DS.n];if(DS.ans!=null)return;DS.ans=o;const
 function duelNext(){DS.n++;DS.ans=null;DS.t0=Date.now();if(DS.n<DS.qs.length){homeRender();return}
  const total=DS.dmg.reduce((a,b)=>a+b,0);DS.total=total;
  if(DS.role==='boss'){const B=DS.boss,win=DS.hp.op<=0;DS.done=true;if(win){ADV.rbeat[B.id]=1;ADV.hints+=5;advSave();if(B.id!=='final')setTimeout(()=>{if(APPMODE==='adventure'&&ADV.view==='duel'){DS=null;ADV.view='map';homeRender();mapOpen()}},3500);advGain(B.id==='final'?600:300,B.id==='final'?500:250,'<b>'+(B.id==='final'?B.r.n:B.r.bn)+' defeated!</b> +5 hints')}else advGain(total,10,'');homeRender();return}
- if(DS.role==='att'){ADV.out.push({id:DS.c.id,to:DS.c.to,seed:DS.c.seed,at:Date.now(),total,dmg:DS.dmg});advSave();pushMe(true);advGain(total>0?30:10,5,'','duel')}
- else{ADV.res[DS.c.id]={total,at:Date.now()};advSave();pushMe(true);const win=total>DS.c.total,tie=total===DS.c.total;advGain(win?120:40,win?80:tie?40:20,(win?'<b>Victory!</b>':tie?'Draw':'Defeated')+' '+total+' vs '+DS.c.total,'duel')}
+ if(DS.role==='att'){ADV.out.push({id:DS.c.id,to:DS.c.to,seed:DS.c.seed,at:Date.now(),total,dmg:DS.dmg});advSave();duelSync();advGain(total>0?30:10,5,'','duel')}
+ else{ADV.res[DS.c.id]={total,at:Date.now()};advSave();duelSync();const win=total>DS.c.total,tie=total===DS.c.total;advGain(win?120:40,win?80:tie?40:20,(win?'<b>Victory!</b>':tie?'Draw':'Defeated')+' '+total+' vs '+DS.c.total,'duel')}
  DS.done=true;homeRender()}
 function fighter(L,name,hp,side,max){return `<div class="df ${side}"><div class="dfa">${avatarSVG(cleanLook(L))}</div><b>${AE(name)}</b><div class="dhp"><i style="width:${hp/(max||250)*100}%"></i></div><small>${hp} HP</small></div>`}
 function duelView(el){const q=DS.qs[DS.n],B=DS.role==='boss'?DS.boss:null,op=B?{look:B.r.look}:(PLAYERS[DS.opp]||{});const opn=B?(B.id==='final'?B.r.n:B.r.bn):pName(DS.opp);
@@ -2208,20 +2284,25 @@ function duelView(el){const q=DS.qs[DS.n],B=DS.role==='boss'?DS.boss:null,op=B?{
  ${DS.ans==null?'<p class="lsub" style="margin-top:10px">Answer fast for a swift bonus. Three in a row calls your summon.</p>':`<div class="lfb ${DS.ans===q.ans?'ok':'no'} dmove">${DS.log}</div><button class="btn pri lgo" data-dnext="1">${DS.n+1<DS.qs.length?'Next round':'Finish duel'}</button>`}`}
 function duelsView(el){const P=power(),inc=incoming(),fr=ADV.friends.filter(id=>PLAYERS[id]),others=Object.keys(PLAYERS).filter(id=>id!==ME&&!ADV.friends.includes(id));
  let body='';
- if(DB===false)body=`<div class="aq"><div><b>Duels need the online app</b><br><small>${window.claude&&claude.use?'Duels work for people the app is shared with as Contributors (can interact), while signed in to Claude.':'This saved offline copy can’t reach friends. Open the Kanji Ronin link with signal.'}</small></div></div>`;
+ if(DB===false)body=`<div class="aq"><div><b>Duels need an internet connection</b><br><small>Connect to the internet, then open the dojo again.</small></div><button class="btn" data-dretry="1">Retry</button><div></div></div>`;
  else if(!DB||!ME)body='<p class="lsub">Connecting to the dojo…</p>';
  else body=`${inc.length?`<p class="podl">Challenges for you</p>${inc.map(c=>`<div class="aq"><div><b>${AE(pName(c.from))}</b> challenged you<br><small>They dealt ${c.total} damage. Beat it!</small></div><button class="btn pri" data-accept="${AE(c.id)}">Fight</button></div>`).join('')}`:''}
  <p class="podl" style="margin-top:14px">Friends</p>${fr.length?fr.map(id=>{const p=PLAYERS[id];return `<div class="aq"><div class="row2" style="justify-content:flex-start;gap:10px"><div class="fmini">${avatarSVG(cleanLook(p.look))}</div><div><b>${AE(pName(id))}</b><br><small>Lv ${p.lv|0} · ${(p.techN|0)} techniques</small></div></div><button class="btn" data-chal="${AE(id)}">Challenge</button></div>`}).join(''):'<p class="lsub">No friends yet. Add a traveller below.</p>'}
  <p class="podl" style="margin-top:14px">Other travellers</p>${others.length?others.map(id=>{const p=PLAYERS[id];return `<div class="aq"><div class="row2" style="justify-content:flex-start;gap:10px"><div class="fmini">${avatarSVG(cleanLook(p.look))}</div><div><b>${AE(pName(id))}</b><br><small>Lv ${p.lv|0}</small></div></div><button class="btn" data-addf="${AE(id)}">Add friend</button></div>`}).join(''):'<p class="lsub">Nobody else is in Adventure mode yet. Share the Kanji Ronin link with friends: they pick Adventure mode and show up here.</p>'}
- ${ADV.out.length?`<p class="podl" style="margin-top:14px">Recent duels</p>${ADV.out.slice(-6).reverse().map(c=>{const p=PLAYERS[c.to],r=p&&p.res&&p.res[c.id];return `<div class="aq"><div><b>vs ${AE(pName(c.to))}</b><br><small>${r?(c.total>r.total?'Won ':c.total===r.total?'Draw ':'Lost ')+c.total+' vs '+r.total:'Waiting for them · you dealt '+c.total}</small></div></div>`}).join('')}`:''}`;
+ ${TOP.length?`<p class="podl" style="margin-top:14px">Top travellers</p>${TOP.map((id,i)=>{const p=PLAYERS[id];return p?`<div class="aq"><div class="row2" style="justify-content:flex-start;gap:10px"><b style="width:22px">${i+1}</b><div class="fmini">${avatarSVG(cleanLook(p.look))}</div><div><b>${AE(pName(id))}${id===ME?' (you)':''}</b><br><small>Lv ${p.lv|0}</small></div></div></div>`:''}).join('')}`:''}
+ ${ADV.out.length?`<p class="podl" style="margin-top:14px">Recent duels</p>${ADV.out.slice(-6).reverse().map(c=>{const r=RES(c.id);return `<div class="aq"><div><b>vs ${AE(pName(c.to))}</b><br><small>${r?(c.total>r.total?'Won ':c.total===r.total?'Draw ':'Lost ')+c.total+' vs '+r.total:'Waiting for them · you dealt '+c.total}</small></div></div>`}).join('')}`:''}`;
  el.innerHTML=`<button class="lback" data-adv="map">‹ Journey</button><h2 class="lh">Dojo · duels</h2><p class="lsub">Challenge friends to a quiz duel. Right answers strike with your weapon; techniques, combos, speed and your summon multiply the damage.</p>
  <div class="dstats"><span>${P.w.m}<small>${Math.round(P.base)} base</small></span><span>${P.T?P.T.k+' '+P.T.n:'No technique'}<small>×${P.tm.toFixed(1)}</small></span><span>${P.cp.e} ${P.cp.n}<small>summon strike</small></span></div>${body}`}
 $('#home').addEventListener('click',e=>{if(APPMODE!=='adventure')return;const b=e.target.closest('button');if(!b)return;
- if(b.dataset.addf){if(!ADV.friends.includes(b.dataset.addf))ADV.friends.push(b.dataset.addf);advSave();pushMe();homeRender()}
+ if(b.dataset.addf){const f=b.dataset.addf;if(!ADV.friends.includes(f))ADV.friends.push(f);advSave();if(isId(f))sb('friends',{method:'POST',body:{friend_id:f},prefer:'resolution=ignore-duplicates,return=minimal'}).catch(()=>{});homeRender()}
+ else if(b.dataset.dretry){DB=null;duelInit();homeRender()}
  else if(b.dataset.chal){const c={id:ME.slice(0,8)+'-'+Date.now().toString(36),to:b.dataset.chal,seed:Math.floor(Math.random()*2**31)};duelStart(c,'att')}
  else if(b.dataset.accept){const c=incoming().find(x=>x.id===b.dataset.accept);if(c){if(!ADV.friends.includes(c.from))ADV.friends.push(c.from);duelStart(c,'def')}}
  else if(b.dataset.dopt!=null&&DS){duelAnswer(decodeURIComponent(b.dataset.dopt))}
  else if(b.dataset.dnext&&DS){duelNext()}});
+document.body.insertAdjacentHTML('beforeend','<div class="modeSheet" id="cloudSheet" hidden role="dialog" aria-modal="true" aria-label="Cloud save"></div>');
+$('#cloudSheet').addEventListener('click',e=>{const b=e.target.closest('[data-cl]');if(b)clAct(b.dataset.cl)});$('#cloudBtn').addEventListener('click',()=>clRender(true));
+clStart();
 
 function modeUI(){$('#tHome span').textContent=APPMODE==='adventure'?'Journey':'Home';$('#modeSw').textContent=APPMODE==='adventure'?'剣':'書';$('#modeSw').setAttribute('aria-label','Mode: '+(APPMODE==='adventure'?'Adventure':'Classic')+'. Tap to change')}
 function modeOpen(step){const m=$('#modeSheet');m.hidden=false;document.body.classList.add('noscroll');m.onclick=null;
