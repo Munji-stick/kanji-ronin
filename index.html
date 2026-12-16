@@ -367,7 +367,7 @@ html{-webkit-text-size-adjust:100%}h1{font-size:clamp(17px,5vw,22px)!important}.
 button,p,small,b,h1,h2,h3,li,td,.btn,label{overflow-wrap:break-word}.row2>*,.aq>*,.ainfo,.pinfo{min-width:0}.aq>div:first-child{flex:1}.aq>div:last-child{flex:none}
 header h1{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}header .top>button{flex:none}@media(max-width:430px){header h1{display:none}header .top{gap:6px}header .top .mb2{margin-left:4px}}
 #advHomeBtn{display:none!important}body.advm:not([data-v="home"]) #advHomeBtn{display:inline-flex!important}body.advm:has(#vLearn:not([hidden]) section .lback, #vLearn:not([hidden]) .lback) #advHomeBtn{display:none!important}
-body.advm .tabs{display:none!important}body.advm main{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+body.advm .tabs{display:none!important}body.advm .askFab,body.advm #askFab{display:none!important}body.advm main{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
 .pmh{margin:4px 0 -4px;font-size:12px;font-weight:700;color:var(--mute)}.pm5{grid-template-columns:repeat(5,minmax(0,1fr))}
 /* market */
 .purse{display:inline-flex;align-items:center;gap:5px;background:#2b1d12;color:#f6d77a;border-radius:999px;padding:4px 11px 4px 4px;font-size:13px;white-space:nowrap;flex:none}.purse i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#e0b84a;color:#2b1d12;font-style:normal;font-weight:900;font-size:12px}.purse b{font-size:16px;color:#fff}
@@ -449,11 +449,57 @@ const AUDIO_Q=false;const SOUND=false;/* all spoken audio off for now: planned p
 const SNAP=(()=>{try{const c=document.documentElement.cloneNode(true);c.querySelectorAll('script:not(#app):not(#aud)').forEach(x=>x.remove());c.removeAttribute('data-theme');c.removeAttribute('data-mode');return '<!DOCTYPE html>\n'+c.outerHTML}catch(e){return ''}})();
 const SC=[
  ['trip','My trip','私の旅'],['talk','Small talk','世間話'],['basics','Basics','基本'],['help','Getting help','助けて'],['hotel','Hotel','ホテル'],['food','Restaurant','レストラン'],
+ ['temple','Temples & sights','寺'],['ask','Directions','道'],['sick','Health & emergencies','病院'],['weather','Weather & seasons','天気'],['feel','Feelings','気持ち'],
  ['izakaya','Izakaya & yakiniku','居酒屋'],['bakery','Bakery & konbini','パン屋'],['shop','Shopping','買い物'],
  ['clothes','Clothes & shoes','服・靴'],['onsen','Onsen','温泉'],['go','Getting around','交通'],['thanks','Thanks & goodbyes','感謝'],
  ['fukui','Fukui tips','福井'],['osaka','Osaka tips','大阪'],['hiroshima','Hiroshima tips','広島']];
 // s scenario, r romaji, j japanese, e english, h hook, y replies [romaji+jp, meaning, your answer]
 const P=[
+["temple", "Shashin o totte mo ii desu ka", "写真を撮ってもいいですか", "May I take a photo?", "<b>Shashin</b> = photo. <b>Totte mo ii</b> = “is it OK to take”. Shrines often say no inside the halls.", [["Hai, dōzo (はい、どうぞ)", "Yes, go ahead", ""]]],
+["temple", "Nyūjōryō wa ikura desu ka", "入場料はいくらですか", "How much is the entrance fee?", "<b>Nyūjō</b> = entering, <b>ryō</b> = fee. “New-joe” at the gate.", [["Otona wa gohyaku en desu (大人は五百円です)", "500 yen for adults", ""]]],
+["temple", "Omamori wa doko de kaemasu ka", "お守りはどこで買えますか", "Where can I buy a charm?", "<b>Omamori</b> = protective charm. <b>Mamoru</b> = to protect.", [["Asoko no juyosho desu (あそこの授与所です)", "At the counter over there", ""]]],
+["temple", "Kutsu o nugu hitsuyō ga arimasu ka", "靴を脱ぐ必要がありますか", "Do I need to take off my shoes?", "<b>Kutsu</b> = shoes, <b>nugu</b> = take off. Look for the step and shoe racks.", [["Hai, koko de onegaishimasu (はい、ここでお願いします)", "Yes, here please", ""]]],
+["temple", "Nan-ji ni shimarimasu ka", "何時に閉まりますか", "What time does it close?", "<b>Nan-ji</b> = what time. <b>Shimaru</b> = to close (a door “shuts”).", [["Go-ji ni shimarimasu (五時に閉まります)", "It closes at five", ""]]],
+["temple", "Goshuin o onegaishimasu", "御朱印をお願いします", "A temple stamp, please", "<b>Goshuin</b> = the red seal and brush writing you collect in a stamp book.", [["Sanbyaku en desu (三百円です)", "That is 300 yen", ""]]],
+["temple", "Kirei desu ne", "きれいですね", "It’s beautiful, isn’t it?", "<b>Kirei</b> = pretty or clean. <b>Ne</b> asks the other person to agree.", [["Sō desu ne (そうですね)", "It really is", ""]]],
+["temple", "Eigo no panfuretto wa arimasu ka", "英語のパンフレットはありますか", "Do you have an English pamphlet?", "<b>Panfuretto</b> is the English word “pamphlet” said the Japanese way.", [["Hai, kochira desu (はい、こちらです)", "Yes, here you are", ""]]],
+["temple", "Omikuji wa doko desu ka", "おみくじはどこですか", "Where are the fortunes?", "<b>Omikuji</b> = paper fortune. Tie a bad one to the rack to leave it behind.", [["Honden no yoko desu (本殿の横です)", "Beside the main hall", ""]]],
+["ask", "Eki wa doko desu ka", "駅はどこですか", "Where is the station?", "<b>Eki</b> = station. <b>Doko</b> = where (“dough-ko?”).", [["Massugu itte, migi desu (まっすぐ行って、右です)", "Go straight, then right", ""]]],
+["ask", "Koko kara tōi desu ka", "ここから遠いですか", "Is it far from here?", "<b>Koko kara</b> = from here. <b>Tōi</b> = far, <b>chikai</b> = near.", [["Aruite go-fun desu (歩いて五分です)", "Five minutes on foot", ""]]],
+["ask", "Chizu de oshiete kudasai", "地図で教えてください", "Please show me on the map", "<b>Chizu</b> = map. <b>Oshiete</b> = teach or show me.", [["Ima koko desu (今ここです)", "We are here now", ""]]],
+["ask", "Kono basu wa eki ni ikimasu ka", "このバスは駅に行きますか", "Does this bus go to the station?", "<b>Ni ikimasu</b> = goes to. Swap <b>eki</b> for any place.", [["Hai, ikimasu (はい、行きます)", "Yes, it does", ""]]],
+["ask", "Migi desu ka, hidari desu ka", "右ですか、左ですか", "Right or left?", "<b>Migi</b> = right, <b>hidari</b> = left. “Hidari” has the h on the left.", [["Hidari desu (左です)", "Left", ""]]],
+["ask", "Michi ni mayoimashita", "道に迷いました", "I’m lost", "<b>Michi</b> = road, <b>mayou</b> = to get lost.", [["Doko ni ikitai desu ka (どこに行きたいですか)", "Where do you want to go?", ""]]],
+["ask", "Chikaku ni konbini wa arimasu ka", "近くにコンビニはありますか", "Is there a convenience store nearby?", "<b>Chikaku ni</b> = nearby. Works for any place: eki, toire, ginkō.", [["Kado ni arimasu (角にあります)", "On the corner", ""]]],
+["ask", "Aruite ikemasu ka", "歩いて行けますか", "Can I walk there?", "<b>Aruite</b> = on foot. <b>Ikemasu</b> = can go.", [["Chotto tōi desu (ちょっと遠いです)", "It’s a bit far", ""]]],
+["ask", "Nan-ban sen desu ka", "何番線ですか", "Which platform is it?", "<b>Nan-ban</b> = which number, <b>sen</b> = line or platform.", [["San-ban sen desu (三番線です)", "Platform three", ""]]],
+["sick", "Byōin wa doko desu ka", "病院はどこですか", "Where is the hospital?", "<b>Byō</b> = illness, <b>in</b> = building. Illness building.", [["Kuruma de jup-pun desu (車で十分です)", "Ten minutes by car", ""]]],
+["sick", "Atama ga itai desu", "頭が痛いです", "I have a headache", "<b>Atama</b> = head, <b>itai</b> = hurts. Swap in any body part.", [["Kusuri wa irimasu ka (薬は要りますか)", "Do you need medicine?", ""]]],
+["sick", "Onaka ga itai desu", "お腹が痛いです", "My stomach hurts", "<b>Onaka</b> = belly. “Oh, knock-a” on your belly.", [["Itsu kara desu ka (いつからですか)", "Since when?", ""]]],
+["sick", "Kusuriya wa arimasu ka", "薬屋はありますか", "Is there a pharmacy?", "<b>Kusuri</b> = medicine, <b>ya</b> = shop.", [["Ekimae ni arimasu (駅前にあります)", "In front of the station", ""]]],
+["sick", "Netsu ga arimasu", "熱があります", "I have a fever", "<b>Netsu</b> = heat or fever. “Net-sue”: caught in a hot net.", [["Nan-do desu ka (何度ですか)", "What is your temperature?", ""]]],
+["sick", "Kyūkyūsha o yonde kudasai", "救急車を呼んでください", "Please call an ambulance", "<b>Kyūkyūsha</b> = ambulance, <b>yonde</b> = call. The number is 119.", [["Sugu yobimasu (すぐ呼びます)", "Calling right away", ""]]],
+["sick", "Arerugī ga arimasu", "アレルギーがあります", "I have an allergy", "<b>Arerugī</b> = allergy, from German “Allergie”.", [["Nan no arerugī desu ka (何のアレルギーですか)", "What are you allergic to?", ""]]],
+["sick", "Keisatsu o yonde kudasai", "警察を呼んでください", "Please call the police", "<b>Keisatsu</b> = police. The number is 110.", [["Wakarimashita (分かりました)", "Understood", ""]]],
+["sick", "Saifu o nakushimashita", "財布をなくしました", "I lost my wallet", "<b>Saifu</b> = wallet, <b>nakusu</b> = to lose.", [["Kōban ni ikimashō (交番に行きましょう)", "Let’s go to the police box", ""]]],
+["weather", "Kyō wa atsui desu ne", "今日は暑いですね", "It’s hot today, isn’t it?", "<b>Atsui</b> = hot. “At-sue-ee”: ouch, so hot.", [["Hontō ni (本当に)", "It really is", ""]]],
+["weather", "Samui desu ne", "寒いですね", "It’s cold, isn’t it?", "<b>Samui</b> = cold. “Sam, we” are freezing.", [["Yuki ga furisō desu (雪が降りそうです)", "Looks like snow", ""]]],
+["weather", "Ashita wa ame desu ka", "明日は雨ですか", "Will it rain tomorrow?", "<b>Ashita</b> = tomorrow, <b>ame</b> = rain.", [["Hare da sō desu (晴れだそうです)", "They say it will be sunny", ""]]],
+["weather", "Kasa o kashite kudasai", "傘を貸してください", "Please lend me an umbrella", "<b>Kasa</b> = umbrella, <b>kasu</b> = to lend.", [["Kore o dōzo (これをどうぞ)", "Please take this one", ""]]],
+["weather", "Ii tenki desu ne", "いい天気ですね", "Nice weather, isn’t it?", "<b>Tenki</b> = weather. The easiest way to start a chat.", [["Sō desu ne (そうですね)", "Yes, it is", ""]]],
+["weather", "Sakura wa itsu sakimasu ka", "桜はいつ咲きますか", "When do the cherry blossoms bloom?", "<b>Itsu</b> = when, <b>saku</b> = to bloom.", [["Shigatsu no hajime desu (四月の初めです)", "Early April", ""]]],
+["weather", "Kōyō ga kirei desu ne", "紅葉がきれいですね", "The autumn leaves are beautiful", "<b>Kōyō</b> = autumn colours. Red leaves = “co-yo”.", [["Ima ga ichiban desu (今が一番です)", "Now is the best time", ""]]],
+["weather", "Taifū ga kimasu ka", "台風が来ますか", "Is a typhoon coming?", "<b>Taifū</b> is where the English word typhoon comes from.", [["Ashita kuru kamoshiremasen (明日来るかもしれません)", "It might come tomorrow", ""]]],
+["weather", "Mushiatsui desu", "蒸し暑いです", "It’s humid", "<b>Mushi</b> = steamed, <b>atsui</b> = hot. Steamy hot.", [["Natsu desu kara ne (夏ですからね)", "It is summer after all", ""]]],
+["feel", "Totemo tanoshii desu", "とても楽しいです", "I’m having a lot of fun", "<b>Tanoshii</b> = fun. <b>Totemo</b> = very.", [["Yokatta desu (よかったです)", "I’m glad", ""]]],
+["feel", "Kore ga suki desu", "これが好きです", "I like this", "<b>Suki</b> = like. Point and say it.", [["Watashi mo desu (私もです)", "Me too", ""]]],
+["feel", "Amari suki ja nai desu", "あまり好きじゃないです", "I don’t really like it", "<b>Amari … nai</b> = not very. A soft, polite no.", [["Sō desu ka (そうですか)", "I see", ""]]],
+["feel", "Tsukaremashita", "疲れました", "I’m tired", "<b>Tsukareru</b> = to get tired. “Ts-car-eh”: worn out after the car ride.", [["Sukoshi yasumimashō (少し休みましょう)", "Let’s rest a little", ""]]],
+["feel", "Onaka ga sukimashita", "お腹が空きました", "I’m hungry", "<b>Onaka</b> = belly, <b>suku</b> = to become empty.", [["Nani ka tabemashō (何か食べましょう)", "Let’s eat something", ""]]],
+["feel", "Sugoi desu ne", "すごいですね", "That’s amazing", "<b>Sugoi</b> = amazing. Works for food, views and people.", [["Arigatō gozaimasu (ありがとうございます)", "Thank you", ""]]],
+["feel", "Zannen desu", "残念です", "That’s a shame", "<b>Zannen</b> = regret or pity.", [["Mata kondo (また今度)", "Next time", ""]]],
+["feel", "Kinchō shite imasu", "緊張しています", "I’m nervous", "<b>Kinchō</b> = tension.", [["Daijōbu desu yo (大丈夫ですよ)", "You’ll be fine", ""]]],
+["feel", "Mata kitai desu", "また来たいです", "I want to come again", "<b>Mata</b> = again, <b>kitai</b> = want to come.", [["Zehi! (ぜひ！)", "Please do!", ""]]],
 ['basics','Sumimasen','すみません','Excuse me / sorry','The all-purpose door opener: call a server, squeeze past someone, or apologise. Think <b>“sue me, ma’am, sen”</b>: you’re pre-apologising for bothering them.',[['Hai? (はい？)','Yes?','Say what you need, then “onegaishimasu”']]],
 ['basics','___ onegaishimasu','～お願いします','___, please','The glue phrase. Put any noun in front: “Mizu onegaishimasu” = water please. <b>One-guy-she-mas</b>: one guy asking politely.',[['Kashikomarimashita (かしこまりました)','Certainly (very polite staff “OK”)','Nod and say “Arigatō gozaimasu”']]],
 ['basics','Arigatō gozaimasu','ありがとうございます','Thank you very much','<b>“Alligator, go-zai-mas”</b>. Drop “gozaimasu” only with friends.',[['Dō itashimashite (どういたしまして)','You’re welcome','Smile and nod']]],
@@ -1857,6 +1903,11 @@ function nItem(v,yen){const ro=roN(v)+(yen?' en':''),jp=kjN(v)+(yen?'円':'');le
  if(v>10&&v<100&&!hook){const t=Math.floor(v/10),u=v%10;hook='Say the tens, then the units: <b>'+(t>1?roN(t)+' ':'')+'jū</b> ('+t*10+')'+(u?' + <b>'+roN(u)+'</b> ('+u+')':'')+'.'}
  return {ro,jp,en:yen?'¥'+v.toLocaleString('en'):String(v),hook,say:String(v)+(yen?'円':'')}}
 function cItem(c,n,what,one){const ro=ctRo(c,n);return {ro,jp:ctJp(c,n),en:n+' '+(n===1&&one?one:what),hook:c==='tsu'?'Native Japanese counting for things: hitotsu to tō (10). Works for most objects when you don’t know the counter.':isIrr(c,n)?'Irregular: <b>'+ro+'</b>'+(ctNaive(c,n)?', not '+ctNaive(c,n):''):tagless(CT[c].why).split('.')[0]+'.',say:ctJp(c,n)}}
+function wordPath(id,name,jp,cats,intro){const L=[];for(const [l,ln] of [['E','Easy'],['M','Medium'],['H','Hard']]){const it=VOCAB.filter(v=>v[0]===l&&cats.includes(v[1])).map(v=>({ro:v[2],jp:v[3],en:v[4],hook:v[6]?tagless(exLine(v[6],0))+' = '+tagless(exLine(v[8],0)):'',say:v[3]}));chunkM(it,6).filter(x=>x.length>=3).forEach((c,i,a)=>L.push({t:ln+(a.length>1?' '+(i+1):''),items:c}))}return {id,name,jp,intro,lessons:L}}
+/* hiragana: each lesson is one row; quiz shows the kana and asks for its sound */
+const KANA={a:'あa いi うu えe おo',k:'かka きki くku けke こko',s:'さsa しshi すsu せse そso',t:'たta ちchi つtsu てte とto',n:'なna にni ぬnu ねne のno',h:'はha ひhi ふfu へhe ほho',m:'まma みmi むmu めme もmo',y:'やya ゆyu よyo',r:'らra りri るru れre ろro',w:'わwa をwo んn',g:'がga ぎgi ぐgu げge ごgo',z:'ざza じji ずzu ぜze ぞzo',d:'だda ぢji づzu でde どdo',b:'ばba びbi ぶbu べbe ぼbo',p:'ぱpa ぴpi ぷpu ぺpe ぽpo'};
+const KHOOK={あ:'An apple with a stalk: “a”',い:'Two eels side by side: “ee”',う:'A face looking up going “oo”',え:'An exotic bird: “eh”',お:'A golfer swinging: “oh!”',か:'A cutting blade, ka-chop',き:'A key: “ki”',く:'A cuckoo’s beak: “ku”',け:'A keg on its side: “ke”',こ:'Two co-pilots in a row: “ko”',さ:'A samurai’s sash: “sa”',し:'A fish hook: “she”',す:'A swing seat: “su”',そ:'A zig-zag sewing line: “so”',つ:'A tsunami wave: “tsu”',の:'A no-entry sign: “no”',ひ:'A big grin: “hee hee”',ふ:'Mount Fuji: “fu”',へ:'A hill: “he”',め:'An eye: “me” (meh)',も:'A fishing hook with extra bait: more',ん:'A curvy “n”'};
+function kanaPath(id,name,rows,intro){return {id,name,jp:'ひらがな',intro,lessons:rows.map(r=>({t:'Hiragana '+KANA[r].split(' ')[0][0]+' row',items:KANA[r].split(' ').map(x=>({ro:x[0],jp:x[0],en:x.slice(1),hook:KHOOK[x[0]]||'',say:x[0]}))}))}}
 const PATHS=[
  phrasePath('basics','Basics & thanks','基本',['basics','thanks','help'],'The handful of words you’ll use a hundred times a day: excuse me, please, thank you, and how to get help.'),
  phrasePath('talk','Small talk','世間話',['talk'],'What strangers ask you, like where you’re from or if you speak Japanese, and easy answers back.'),
@@ -1878,7 +1929,21 @@ const PATHS=[
   return L})()},
  phrasePath('go','Getting around','交通',['go'],'Trains, the Shinkansen, IC cards, taxis and asking the way.'),
  phrasePath('shop','Shopping','買い物',['shop','clothes','bakery'],'Asking prices, trying things on, sizes, paying, and the konbini and bakery.'),
- phrasePath('hotel','Hotel & onsen','宿',['hotel','onsen'],'Check-in, ryokan life, the bill, and onsen manners.')];
+ phrasePath('hotel','Hotel & onsen','宿',['hotel','onsen'],'Check-in, ryokan life, the bill, and onsen manners.'),
+ phrasePath('temple','Temples & sights','寺',['temple'],'Photos, entrance fees, charms, temple stamps and shoes off.'),
+ phrasePath('ask','Directions','道',['ask'],'Ask the way, how far, which bus or platform, and say you’re lost.'),
+ phrasePath('sick','Health & emergencies','病院',['sick'],'Say what hurts, find a pharmacy or hospital, and call for help.'),
+ phrasePath('weather','Weather & seasons','天気',['weather'],'Hot, cold, rain, typhoons, cherry blossom and autumn leaves.'),
+ phrasePath('feel','Feelings','気持ち',['feel'],'Say what you like, how you feel, and that you want to come back.'),
+ wordPath('wobj','Everyday things','物',['obj'],'Single words for things around you, from keys to tickets.'),
+ wordPath('wfood','Food words','食べ物',['food'],'Single words for food and drink.'),
+ wordPath('wverb','Action words','動詞',['verb'],'Verbs: go, eat, buy, see and more.'),
+ wordPath('wadj','Describing words','形容詞',['adj'],'Big, small, hot, cheap, and colours.'),
+ wordPath('wpeople','People & body','人',['people'],'Family, people and parts of the body.'),
+ wordPath('wplace','Places & questions','場所',['place','qw'],'Places in town plus who, what, where, when.'),
+ kanaPath('kana1','Hiragana 1',['a','k','s','t'],'Your first hiragana: the vowels and the K, S and T rows.'),
+ kanaPath('kana2','Hiragana 2',['n','h','m','y','r','w'],'The N, H, M, Y, R and W rows, and ん.'),
+ kanaPath('kana3','Hiragana 3',['g','z','d','b','p'],'Add the two dots and the circle: G, Z, D, B and P sounds.')];
 PATHS.forEach(p=>p.lessons.forEach((l,i)=>l.id=p.id+':'+i));
 let LS={path:null,les:null,mode:'list',qs:[],n:0,score:0,ans:null};
 const ldone=l=>(LP[l.id]||0)>=.75;
@@ -2023,10 +2088,23 @@ const CITIES=[
  {id:'nagoya',n:'Owari',k:'尾張',now:'Nagoya',boss:'shoes',bn:'The Merchant Tengu',be:'商',train:'shop',topic:'Shopping',intro:'Owari is a city of merchants. A tengu runs the market and haggles with anyone who cannot ask for a size or a price.'},
  {id:'fukui',n:'Echizen',k:'越前',now:'Fukui',boss:'izakaya',bn:'The Sake Ronin',be:'酒',train:'food',topic:'Restaurants',intro:'In Echizen a ronin guards the best izakaya in town. He only lets in travellers who can order for a table of six.'},
  {id:'osaka',n:'Settsu',k:'摂津',now:'Osaka',boss:'osaka',bn:'The Okonomiyaki Oni',be:'鬼',train:'num',topic:'Numbers & prices',intro:'Osaka smells of sauce and fire. An oni runs the okonomiyaki counter and tests every customer on prices and quantities.'},
- {id:'hiroshima',n:'Aki',k:'安芸',now:'Hiroshima',boss:'hiroshima',bn:'The Ferry Phantom',be:'霊',train:'words',topic:'Everyday words',intro:'Mist hangs over the water at Aki. A phantom haunts the piers and leads astray anyone who cannot name what they see.'}];
-const EDGES=[['narita','tokyo'],['narita','fuji'],['tokyo','sendai'],['tokyo','fuji'],['fuji','nagoya'],['sendai','fukui'],['nagoya','fukui'],['nagoya','osaka'],['fukui','osaka'],['osaka','hiroshima']];
-const NPOS={narita:[842,598],tokyo:[762,556],fuji:[700,628],sendai:[866,343],nagoya:[574,636],fukui:[518,550],osaka:[464,690],hiroshima:[233,708]};
-const TIERLV=[2,4,5,6,7,8,9,10];
+ {id:'hiroshima',n:'Aki',k:'安芸',now:'Hiroshima',boss:'hiroshima',bn:'The Ferry Phantom',be:'霊',train:'words',topic:'Everyday words',intro:'Mist hangs over the water at Aki. A phantom haunts the piers and leads astray anyone who cannot name what they see.'},
+ {id:"niigata",n:"Echigo",k:"越後",now:"Niigata",boss:"b-niigata",bn:"The Snow Tanuki",be:"雪",train:"weather",topic:"Weather & seasons",intro:"Snow piles up on the Echigo road. A tanuki sells umbrellas and only to travellers who can talk about the weather."},
+ {id:"kanazawa",n:"Kaga",k:"加賀",now:"Kanazawa",boss:"b-kanazawa",bn:"The Gold-Leaf Kappa",be:"金",train:"wverb",topic:"Action words",intro:"Kaga glitters with gold leaf. A kappa guards the craft streets and tests what you can do: go, buy, eat and see."},
+ {id:"akita",n:"Ugo",k:"羽後",now:"Akita",boss:"b-akita",bn:"The Namahage",be:"生",train:"kana1",topic:"Hiragana 1",intro:"In Kana Country every sign is written in hiragana. A namahage stomps from the snow and asks you to read the first rows."},
+ {id:"morioka",n:"Rikuchū",k:"陸中",now:"Morioka",boss:"b-morioka",bn:"The Noodle Yamauba",be:"麺",train:"kana2",topic:"Hiragana 2",intro:"A mountain witch serves wanko soba, bowl after bowl, to anyone who can read the middle rows of hiragana."},
+ {id:"aomori",n:"Mutsu-Tsugaru",k:"津軽",now:"Aomori",boss:"b-aomori",bn:"The Nebuta Giant",be:"灯",train:"kana3",topic:"Hiragana 3",intro:"Huge paper lanterns march through Aomori. The Nebuta giant lights up only for those who know every dot and circle."},
+ {id:"kyoto",n:"Yamashiro",k:"山城",now:"Kyoto",boss:"b-kyoto",bn:"The Temple Kitsune",be:"寺",train:"temple",topic:"Temples & sights",intro:"A thousand red gates climb the hill. A fox priest asks every visitor about photos, fees, charms and stamps."},
+ {id:"nara",n:"Yamato",k:"大和",now:"Nara",boss:"b-nara",bn:"The Deer Lord",be:"鹿",train:"wobj",topic:"Everyday things",intro:"The deer of Nara bow to you. Their lord steals anything you cannot name."},
+ {id:"kobe",n:"Settsu Port",k:"神戸",now:"Kobe",boss:"b-kobe",bn:"The Harbour Chef",be:"肉",train:"wfood",topic:"Food words",intro:"In the harbour town the steak smells fill the air. A chef quizzes every guest on food and drink."},
+ {id:"matsuyama",n:"Iyo",k:"伊予",now:"Matsuyama",boss:"b-matsuyama",bn:"The Bathhouse Spirit",be:"心",train:"feel",topic:"Feelings",intro:"Steam rises from the old bathhouse. A spirit asks how you feel, what you like, and if you will come back."},
+ {id:"kochi",n:"Tosa",k:"土佐",now:"Kōchi",boss:"b-kochi",bn:"The Whale Rider",be:"鯨",train:"wadj",topic:"Describing words",intro:"Whales leap off Tosa. A rider challenges you to describe them: big, fast, blue, beautiful."},
+ {id:"fukuoka",n:"Chikuzen",k:"筑前",now:"Fukuoka",boss:"b-fukuoka",bn:"The Yatai Master",be:"屋",train:"ask",topic:"Directions",intro:"The food stalls of Hakata hide down winding streets. Their master only feeds those who can ask the way."},
+ {id:"nagasaki",n:"Hizen",k:"肥前",now:"Nagasaki",boss:"b-nagasaki",bn:"The Lantern Merchant",be:"人",train:"wpeople",topic:"People & body",intro:"Lanterns glow over the old port. A merchant sizes up strangers and asks about family and the body."},
+ {id:"kagoshima",n:"Satsuma",k:"薩摩",now:"Kagoshima",boss:"b-kagoshima",bn:"The Volcano Oni",be:"火",train:"sick",topic:"Health & emergencies",intro:"Ash falls from Sakurajima. An oni tests whether you can get help when things go wrong."}];
+const EDGES=[['narita','tokyo'],['narita','fuji'],['tokyo','sendai'],['tokyo','fuji'],['fuji','nagoya'],['sendai','fukui'],['nagoya','fukui'],['nagoya','osaka'],['fukui','osaka'],['osaka','hiroshima'],['sendai','niigata'],['niigata','kanazawa'],['kanazawa','fukui'],['sendai','akita'],['akita','morioka'],['morioka','aomori'],['akita','aomori'],['osaka','kyoto'],['kyoto','nara'],['osaka','kobe'],['kyoto','fukui'],['hiroshima','matsuyama'],['matsuyama','kochi'],['hiroshima','fukuoka'],['fukuoka','nagasaki'],['fukuoka','kagoshima'],['nagasaki','kagoshima']];
+const NPOS={narita:[842,598],tokyo:[762,556],fuji:[700,628],sendai:[866,343],nagoya:[574,636],fukui:[518,550],osaka:[464,690],hiroshima:[233,708],niigata:[705,452],kanazawa:[575,498],akita:[805,195],morioka:[885,215],aomori:[862,100],kyoto:[506,646],nara:[498,712],kobe:[418,676],matsuyama:[255,792],kochi:[332,815],fukuoka:[112,792],nagasaki:[62,872],kagoshima:[110,972]};
+const TIERLV=[2,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23];
 const nbrs=id=>EDGES.filter(e=>e.includes(id)).map(e=>e[0]===id?e[1]:e[0]);
 function advLv(){let x=Math.min(1e7,+ADV.xp||0),L=1,need=100;while(x>=need){x-=need;L++;need=100+(L-1)*75}return {L,x,need}}
 function advTitle(L){return L>=15?'Tabi Master · 達人':L>=10?'Blade of the Road · 剣客':L>=6?'Wandering Ronin · 浪人':L>=3?'Traveller · 旅人':'New Arrival · 新人'}
@@ -2195,7 +2273,9 @@ function bigMap(st,o){st=st||{};o=o||{};const R=routeOf(st),on=(u,v)=>R.seg.some
 ${JPF.M.filter((m,i)=>i%2===0&&!near(m[0],m[1],48)).map(([x,y,s])=>mtn(x,y,s)).join('')}${JPF.T.filter((t,i)=>i%2===0&&!near(t[0],t[1],40)).map(([x,y])=>tree(x,y)).join('')}
 ${mtn(709,600,30)}
 ${EDGES.map(([u,v])=>{const r=roadD(u,v),w=on(u,v),a=(opts.includes(v)&&st.beat[u])||(opts.includes(u)&&st.beat[v]);return `<path d="${r.d}" fill="none" stroke="#7a5a32" stroke-width="11" stroke-linecap="round" opacity="${w||a?1:.55}"/><path d="${r.d}" fill="none" stroke="${w?'#f0cf86':a?'#ffd76a':'#cdb68a'}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${w||a?'0':'2 9'}"/>`}).join('')}
+${REGIONS.filter(r=>typeof regionLocked==='function'&&regionLocked(r)).map(r=>{const P=r.cities.map(id=>NPOS[id]).filter(Boolean),x=P.reduce((a,p)=>a+p[0],0)/P.length,y=P.reduce((a,p)=>a+p[1],0)/P.length,pr=REGIONS.find(q=>q.id===r.after);return `<ellipse cx="${x}" cy="${y}" rx="${40+P.length*15}" ry="${36+P.length*12}" fill="#e8eef2" opacity=".5"/>`}).join('')}
 ${CITIES.map(castle).join('')}
+${REGIONS.filter(r=>typeof regionLocked==='function'&&regionLocked(r)).map(r=>{const P=r.cities.map(id=>NPOS[id]).filter(Boolean),x=P.reduce((a,p)=>a+p[0],0)/P.length,y=P.reduce((a,p)=>a+p[1],0)/P.length,pr=REGIONS.find(q=>q.id===r.after);const ty=Math.min(...P.map(p=>p[1]))-58;return `<g transform="translate(${x} ${ty})" pointer-events="none"><g class="sc"><rect x="-92" y="-22" width="184" height="42" rx="8" fill="#2b1d12" opacity=".92"/><text y="-4" text-anchor="middle" font-size="13" font-weight="800" fill="#ffd76a">🔒 ${r.k} ${r.n}</text><text y="12" text-anchor="middle" font-size="10.5" fill="#fff">Beat ${pr?pr.bn:'the last boss'}</text></g></g>`}).join('')}
 ${av&&NPOS[here]?`<g transform="translate(${hp[0]-30} ${hp[1]-6})" pointer-events="none"><ellipse cy="1" rx="13" ry="4" fill="#000" opacity=".25"/><g class="owbob">${av}</g></g>`:''}
 </svg>`}
 function mapState(){const g=nextGoal();return {beat:ADV.beat,cur:g.t==='city'?g.c.id:null,opts:g.t==='choose'?g.opts:[],visit:ADV.visit,tier:ADV.tier||{}}}
@@ -2228,18 +2308,24 @@ function advProfile(el){const lv=advLv(),tab=ADV.ptab||'gear',L={...ADV.look};if
  <div class="pinfo"><h2 class="lh">${AE(ADV.name||'Traveller')}</h2><small>${advTitle(lv.L)} · Lv ${lv.L}</small><div class="axp"><i style="width:${Math.round(lv.x/lv.need*100)}%"></i></div><small>${lv.x} / ${lv.need} XP · ${ADV.mon} mon · ${ADV.hints} hints</small><small>${cp.k} ${cp.n}${T?` · ${T.k} ${T.n}`:''}</small>${statsHTML()}<button class="btn sm" data-edit="1">Edit look</button></div></div>
  ${pmenuHTML(tab)}`}
 const REGIONS=[
- {id:'east',k:'東国',n:'The Eastern Lands',cities:['narita','tokyo','sendai'],bn:'Warden of the East',look:{skin:1,hair:'topknot',hc:0,hao:2,pat:'kikko',wep:'naginata',head:'kasa',out:'jinbaori'}},
- {id:'fuji',k:'東海',n:'The Tōkai Road',cities:['fuji','nagoya'],bn:'Mountain Hermit',look:{skin:0,hair:'long',hc:3,hao:0,pat:'asanoha',wep:'yumi',head:'kitsune',out:'mino'}},
- {id:'mid',k:'北陸・上方',n:'Hokuriku and Kamigata',cities:['fukui','osaka'],bn:'The Twin-Blade Merchant',look:{skin:2,hair:'long',hc:1,hao:4,pat:'uroko',wep:'tanto',head:'oni',out:'hakama'}},
- {id:'west',k:'西国',n:'The Western Lands',cities:['hiroshima'],bn:'Lord of the Inland Sea',look:{skin:3,hair:'spiky',hc:0,hao:1,pat:'seigaiha',wep:'nodachi',head:'oni',out:'jinbaori'}}];
-const FINAL={id:'final',k:'言葉の将軍',n:'Shōgun of Silent Words',lv:12,look:{skin:3,hair:'topknot',hc:0,hao:3,pat:'sakura',wep:'kusarigama',head:'oni',out:'jinbaori'}};
+ {id:'east',theme:'Arrival phrases',k:'東国',n:'The Eastern Lands',cities:['narita','tokyo','sendai'],bn:'Warden of the East',look:{skin:1,hair:'topknot',hc:0,hao:2,pat:'kikko',wep:'naginata',head:'kasa',out:'jinbaori'}},
+ {id:'fuji',theme:'Travel phrases',k:'東海',n:'The Tōkai Road',cities:['fuji','nagoya'],bn:'Mountain Hermit',look:{skin:0,hair:'long',hc:3,hao:0,pat:'asanoha',wep:'yumi',head:'kitsune',out:'mino'}},
+ {id:'mid',theme:'Food and shopping',k:'北陸・上方',n:'Hokuriku and Kamigata',cities:['fukui','osaka'],bn:'The Twin-Blade Merchant',look:{skin:2,hair:'long',hc:1,hao:4,pat:'uroko',wep:'tanto',head:'oni',out:'hakama'}},
+ {id:'west',theme:'Everyday words',k:'西国',n:'The Western Lands',cities:['hiroshima'],bn:'Lord of the Inland Sea',look:{skin:3,hair:'spiky',hc:0,hao:1,pat:'seigaiha',wep:'nodachi',head:'oni',out:'jinbaori'}},
+ {id:'north',k:'北陸道',n:'The Northern Road',cities:['niigata','kanazawa'],after:'east',theme:'Phrases and words',bn:'The Snow General',look:{skin:0,hair:'topknot',hc:2,hao:3,pat:'seigaiha',wep:'nodachi',head:'kabuto',out:'yoroi'}},
+ {id:'kana',k:'仮名の里',n:'Kana Country',cities:['akita','morioka','aomori'],after:'north',theme:'Hiragana',bn:'The Calligrapher Monk',look:{skin:1,hair:'topknot',hc:0,hao:1,pat:'plain',wep:'yumi',head:'kasa',out:'kimono'}},
+ {id:'kinki',k:'畿内',n:'The Old Capitals',cities:['kyoto','nara','kobe'],after:'mid',theme:'Sightseeing and words',bn:'The Shrine Guardian',look:{skin:2,hair:'long',hc:0,hao:2,pat:'sakura',wep:'naginata',head:'kitsune',out:'jinbaori'}},
+ {id:'shikoku',k:'四国',n:'Shikoku',cities:['matsuyama','kochi'],after:'west',theme:'Feelings and describing',bn:'The Pilgrim Ronin',look:{skin:3,hair:'spiky',hc:1,hao:0,pat:'asanoha',wep:'katana',head:'kasa',out:'mino'}},
+ {id:'kyushu',k:'九州',n:'Kyushu',cities:['fukuoka','nagasaki','kagoshima'],after:'shikoku',theme:'Getting by and getting help',bn:'The Satsuma Warlord',look:{skin:2,hair:'topknot',hc:0,hao:4,pat:'uroko',wep:'kusarigama',head:'oni',out:'yoroi'}}];
+const FINAL={id:'final',k:'言葉の将軍',n:'Shōgun of Silent Words',lv:24,look:{skin:3,hair:'topknot',hc:0,hao:3,pat:'sakura',wep:'kusarigama',head:'oni',out:'jinbaori'}};
 ADV.rbeat=ADV.rbeat||{};if(ADV.look&&!ADV.look.out)ADV.look.out='haori';
 function regionOf(cid){return REGIONS.find(r=>r.cities.includes(cid))}
 function regionOpen(r){return r.cities.every(cityBeat)}
 ADV.tier=ADV.tier||{};if(!ADV.tier.narita)ADV.tier.narita=0;
-REGIONS.forEach(r=>{Object.defineProperty(r,'lv',{get(){return TIERLV[Math.min(7,Math.max(...r.cities.map(id=>ADV.tier[id]|0)))]+1}})});
-function cityLv(c){return TIERLV[Math.min(7,ADV.tier[c.id]|0)]}
-function frontier(){const b=Object.keys(ADV.beat).filter(k=>ADV.beat[k]);return CITIES.filter(c=>!ADV.beat[c.id]&&b.some(x=>nbrs(x).includes(c.id))).map(c=>c.id)}
+REGIONS.forEach(r=>{Object.defineProperty(r,'lv',{get(){return TIERLV[Math.min(TIERLV.length-1,Math.max(...r.cities.map(id=>ADV.tier[id]|0)))]+1}})});
+function cityLv(c){return TIERLV[Math.min(TIERLV.length-1,ADV.tier[c.id]|0)]}
+function regionLocked(r){return !!(r&&r.after&&!ADV.rbeat[r.after])}
+function frontier(){const b=Object.keys(ADV.beat).filter(k=>ADV.beat[k]);return CITIES.filter(c=>!ADV.beat[c.id]&&!regionLocked(regionOf(c.id))&&b.some(x=>nbrs(x).includes(c.id))).map(c=>c.id)}
 function regsReady(){return REGIONS.filter(r=>!ADV.rbeat[r.id]&&regionOpen(r)).map(r=>r.id)}
 function nextGoal(){if(!ADV.beat.narita)return {t:'city',c:CITIES[0]};
  if(ADV.at&&!ADV.beat[ADV.at]){const c=CITIES.find(x=>x.id===ADV.at);if(c)return {t:'city',c}}
@@ -2250,7 +2336,7 @@ function advLessonOk(p,i){if(APPMODE!=='adventure')return true;const g=nextGoal(
  return CITIES.some(c=>c.train===p.id&&(ADV.beat[c.id]||(c.id===cur&&i<=2)))||(p.id==='basics'&&i<=2)}
 function advPathCity(p){return CITIES.find(c=>c.train===p.id)}
 function advSceneOk(id){if(APPMODE!=='adventure')return true;const g=nextGoal(),cur=g.t==='city'?g.c.id:null;return CITIES.some(c=>c.boss===id&&(ADV.beat[c.id]||c.id===cur))}
-function chooseHTML(g){return `<div class="chap rboss"><p class="podl">Choose your path</p><p class="cintro">The road splits. Each province teaches a new topic, and the further you travel the harder its trials get. You can also pick it on the map.</p>${g.opts.map(id=>{const c=CITIES.find(x=>x.id===id),t=Object.keys(ADV.beat).filter(k=>ADV.beat[k]).length;return `<button class="pathopt" data-route="${id}"><b>${c.k} ${c.n} (${c.now})</b><small>Topic: ${c.topic} · Boss: ${c.bn} · Lv ${TIERLV[Math.min(7,t)]}</small></button>`}).join('')}${(g.regs||[]).map(id=>{const r=REGIONS.find(x=>x.id===id),lk=advLv().L<r.lv;return `<button class="pathopt" data-rboss="${id}" ${lk?'disabled':''}><b>Region boss · ${r.k} ${r.bn}</b><small>${lk?'Locked: reach Lv '+r.lv+' (you’re Lv '+advLv().L+')':'Charge & Strike battle across everything you learned in '+r.n}</small></button>`}).join('')}<button class="btn" data-mapopen="1" style="width:100%;margin-top:8px">Choose on the map</button></div>`}
+function chooseHTML(g){return `<div class="chap rboss"><p class="podl">Choose your path</p><p class="cintro">The road splits. Each province teaches a new topic, and the further you travel the harder its trials get. You can also pick it on the map.</p>${g.opts.map(id=>{const c=CITIES.find(x=>x.id===id),t=Object.keys(ADV.beat).filter(k=>ADV.beat[k]).length;return `<button class="pathopt" data-route="${id}"><b>${c.k} ${c.n} (${c.now})</b><small>Topic: ${c.topic} · Boss: ${c.bn} · Lv ${TIERLV[Math.min(TIERLV.length-1,t)]}</small></button>`}).join('')}${(g.regs||[]).map(id=>{const r=REGIONS.find(x=>x.id===id),lk=advLv().L<r.lv;return `<button class="pathopt" data-rboss="${id}" ${lk?'disabled':''}><b>Region boss · ${r.k} ${r.bn}</b><small>${lk?'Locked: reach Lv '+r.lv+' (you’re Lv '+advLv().L+')':'Charge & Strike battle across everything you learned in '+r.n}</small></button>`}).join('')}<button class="btn" data-mapopen="1" style="width:100%;margin-top:8px">Choose on the map</button></div>`}
 function visitHTML(){const c=CITIES.find(x=>x.id===ADV.visit);if(!c)return '';const p=PATHS.find(x=>x.id===c.train);return `<div class="chap"><p class="podl">Revisiting · ${c.k} ${c.n} (${c.now})</p><p class="cintro">You hold this province. Review its topic or face its boss again for practice XP.</p><div class="abtns"><button class="btn" data-train="${c.train}">${p?p.name:c.topic} lessons</button><button class="btn" data-boss="${c.boss}">Replay boss</button></div><button class="btn pri" data-visit="" style="width:100%;margin-top:8px">Back to your journey</button></div>`}
 function regionCardHTML(g){const r=g.t==='final'?FINAL:g.r,L=advLv().L,lock=L<r.lv;
  return `<div class="chap rboss"><p class="podl">${g.t==='final'?'Final battle':'Region boss · '+r.k+' '+r.n}</p><div class="rbrow"><div class="rbav">${avatarSVG(r.look,{eye:'#c9a227'})}</div><div><b>${g.t==='final'?r.n+' '+r.k:r.bn}</b><p class="cintro">${g.t==='final'?'Every region bows to you. One master remains, and they fight with every word you have learned.':'You have taken every city in '+r.n+'. Its ruler blocks the road onward.'}</p><small>${lock?'Locked: reach Lv '+r.lv+' (you’re Lv '+L+'). Side quests help.':'Charge & Strike battle: answer to charge Ki, attack when you choose, bring their HP to zero.'}</small></div></div>${lock?'':`<button class="btn pri" data-rboss="${g.t==='final'?'final':r.id}" style="width:100%;margin-top:10px">Fight</button>`}</div>`}
@@ -2259,7 +2345,7 @@ function bossStart(id){return btStart('region',id);const r=id==='final'?FINAL:RE
 function mapOpen(o){o=o||{};const old=document.querySelector('.mapfull');if(old)old.remove();const st=mapState(),f=document.createElement('div');f.className='mapfull';
  const hint=st.opts.length?'Gold castles glow where you can travel next. Tap one, or pick below.':st.cur?'Your ronin stands in '+CITIES.find(c=>c.id===st.cur).now+'. Castles with a red flag are yours: tap one to revisit it.':'Castles with a red flag are yours: tap one to revisit it.';
  const rg=regsReady();
- f.innerHTML=`<div class="mfbar"><b>World map 大日本</b><span class="mfz"><button class="btn sm" data-mz="-1" aria-label="Zoom out">−</button><button class="btn sm" data-mz="1" aria-label="Zoom in">+</button><button class="btn sm" data-mclose="1">Close</button></span></div>${o.won?`<p class="mfwin">城 <b>${o.won.bn} defeated!</b> ${o.won.n} (${o.won.now}) is yours.</p>`:''}<p class="mfhint">${hint}</p><div class="mfmap"><div class="mfscroll"><div class="mfin">${bigMap(st)}</div></div></div>${st.opts.length?`<div class="mfpick"><p>Where do you travel next?</p><div class="mfopts">${st.opts.map(id=>{const c=CITIES.find(x=>x.id===id),t=Object.keys(ADV.beat).filter(k=>ADV.beat[k]).length;return `<button data-mgo="${id}"><b>${c.k} ${c.n} → ${c.now}</b><small>${c.topic} · Lv ${TIERLV[Math.min(7,t)]}</small></button>`}).join('')}</div></div>`:''}<div class="mfleg">${rg.map(id=>{const r=REGIONS.find(x=>x.id===id),lk=advLv().L<r.lv;return `<button class="pathopt" data-mrboss="${id}" ${lk?'disabled':''}><b>Region boss · ${r.k} ${r.bn}</b><small>${lk?'Reach Lv '+r.lv:'Ready to fight'}</small></button>`}).join('')}${REGIONS.map(r=>`<div class="${ADV.rbeat[r.id]?'won':regionOpen(r)?'cur':''}"><b>${r.k}</b> ${r.n}<small>${r.cities.map(id=>{const c=CITIES.find(x=>x.id===id);return (cityBeat(id)?'✓ ':'')+c.n+' ('+c.now+') · '+c.topic}).join(', ')} · Region boss: ${r.bn}${ADV.rbeat[r.id]?' ✓':''}</small></div>`).join('')}<div class="${ADV.rbeat.final?'won':''}"><b>${FINAL.k}</b> Final boss: ${FINAL.n}${ADV.rbeat.final?' ✓':' · after every region boss'}</div></div>`;
+ f.innerHTML=`<div class="mfbar"><b>World map 大日本</b><span class="mfz"><button class="btn sm" data-mz="-1" aria-label="Zoom out">−</button><button class="btn sm" data-mz="1" aria-label="Zoom in">+</button><button class="btn sm" data-mclose="1">Close</button></span></div>${o.won?`<p class="mfwin">城 <b>${o.won.bn} defeated!</b> ${o.won.n} (${o.won.now}) is yours.</p>`:''}<p class="mfhint">${hint}</p><div class="mfmap"><div class="mfscroll"><div class="mfin">${bigMap(st)}</div></div></div>${st.opts.length?`<div class="mfpick"><p>Where do you travel next?</p><div class="mfopts">${st.opts.map(id=>{const c=CITIES.find(x=>x.id===id),t=Object.keys(ADV.beat).filter(k=>ADV.beat[k]).length;return `<button data-mgo="${id}"><b>${c.k} ${c.n} → ${c.now}</b><small>${c.topic} · Lv ${TIERLV[Math.min(TIERLV.length-1,t)]}</small></button>`}).join('')}</div></div>`:''}<div class="mfleg">${rg.map(id=>{const r=REGIONS.find(x=>x.id===id),lk=advLv().L<r.lv;return `<button class="pathopt" data-mrboss="${id}" ${lk?'disabled':''}><b>Region boss · ${r.k} ${r.bn}</b><small>${lk?'Reach Lv '+r.lv:'Ready to fight'}</small></button>`}).join('')}${REGIONS.map(r=>`<div class="${ADV.rbeat[r.id]?'won':regionOpen(r)?'cur':''}"><b>${r.k}</b> ${r.n}${r.theme?' · '+r.theme:''}${regionLocked(r)?' · 🔒 unlocks after you beat '+(REGIONS.find(x=>x.id===r.after)||{}).bn:''}<small>${r.cities.map(id=>{const c=CITIES.find(x=>x.id===id);return (cityBeat(id)?'✓ ':'')+c.n+' ('+c.now+') · '+c.topic}).join(', ')} · Region boss: ${r.bn}${ADV.rbeat[r.id]?' ✓':''}</small></div>`).join('')}<div class="${ADV.rbeat.final?'won':''}"><b>${FINAL.k}</b> Final boss: ${FINAL.n}${ADV.rbeat.final?' ✓':' · after every region boss'}</div></div>`;
  document.body.appendChild(f);if(typeof ovPush==='function')ovPush();{const t=document.getElementById('toast');if(t&&o.won)t.classList.remove('on')}
  const sc=f.querySelector('.mfscroll'),inn=f.querySelector('.mfin'),sv=inn.querySelector('svg');
  /* camera: our own pan/zoom (no native scrolling), so the browser can never clamp or reset it */
@@ -2294,7 +2380,7 @@ function mapOpen(o){o=o||{};const old=document.querySelector('.mapfull');if(old)
 function storyOf(c){if(!c)return {lv:2,ch:'',intro:'',q:[]};const p=PATHS.find(x=>x.id===c.train),t=ADV.tier[c.id]|0,n=p?p.lessons.length:1,q=[];
  for(let i=0;i<Math.min(3,n);i++)q.push({k:'les',p:c.train,i,t:'Learn: '+(p?p.lessons[i].t:c.topic)});
  const k=c.train==='num'?'num':'quiz';while(q.length<4)q.push({k,n:6+3*t+(q.length-3)*4,t:(k==='num'?'Get ':'Answer ')+(6+3*t+(q.length-3)*4)+(k==='num'?' number answers right':' quiz questions right')});
- return {lv:TIERLV[Math.min(7,t)],ch:'Chapter '+(t+1)+' · '+c.topic,intro:c.intro,q}}
+ return {lv:TIERLV[Math.min(TIERLV.length-1,t)],ch:'Chapter '+(t+1)+' · '+c.topic,intro:c.intro,q}}
 const STORY=new Proxy({},{get:(o,id)=>storyOf(CITIES.find(c=>c.id===id))});
 const SIDEQ=[
  {k:'quiz',n:8,xp:50,mon:20,t:'Answer 8 quiz questions right',e:''},{k:'quiz',n:15,xp:90,mon:35,t:'Answer 15 quiz questions right',e:''},
@@ -2683,8 +2769,8 @@ clStart();
 function modeUI(){$('#tHome span').textContent=APPMODE==='adventure'?'Journey':'Home';$('#modeSw').textContent=APPMODE==='adventure'?'剣 Quest':'書 Book';$('#modeSw').setAttribute('aria-label','Mode: '+(APPMODE==='adventure'?'Adventure':'Classic')+'. Tap to change')}
 function modeOpen(step){const m=$('#modeSheet');m.hidden=false;document.body.classList.add('noscroll');m.onclick=null;
  if(step!=='setup'){m.innerHTML=`<div class="mbox"><div class="mlogo"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="6" fill="#14241b"/><circle cx="44" cy="22" r="12" fill="#c8322a"/><path d="M8 40 32 26l24 14q-24 5-48 0z" fill="#d8b36a" stroke="#8a6a2a" stroke-width="1.2"/><path d="M25 41h14l-2 9H27z" fill="#05080a"/><path d="M12 58 56 30" stroke="#e5e8ec" stroke-width="2.6" stroke-linecap="round"/><path d="M12 58l7-5" stroke="#b86a00" stroke-width="4.5" stroke-linecap="round"/></svg></div><h2>${APPMODE?'Choose your mode':'Welcome to Kanji Ronin'}</h2><p class="lsub" style="text-align:center">How do you want to learn? You can switch any time with the button at the top.</p>
-  <button class="mch cl" data-m="classic"><span class="mtag">CLASSIC</span><b>Phrasebook</b><span>Fast and simple. Find a phrase and show it to staff. Lessons, quizzes and numbers when you want them.</span></button>
-  <button class="mch ad" data-m="adventure"><span class="mtag">ADVENTURE</span><b>Adventure mode</b><span>The same app as a quest across old Japan. Create a wandering swordsman, conquer provinces by winning role-play duels, learn techniques and summon spirit beasts.</span></button>
+  <button class="mch cl" data-m="classic"><span class="mtag">CLASSIC</span><b>Phrasebook</b><span>A plain phrasebook. Search a phrase and show it to staff, with lessons, quizzes and numbers in the bottom tabs. No game.</span></button>
+  <button class="mch ad" data-m="adventure"><span class="mtag">ADVENTURE</span><b>Adventure mode</b><span>The same lessons as a game. Travel a map of old Japan as a ronin: finish quests, beat bosses, unlock new regions, and earn gear and spirit summons.</span></button>
   ${APPMODE?'<button class="lpeek" data-m="cancel" style="display:block;margin:0 auto">Cancel</button>':''}</div>`;return}
  const L={...ADV.look};const sw=(k,arr,fn)=>`<div class="sws">${arr.map((v,i)=>`<button class="${L[k]===(fn?v:i)?'on':''}" data-k="${k}" data-v="${fn?v:i}" style="${fn?'':'background:'+v}" aria-label="${k} ${i+1}">${fn?fn(v):''}</button>`).join('')}</div>`;
  const draw=()=>{m.innerHTML=`<div class="mbox" style="text-align:center"><small class="podl">ADVENTURE · YOUR TRAVELLER</small><button class="lback" data-m="back" style="display:block;text-align:left">‹ Back</button><h2>Forge your swordsman</h2><div class="mprev">${avatarSVG(L,{aura:'#f0a63a'})}</div>
@@ -2702,7 +2788,7 @@ $('#modeSheet').addEventListener('click',e=>{const b=e.target.closest('[data-m]'
 $('#modeSw').onclick=()=>modeOpen();
 
 $('#reloadBtn').onclick=()=>{toast('↻ Getting the latest version…');setTimeout(()=>{try{location.reload()}catch(e){location.href=location.href}},400)};
-(()=>{const V='202612161120';const C=window.Capacitor;if(!C)return;
+(()=>{const V='202612161140';const C=window.Capacitor;if(!C)return;
 const P=C.Plugins||{};
 function install(j){const FS=P.Filesystem,FO=P.FileOpener;
  if(!FS||!FO||!FS.downloadFile){window.open(j.apk,'_system');return}
@@ -2725,13 +2811,13 @@ const TUTC=[
  {s:'#tPhr',a:1,t:'Phrases',x:'Tap Phrases. Every phrase in the app is here.'},
  {s:'#q',t:'Search',x:'Type English or Japanese to find a phrase fast, for example “water” or “toilet”. Tap a phrase for a memory hook and the replies you’ll hear.'},
  {s:'.tabs',t:'Practise',x:'Quiz drills phrases, Numbers covers prices and counting, and Role-play walks through real scenes like ordering for six.'},
- {s:'#modeSw',t:'Adventure mode',x:'Tap here any time to switch between the plain phrasebook and the Adventure quest.'},
+ {s:'#modeSw',t:'Adventure mode',x:'Tap here any time to switch modes. Classic is a plain phrasebook. Adventure turns the same lessons into a quest.'},
  {s:'#tHome',a:1,t:'You’re ready',x:'Tap Home to finish. Tap ? to see this tour again.'}];
 const TUTA=[
  {t:'Welcome, traveller',x:'This is Adventure mode. Your Journey screen is your home base. Let’s walk through it. Tap the highlighted buttons as we go. You can skip any time.',pre:()=>{ADV.view='map';ADV.visit=null;if(location.hash!=='#home')location.hash='home'}},
  {s:'.ahero',t:'Your traveller',x:'Your level, XP, mon (money) and hint scrolls. Tap your traveller any time to open your profile: stats, the Market for gear, summons and hints (your mon is always shown at the top), duels, summon book and review dojo. Every screen has a ‹ back button at the top, and your phone’s back button works too.'},
  {s:'.mapbtn',a:1,t:'The map',x:'Tap the map to see the realm of old Japan.'},
- {s:'.mapfull .mfscroll',t:'The world map',x:'Your ronin stands at your current castle. Red flags mark castles you have taken, gold glowing castles are where you can travel next, and grey ones are still locked. Drag to look around, and pinch or tap + and − to zoom.'},
+ {s:'.mapfull .mfscroll',t:'The world map',x:'Your ronin stands at your current castle. Red flags mark castles you have taken, gold glowing castles are where you can travel next, and grey ones are still locked. Whole regions sit under fog until you beat the region boss before them, and some teach something new, like hiragana. Drag to look around, and pinch or tap + and − to zoom.'},
  {s:'.mapfull [data-mclose]',a:1,t:'Close the map',x:'Tap Close to head back.'},
  {s:'.qlist',t:'Your quests',x:'Each province has quests to do in order. Finish them and reach the level shown to fight the boss.'},
  {s:'.qlist li.on .btn',a:1,t:'Start your first quest',x:'Tap Go.'},
