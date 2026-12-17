@@ -2747,7 +2747,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-fxtog]');i
 fxApply();
 function cutDur(o){return [0,1900,2700,3800][cutFx(o)[1]]}
 function cutIn(o){CUTQ.push(o);cutUntil=Math.max(cutUntil,Date.now())+cutDur(o)+120;if(!CUTON)cutNext()}
-function cutNext(){const o=CUTQ.shift();if(!o){CUTON=null;document.body.classList.remove('cuton');return}const [fx,pw]=cutFx(o),t=o.t||FXT[fx]||(o.d?'d':o.h?'h':'g'),hit=!!o.d&&!['heal','shield','mushin'].includes(fx),R=Math.random,fl=o.foe?-1:1,dur=[0,1900,2700,3800][pw];
+function cutNext(){const o=CUTQ.shift();if(!o){CUTON=null;document.body.classList.remove('cuton');return}const [fx,pw]=cutFx(o),t=o.t||FXT[fx]||(o.d?'d':o.h?'h':'g'),hit=(!!o.d||!!o.atk)&&!['heal','shield','mushin'].includes(fx),R=Math.random,fl=o.foe?-1:1,dur=[0,1900,2700,3800][pw];
  const f=document.createElement('div');const tg=hit&&o.tg;f.className=`btcut p${pw}${o.foe?' foe':''}${tg?' tg':''} t-${t} fx-${fx}`;f.setAttribute('aria-hidden','true');
  const ink=hit?`<div class="btink">${Array.from({length:Math.ceil((6+pw*3)*(fxLite()?.5:1))},(_,i)=>`<i style="--x:${25+R()*50}%;--y:${22+R()*50}%;--s:${8+R()*(i<3?20+pw*14:20)}px;--d:${(R()*.15).toFixed(2)}s"></i>`).join('')}</div>`:'';
  f.innerHTML=`<div class="btspd"></div><div class="btband"></div><div class="btchg"></div>${tg?`<div class="bttg">${o.tg}</div>`:''}<div class="btbig">${o.art}</div><div class="bthit">${fxHTML(fx,pw,fl)}${ink}</div><div class="btfl"></div><div class="btkj">${AE(o.k)}</div><div class="btnm">${o.sub?`<span>${o.sub}</span>`:''}<b>${AE(o.who)}</b>${AE(o.n)}</div>${o.d?`<div class="btdd">−${o.d}</div>`:o.h?`<div class="btdd g">+${o.h}</div>`:''}<small class="btskip">Tap to skip</small>`;
@@ -2861,11 +2861,15 @@ async function pvCall(fn,body,open){if(PV)PV.busy=true;homeRender();try{const m=
  catch(e){if(PV){PV.busy=false;PV.err=e.message}else toast(AE(e.message));homeRender()}}
 const PVCUT={};
 function pvCutKey(m){const L=m.log||[],e=L[L.length-1];return e?[m.id+':'+e.n+e.by,e]:[]}
-function pvCutCheck(){if(ADV.view!=='pvp'||!PV)return;const m=MATCHES.find(x=>x.id===PV.id);if(!m)return;const [k,e]=pvCutKey(m);if(!k||PVCUT[k])return;PVCUT[k]=1;if(!e.mv||e.mv==='bank'||e.mv==='stunned')return;
+/* replay every move since you last looked at this match, yours and your opponent's (theirs hit your character), tap to skip */
+function pvCutCheck(){if(ADV.view!=='pvp'||!PV)return;const m=MATCHES.find(x=>x.id===PV.id);if(!m)return;const L=m.log||[];let S;try{S=JSON.parse(localStorage.getItem('kr-pvseen')||'{}')}catch(x){S={}}
+ const last=L[L.length-1],from=Number.isInteger(S[m.id])?S[m.id]:last&&last.by!==pvMe(m)?L.length-1:L.length;if(from>=L.length)return;S[m.id]=L.length;try{localStorage.setItem('kr-pvseen',JSON.stringify(S))}catch(x){}
+ L.slice(Math.max(from,L.length-3)).forEach(e=>{const k=m.id+':'+e.n+e.by;if(PVCUT[k])return;PVCUT[k]=1;pvPlay(m,e)})}
+function pvPlay(m,e){if(!e||!e.mv||e.mv==='bank'||e.mv==='stunned')return;
  const mine=e.by===pvMe(m),f=m.state[e.by]||{},ids=String(e.mv).split(','),last=ids[ids.length-1],mv=BMOVES.find(x=>x.id===last),s=advComp();
  const tgL=mine?(m.state[pvOp(m)]||{}).look:ADV.look,sh=ids.slice(-3),who=mine?(ADV.name||'You'):pvOpName(m),sup=mine?(BSUP[s.id]||[0,0,'dmg'])[2]:f.sup;
- sh.forEach((id,i)=>{const M=BMOVES.find(x=>x.id===id),L=i===sh.length-1,summ=!M&&id!=='oni';cutIn({tg:avatarSVG(cleanLook(tgL||ADV.look)),mv:id,kind:sup,art:summ&&mine?sumSVG(s,'',evoSt(s.id)):avatarSVG(cleanLook(mine?ADV.look:f.look)),k:M?M.k:id==='oni'?'握':'霊',who,n:pvMvName(id),sub:sh.length>1?(i+1)+' / '+sh.length:'',d:L?e.d:0,h:L?e.h:0,foe:!mine})})}
-function pvOpen(id){const m=MATCHES.find(x=>x.id===id);if(!m)return;const [k]=pvCutKey(m);if(k)PVCUT[k]=1;PV=null;pvPrep(m);ADV.view='pvp';homeRender();window.scrollTo({top:0})}
+ sh.forEach((id,i)=>{const M=BMOVES.find(x=>x.id===id),L=i===sh.length-1,summ=!M&&id!=='oni';cutIn({atk:M?!!M.d:id!=='oni',tg:avatarSVG(cleanLook(tgL||ADV.look)),mv:id,kind:sup,art:summ&&mine?sumSVG(s,'',evoSt(s.id)):avatarSVG(cleanLook(mine?ADV.look:f.look)),k:M?M.k:id==='oni'?'握':'霊',who,n:pvMvName(id),sub:sh.length>1?(i+1)+' / '+sh.length:'',d:L?e.d:0,h:L?e.h:0,foe:!mine})})}
+function pvOpen(id){const m=MATCHES.find(x=>x.id===id);if(!m)return;PV=null;pvPrep(m);ADV.view='pvp';homeRender();window.scrollTo({top:0});setTimeout(pvCutCheck,300)}
 const SMN={sa:'援 Summon assist',sb:'霊 Summon skill',super:'Summon super',sc:'覚 Awakened super',oni:'握 Onigiri',stunned:'Stunned, no attack',bank:'Banked Ki'};
 function pvMvName(id){return String(id||'bank').split(',').map(x=>{const mv=BMOVES.find(y=>y.id===x);return mv?mv.k+' '+btMoveName(mv):SMN[x]||'Banked Ki'}).join(' → ')}
 function pvLogLine(m,e){const who=e.by===pvMe(m)?'You':AE(pvOpName(m));return `<p><b>${who}</b> ${e.burn?'took 🔥'+e.burn+' burn, ':''}answered ${e.r}/3 · ${pvMvName(e.mv)}${e.d?' · <b>−'+e.d+'</b>':''}${e.h?' · +'+e.h+' HP':''}${e.fx==='stun'?' · stun':e.fx==='burn'?' · burn':e.fx==='shield'?' · shield':''}</p>`}
@@ -3098,7 +3102,7 @@ $('#modeSheet').addEventListener('click',e=>{const b=e.target.closest('[data-m]'
 $('#modeSw').onclick=()=>modeOpen();
 
 $('#reloadBtn').onclick=()=>{toast('↻ Getting the latest version…');setTimeout(()=>{try{location.reload()}catch(e){location.href=location.href}},400)};
-(()=>{const V='202612170430';const C=window.Capacitor;if(!C)return;
+(()=>{const V='202612170445';const C=window.Capacitor;if(!C)return;
 const P=C.Plugins||{};
 function install(j){const FS=P.Filesystem,FO=P.FileOpener;
  if(!FS||!FO||!FS.downloadFile){window.open(j.apk,'_system');return}
@@ -3134,7 +3138,7 @@ const TUTA=[
  {s:'.qlist li.on .btn',a:1,t:'Start your first quest',x:'Tap Go.'},
  {s:'.lgo',t:'Your first lesson',x:'Read the phrases and hooks, then Start practice. In Adventure, new lessons unlock as you travel, so you always learn in the right order. When you pass a lesson, Continue journey takes you to your next quest and on toward the boss. The smaller Next lesson button just carries on through the lesson list.'},
  {s:'#bellBtn',t:'Notifications',x:'The bell shows duel turns, friend requests, daily quests, reviews due and surprise kaiju attacks. A red number means something is waiting for you.'},
- {s:'#tutBtn',t:'Replay any time',x:'Tap ? to see this tour again. Side quests on the Journey screen give extra XP and mon. In your profile, Duels lets you search for friends by name and fight them turn by turn, or tap Find a fair match to wait for a player close to your level and progress (turn on 📍 Nearby to look in your rough area first; your phone asks for location permission the first time); a red badge shows when it’s your move. On your turn, answer 3 questions for Ki, then use as many moves as your Ki allows and tap End turn. Buy new moves in the Market’s Moves tab, win gold ones from region bosses, and tap Summon in a fight to see the moves your summon has learned. If fights feel laggy, turn on ⚡ Lite battle effects at the bottom of your profile. Gear makes you stronger in fights: tap any weapon, outfit or hat in the Market or armoury to see green ▲ and red ▼ stat changes and the secret art a weapon brings. Hats and helmets tuck your hair underneath. Tap the 🔔 bell to turn on phone notifications for a daily streak reminder and duel alerts. Good luck!'}];
+ {s:'#tutBtn',t:'Replay any time',x:'Tap ? to see this tour again. Side quests on the Journey screen give extra XP and mon. In your profile, Duels lets you search for friends by name and fight them turn by turn, or tap Find a fair match to wait for a player close to your level and progress (turn on 📍 Nearby to look in your rough area first; your phone asks for location permission the first time); a red badge shows when it’s your move. When you open a duel, your opponent’s moves since you last looked play out against your character (tap to skip). On your turn, answer 3 questions for Ki, then use as many moves as your Ki allows and tap End turn. Buy new moves in the Market’s Moves tab, win gold ones from region bosses, and tap Summon in a fight to see the moves your summon has learned. If fights feel laggy, turn on ⚡ Lite battle effects at the bottom of your profile. Gear makes you stronger in fights: tap any weapon, outfit or hat in the Market or armoury to see green ▲ and red ▼ stat changes and the secret art a weapon brings. Hats and helmets tuck your hair underneath. Tap the 🔔 bell to turn on phone notifications for a daily streak reminder and duel alerts. Good luck!'}];
 let TU=null;
 function tutSteps(){return APPMODE==='adventure'?TUTA:TUTC}
 function tutEnd(){store.set('pj-tut',1);TU=null;document.querySelectorAll('.tutspot,.tuttip,.tutov').forEach(x=>x.remove())}
