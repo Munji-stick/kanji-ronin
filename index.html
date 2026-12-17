@@ -289,14 +289,14 @@ html[data-mode=dark] .amap{background:linear-gradient(180deg,#1c2f3a,#1a2b22)}
 @media (prefers-reduced-motion:reduce){.dropfx,.dropc{animation:none}}
 @keyframes btstamp{0%{transform:scale(3) rotate(-14deg);opacity:0}60%{transform:scale(.9) rotate(3deg);opacity:1}100%{transform:scale(1) rotate(0)}}
 @keyframes btslam{0%{transform:scale(3.2) translateY(-30px) rotate(-8deg);opacity:0}55%{transform:scale(.85);opacity:1}75%{transform:scale(1.12)}100%{transform:scale(1)}}
-.btcut{position:fixed;inset:0;z-index:700;background:#1a1612;overflow:hidden;--T:1.9s;--c:#d9622b;--ink:#1a1612;--I:calc(var(--T)*.42);animation:btcin .25s ease-out,btshk .5s var(--I) linear}.btcut.p2{--T:2.7s}.btcut.p3{--T:3.8s;animation:btcin .25s ease-out,btshk .5s var(--I) linear 2}
+.btcut{position:fixed;inset:0;z-index:700;background:#1a1612;overflow:hidden;contain:strict;will-change:transform;--T:1.9s;--c:#d9622b;--ink:#1a1612;--I:calc(var(--T)*.42);animation:btcin .25s ease-out,btshk .5s var(--I) linear}.btcut.p2{--T:2.7s}.btcut.p3{--T:3.8s;animation:btcin .25s ease-out,btshk .5s var(--I) linear 2}
 .btcut.t-h{--c:#8fd18a;--ink:#3d7a3a}.btcut.t-g{--c:#9fc3e6;--ink:#2f4a6b}.btcut.t-s{--c:#e7c24a;--ink:#7a5a10}.btcut.t-b{--c:#ff8a3d;--ink:#a8320f}
-.btspd{position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg,rgba(239,230,210,.16) 0 1.2deg,transparent 1.2deg 7deg);animation:btspin var(--T) cubic-bezier(.2,.9,.2,1);opacity:.9}
+.btspd{position:absolute;left:50%;top:50%;width:120vmax;height:120vmax;margin:-60vmax 0 0 -60vmax;will-change:transform;background:repeating-conic-gradient(from 0deg,rgba(239,230,210,.16) 0 1.2deg,transparent 1.2deg 7deg);animation:btspin var(--T) cubic-bezier(.2,.9,.2,1);opacity:.9}
 .btband{position:absolute;left:-20%;right:-20%;top:28%;height:42%;background:#d9622b;transform:rotate(-9deg);border-top:6px solid #efe6d2;border-bottom:6px solid #efe6d2;animation:btsl .6s ease-out}.btcut.foe .btband{background:#2f4a6b;transform:rotate(9deg)}
-.btbig{position:absolute;top:24%;left:50%;width:min(80vw,340px);transform:translateX(-50%);animation:btlunge var(--T) linear both;filter:drop-shadow(6px 6px 0 rgba(0,0,0,.35))}.btcut.foe .btbig{animation-name:btlungef}.btbig .sumi,.btcut .kjsvg{width:100%!important;height:auto!important}.btcut.p1 .btbig{width:min(60vw,250px);top:26%}
+.btbig{position:absolute;top:24%;left:50%;width:min(80vw,340px);transform:translateX(-50%);animation:btlunge var(--T) linear both;will-change:transform;filter:drop-shadow(6px 6px 0 rgba(0,0,0,.35))}.btcut.foe .btbig{animation-name:btlungef}.btbig .sumi,.btcut .kjsvg{width:100%!important;height:auto!important}.btcut.p1 .btbig{width:min(60vw,250px);top:26%}
 .btchg{position:absolute;left:50%;top:47%;width:90vmin;height:90vmin;margin:-45vmin 0 0 -45vmin;border-radius:50%;border:4px dashed var(--c);opacity:0;animation:btchg calc(var(--T)*.28) calc(var(--T)*.14) ease-in}
 .btfl{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;animation:btflash .55s var(--I) ease-out;z-index:4}
-.btkj{position:absolute;right:6%;top:8%;font:900 72px serif;color:#efe6d2;text-shadow:4px 4px 0 #7a2a12,0 0 18px var(--c);animation:btstamp .5s .1s cubic-bezier(.3,1.4,.5,1) both,btglow calc(var(--T)*.3) calc(var(--T)*.12) ease-in-out;z-index:5}
+.btkj{position:absolute;right:6%;top:8%;font:900 72px serif;color:#efe6d2;text-shadow:4px 4px 0 #7a2a12,0 0 26px var(--c);animation:btstamp .5s .1s cubic-bezier(.3,1.4,.5,1) both;z-index:5}
 .btnm{position:absolute;left:6%;bottom:18%;color:#efe6d2;font-weight:700;z-index:5}.btnm b{display:block;font:800 26px "M PLUS Rounded 1c",sans-serif}.btnm span{color:#e7c24a;letter-spacing:2px}
 .btdd{position:absolute;left:6%;bottom:6%;font:900 64px "M PLUS Rounded 1c",sans-serif;color:#e7c24a;-webkit-text-stroke:2px #efe6d2;text-shadow:5px 5px 0 #7a2a12;transform-origin:30% 60%;animation:btslam .5s calc(var(--T)*.5) cubic-bezier(.3,1.5,.5,1) both;z-index:5}.btcut.p3 .btdd{font-size:84px}.btdd.g{color:#8fd18a}
 .btskip{position:absolute;right:12px;bottom:12px;color:rgba(239,230,210,.6);font-size:12px;z-index:6}
@@ -305,7 +305,7 @@ html[data-mode=dark] .amap{background:linear-gradient(180deg,#1c2f3a,#1a2b22)}
 .fx .a{fill:none;stroke:var(--ink);stroke-width:20;stroke-linecap:round;stroke-dasharray:1000;stroke-dashoffset:1000;animation:btdraw .3s calc(var(--I) + var(--d,0s)) cubic-bezier(.7,0,.3,1) forwards,fxout .5s calc(var(--T)*.82) forwards}.fx .a.c{stroke:#efe6d2;stroke-width:6}.fx .a.r{stroke:#c8322a;stroke-width:14}.fx .a.g{stroke:#e7c24a;stroke-width:30;filter:drop-shadow(0 0 12px #fff3b0)}.fx .a.w{stroke:#e8eef2;stroke-width:7;stroke-dasharray:120 900;animation:fxgust calc(var(--T)*.45) calc(var(--I) + var(--d,0s)) ease-out forwards}.fx .a.b{stroke:#fff3b0;stroke-width:9;filter:drop-shadow(0 0 10px #e7c24a);animation:btdraw .12s calc(var(--I) + var(--d,0s)) linear forwards,fxbolt calc(var(--T)*.4) calc(var(--I) + var(--d,0s)) steps(1) forwards}.fx .a.s{stroke:#9fc3e6;stroke-width:12;transform-origin:200px 200px;animation:btdraw .6s calc(var(--I) - .2s) ease-out forwards,fxspin calc(var(--T)*.5) var(--I) ease-in forwards}
 .fxiai{position:absolute;left:-10%;right:-10%;top:52%;height:5px;background:#fff;box-shadow:0 0 18px #fff,0 0 50px var(--c);transform:rotate(-6deg) scaleX(0);animation:fxiai calc(var(--T)*.5) var(--I) forwards;z-index:3}
 .fxr{position:absolute;left:50%;top:48%;width:70vmin;height:70vmin;margin:-35vmin 0 0 -35vmin;border-radius:50%;border:14px solid var(--c);opacity:0;animation:btring .9s calc(var(--I) + var(--d,0s)) ease-out;z-index:3}
-.fxhex{position:absolute;left:50%;top:47%;width:80vmin;height:80vmin;margin:-40vmin 0 0 -40vmin;opacity:0;animation:fxpop calc(var(--T)*.55) calc(var(--T)*.3) ease-out forwards;z-index:3}.fxhex path{fill:rgba(159,195,230,.18);stroke:var(--c);stroke-width:8;filter:drop-shadow(0 0 14px var(--c))}
+.fxhex{will-change:transform,opacity;position:absolute;left:50%;top:47%;width:80vmin;height:80vmin;margin:-40vmin 0 0 -40vmin;opacity:0;animation:fxpop calc(var(--T)*.55) calc(var(--T)*.3) ease-out forwards;z-index:3}.fxhex path{fill:rgba(159,195,230,.18);stroke:var(--c);stroke-width:8;filter:drop-shadow(0 0 14px var(--c))}
 .fxp i,.fxf i,.fxm i,.fxk i,.fxe i{position:absolute;left:var(--x);bottom:-12%;opacity:0;z-index:3}
 .fxp i{width:var(--s);height:var(--s);border-radius:0 70% 0 70%;background:var(--q,#8fd18a);animation:fxrise calc(var(--T)*.6) calc(var(--T)*.32 + var(--d)) ease-out forwards}
 .fxf i{width:var(--s);height:calc(var(--s)*1.9);border-radius:50% 50% 45% 45%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#fff3b0,#ff8a3d 45%,#c8322a 80%);mix-blend-mode:screen;animation:fxflame calc(var(--T)*.55) calc(var(--I) + var(--d)) ease-out forwards}
@@ -330,6 +330,9 @@ html[data-mode=dark] .amap{background:linear-gradient(180deg,#1c2f3a,#1a2b22)}
 @keyframes fxpuff{0%{transform:scale(.2);opacity:0}20%{opacity:.95}100%{transform:scale(2.6);opacity:0}}@keyframes fxfly{0%{transform:translateX(0) rotate(0);opacity:1}100%{transform:translateX(-150vw) rotate(-540deg);opacity:1}}
 @keyframes fxmu{0%{opacity:0}25%{opacity:.96}70%{opacity:.96}100%{opacity:0}}@keyframes fxline{to{transform:scaleX(1)}}
 @media (prefers-reduced-motion:reduce){.btcut,.btcut *{animation-duration:.01s!important;animation-delay:0s!important}}
+.btcut .avsvg,.btcut .sumuk,.btcut .kjsvg{animation:none!important}body.cuton>*:not(.btcut):not(#toast):not(svg){visibility:hidden}
+body.fxlite .btspd{animation:none;opacity:.55}body.fxlite .btchg{display:none}body.fxlite .btbig,body.fxlite .fx .a.g,body.fxlite .fxhex path{filter:none}body.fxlite .btkj{text-shadow:4px 4px 0 #7a2a12}body.fxlite .fxf i{mix-blend-mode:normal}
+body.fxlite .btcut,body.fxlite .btcut.p3{animation:btcin .2s ease-out,btshk .4s var(--I) linear}body.fxlite .btar .avsvg,body.fxlite .btar .sumuk,body.fxlite .btar .kjsvg{animation:none}
 .pvq{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 8px;font-size:13px}.pvq span{background:#f6ecd2;border:1px solid #d8c9a3;border-radius:12px;padding:3px 9px;font-weight:700}.pvq span.no{font-weight:400;color:#8a7a60}
 .bkmv{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}.bkmv span{font-size:12px;background:#f6ecd2;border-radius:10px;padding:2px 8px;font-weight:700}.bkmv span.lk{color:#9a8b70;font-weight:400}
 @keyframes btcin{from{opacity:0}}@keyframes btsl{from{transform:translateX(-100%) rotate(-9deg)}}@keyframes btzm{0%{transform:translateX(-50%) scale(.6);opacity:0}20%{transform:translateX(-50%) scale(1.05);opacity:1}100%{transform:translateX(-50%) scale(1)}}
@@ -1856,7 +1859,7 @@ function homeBase(){const hr=new Date().getHours(),g=hr<11?['Ohayō gozaimasu','
 // B: List — search, slim phrase strip, list rows
 function homeRender(){document.body.classList.toggle('advm',APPMODE==='adventure');if(APPMODE==='adventure')advHome();else homeRenderClassic();
  /* TEMP dev toggle: remove with devToggleHTML/devUnlockAll when no longer needed */
- if(APPMODE!=='adventure'||ADV.view==='profile')$('#home').insertAdjacentHTML('beforeend',devToggleHTML())}
+ if(APPMODE!=='adventure'||ADV.view==='profile')$('#home').insertAdjacentHTML('beforeend',devToggleHTML()+fxToggleHTML())}
 function homeRenderClassic(){const {g,pi,p}=homeBase();
  const r=[['learn','Learning paths','Step-by-step lessons','tab'],['go','Getting around','Trains, IC cards, taxis','phr'],['food','Eating out','Ordering for 6, paying','phr'],['talk','Small talk','When someone chats to you','phr'],['numbers','Numbers','Prices and counters','tab'],['roleplay','Role-play','Practise real scenes','tab'],['quiz','Quiz','Phrases and words','tab']];
  $('#home').innerHTML=`<p class="hb-g">${g[0]} · ${g[2]}</p>${dailyHTML()}
@@ -2081,6 +2084,8 @@ const KHAMON=(()=>{let p='';for(let i=0;i<=14;i++){const t=i/14,x=37+55*t,y=110-
 const RAYS=Array.from({length:16},(_,i)=>{const a=i*Math.PI/8,b=a+Math.PI/16;return `M60 66L${(60+130*Math.cos(a)).toFixed(1)} ${(66+130*Math.sin(a)).toFixed(1)}L${(60+130*Math.cos(b)).toFixed(1)} ${(66+130*Math.sin(b)).toFixed(1)}z`}).join('');
 const glint=(x,y,c,r=5)=>`<path d="M${x} ${y-r}L${x+1.2} ${y-1.2} ${x+r} ${y} ${x+1.2} ${y+1.2} ${x} ${y+r} ${x-1.2} ${y+1.2} ${x-r} ${y} ${x-1.2} ${y-1.2}z" fill="${c}"/>`;
 function isLegend(L){return (L.wr|0)>=3||(L.out==='yoroi'&&L.head==='kabuto')}
+/* hats mask the hair: only hair below this line shows, so nothing pokes out the top */
+const HATCUT={kasa:42,kabuto:44};
 function avatarSVG(L,o={}){const WB=(DROPW[L.wep]||{}).b||L.wep,id='av'+(++AVN),wr=DROPW[L.wep]?3:Math.min(3,Math.max(1,L.wr|0)),FG=FORGE[L.wep]||FORGE.katana,leg=isLegend(L),sk=SKINS[L.skin|0],hc=HAIRC[L.hc|0],hao=HAOC[L.hao|0],fill=L.pat&&L.pat!=='plain'?`url(#${id}p)`:hao,au=o.aura;
  const W={katana:wr<2?`<g stroke-linecap="round"><path d="M22 132 92 30" stroke="#d9dde3" stroke-width="3.2"/><path d="M22 132 36 112" stroke="#2a1d14" stroke-width="5"/><path d="M31 121 41 128" stroke="#c9a227" stroke-width="3"/></g>`
   :`<g stroke-linecap="round"><path d="M22 132 ${wr>2?'94 27':'92 30'}" stroke="${wr>2?'#fffbe8':'#eef1f5'}" stroke-width="${wr>2?4.4:4}"/><path d="${KHAMON}" stroke="${wr>2?'#e0b84a':'#9aa6b4'}" stroke-width="1.1" fill="none"/><path d="M22 132 36 112" stroke="${wr>2?'#14141a':'#2a1d14'}" stroke-width="5.5"/><path d="M24 129l2-2M27 125l2-2M30 120l2-2M33 116l2-2" stroke="${wr>2?'#e0b84a':'#e8e3d9'}" stroke-width="1.4"/><circle cx="37" cy="111" r="${wr>2?5.4:5}" fill="#c9a227" stroke="#6b4e12" stroke-width="1"/>${wr>2?'<path d="M34 108l6 6M40 108l-6 6" stroke="#6b4e12" stroke-width="1"/>':'<circle cx="37" cy="111" r="1.6" fill="#2a1d14"/>'}<path d="M27 126c-6 4-8 8-6 13" stroke="${wr>2?FG.c:'#b8322a'}" stroke-width="1.6" fill="none"/><path d="M20 138l2 6 2-6z" fill="${wr>2?FG.c:'#b8322a'}"/></g>`,
@@ -2106,7 +2111,7 @@ function avatarSVG(L,o={}){const WB=(DROPW[L.wep]||{}).b||L.wep,id='av'+(++AVN),
  ${outfitSVG(L.out,fill,hao)}
  <path d="M54 60h12v14H54z" fill="${sk}"/><path d="M42 38 47 29h26l5 9-1 16-8 12H51l-8-12z" fill="${sk}" stroke="#1a1612" stroke-width="1"/>
  <path d="M48 45l9 2.5M72 45l-9 2.5" stroke="#1a1612" stroke-width="2.6"/><path d="M48.5 49.5l9 1.8-8 2.6zM71.5 49.5l-9 1.8 8 2.6z" fill="#1a1612"/><path d="M48.5 49.5l-3.5-2.5M71.5 49.5l3.5-2.5" stroke="${o.eye||'#c0392b'}" stroke-width="1.6"/><path d="M56.5 61h7" stroke="#1a1612" stroke-width="1.4"/>
- ${L.head==='kabuto'?'':(H[L.hair]||H.spiky)}${G[L.head]||''}${BW?'':W[WB]||''}</g>${wr>1?glint(T[0],T[1],wr>2?'#fff7c2':'#fffbe8',wr>2?6:4.5):''}${wr>2?`<g fill="${FG.c}"><circle cx="${T[0]+6}" cy="${T[1]-5}" r="1.5"/><circle cx="${T[0]-8}" cy="${T[1]+12}" r="1.2"/><circle cx="${T[0]-20}" cy="${T[1]+30}" r="1.3"/></g>`:''}${leg?`<rect x="6" y="6" width="17" height="17" rx="2" fill="#b8322a"/><text x="14.5" y="19.5" font-size="12" text-anchor="middle" fill="#f6ecd6" font-weight="700">${wr>2?FG.k:'鎧'}</text>`:''}</svg>`}
+ ${HATCUT[L.head]?`<clipPath id="${id}h"><rect x="0" y="${HATCUT[L.head]}" width="120" height="100"/></clipPath><g clip-path="url(#${id}h)">${H[L.hair]||H.spiky}</g>`:(H[L.hair]||H.spiky)}${G[L.head]||''}${BW?'':W[WB]||''}</g>${wr>1?glint(T[0],T[1],wr>2?'#fff7c2':'#fffbe8',wr>2?6:4.5):''}${wr>2?`<g fill="${FG.c}"><circle cx="${T[0]+6}" cy="${T[1]-5}" r="1.5"/><circle cx="${T[0]-8}" cy="${T[1]+12}" r="1.2"/><circle cx="${T[0]-20}" cy="${T[1]+30}" r="1.3"/></g>`:''}${leg?`<rect x="6" y="6" width="17" height="17" rx="2" fill="#b8322a"/><text x="14.5" y="19.5" font-size="12" text-anchor="middle" fill="#f6ecd6" font-weight="700">${wr>2?FG.k:'鎧'}</text>`:''}</svg>`}
 
 const ADV=Object.assign({name:'',comp:'kitsune',owned:['kitsune','katana','plain','seigaiha','none'],xp:0,mon:50,beat:{},view:'map',tech:null,techs:[]},store.get('pj-adv',{}));
 if(!ADV.look||typeof ADV.look!=='object')ADV.look={skin:0,hair:'spiky',hc:0,hao:0,pat:'seigaiha',wep:'katana',head:'none'};
@@ -2697,7 +2702,7 @@ const MVFX={strike:['slash',1],double:['slash2',1],thrust:['thrust',1],tea:['hea
 const FXT={fire:'b',heal:'h',shield:'g',thunder:'s',whirl:'g',wind:'g',smoke:'g',kana:'s',moon:'s',mushin:'d'};
 function cutFx(o){if(o.fx)return [o.fx,o.pw||2];if(MVFX[o.mv])return MVFX[o.mv];const K={burn:'fire',heal:'heal',stun:'thunder',shield:'shield',dmg:'claw'}[o.kind]||'claw';
  if(o.mv==='sa')return ['claw',1];if(o.mv==='sb')return [K,2];if(o.mv==='super'||o.mv==='sc')return [K==='claw'?'claw3':K,3];return [o.d?'slash':o.h?'heal':'shield',o.sm?1:2]}
-function fxHTML(fx,pw,fl){const R=Math.random,n=k=>Array.from({length:k},(_,i)=>i),sv=x=>`<svg class="fx" viewBox="0 0 400 400" preserveAspectRatio="none" style="transform:scaleX(${fl})">${x}</svg>`,d=i=>`--d:${(i*.12).toFixed(2)}s`;
+function fxHTML(fx,pw,fl){const R=Math.random,n=k=>Array.from({length:k},(_,i)=>i),q=k=>n(Math.ceil(k*(fxLite()?.5:1))),sv=x=>`<svg class="fx" viewBox="0 0 400 400" preserveAspectRatio="none" style="transform:scaleX(${fl})">${x}</svg>`,d=i=>`--d:${(i*.12).toFixed(2)}s`;
  const arc=(i,y)=>`<path class="a" style="${d(i)}" d="M10 ${370-y} Q190 ${200+R()*30-y} 390 ${40-y}"/><path class="a c" style="${d(i)}" d="M20 ${362-y} Q195 ${205-y} 382 ${50-y}"/>`;
  switch(fx){
  case 'slash':return sv(arc(0,0));case 'slash2':return sv(arc(0,-30)+arc(1,40));
@@ -2709,23 +2714,31 @@ function fxHTML(fx,pw,fl){const R=Math.random,n=k=>Array.from({length:k},(_,i)=>
  case 'moon':return sv(`<path class="a g" d="M40 300 A175 175 0 0 1 360 300"/><path class="a c" style="--d:.1s" d="M70 300 A150 150 0 0 1 330 300"/>`)+n(2).map(i=>`<div class="fxr" style="${d(i*2)};--c:#e7c24a"></div>`).join('');
  case 'impact':return n(pw+1).map(i=>`<div class="fxr" style="${d(i*1.2)}"></div>`).join('')+sv(n(10).map(i=>{const a=i*36+R()*20,r=60+R()*140,x=200+Math.cos(a*Math.PI/180)*r,y=200+Math.sin(a*Math.PI/180)*r;return `<path class="a" style="stroke-width:${6+pw*3};--d:${(R()*.1).toFixed(2)}s" d="M200 200 L${(200+x)/2+R()*20-10} ${(200+y)/2+R()*20-10} L${x} ${y}"/>`}).join(''));
  case 'shield':return `<svg class="fxhex" viewBox="0 0 200 200"><path d="M100 10 178 55 178 145 100 190 22 145 22 55z"/><path d="M100 40 152 70 152 130 100 160 48 130 48 70z" style="fill:none;stroke-width:4"/></svg>`;
- case 'heal':return `<div class="fxp">${n(10+pw*6).map(i=>`<i style="--x:${R()*100}%;--s:${10+R()*16}px;--d:${(R()*.6).toFixed(2)}s;--w:${(R()*120-60)|0}px;--q:${R()<.35?'#f4a7b9':'#8fd18a'}"></i>`).join('')}</div>`;
- case 'smoke':return `<div class="fxm">${n(12).map(i=>`<i style="--x:${R()*90}%;--y:${20+R()*55}%;--s:${60+R()*90}px;--d:${(R()*.4).toFixed(2)}s"></i>`).join('')}</div>`;
- case 'wind':return sv(n(7).map(i=>`<path class="a w" style="${d(i*.6)}" d="M-20 ${70+i*45} C120 ${20+i*45} 240 ${140+i*45} 420 ${60+i*45}"/>`).join(''))+`<div class="fxk">${n(8).map(i=>`<i style="--y:${R()*80}%;--s:24px;--d:${(R()*.5).toFixed(2)}s;color:#8fd18a">❦</i>`).join('')}</div>`;
- case 'kana':{const K='あいうえおかきくけこさしすせそたちつてとなにぬねの';return `<div class="fxk">${n(22).map(i=>`<i style="--y:${R()*85}%;--s:${28+R()*40|0}px;--d:${(R()*.9).toFixed(2)}s">${K[(R()*K.length)|0]}</i>`).join('')}</div>`}
+ case 'heal':return `<div class="fxp">${q(10+pw*6).map(i=>`<i style="--x:${R()*100}%;--s:${10+R()*16}px;--d:${(R()*.6).toFixed(2)}s;--w:${(R()*120-60)|0}px;--q:${R()<.35?'#f4a7b9':'#8fd18a'}"></i>`).join('')}</div>`;
+ case 'smoke':return `<div class="fxm">${q(12).map(i=>`<i style="--x:${R()*90}%;--y:${20+R()*55}%;--s:${60+R()*90}px;--d:${(R()*.4).toFixed(2)}s"></i>`).join('')}</div>`;
+ case 'wind':return sv(n(7).map(i=>`<path class="a w" style="${d(i*.6)}" d="M-20 ${70+i*45} C120 ${20+i*45} 240 ${140+i*45} 420 ${60+i*45}"/>`).join(''))+`<div class="fxk">${q(8).map(i=>`<i style="--y:${R()*80}%;--s:24px;--d:${(R()*.5).toFixed(2)}s;color:#8fd18a">❦</i>`).join('')}</div>`;
+ case 'kana':{const K='あいうえおかきくけこさしすせそたちつてとなにぬねの';return `<div class="fxk">${q(22).map(i=>`<i style="--y:${R()*85}%;--s:${28+R()*40|0}px;--d:${(R()*.9).toFixed(2)}s">${K[(R()*K.length)|0]}</i>`).join('')}</div>`}
  case 'whirl':return sv(`<path class="a s" d="M200 200 m0 -10 a10 10 0 1 1 -10 10 a30 30 0 1 1 30 30 a60 60 0 1 1 -60 -60 a100 100 0 1 1 100 100 a150 150 0 1 1 -150 -150"/>`)+`<div class="fxr" style="--c:#9fc3e6"></div>`;
- case 'fire':return `<div class="fxf">${n(10+pw*5).map(i=>`<i style="--x:${R()*96}%;--s:${40+R()*70}px;--d:${(R()*.5).toFixed(2)}s"></i>`).join('')}</div><div class="fxe">${n(16).map(i=>`<i style="--x:${R()*100}%;--d:${(.2+R()*.6).toFixed(2)}s;--w:${(R()*80-40)|0}px"></i>`).join('')}</div>`;
+ case 'fire':return `<div class="fxf">${q(10+pw*5).map(i=>`<i style="--x:${R()*96}%;--s:${40+R()*70}px;--d:${(R()*.5).toFixed(2)}s"></i>`).join('')}</div><div class="fxe">${q(16).map(i=>`<i style="--x:${R()*100}%;--d:${(.2+R()*.6).toFixed(2)}s;--w:${(R()*80-40)|0}px"></i>`).join('')}</div>`;
  case 'thunder':return `<div class="btflY"></div>`+sv(n(pw+1).map(i=>{let x=60+i*(280/(pw||1))+R()*30,p=`M${x} -10`;for(let y=40;y<=410;y+=50){x+=R()*70-35;p+=` L${x|0} ${y}`}return `<path class="a b" style="${d(i)}" d="${p}"/>`}).join(''));
  case 'mushin':return `<div class="fxmu"><i></i></div>`}
  return ''}
 const CUTQ=[];let CUTON=null,cutUntil=0;
+/* battle effects: Lite halves particles and drops glows/blur/blends. Auto = lite on low-memory phones or once a cut-in runs under ~40 fps */
+function fxMode(){try{return localStorage.getItem('kr-fx')||'auto'}catch(e){return 'auto'}}
+function fxLite(){const m=fxMode();if(m!=='auto')return m==='lite';try{if(localStorage.getItem('kr-fxslow')==='1')return true}catch(e){}return !!(navigator.deviceMemory&&navigator.deviceMemory<=2)}
+function fxApply(){document.body.classList.toggle('fxlite',fxLite())}
+function fpsWatch(f,dur){if(fxMode()!=='auto'||fxLite()||!window.requestAnimationFrame)return;let fr=0,t0=0;const tick=t=>{if(!t0)t0=t;fr++;if(CUTON===f&&t-t0<dur)requestAnimationFrame(tick);else{const sec=(t-t0)/1000;if(sec>1&&fr/sec<40){try{localStorage.setItem('kr-fxslow','1')}catch(e){}fxApply();toast('⚡ Switched to <b>Lite battle effects</b> for smoother fights. Change it with the switch on your home or profile screen.')}}};requestAnimationFrame(tick)}
+function fxToggleHTML(){const L=fxLite(),m=fxMode();return `<div class="dvtog fxtog"><div><b>⚡ Lite battle effects</b><small>${L?'On: fewer particles and glows so fights run smoothly.'+(m==='auto'?' Turned on automatically for this phone.':''):'Off: full effects. Turn on if fights feel laggy.'}</small></div><button class="dvsw ${L?'on':''}" data-fxtog="1" role="switch" aria-checked="${L}" aria-label="Lite battle effects"><i></i></button></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fxtog]');if(!b)return;try{localStorage.setItem('kr-fx',fxLite()?'full':'lite')}catch(x){}fxApply();document.querySelectorAll('.fxtog').forEach(t=>t.outerHTML=fxToggleHTML())});
+fxApply();
 function cutDur(o){return [0,1900,2700,3800][cutFx(o)[1]]}
 function cutIn(o){CUTQ.push(o);cutUntil=Math.max(cutUntil,Date.now())+cutDur(o)+120;if(!CUTON)cutNext()}
-function cutNext(){const o=CUTQ.shift();if(!o){CUTON=null;return}const [fx,pw]=cutFx(o),t=o.t||FXT[fx]||(o.d?'d':o.h?'h':'g'),hit=!!o.d&&!['heal','shield','mushin'].includes(fx),R=Math.random,fl=o.foe?-1:1,dur=[0,1900,2700,3800][pw];
+function cutNext(){const o=CUTQ.shift();if(!o){CUTON=null;document.body.classList.remove('cuton');return}const [fx,pw]=cutFx(o),t=o.t||FXT[fx]||(o.d?'d':o.h?'h':'g'),hit=!!o.d&&!['heal','shield','mushin'].includes(fx),R=Math.random,fl=o.foe?-1:1,dur=[0,1900,2700,3800][pw];
  const f=document.createElement('div');f.className=`btcut p${pw}${o.foe?' foe':''} t-${t} fx-${fx}`;f.setAttribute('aria-hidden','true');
- const ink=hit?`<div class="btink">${Array.from({length:6+pw*3},(_,i)=>`<i style="--x:${25+R()*50}%;--y:${22+R()*50}%;--s:${8+R()*(i<3?20+pw*14:20)}px;--d:${(R()*.15).toFixed(2)}s"></i>`).join('')}</div>`:'';
+ const ink=hit?`<div class="btink">${Array.from({length:Math.ceil((6+pw*3)*(fxLite()?.5:1))},(_,i)=>`<i style="--x:${25+R()*50}%;--y:${22+R()*50}%;--s:${8+R()*(i<3?20+pw*14:20)}px;--d:${(R()*.15).toFixed(2)}s"></i>`).join('')}</div>`:'';
  f.innerHTML=`<div class="btspd"></div><div class="btband"></div><div class="btchg"></div><div class="btbig">${o.art}</div>${fxHTML(fx,pw,fl)}${ink}<div class="btfl"></div><div class="btkj">${AE(o.k)}</div><div class="btnm">${o.sub?`<span>${o.sub}</span>`:''}<b>${AE(o.who)}</b>${AE(o.n)}</div>${o.d?`<div class="btdd">−${o.d}</div>`:o.h?`<div class="btdd g">+${o.h}</div>`:''}<small class="btskip">Tap to skip</small>`;
- document.body.appendChild(f);CUTON=f;let tm;const done=()=>{if(CUTON!==f)return;clearTimeout(tm);f.remove();CUTON=null;cutUntil=Math.max(Date.now(),cutUntil-0);cutNext()};f.onclick=done;tm=setTimeout(done,dur);
+ document.body.appendChild(f);CUTON=f;setTimeout(()=>{if(CUTON===f)document.body.classList.add('cuton')},300);fpsWatch(f,dur);let tm;const done=()=>{if(CUTON!==f)return;clearTimeout(tm);f.remove();CUTON=null;cutUntil=Math.max(Date.now(),cutUntil-0);cutNext()};f.onclick=done;tm=setTimeout(done,dur);
  if(hit&&navigator.vibrate)setTimeout(()=>{try{navigator.vibrate(pw>2?[60,40,90,40,120]:pw>1?[50,40,70]:35)}catch(e){}},dur*.42)}
 const BSUP={kitsune:['狐火','Foxfire','burn'],tanuki:['腹鼓','Belly drum','heal'],bakeneko:['猫火','Cat flame','burn'],fukuro:['夜目','Night eye','stun'],okami:['狼牙','Wolf fang','dmg'],raiju:['雷','Thunderclap','stun'],tako:['墨','Ink storm','stun'],shika:['鹿角','Antler rush','dmg'],genbu:['玄武','Tortoise wall','shield'],seiryu:['龍','Azure dragon','dmg'],suzaku:['朱雀','Vermilion fire','burn'],byakko:['白虎','White tiger','dmg']};
 const BKI=8;let BT=null;
@@ -2882,11 +2895,14 @@ $('#home').addEventListener('click',e=>{if(APPMODE!=='adventure')return;const b=
 const REQ_MAIL=false,needMail=()=>REQ_MAIL&&!(CL.s&&CL.s.user&&CL.s.user.email&&!CL.s.user.is_anonymous);
 let MM=null,mmIv=0;const GH='0123456789bcdefghjkmnpqrstuvwxyz';
 function geohash4(la,lo){let a=[-90,90],b=[-180,180],h='',bit=0,ch=0,ev=true;while(h.length<4){const r=ev?b:a,v=ev?lo:la,m=(r[0]+r[1])/2;if(v>=m){ch=ch*2+1;r[0]=m}else{ch=ch*2;r[1]=m}ev=!ev;if(++bit===5){h+=GH[ch];bit=0;ch=0}}return h}
-function mmArea(){return new Promise(res=>{if(!navigator.geolocation)return res(null);navigator.geolocation.getCurrentPosition(p=>res(geohash4(p.coords.latitude,p.coords.longitude)),()=>res(null),{enableHighAccuracy:false,maximumAge:18e5,timeout:9000})})}
+let MMERR='';
+/* asks for location (the phone or browser shows its permission prompt the first time); MMERR says why it failed */
+function mmArea(){MMERR='';return new Promise(res=>{if(!navigator.geolocation){MMERR='none';return res(null)}navigator.geolocation.getCurrentPosition(p=>res(geohash4(p.coords.latitude,p.coords.longitude)),e=>{MMERR=e&&e.code===1?'denied':'off';res(null)},{enableHighAccuracy:false,maximumAge:18e5,timeout:15000})})}
+function mmErrMsg(){return MMERR==='denied'?'📍 <b>Location permission is blocked.</b><br>Allow it for Kanji Ronin: on the app, phone Settings → Apps → Kanji Ronin → Permissions → Location; in a browser, tap the lock or ⓘ by the address. Then turn Nearby on again. Normal matchmaking still works.':MMERR==='none'?'📍 This device can’t share a location, so Nearby is off. Normal matchmaking still works.':'📍 <b>Couldn’t get your location.</b><br>Turn on Location on your phone and try again. Normal matchmaking still works.'}
 const mmProg=()=>PATHS.flatMap(p=>p.lessons).filter(ldone).length;
 function mmWin(w){return w>=180?null:{lv:Math.floor(1+w/8),pr:Math.floor(2+w/5)}}
 async function mmStart(){if(needMail())return homeRender();if(DEV||!DB||!ME||MM)return;PV=null;MM={t0:Date.now(),wait:0,others:0,near:!!ADV.near,area:null,busy:1};homeRender();pushMe(true);
- if(ADV.near){MM.area=await mmArea();if(!MM)return;if(!MM.area){MM.near=false;toast('📍 Location is off, so searching everyone instead')}}
+ if(ADV.near){MM.area=await mmArea();if(!MM)return;if(!MM.area){MM.near=false;toast(MMERR==='denied'?'📍 Location is blocked, so searching everyone instead':'📍 No location right now, so searching everyone instead')}}
  await new Promise(r=>setTimeout(r,400));if(!MM)return;
  try{mmGot(await sb('rpc/mm_join',{method:'POST',body:{...pvMine(),p_prog:mmProg(),p_near:MM.near,p_area:MM.area}}))}catch(e){MM=null;toast(AE(e.message));homeRender();return}
  clearInterval(mmIv);mmIv=setInterval(mmTick,3500)}
@@ -2931,7 +2947,7 @@ $('#home').addEventListener('click',e=>{if(APPMODE!=='adventure')return;const b=
  else if(d.frem){if(b.dataset.sure){frCall('friend_remove',{p_other:d.frem},()=>'Friend removed')}else{b.dataset.sure=1;b.textContent='Remove?'}}
  else if(d.dopen){ADV.openDuel=!ADV.openDuel;advSave();lastPush='';pushMe(true);homeRender()}
  else if(d.mailgo)clRender(true);else if(d.mm)mmStart();else if(d.mmstop)mmStop();
- else if(d.mmnear){ADV.near=!ADV.near;advSave();if(ADV.near&&!MM)mmArea().then(a=>{if(!a){ADV.near=false;advSave();toast('📍 Location permission is off. Nearby needs it; normal matchmaking still works.')}homeRender()});homeRender()}
+ else if(d.mmnear){ADV.near=!ADV.near;advSave();if(ADV.near){toast('📍 Asking your phone for location…');mmArea().then(a=>{if(!a){ADV.near=false;advSave();toast(mmErrMsg())}else toast('📍 <b>Nearby is on.</b> Only your rough area (about 40 km) is shared.');homeRender()})}homeRender()}
  else if(d.prand){PV=null;pushMe(true);setTimeout(()=>pvCall('pvp_random',pvMine(),true),300)}});
 $('#home').addEventListener('click',e=>{if(APPMODE!=='adventure')return;const b=e.target.closest('button');if(!b)return;
  if(b.dataset.addf){const f=b.dataset.addf;if(!ADV.friends.includes(f))ADV.friends.push(f);advSave();if(isId(f))sb('friends',{method:'POST',body:{friend_id:f},prefer:'resolution=ignore-duplicates,return=minimal'}).catch(()=>{});homeRender()}
@@ -3043,7 +3059,7 @@ $('#modeSheet').addEventListener('click',e=>{const b=e.target.closest('[data-m]'
 $('#modeSw').onclick=()=>modeOpen();
 
 $('#reloadBtn').onclick=()=>{toast('↻ Getting the latest version…');setTimeout(()=>{try{location.reload()}catch(e){location.href=location.href}},400)};
-(()=>{const V='202612170230';const C=window.Capacitor;if(!C)return;
+(()=>{const V='202612170300';const C=window.Capacitor;if(!C)return;
 const P=C.Plugins||{};
 function install(j){const FS=P.Filesystem,FO=P.FileOpener;
  if(!FS||!FO||!FS.downloadFile){window.open(j.apk,'_system');return}
@@ -3079,7 +3095,7 @@ const TUTA=[
  {s:'.qlist li.on .btn',a:1,t:'Start your first quest',x:'Tap Go.'},
  {s:'.lgo',t:'Your first lesson',x:'Read the phrases and hooks, then Start practice. In Adventure, new lessons unlock as you travel, so you always learn in the right order. When you pass a lesson, Continue journey takes you to your next quest and on toward the boss. The smaller Next lesson button just carries on through the lesson list.'},
  {s:'#bellBtn',t:'Notifications',x:'The bell shows duel turns, friend requests, daily quests, reviews due and surprise kaiju attacks. A red number means something is waiting for you.'},
- {s:'#tutBtn',t:'Replay any time',x:'Tap ? to see this tour again. Side quests on the Journey screen give extra XP and mon. In your profile, Duels lets you search for friends by name and fight them turn by turn, or tap Find a fair match to wait for a player close to your level and progress (turn on 📍 Nearby to look in your rough area first); a red badge shows when it’s your move. On your turn, answer 3 questions for Ki, then use as many moves as your Ki allows and tap End turn. Buy new moves in the Market’s Moves tab, win gold ones from region bosses, and tap Summon in a fight to see the moves your summon has learned. Good luck!'}];
+ {s:'#tutBtn',t:'Replay any time',x:'Tap ? to see this tour again. Side quests on the Journey screen give extra XP and mon. In your profile, Duels lets you search for friends by name and fight them turn by turn, or tap Find a fair match to wait for a player close to your level and progress (turn on 📍 Nearby to look in your rough area first; your phone asks for location permission the first time); a red badge shows when it’s your move. On your turn, answer 3 questions for Ki, then use as many moves as your Ki allows and tap End turn. Buy new moves in the Market’s Moves tab, win gold ones from region bosses, and tap Summon in a fight to see the moves your summon has learned. If fights feel laggy, turn on ⚡ Lite battle effects at the bottom of your profile. Hats and helmets tuck your hair underneath. Good luck!'}];
 let TU=null;
 function tutSteps(){return APPMODE==='adventure'?TUTA:TUTC}
 function tutEnd(){store.set('pj-tut',1);TU=null;document.querySelectorAll('.tutspot,.tuttip,.tutov').forEach(x=>x.remove())}
@@ -3124,7 +3140,7 @@ function devOpen(){let m=$('#devSheet');if(!m){m=document.createElement('div');m
  <h3>Unlock</h3><div class="dvg"><button class="btn" data-dv="lessons">All lessons done</button><button class="btn" data-dv="prov">All provinces</button><button class="btn" data-dv="regions">All region bosses</button><button class="btn" data-dv="moves">All shop moves</button><button class="btn" data-dv="gear">All gear, weapons, techniques</button><button class="btn" data-dv="sums">All summons</button></div>
  <h3>Boss fight</h3><div class="dvg"><select id="dvBoss">${O(CITIES.map(c=>['city:'+c.boss,c.n+' · '+c.bn]).concat(REGIONS.map(r=>['region:'+r.id,'Region · '+r.bn]),[['region:final','Final · '+FINAL.n]]))}</select><button class="btn pri" data-dv="fight">Fight now</button></div>
  <h3>Summons</h3><div class="dvg"><select id="dvSum">${O(SUMS.map(s=>[s.id,s.n+' · stage '+evoSt(s.id)+' · bond '+bondOf(s.id)]))}</select><button class="btn" data-dv="st1">Stage 1</button><button class="btn" data-dv="st2">Stage 2</button><button class="btn" data-dv="st3">Stage 3</button><button class="btn" data-dv="evo">Play evolution</button><button class="btn" data-dv="comp">Make companion</button></div>
- <h3>Popups</h3><div class="dvg"><select id="dvDrop">${O(DROPS.map(d=>[d.id,d.n+' · '+dropBoss(d)]))}</select><button class="btn" data-dv="drop">Show drop popup</button><button class="btn" data-dv="cut">Show attack cut-in</button><button class="btn" data-dv="tut">Replay tutorial</button></div>
+ <h3>Popups</h3><div class="dvg"><select id="dvDrop">${O(DROPS.map(d=>[d.id,d.n+' · '+dropBoss(d)]))}</select><button class="btn" data-dv="drop">Show drop popup</button><button class="btn" data-dv="cut">Show attack cut-in</button><button class="btn" data-dv="fxlite">Lite effects: toggle</button><button class="btn" data-dv="fxauto">Lite effects: back to auto</button><button class="btn" data-dv="tut">Replay tutorial</button></div>
  <h3>Matchmaking</h3><div class="dvg"><button class="btn" data-dv="mmrules">Show search widening</button><button class="btn" data-dv="mmarea">Check my rough area</button></div>
  <h3>Reset</h3><div class="dvg"><button class="btn" data-dv="streak">Streak</button><button class="btn" data-dv="quests">Daily quests</button><button class="btn" data-dv="dojo">Review dojo</button><button class="btn" data-dv="bond">Bond cap today</button><button class="btn" data-dv="wipe">All progress</button></div>
  <h3>Leave</h3><div class="dvg"><button class="btn pri" data-dv="exit">Exit and restore my real progress</button></div>
@@ -3135,7 +3151,7 @@ function devSt(id,st){if(!ADV.bond||typeof ADV.bond!=='object')ADV.bond={};ADV.b
 function devClick(e){const b=e.target.closest('[data-dv]');if(!b){if(e.target.id==='devSheet')devClose();return}const a=b.dataset.dv,v=id=>($('#'+id)||{}).value;
  if(a==='close')return devClose();
  if(a==='mmrules')return toast([0,15,30,60,120,180].map(w=>{const W=mmWin(w);return w+'s: '+(W?'±'+W.lv+' lv, ±'+W.pr+' lessons':'any')+(w<60?' (nearby first)':'')}).join('<br>')+'<br>Your lessons done: '+mmProg());
- if(a==='mmarea'){mmArea().then(h=>toast(h?'📍 Area code '+h+' (about 40 km wide)':'📍 No location: permission off or unavailable'));return}if(a==='exit')return devExit();
+ if(a==='fxlite'){try{localStorage.setItem('kr-fx',fxLite()?'full':'lite')}catch(x){}fxApply();return toast('⚡ Lite battle effects '+(fxLite()?'on':'off'))}if(a==='fxauto'){try{localStorage.removeItem('kr-fx');localStorage.removeItem('kr-fxslow')}catch(x){}fxApply();return toast('⚡ Battle effects back to auto ('+(fxLite()?'lite':'full')+')')}if(a==='mmarea'){mmArea().then(h=>toast(h?'📍 Area code '+h+' (about 40 km wide)':mmErrMsg()));return}if(a==='exit')return devExit();
  if(a==='moves'){ADV.mv={};BMOVES.forEach(m=>{if(m.p)ADV.mv[m.id]=1});advSave();toast('All shop moves learned');return devOpen()}
  if(a==='cut'){devClose();const mv=BMOVES[Math.floor(Math.random()*BMOVES.length)];return cutIn({mv:mv.id,art:avatarSVG(cleanLook(ADV.look)),k:mv.k,who:ADV.name||'You',n:mv.n,d:123,h:mv.h?40:0})}
  if(a==='wipe'){if(!confirm('Wipe all progress inside the sandbox? Your real progress still comes back when you exit.'))return;Object.keys(localStorage).filter(k=>k.startsWith('pj-')&&k!=='pj-mode').forEach(k=>localStorage.removeItem(k));return location.reload()}

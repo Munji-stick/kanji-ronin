@@ -26,6 +26,9 @@ jobs:
           npx cap sync android
           sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#&\n    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />#' android/app/src/main/AndroidManifest.xml
           grep -c REQUEST_INSTALL_PACKAGES android/app/src/main/AndroidManifest.xml
+          # Nearby matchmaking: Capacitor's WebView asks for these at runtime when the page calls geolocation
+          sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#&\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />#' android/app/src/main/AndroidManifest.xml
+          grep -c ACCESS_COARSE_LOCATION android/app/src/main/AndroidManifest.xml
           sed -i 's|<style name="AppTheme.NoActionBar" parent="\([^"]*\)">|&\n        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>\n        <item name="android:statusBarColor">#14241b</item>|' android/app/src/main/res/values/styles.xml
           grep -c windowOptOutEdgeToEdge android/app/src/main/res/values/styles.xml
       - name: App icon
