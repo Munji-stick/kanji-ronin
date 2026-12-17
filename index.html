@@ -1865,7 +1865,7 @@ function homeBase(){const hr=new Date().getHours(),g=hr<11?['Ohayō gozaimasu','
 // B: List — search, slim phrase strip, list rows
 function homeRender(){document.body.classList.toggle('advm',APPMODE==='adventure');if(APPMODE==='adventure')advHome();else homeRenderClassic();
  /* TEMP dev toggle: remove with devToggleHTML/devUnlockAll when no longer needed */
- if(APPMODE!=='adventure'||ADV.view==='profile')$('#home').insertAdjacentHTML('beforeend',devToggleHTML()+fxToggleHTML())}
+ if(APPMODE!=='adventure'||ADV.view==='profile')$('#home').insertAdjacentHTML('beforeend',devToggleHTML()+fxToggleHTML()+nfToggleHTML())}
 function homeRenderClassic(){const {g,pi,p}=homeBase();
  const r=[['learn','Learning paths','Step-by-step lessons','tab'],['go','Getting around','Trains, IC cards, taxis','phr'],['food','Eating out','Ordering for 6, paying','phr'],['talk','Small talk','When someone chats to you','phr'],['numbers','Numbers','Prices and counters','tab'],['roleplay','Role-play','Practise real scenes','tab'],['quiz','Quiz','Phrases and words','tab']];
  $('#home').innerHTML=`<p class="hb-g">${g[0]} · ${g[2]}</p>${dailyHTML()}
@@ -2279,7 +2279,7 @@ function dAgo(n){const d=new Date();d.setDate(d.getDate()-n);return dKey(d)}
 function streakNow(){if(STK.last===dKey(new Date())||STK.last===dAgo(1))return STK.n;if(STK.last===dAgo(2)&&STK.charm>0)return STK.n;return 0}
 function streakHit(){try{ADV.cnt=ADV.cnt||{};ADV.cnt.right=(ADV.cnt.right||0)+1}catch(e){}try{const t=dKey(new Date());if(STK.last===t)return;let n;if(STK.last===dAgo(1))n=STK.n+1;else if(STK.last===dAgo(2)&&STK.charm>0){STK.charm--;n=STK.n+1;toast('お守り <b>Your omamori charm saved your streak.</b>')}else n=1;STK.n=n;STK.last=t;STK.best=Math.max(STK.best,n);
  if(n%7===0&&STK.charm<2){STK.charm++;toast('🔥 <b>'+n+'-day streak!</b> You earned an omamori charm. It saves your streak if you miss a day.')}else toast('🔥 <b>'+(n>1?n+'-day streak':'Streak started')+'</b>. Get one answer right each day to keep it going.');
- store.set('pj-streak',STK);const h=document.querySelector('.dstrip');if(h)h.outerHTML=dailyHTML()}catch(e){}}
+ store.set('pj-streak',STK);try{nfSchedule()}catch(e){}const h=document.querySelector('.dstrip');if(h)h.outerHTML=dailyHTML()}catch(e){}}
 function dailyHTML(){const s=streakNow();return `<div class="dstrip"><span class="dfl ${s?'on':''}" title="Best ${STK.best}">🔥 <b>${s}</b> day streak${STK.charm?` · お守り ×${STK.charm}`:''}</span></div>`}
 
 
@@ -2630,7 +2630,7 @@ function cleanLook(L){L=L&&typeof L==='object'?L:{};const pick=(v,arr,d)=>arr.in
  return {skin:num(L.skin,SKINS.length),hair:pick(L.hair,HAIRS,'spiky'),hc:num(L.hc,HAIRC.length),hao:num(L.hao,HAOC.length),pat:pick(L.pat,GEAR.filter(g=>g.s==='pat').map(g=>g.id),'plain'),wep:pick(L.wep,Object.keys(WEPS),'katana'),head:pick(L.head,GEAR.filter(g=>g.s==='head').map(g=>g.id),'none'),out:pick(L.out,OUTS,'haori'),wr:[1,2,3].includes(L.wr)?L.wr:1}}
 let DUELS=[],TOP=[],duelPoll=0;const isId=x=>/^[0-9a-f-]{36}$/.test(x);
 function duelInit(){if(DB!==null)return;if(DEV){DB=false;return}DB=undefined;clEnsure().then(ok=>{if(!ok||!clUid()){DB=false;if(ADV.view==='duels')homeRender();return}
-  DB=true;ME=clUid();pushMe(true);duelRefresh();clearInterval(duelPoll);duelPoll=setInterval(()=>{if(document.visibilityState!=='visible'||APPMODE!=='adventure')return;const live=location.hash.replace('#','')!=='learn'&&(ADV.view==='pvp'||ADV.view==='duels'),t=Date.now();duelTick++;
+  DB=true;ME=clUid();pushMe(true);duelRefresh();clearInterval(duelPoll);duelPoll=setInterval(()=>{if(APPMODE!=='adventure')return;if(document.visibilityState!=='visible'){if(nfOn()&&++duelTick%15===0){pvLoad();duelRefresh();setTimeout(nfBadge,3000)}return}const live=location.hash.replace('#','')!=='learn'&&(ADV.view==='pvp'||ADV.view==='duels'),t=Date.now();duelTick++;
    /* auto refresh: every 4s while a duel screen is open, else every 30s */
    if(live){pvLoad();if(ADV.view==='duels'&&t-pvLast>30000)duelRefresh()}else if(duelTick%8===0){pvLoad()}},4000)})}
 let duelTick=0;
@@ -2928,7 +2928,7 @@ async function mmStart(){if(needMail())return homeRender();if(DEV||!DB||!ME||MM)
  clearInterval(mmIv);mmIv=setInterval(mmTick,3500)}
 async function mmTick(){if(!MM){clearInterval(mmIv);return}if(MM.busy>1)return;MM.busy=2;try{mmGot(await sb('rpc/mm_poll',{method:'POST',body:{}}))}catch(e){}if(MM)MM.busy=0}
 async function mmGot(r){if(!MM||!r)return;MM.busy=0;
- if(r.status==='matched'){clearInterval(mmIv);const near=r.near;MM=null;toast(near?'📍 <b>Opponent found nearby!</b>':'⚔ <b>Opponent found!</b>');await pvLoad();adv();pvOpen(r.match_id);return}
+ if(r.status==='matched'){clearInterval(mmIv);const near=r.near;MM=null;if(document.visibilityState!=='visible')nfFire('⚔ Opponent found!','Your fair match is ready. Open Kanji Ronin to play.');toast(near?'📍 <b>Opponent found nearby!</b>':'⚔ <b>Opponent found!</b>');await pvLoad();adv();pvOpen(r.match_id);return}
  if(r.status==='idle'){clearInterval(mmIv);MM=null;homeRender();return}
  MM.wait=r.wait|0;MM.others=r.others|0;const t=$('#mmBox');if(t&&ADV.view==='duels')t.outerHTML=mmHTML()}
 async function mmStop(){clearInterval(mmIv);MM=null;homeRender();try{await sb('rpc/mm_leave',{method:'POST',body:{}})}catch(e){}}
@@ -3037,15 +3037,34 @@ const WILDN=Object.entries(KJ).map(([id,K])=>[K.k,K.n,id]);
 function wildTick(){if(APPMODE!=='adventure'||!ADV.setup)return;const now=Date.now();let ch=false;if(ADV.wild&&ADV.wild.exp<now){ADV.wild=null;ch=true}
  if(!ADV.wild&&now-(ADV.wildT||0)>4*36e5){ADV.wildT=now;ch=true;if(Math.random()<.6){const w=WILDN[Math.floor(Math.random()*WILDN.length)];ADV.wild={k:w[0],n:w[1],kj:w[2],r:Math.floor(Math.random()*REGIONS.length),exp:now+3*36e5};toast(w[0]+' <b>Surprise battle!</b> Check the 🔔 bell.')}}if(ch)advSave()}
 function nfItems(){const it=[];if(APPMODE==='adventure'&&ADV.setup){
- MATCHES.filter(pvNeedsMe).forEach(m=>it.push({u:1,k:'決',t:m.status==='pending'?`<b>${AE(pvOpName(m))}</b> challenged you to a duel`:`Your turn against <b>${AE(pvOpName(m))}</b>`,b:m.status==='pending'?'Answer':'Play',a:'pv:'+m.id}));
- REQIN.forEach(id=>it.push({u:1,k:'友',t:`<b>${AE(pName(id))}</b> sent you a friend request`,b:'View',a:'duels'}));
+ MATCHES.filter(pvNeedsMe).forEach(m=>it.push({u:1,n:'pv:'+m.id+':'+((m.log||[]).length),k:'決',t:m.status==='pending'?`<b>${AE(pvOpName(m))}</b> challenged you to a duel`:`Your turn against <b>${AE(pvOpName(m))}</b>`,b:m.status==='pending'?'Answer':'Play',a:'pv:'+m.id}));
+ REQIN.forEach(id=>it.push({u:1,n:'fr:'+id,k:'友',t:`<b>${AE(pName(id))}</b> sent you a friend request`,b:'View',a:'duels'}));
  if(ADV.wild)it.push({u:1,k:ADV.wild.k[0],t:`<b>Kaiju attack!</b> ${AE(ADV.wild.n)} looms over the road. Leaves in ${Math.max(1,Math.round((ADV.wild.exp-Date.now())/6e4))} min.`,b:'Fight',a:'wild'});
  try{const D=dqGet(),ready=D.q.filter(x=>!x.c&&dqProg(x)>=DQT[x.i].n).length,left=D.q.filter(x=>!x.c).length;if(left)it.push({u:ready?1:0,k:'今',t:ready?`${ready} daily quest${ready>1?'s':''} ready to claim`:`${left} daily quest${left>1?'s':''} left today`,b:ready?'Claim':'Open',a:'home'})}catch(e){}}
  try{const r=srsDue().length;if(r)it.push({u:0,k:'復',t:`${r} word${r>1?'s':''} due in your review dojo`,b:'Review',a:'review'})}catch(e){}
  return it}
-function nfBadge(){const n=nfItems().filter(x=>x.u).length,b=document.querySelector('#bellBtn .nfb');if(!b)return;b.hidden=!n;b.textContent=n>9?'9+':n;$('#bellBtn').setAttribute('aria-label','Notifications'+(n?', '+n+' new':''))}
+/* phone notifications, opt-in. Android app: daily streak reminder at 7 pm (local, works with the app closed) plus alerts the app spots.
+   Browser: alerts while the app is open in another tab or minimised. Duel alerts with the app fully closed need server push (Firebase), not set up yet. */
+const nfOn=()=>{try{return localStorage.getItem('kr-nf')==='1'}catch(e){return false}};
+const LNP=()=>{const C=window.Capacitor;return C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.LocalNotifications};
+async function nfPerm(){const L=LNP();try{if(L){let p=await L.checkPermissions();if(p.display!=='granted')p=await L.requestPermissions();return p.display==='granted'?'ok':'denied'}
+ if(!('Notification' in window))return 'none';if(Notification.permission==='granted')return 'ok';if(Notification.permission==='denied')return 'denied';return (await Notification.requestPermission())==='granted'?'ok':'denied'}catch(e){return 'none'}}
+async function nfToggle(){if(nfOn()){localStorage.setItem('kr-nf','0');nfSchedule();toast('🔔 Phone notifications off. The bell still shows everything in the app.')}
+ else{toast('🔔 Asking your phone for permission…');const r=await nfPerm();if(r==='ok'){localStorage.setItem('kr-nf','1');nfSchedule();toast(LNP()?'🔔 <b>Notifications on.</b> You’ll get a streak reminder at 7 pm and alerts for duels and friend requests the app spots.':'🔔 <b>Notifications on.</b> You’ll get alerts for duels, friend requests and matches while the app is open in the background.')}
+ else toast(r==='denied'?'🔔 <b>Notifications are blocked.</b><br>App: phone Settings → Apps → Kanji Ronin → Notifications → allow. Browser: tap the lock or ⓘ by the address → Notifications → Allow. Then try again.':'🔔 This browser can’t show notifications. Install the Android app for reminders.')}
+ document.querySelectorAll('.nftog').forEach(t=>t.outerHTML=nfToggleHTML())}
+function nfToggleHTML(){const on=nfOn();return `<div class="dvtog nftog"><div><b>📱 Phone notifications</b><small>${on?'On: '+(LNP()?'daily streak reminder at 7 pm, plus duel and friend alerts.':'duel, friend and match alerts while the app runs in the background.'):'Off. Turn on for a daily streak reminder and duel alerts.'}</small></div><button class="dvsw ${on?'on':''}" data-nftog="1" role="switch" aria-checked="${on}" aria-label="Phone notifications"><i></i></button></div>`}
+document.addEventListener('click',e=>{if(e.target.closest('[data-nftog]'))nfToggle()});
+let NFID=100;
+function nfFire(title,body){if(!nfOn())return;const L=LNP();try{if(L)return L.schedule({notifications:[{id:NFID++,title,body}]}).catch(()=>{});
+ if('Notification' in window&&Notification.permission==='granted'){if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.ready.then(r=>r.showNotification(title,{body,icon:'icon-192.png',badge:'icon-192.png',tag:title})).catch(()=>{});else new Notification(title,{body,icon:'icon-192.png'})}}catch(e){}}
+function nfSchedule(){const L=LNP();if(!L)return;L.cancel({notifications:[{id:1},{id:2}]}).catch(()=>{}).then(()=>{if(!nfOn())return;const now=new Date(),t=new Date();t.setHours(19,0,0,0);if(STK.last===dKey(now)||t<=now)t.setDate(t.getDate()+1);const t2=new Date(t);t2.setDate(t2.getDate()+1);const n=streakNow();
+ L.schedule({notifications:[{id:1,title:n?'🔥 Keep your '+n+'-day streak':'⛩ Time for a quick lesson',body:n?'One right answer today keeps it going.':'Two minutes of Japanese starts a new streak.',schedule:{at:t}},{id:2,title:'⛩ Your ronin is waiting',body:'Answer one question to get back on the road.',schedule:{at:t2}}]}).catch(()=>{})})}
+function nfWatch(it){let seen;try{seen=JSON.parse(localStorage.getItem('kr-nfseen')||'[]')}catch(e){seen=[]}const now=it.filter(x=>x.u&&x.n).map(x=>x.n);const fresh=now.filter(k=>!seen.includes(k));
+ if(fresh.length&&document.visibilityState!=='visible')it.filter(x=>fresh.includes(x.n)).slice(0,3).forEach(x=>nfFire('Kanji Ronin',x.t.replace(/<[^>]+>/g,'')));localStorage.setItem('kr-nfseen',JSON.stringify(now.slice(-50)))}
+function nfBadge(){const all=nfItems();try{nfWatch(all)}catch(e){}const n=all.filter(x=>x.u).length,b=document.querySelector('#bellBtn .nfb');if(!b)return;b.hidden=!n;b.textContent=n>9?'9+':n;$('#bellBtn').setAttribute('aria-label','Notifications'+(n?', '+n+' new':''))}
 function nfOpen(){wildTick();const m=$('#bellSheet'),it=nfItems();m.hidden=false;document.body.classList.add('noscroll');
- m.innerHTML=`<div class="mbox"><h2>🔔 Notifications</h2>${it.length?it.map(x=>`<div class="aq"><div class="row2" style="justify-content:flex-start;gap:10px"><span class="nfk" lang="ja">${x.k}</span><div>${x.t}</div></div><button class="btn ${x.u?'pri':''}" data-nf="${AE(x.a)}">${x.b}</button></div>`).join(''):'<p class="lsub" style="text-align:center">All caught up. Duel turns, friend requests, surprise battles and quests show up here.</p>'}<button class="lpeek" data-nf="close" style="display:block;margin:10px auto 0">Close</button></div>`;nfBadge()}
+ m.innerHTML=`<div class="mbox"><h2>🔔 Notifications</h2>${nfToggleHTML()}${it.length?it.map(x=>`<div class="aq"><div class="row2" style="justify-content:flex-start;gap:10px"><span class="nfk" lang="ja">${x.k}</span><div>${x.t}</div></div><button class="btn ${x.u?'pri':''}" data-nf="${AE(x.a)}">${x.b}</button></div>`).join(''):'<p class="lsub" style="text-align:center">All caught up. Duel turns, friend requests, surprise battles and quests show up here.</p>'}<button class="lpeek" data-nf="close" style="display:block;margin:10px auto 0">Close</button></div>`;nfBadge()}
 function nfClose(){$('#bellSheet').hidden=true;document.body.classList.remove('noscroll')}
 document.body.insertAdjacentHTML('beforeend','<div class="modeSheet" id="bellSheet" hidden role="dialog" aria-modal="true" aria-label="Notifications"></div>');
 $('#bellSheet').addEventListener('click',e=>{const b=e.target.closest('[data-nf]');if(!b){if(e.target.id==='bellSheet')nfClose();return}const a=b.dataset.nf;nfClose();if(a==='close')return;
@@ -3053,7 +3072,7 @@ $('#bellSheet').addEventListener('click',e=>{const b=e.target.closest('[data-nf]
  if(a.startsWith('pv:')){adv();pvOpen(a.slice(3))}else if(a==='duels'){adv();ADV.view='duels';homeRender()}else if(a==='wild'){adv();if(ADV.wild)btStart('wild','wild')}
  else if(a==='home'){adv();ADV.view='map';homeRender();window.scrollTo({top:0})}else if(a==='review'){location.hash='learn';setTimeout(()=>{LS.path='dojo';DJ.mode='list';learnRender();window.scrollTo({top:0})},60)}});
 $('#bellBtn').addEventListener('click',nfOpen);
-setTimeout(()=>{wildTick();nfBadge()},2500);setInterval(()=>{if(document.visibilityState==='visible'){wildTick();nfBadge()}},20000);
+setTimeout(()=>{wildTick();nfBadge();nfSchedule()},2500);setInterval(()=>{if(document.visibilityState==='visible'){wildTick();nfBadge()}},20000);
 $('#cloudSheet').addEventListener('click',e=>{const b=e.target.closest('[data-cl]');if(b)clAct(b.dataset.cl)});$('#cloudBtn').addEventListener('click',()=>clRender(true));
 clStart();
 
@@ -3079,7 +3098,7 @@ $('#modeSheet').addEventListener('click',e=>{const b=e.target.closest('[data-m]'
 $('#modeSw').onclick=()=>modeOpen();
 
 $('#reloadBtn').onclick=()=>{toast('↻ Getting the latest version…');setTimeout(()=>{try{location.reload()}catch(e){location.href=location.href}},400)};
-(()=>{const V='202612170400';const C=window.Capacitor;if(!C)return;
+(()=>{const V='202612170430';const C=window.Capacitor;if(!C)return;
 const P=C.Plugins||{};
 function install(j){const FS=P.Filesystem,FO=P.FileOpener;
  if(!FS||!FO||!FS.downloadFile){window.open(j.apk,'_system');return}
@@ -3115,7 +3134,7 @@ const TUTA=[
  {s:'.qlist li.on .btn',a:1,t:'Start your first quest',x:'Tap Go.'},
  {s:'.lgo',t:'Your first lesson',x:'Read the phrases and hooks, then Start practice. In Adventure, new lessons unlock as you travel, so you always learn in the right order. When you pass a lesson, Continue journey takes you to your next quest and on toward the boss. The smaller Next lesson button just carries on through the lesson list.'},
  {s:'#bellBtn',t:'Notifications',x:'The bell shows duel turns, friend requests, daily quests, reviews due and surprise kaiju attacks. A red number means something is waiting for you.'},
- {s:'#tutBtn',t:'Replay any time',x:'Tap ? to see this tour again. Side quests on the Journey screen give extra XP and mon. In your profile, Duels lets you search for friends by name and fight them turn by turn, or tap Find a fair match to wait for a player close to your level and progress (turn on 📍 Nearby to look in your rough area first; your phone asks for location permission the first time); a red badge shows when it’s your move. On your turn, answer 3 questions for Ki, then use as many moves as your Ki allows and tap End turn. Buy new moves in the Market’s Moves tab, win gold ones from region bosses, and tap Summon in a fight to see the moves your summon has learned. If fights feel laggy, turn on ⚡ Lite battle effects at the bottom of your profile. Gear makes you stronger in fights: tap any weapon, outfit or hat in the Market or armoury to see green ▲ and red ▼ stat changes and the secret art a weapon brings. Hats and helmets tuck your hair underneath. Good luck!'}];
+ {s:'#tutBtn',t:'Replay any time',x:'Tap ? to see this tour again. Side quests on the Journey screen give extra XP and mon. In your profile, Duels lets you search for friends by name and fight them turn by turn, or tap Find a fair match to wait for a player close to your level and progress (turn on 📍 Nearby to look in your rough area first; your phone asks for location permission the first time); a red badge shows when it’s your move. On your turn, answer 3 questions for Ki, then use as many moves as your Ki allows and tap End turn. Buy new moves in the Market’s Moves tab, win gold ones from region bosses, and tap Summon in a fight to see the moves your summon has learned. If fights feel laggy, turn on ⚡ Lite battle effects at the bottom of your profile. Gear makes you stronger in fights: tap any weapon, outfit or hat in the Market or armoury to see green ▲ and red ▼ stat changes and the secret art a weapon brings. Hats and helmets tuck your hair underneath. Tap the 🔔 bell to turn on phone notifications for a daily streak reminder and duel alerts. Good luck!'}];
 let TU=null;
 function tutSteps(){return APPMODE==='adventure'?TUTA:TUTC}
 function tutEnd(){store.set('pj-tut',1);TU=null;document.querySelectorAll('.tutspot,.tuttip,.tutov').forEach(x=>x.remove())}
@@ -3160,7 +3179,7 @@ function devOpen(){let m=$('#devSheet');if(!m){m=document.createElement('div');m
  <h3>Unlock</h3><div class="dvg"><button class="btn" data-dv="lessons">All lessons done</button><button class="btn" data-dv="prov">All provinces</button><button class="btn" data-dv="regions">All region bosses</button><button class="btn" data-dv="moves">All shop moves</button><button class="btn" data-dv="gear">All gear, weapons, techniques</button><button class="btn" data-dv="sums">All summons</button></div>
  <h3>Boss fight</h3><div class="dvg"><select id="dvBoss">${O(CITIES.map(c=>['city:'+c.boss,c.n+' · '+c.bn]).concat(REGIONS.map(r=>['region:'+r.id,'Region · '+r.bn]),[['region:final','Final · '+FINAL.n]]))}</select><button class="btn pri" data-dv="fight">Fight now</button><button class="btn" data-dv="btmax">Full Ki + bond (in a fight)</button></div>
  <h3>Summons</h3><div class="dvg"><select id="dvSum">${O(SUMS.map(s=>[s.id,s.n+' · stage '+evoSt(s.id)+' · bond '+bondOf(s.id)]))}</select><button class="btn" data-dv="st1">Stage 1</button><button class="btn" data-dv="st2">Stage 2</button><button class="btn" data-dv="st3">Stage 3</button><button class="btn" data-dv="evo">Play evolution</button><button class="btn" data-dv="comp">Make companion</button></div>
- <h3>Popups</h3><div class="dvg"><select id="dvDrop">${O(DROPS.map(d=>[d.id,d.n+' · '+dropBoss(d)]))}</select><button class="btn" data-dv="drop">Show drop popup</button><button class="btn" data-dv="cut">Show attack cut-in</button><button class="btn" data-dv="fxlite">Lite effects: toggle</button><button class="btn" data-dv="fxauto">Lite effects: back to auto</button><button class="btn" data-dv="tut">Replay tutorial</button></div>
+ <h3>Popups</h3><div class="dvg"><select id="dvDrop">${O(DROPS.map(d=>[d.id,d.n+' · '+dropBoss(d)]))}</select><button class="btn" data-dv="drop">Show drop popup</button><button class="btn" data-dv="cut">Show attack cut-in</button><button class="btn" data-dv="nftest">Test phone notification</button><button class="btn" data-dv="fxlite">Lite effects: toggle</button><button class="btn" data-dv="fxauto">Lite effects: back to auto</button><button class="btn" data-dv="tut">Replay tutorial</button></div>
  <h3>Matchmaking</h3><div class="dvg"><button class="btn" data-dv="mmrules">Show search widening</button><button class="btn" data-dv="mmarea">Check my rough area</button></div>
  <h3>Reset</h3><div class="dvg"><button class="btn" data-dv="streak">Streak</button><button class="btn" data-dv="quests">Daily quests</button><button class="btn" data-dv="dojo">Review dojo</button><button class="btn" data-dv="bond">Bond cap today</button><button class="btn" data-dv="wipe">All progress</button></div>
  <h3>Leave</h3><div class="dvg"><button class="btn pri" data-dv="exit">Exit and restore my real progress</button></div>
@@ -3171,7 +3190,7 @@ function devSt(id,st){if(!ADV.bond||typeof ADV.bond!=='object')ADV.bond={};ADV.b
 function devClick(e){const b=e.target.closest('[data-dv]');if(!b){if(e.target.id==='devSheet')devClose();return}const a=b.dataset.dv,v=id=>($('#'+id)||{}).value;
  if(a==='close')return devClose();
  if(a==='mmrules')return toast([0,15,30,60,120,180].map(w=>{const W=mmWin(w);return w+'s: '+(W?'±'+W.lv+' lv, ±'+W.pr+' lessons':'any')+(w<60?' (nearby first)':'')}).join('<br>')+'<br>Your lessons done: '+mmProg());
- if(a==='btmax'){if(!BT)return toast('Start a fight first');BT.ki=BKI;BT.bond=100;devClose();homeRender();return}if(a==='fxlite'){try{localStorage.setItem('kr-fx',fxLite()?'full':'lite')}catch(x){}fxApply();return toast('⚡ Lite battle effects '+(fxLite()?'on':'off'))}if(a==='fxauto'){try{localStorage.removeItem('kr-fx');localStorage.removeItem('kr-fxslow')}catch(x){}fxApply();return toast('⚡ Battle effects back to auto ('+(fxLite()?'lite':'full')+')')}if(a==='mmarea'){mmArea().then(h=>toast(h?'📍 Area code '+h+' (about 40 km wide)':mmErrMsg()));return}if(a==='exit')return devExit();
+ if(a==='nftest'){if(!nfOn())return toast('Turn on phone notifications first (🔔 bell)');const L=LNP();if(L)L.schedule({notifications:[{id:NFID++,title:'Kanji Ronin test',body:'Notifications work! This one arrived 5 seconds after you tapped.',schedule:{at:new Date(Date.now()+5000)}}]});else setTimeout(()=>nfFire('Kanji Ronin test','Notifications work!'),5000);return toast('Test notification in 5 seconds. Leave the app to see it.')}if(a==='btmax'){if(!BT)return toast('Start a fight first');BT.ki=BKI;BT.bond=100;devClose();homeRender();return}if(a==='fxlite'){try{localStorage.setItem('kr-fx',fxLite()?'full':'lite')}catch(x){}fxApply();return toast('⚡ Lite battle effects '+(fxLite()?'on':'off'))}if(a==='fxauto'){try{localStorage.removeItem('kr-fx');localStorage.removeItem('kr-fxslow')}catch(x){}fxApply();return toast('⚡ Battle effects back to auto ('+(fxLite()?'lite':'full')+')')}if(a==='mmarea'){mmArea().then(h=>toast(h?'📍 Area code '+h+' (about 40 km wide)':mmErrMsg()));return}if(a==='exit')return devExit();
  if(a==='moves'){ADV.mv={};BMOVES.forEach(m=>{if(m.p)ADV.mv[m.id]=1});advSave();toast('All shop moves learned');return devOpen()}
  if(a==='cut'){devClose();const mv=BMOVES[Math.floor(Math.random()*BMOVES.length)];return cutIn({tg:Math.random()<.5?kaijuSVG(Object.keys(KJ)[0]):avatarSVG(cleanLook(REGIONS[0].look)),mv:mv.id,art:avatarSVG(cleanLook(ADV.look)),k:mv.k,who:ADV.name||'You',n:mv.n,d:mv.d?123:0,h:mv.h?40:0})}
  if(a==='wipe'){if(!confirm('Wipe all progress inside the sandbox? Your real progress still comes back when you exit.'))return;Object.keys(localStorage).filter(k=>k.startsWith('pj-')&&k!=='pj-mode').forEach(k=>localStorage.removeItem(k));return location.reload()}
