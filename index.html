@@ -334,6 +334,7 @@ html[data-mode=dark] .amap{background:linear-gradient(180deg,#1c2f3a,#1a2b22)}
 .bthit{position:absolute;inset:0;z-index:3}.btcut.tg .bthit{inset:4% -12% 40% 38%}.btcut.tg.foe .bthit{inset:4% 38% 40% -12%}
 .btcut.tg .btbig{left:30%;top:40%;width:min(56vw,240px)}.btcut.tg.foe .btbig{left:70%}
 .bttg{position:absolute;right:-2%;top:9%;width:min(54vw,240px);z-index:2;will-change:transform;animation:btin .4s ease-out both,bthurt .6s var(--I) ease-out}.btcut.foe .bttg{right:auto;left:-2%}
+.btcut.tg .btdd:not(.g){left:auto;right:5%;bottom:auto;top:43%;transform-origin:70% 60%}.btcut.tg.foe .btdd:not(.g){right:auto;left:5%;transform-origin:30% 60%}.btcut.tg:not(.foe) .btkj{right:auto;left:6%}
 .bttg .avsvg,.bttg .kjsvg{width:100%!important;height:auto!important;display:block}.bttg .avsvg{transform:scaleX(-1)}.btcut.foe .bttg .avsvg{transform:none}
 @keyframes btin{from{opacity:0;transform:translateY(-20px)}}@keyframes bthurt{0%{transform:none}15%{transform:translateX(14%) rotate(6deg) scale(.94)}35%{transform:translateX(-5%) rotate(-3deg)}60%{transform:translateX(3%)}100%{transform:none}}
 .btcut.foe .bttg{animation-name:btin,bthurtf}@keyframes bthurtf{0%{transform:none}15%{transform:translateX(-14%) rotate(-6deg) scale(.94)}35%{transform:translateX(5%) rotate(3deg)}60%{transform:translateX(-3%)}100%{transform:none}}body.cuton>*:not(.btcut):not(#toast):not(svg){visibility:hidden}
@@ -3102,7 +3103,7 @@ $('#modeSheet').addEventListener('click',e=>{const b=e.target.closest('[data-m]'
 $('#modeSw').onclick=()=>modeOpen();
 
 $('#reloadBtn').onclick=()=>{toast('↻ Getting the latest version…');setTimeout(()=>{try{location.reload()}catch(e){location.href=location.href}},400)};
-(()=>{const V='202612170445';const C=window.Capacitor;if(!C)return;
+(()=>{const V='202612170505';const C=window.Capacitor;if(!C)return;
 const P=C.Plugins||{};
 function install(j){const FS=P.Filesystem,FO=P.FileOpener;
  if(!FS||!FO||!FS.downloadFile){window.open(j.apk,'_system');return}
