@@ -2877,17 +2877,39 @@ $('#home').addEventListener('click',e=>{if(APPMODE!=='adventure')return;const b=
  else if(d.pvf)pvCall('pvp_forfeit',{p_match:d.pvf});
  else if(d.pvr){pvLoad();duelRefresh()}
  else if(d.pvopen)pvOpen(d.pvopen)});
+/* fair matchmaking: queue pairs players close in level and lessons done, widening with wait. Nearby = opt-in, 4-char geohash (~40 km) only */
+/* REQ_MAIL: online play needs a verified email. Off until custom SMTP (Gmail) is set up; then flip to true and run email-required.sql */
+const REQ_MAIL=false,needMail=()=>REQ_MAIL&&!(CL.s&&CL.s.user&&CL.s.user.email&&!CL.s.user.is_anonymous);
+let MM=null,mmIv=0;const GH='0123456789bcdefghjkmnpqrstuvwxyz';
+function geohash4(la,lo){let a=[-90,90],b=[-180,180],h='',bit=0,ch=0,ev=true;while(h.length<4){const r=ev?b:a,v=ev?lo:la,m=(r[0]+r[1])/2;if(v>=m){ch=ch*2+1;r[0]=m}else{ch=ch*2;r[1]=m}ev=!ev;if(++bit===5){h+=GH[ch];bit=0;ch=0}}return h}
+function mmArea(){return new Promise(res=>{if(!navigator.geolocation)return res(null);navigator.geolocation.getCurrentPosition(p=>res(geohash4(p.coords.latitude,p.coords.longitude)),()=>res(null),{enableHighAccuracy:false,maximumAge:18e5,timeout:9000})})}
+const mmProg=()=>PATHS.flatMap(p=>p.lessons).filter(ldone).length;
+function mmWin(w){return w>=180?null:{lv:Math.floor(1+w/8),pr:Math.floor(2+w/5)}}
+async function mmStart(){if(needMail())return homeRender();if(DEV||!DB||!ME||MM)return;PV=null;MM={t0:Date.now(),wait:0,others:0,near:!!ADV.near,area:null,busy:1};homeRender();pushMe(true);
+ if(ADV.near){MM.area=await mmArea();if(!MM)return;if(!MM.area){MM.near=false;toast('📍 Location is off, so searching everyone instead')}}
+ await new Promise(r=>setTimeout(r,400));if(!MM)return;
+ try{mmGot(await sb('rpc/mm_join',{method:'POST',body:{...pvMine(),p_prog:mmProg(),p_near:MM.near,p_area:MM.area}}))}catch(e){MM=null;toast(AE(e.message));homeRender();return}
+ clearInterval(mmIv);mmIv=setInterval(mmTick,3500)}
+async function mmTick(){if(!MM){clearInterval(mmIv);return}if(MM.busy>1)return;MM.busy=2;try{mmGot(await sb('rpc/mm_poll',{method:'POST',body:{}}))}catch(e){}if(MM)MM.busy=0}
+async function mmGot(r){if(!MM||!r)return;MM.busy=0;
+ if(r.status==='matched'){clearInterval(mmIv);const near=r.near;MM=null;toast(near?'📍 <b>Opponent found nearby!</b>':'⚔ <b>Opponent found!</b>');await pvLoad();adv();pvOpen(r.match_id);return}
+ if(r.status==='idle'){clearInterval(mmIv);MM=null;homeRender();return}
+ MM.wait=r.wait|0;MM.others=r.others|0;const t=$('#mmBox');if(t&&ADV.view==='duels')t.outerHTML=mmHTML()}
+async function mmStop(){clearInterval(mmIv);MM=null;homeRender();try{await sb('rpc/mm_leave',{method:'POST',body:{}})}catch(e){}}
+function mmHTML(){if(!MM)return '';const w=MM.wait,W=mmWin(w),near=MM.near&&w<60;
+ return `<div class="aq" id="mmBox"><div><b>${MM.busy&&!w?'Joining the queue…':'Searching for a fair opponent…'}</b> <small>${Math.floor(w/60)}:${String(w%60).padStart(2,'0')}</small><br><small>${W?`Within ±${W.lv} levels and ±${W.pr} lessons`:'Any level now'}${near?' · 📍 your area first':MM.near?' · nobody nearby yet, searching everyone':''} · ${MM.others} other${MM.others===1?'':'s'} searching</small></div><button class="btn" data-mmstop="1">Cancel</button><div></div></div>`}
 function duelsView(el){const P=power(),fr=FRIENDS,busy=new Set(MATCHES.filter(m=>m.status==='pending'||m.status==='active').map(pvOpId));
  const card=(m,btn)=>`<div class="aq"><div class="row2" style="justify-content:flex-start;gap:10px"><div class="fmini">${avatarSVG(cleanLook((m.state[pvOp(m)]||PLAYERS[pvOpId(m)]||{}).look))}</div><div><b>${AE(pvOpName(m))}</b><br><small>${m.status==='pending'?(m.p2===ME?'Challenged you':'Waiting for them to accept'):m.status==='done'?(m.winner===ME?'You won':'You lost'):m.state[pvMe(m)].hp+' HP vs '+m.state[pvOp(m)].hp+' HP · turn '+m.turn_no}</small></div></div><button class="btn ${btn?'pri':''}" data-pvopen="${m.id}">${btn||'View'}</button></div>`;
  const who=(id,v,extra,btns)=>`<div class="aq"><div class="row2" style="justify-content:flex-start;gap:10px"><div class="fmini">${avatarSVG(cleanLook(v.look))}</div><div><b>${AE(String(v.name||'Traveller').slice(0,18))}</b> <small>${v.tag!=null?'#'+String(v.tag).padStart(4,'0'):''}</small><br><small>Lv ${v.lv|0}${extra||''}</small></div></div><div class="row2" style="gap:6px">${btns}</div></div>`;
  let body='';
  if(DB===false)body=`<div class="aq"><div><b>${DEV?'Duels are off in developer mode':'Duels need an internet connection'}</b><br><small>${DEV?'Exit developer mode to duel friends.':'Connect to the internet, then open the dojo again.'}</small></div><button class="btn" data-dretry="1">Retry</button><div></div></div>`;
+ else if(needMail())body=`<div class="aq"><div><b>Add your email to play online</b><br><small>Duels, matchmaking and friends are tied to your email so your character stays yours. Solo play doesn’t need it.</small></div><button class="btn pri" data-mailgo="1">Add email</button><div></div></div>`;
  else if(!DB||!ME)body='<p class="lsub">Connecting to the dojo…</p>';
  else{const mine=MATCHES.filter(pvNeedsMe),wait=MATCHES.filter(m=>(m.status==='active'||m.status==='pending')&&!pvNeedsMe(m)),done=MATCHES.filter(m=>m.status==='done').slice(0,5);
  const chal=(id,open)=>busy.has(id)?'<small>In a duel</small>':(FRIENDS.includes(id)||open)?`<button class="btn" data-chal="${AE(id)}">Challenge</button>`:'';
  const srBtns=v=>FRIENDS.includes(v.id)?chal(v.id,true):REQIN.includes(v.id)?`<button class="btn pri" data-facc="${v.id}">Accept</button>`:REQOUT.includes(v.id)?'<small>Request sent</small>'+chal(v.id,v.open_challenges):`<button class="btn" data-freq="${v.id}">Add friend</button>`+chal(v.id,v.open_challenges);
- body=`<div class="abtns" style="margin:6px 0 12px"><button class="btn pri" data-prand="1">⚔ Random match</button><button class="btn" data-dopen="1">${ADV.openDuel?'✓ Anyone can challenge me':'Friends only can challenge me'}</button></div>
- <p class="lsub" style="margin:-4px 0 10px"><small>${ADV.openDuel?'You’re open to challenges from anyone and can be picked for random matches. Tap to make it friends only.':'Only friends can challenge you. Tap to let anyone challenge you and join random matches.'}</small></p>
+ body=`<div class="abtns" style="margin:6px 0 12px">${MM?'':'<button class="btn pri" data-mm="1">⚔ Find a fair match</button>'}<button class="btn" data-mmnear="1">${ADV.near?'📍 Nearby: on':'📍 Nearby: off'}</button><button class="btn" data-dopen="1">${ADV.openDuel?'✓ Anyone can challenge me':'Friends only can challenge me'}</button></div>
+ <p class="lsub" style="margin:-4px 0 10px"><small>${ADV.openDuel?'You’re open to challenges from anyone and can be picked for random matches. Tap to make it friends only.':'Only friends can challenge you. Tap to let anyone challenge you and join random matches.'}<br>Find a fair match puts you in a queue with players close to your level and lessons done. The longer you wait, the wider it looks. ${ADV.near?'Nearby is on: it checks your rough area (about 40 km) once per search and only that is shared, never your exact spot or distance. If nobody is near after a minute, it searches everyone.':'Turn on Nearby to look for players in your area first. Few players may be near you, so it falls back to everyone.'}</small></p>${mmHTML()}
  ${mine.length?`<p class="podl">Your turn</p>${mine.map(m=>card(m,m.status==='pending'?'Answer':'Play')).join('')}`:''}
  ${REQIN.length?`<p class="podl" style="margin-top:14px">Friend requests</p>${REQIN.map(id=>who(id,PLAYERS[id]||{},'',`<button class="btn" data-fdec="${id}">Decline</button><button class="btn pri" data-facc="${id}">Accept</button>`)).join('')}`:''}
  ${wait.length?`<p class="podl" style="margin-top:14px">Waiting for opponent</p>${wait.map(m=>card(m)).join('')}`:''}
@@ -2908,6 +2930,8 @@ $('#home').addEventListener('click',e=>{if(APPMODE!=='adventure')return;const b=
  else if(d.fdec)frCall('friend_respond',{p_from:d.fdec,p_accept:false});
  else if(d.frem){if(b.dataset.sure){frCall('friend_remove',{p_other:d.frem},()=>'Friend removed')}else{b.dataset.sure=1;b.textContent='Remove?'}}
  else if(d.dopen){ADV.openDuel=!ADV.openDuel;advSave();lastPush='';pushMe(true);homeRender()}
+ else if(d.mailgo)clRender(true);else if(d.mm)mmStart();else if(d.mmstop)mmStop();
+ else if(d.mmnear){ADV.near=!ADV.near;advSave();if(ADV.near&&!MM)mmArea().then(a=>{if(!a){ADV.near=false;advSave();toast('📍 Location permission is off. Nearby needs it; normal matchmaking still works.')}homeRender()});homeRender()}
  else if(d.prand){PV=null;pushMe(true);setTimeout(()=>pvCall('pvp_random',pvMine(),true),300)}});
 $('#home').addEventListener('click',e=>{if(APPMODE!=='adventure')return;const b=e.target.closest('button');if(!b)return;
  if(b.dataset.addf){const f=b.dataset.addf;if(!ADV.friends.includes(f))ADV.friends.push(f);advSave();if(isId(f))sb('friends',{method:'POST',body:{friend_id:f},prefer:'resolution=ignore-duplicates,return=minimal'}).catch(()=>{});homeRender()}
@@ -3019,7 +3043,7 @@ $('#modeSheet').addEventListener('click',e=>{const b=e.target.closest('[data-m]'
 $('#modeSw').onclick=()=>modeOpen();
 
 $('#reloadBtn').onclick=()=>{toast('↻ Getting the latest version…');setTimeout(()=>{try{location.reload()}catch(e){location.href=location.href}},400)};
-(()=>{const V='202612170020';const C=window.Capacitor;if(!C)return;
+(()=>{const V='202612170230';const C=window.Capacitor;if(!C)return;
 const P=C.Plugins||{};
 function install(j){const FS=P.Filesystem,FO=P.FileOpener;
  if(!FS||!FO||!FS.downloadFile){window.open(j.apk,'_system');return}
@@ -3055,7 +3079,7 @@ const TUTA=[
  {s:'.qlist li.on .btn',a:1,t:'Start your first quest',x:'Tap Go.'},
  {s:'.lgo',t:'Your first lesson',x:'Read the phrases and hooks, then Start practice. In Adventure, new lessons unlock as you travel, so you always learn in the right order. When you pass a lesson, Continue journey takes you to your next quest and on toward the boss. The smaller Next lesson button just carries on through the lesson list.'},
  {s:'#bellBtn',t:'Notifications',x:'The bell shows duel turns, friend requests, daily quests, reviews due and surprise kaiju attacks. A red number means something is waiting for you.'},
- {s:'#tutBtn',t:'Replay any time',x:'Tap ? to see this tour again. Side quests on the Journey screen give extra XP and mon. In your profile, Duels lets you search for friends by name and fight them turn by turn, or find a random opponent near your level; a red badge shows when it’s your move. On your turn, answer 3 questions for Ki, then use as many moves as your Ki allows and tap End turn. Buy new moves in the Market’s Moves tab, win gold ones from region bosses, and tap Summon in a fight to see the moves your summon has learned. Good luck!'}];
+ {s:'#tutBtn',t:'Replay any time',x:'Tap ? to see this tour again. Side quests on the Journey screen give extra XP and mon. In your profile, Duels lets you search for friends by name and fight them turn by turn, or tap Find a fair match to wait for a player close to your level and progress (turn on 📍 Nearby to look in your rough area first); a red badge shows when it’s your move. On your turn, answer 3 questions for Ki, then use as many moves as your Ki allows and tap End turn. Buy new moves in the Market’s Moves tab, win gold ones from region bosses, and tap Summon in a fight to see the moves your summon has learned. Good luck!'}];
 let TU=null;
 function tutSteps(){return APPMODE==='adventure'?TUTA:TUTC}
 function tutEnd(){store.set('pj-tut',1);TU=null;document.querySelectorAll('.tutspot,.tuttip,.tutov').forEach(x=>x.remove())}
@@ -3101,6 +3125,7 @@ function devOpen(){let m=$('#devSheet');if(!m){m=document.createElement('div');m
  <h3>Boss fight</h3><div class="dvg"><select id="dvBoss">${O(CITIES.map(c=>['city:'+c.boss,c.n+' · '+c.bn]).concat(REGIONS.map(r=>['region:'+r.id,'Region · '+r.bn]),[['region:final','Final · '+FINAL.n]]))}</select><button class="btn pri" data-dv="fight">Fight now</button></div>
  <h3>Summons</h3><div class="dvg"><select id="dvSum">${O(SUMS.map(s=>[s.id,s.n+' · stage '+evoSt(s.id)+' · bond '+bondOf(s.id)]))}</select><button class="btn" data-dv="st1">Stage 1</button><button class="btn" data-dv="st2">Stage 2</button><button class="btn" data-dv="st3">Stage 3</button><button class="btn" data-dv="evo">Play evolution</button><button class="btn" data-dv="comp">Make companion</button></div>
  <h3>Popups</h3><div class="dvg"><select id="dvDrop">${O(DROPS.map(d=>[d.id,d.n+' · '+dropBoss(d)]))}</select><button class="btn" data-dv="drop">Show drop popup</button><button class="btn" data-dv="cut">Show attack cut-in</button><button class="btn" data-dv="tut">Replay tutorial</button></div>
+ <h3>Matchmaking</h3><div class="dvg"><button class="btn" data-dv="mmrules">Show search widening</button><button class="btn" data-dv="mmarea">Check my rough area</button></div>
  <h3>Reset</h3><div class="dvg"><button class="btn" data-dv="streak">Streak</button><button class="btn" data-dv="quests">Daily quests</button><button class="btn" data-dv="dojo">Review dojo</button><button class="btn" data-dv="bond">Bond cap today</button><button class="btn" data-dv="wipe">All progress</button></div>
  <h3>Leave</h3><div class="dvg"><button class="btn pri" data-dv="exit">Exit and restore my real progress</button></div>
  <button class="lpeek" data-dv="close" style="display:block;margin:12px auto 0">Close</button></div>`;
@@ -3108,7 +3133,9 @@ function devOpen(){let m=$('#devSheet');if(!m){m=document.createElement('div');m
 function devClose(){const m=$('#devSheet');if(m)m.hidden=true;document.body.classList.remove('noscroll')}
 function devSt(id,st){if(!ADV.bond||typeof ADV.bond!=='object')ADV.bond={};ADV.bond[id]=st===3?100:st===2?40:0;if(!ADV.owned.includes(id))ADV.owned.push(id)}
 function devClick(e){const b=e.target.closest('[data-dv]');if(!b){if(e.target.id==='devSheet')devClose();return}const a=b.dataset.dv,v=id=>($('#'+id)||{}).value;
- if(a==='close')return devClose();if(a==='exit')return devExit();
+ if(a==='close')return devClose();
+ if(a==='mmrules')return toast([0,15,30,60,120,180].map(w=>{const W=mmWin(w);return w+'s: '+(W?'±'+W.lv+' lv, ±'+W.pr+' lessons':'any')+(w<60?' (nearby first)':'')}).join('<br>')+'<br>Your lessons done: '+mmProg());
+ if(a==='mmarea'){mmArea().then(h=>toast(h?'📍 Area code '+h+' (about 40 km wide)':'📍 No location: permission off or unavailable'));return}if(a==='exit')return devExit();
  if(a==='moves'){ADV.mv={};BMOVES.forEach(m=>{if(m.p)ADV.mv[m.id]=1});advSave();toast('All shop moves learned');return devOpen()}
  if(a==='cut'){devClose();const mv=BMOVES[Math.floor(Math.random()*BMOVES.length)];return cutIn({mv:mv.id,art:avatarSVG(cleanLook(ADV.look)),k:mv.k,who:ADV.name||'You',n:mv.n,d:123,h:mv.h?40:0})}
  if(a==='wipe'){if(!confirm('Wipe all progress inside the sandbox? Your real progress still comes back when you exit.'))return;Object.keys(localStorage).filter(k=>k.startsWith('pj-')&&k!=='pj-mode').forEach(k=>localStorage.removeItem(k));return location.reload()}
