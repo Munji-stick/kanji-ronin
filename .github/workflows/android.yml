@@ -44,8 +44,16 @@ jobs:
           KS: ${{ secrets.ANDROID_DEBUG_KEYSTORE }}
         run: |
           if [ -n "$KS" ]; then echo "$KS" | base64 -d > build/android/app/kanji.keystore; printf '\nandroid { signingConfigs { debug { storeFile file("kanji.keystore"); storePassword "android"; keyAlias "androiddebugkey"; keyPassword "android" } } }\n' >> build/android/app/build.gradle; echo "Using fixed key"; else echo "::warning::ANDROID_DEBUG_KEYSTORE secret not set"; fi
+      - name: Reuse downloaded Gradle libraries (fewer Maven requests, avoids 429 rate limits)
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-cap7-${{ hashFiles('build/android/build.gradle', 'build/android/app/build.gradle', 'build/android/gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: gradle-cap7-
       - name: Build APK
-        run: cd build/android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+        run: cd build/android && chmod +x gradlew && (./gradlew assembleDebug --no-daemon || (echo "Retrying after a pause (Maven rate limit)"; sleep 90; ./gradlew assembleDebug --no-daemon))
       - name: Check the APK is signed with the fixed key
         run: |
           AS=$(ls -d $ANDROID_HOME/build-tools/*/ | sort -V | tail -1)apksigner
