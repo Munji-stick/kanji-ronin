@@ -783,7 +783,7 @@ function clRender(open){const m=$('#cloudSheet');if(!m)return;if(open){m.hidden=
    :u.is_anonymous?`<input id="clMail" class="search" type="email" placeholder="you@example.com" style="margin:6px 0"><button class="btn pri" data-cl="link" style="width:100%;padding:12px">Save my progress to this email</button><button class="lpeek" data-cl="signin" style="display:block;margin:8px auto 0">Already have an account? Sign in</button>`
    :`<button class="btn" data-cl="signout" style="width:100%;padding:12px">Sign out</button>`}
   <p style="margin-top:18px;text-align:center"><button class="lpeek" data-cl="delete">${CL.del?'Tap again to permanently delete your cloud account':'Delete my cloud account'}</button></p>`}`}
- m.innerHTML=`<div class="mbox">${b}<button class="lpeek" data-cl="close" style="display:block;margin:10px auto 0">Close</button></div>`}
+ m.innerHTML=`<div class="mbox">${b}<button class="lpeek" data-cl="close" style="display:block;margin:10px auto 0">Close</button><p class="lsub" style="text-align:center;margin:8px 0 0"><small><a href="https://munji-stick.github.io/kanji-ronin/privacy.html" target="_blank" rel="noopener">Privacy policy</a> · <a href="https://munji-stick.github.io/kanji-ronin/delete-account.html" target="_blank" rel="noopener">Account deletion</a></small></p></div>`}
 function clClose(){$('#cloudSheet').hidden=true;document.body.classList.remove('noscroll');CL.del=0}
 async function clAct(a){const u=CL.s&&CL.s.user;CL.err='';
  try{if(a==='close')return clClose();
@@ -3271,7 +3271,7 @@ $('#modeSheet').addEventListener('click',e=>{const b=e.target.closest('[data-m]'
 $('#modeSw').onclick=()=>modeOpen();
 
 $('#reloadBtn').onclick=()=>{toast('↻ Getting the latest version…');setTimeout(()=>{try{location.reload()}catch(e){location.href=location.href}},400)};
-(()=>{const V='202612180230';const C=window.Capacitor;if(!C)return;
+(()=>{const V='202612180300';const C=window.Capacitor;if(!C||window.KR_STORE)return;
 const P=C.Plugins||{};
 function install(j){const FS=P.Filesystem,FO=P.FileOpener;
  if(!FS||!FO||!FS.downloadFile){window.open(j.apk,'_system');return}

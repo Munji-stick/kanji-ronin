@@ -72,3 +72,72 @@ jobs:
           name: Kanji Ronin (latest build)
           make_latest: true
           files: build/android/app/build/outputs/apk/debug/kanji-ronin.apk
+  aab:
+    # Google Play build: no self-updater, no install-other-apps permission, targets the API level Play requires.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - name: Wrap the web app with Capacitor (store build)
+        run: |
+          mkdir -p build/www && cp index.html manifest.webmanifest icon-*.png build/www/
+          sed -i '0,/<head>/s##<head><script>window.KR_STORE=1</script>#' build/www/index.html
+          grep -c KR_STORE=1 build/www/index.html
+          cd build
+          npm init -y >/dev/null
+          npm i @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/local-notifications@7
+          npx cap init "Kanji Ronin" com.munjistick.kanjironin --web-dir www
+          node -e "const f='capacitor.config.json',c=JSON.parse(require('fs').readFileSync(f));c.android={...(c.android||{}),adjustMarginsForEdgeToEdge:'force'};require('fs').writeFileSync(f,JSON.stringify(c,null,2))"
+          npx cap add android
+          npx cap sync android
+          sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#&\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />#' android/app/src/main/AndroidManifest.xml
+          sed -i 's|<style name="AppTheme.NoActionBar" parent="\([^"]*\)">|&\n        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>\n        <item name="android:statusBarColor">#14241b</item>|' android/app/src/main/res/values/styles.xml
+          sed -i -E 's/(compileSdkVersion|targetSdkVersion) = [0-9]+/\1 = 36/' android/variables.gradle
+          grep -E "compileSdk|targetSdk" android/variables.gradle
+          echo "android.suppressUnsupportedCompileSdk=36" >> android/gradle.properties
+          VN=$(node -p "require('../version.json').v")
+          sed -i -E "s/versionCode [0-9]+/versionCode ${{ github.run_number }}/; s/versionName \"[^\"]*\"/versionName \"$VN\"/" android/app/build.gradle
+          grep -E "versionCode|versionName" android/app/build.gradle
+      - name: App icon
+        run: |
+          for d in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
+            for f in ic_launcher ic_launcher_round ic_launcher_foreground; do
+              p=build/android/app/src/main/res/mipmap-$d/$f.png; [ -f "$p" ] && cp icon-192.png "$p"
+            done
+          done
+          rm -f build/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher*.xml
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-cap7-aab-${{ hashFiles('build/android/build.gradle', 'build/android/app/build.gradle', 'build/android/gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: gradle-cap7-
+      - name: Build release bundle
+        run: cd build/android && chmod +x gradlew && (./gradlew bundleRelease --no-daemon || (sleep 90; ./gradlew bundleRelease --no-daemon))
+      - name: Sign with the upload key (only if the secrets are set; otherwise it is signed by hand)
+        env:
+          KS: ${{ secrets.UPLOAD_KEYSTORE }}
+          KSP: ${{ secrets.UPLOAD_KEYSTORE_PASSWORD }}
+        run: |
+          A=build/android/app/build/outputs/bundle/release/app-release.aab
+          if [ -n "$KS" ] && [ -n "$KSP" ]; then
+            echo "$KS" | base64 -d > up.jks
+            jarsigner -keystore up.jks -storepass "$KSP" -sigalg SHA256withRSA -digestalg SHA-256 "$A" upload
+            cp "$A" kanji-ronin-play.aab
+          else
+            echo "::notice::Upload key secrets not set; publishing the unsigned bundle"
+            cp "$A" kanji-ronin-play-unsigned.aab
+          fi
+          rm -f up.jks
+      - name: Publish bundle
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: play-build
+          name: Kanji Ronin (Play Store bundle)
+          prerelease: true
+          make_latest: false
+          files: kanji-ronin-play*.aab
