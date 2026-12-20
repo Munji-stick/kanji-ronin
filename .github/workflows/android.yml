@@ -65,6 +65,8 @@ jobs:
         with:
           name: kanji-ronin-apk
           path: build/android/app/build/outputs/apk/debug/app-debug.apk
+      - name: Read app version
+        run: echo "VN=$(node -p "require('./version.json').v")" >> $GITHUB_ENV
       - name: Publish APK as a download
         uses: softprops/action-gh-release@v2
         with:
@@ -72,6 +74,14 @@ jobs:
           name: Kanji Ronin (latest build)
           make_latest: true
           files: build/android/app/build/outputs/apk/debug/kanji-ronin.apk
+      # The app offers updates from these notes, so they change only after the APK above is uploaded
+      - name: Mark the release with the app version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ID=$(gh api repos/${{ github.repository }}/releases/tags/latest --jq .id)
+          gh api -X PATCH repos/${{ github.repository }}/releases/$ID -f body="Kanji Ronin v=${VN}"
+
   aab:
     # Google Play build: no self-updater, no install-other-apps permission, targets the API level Play requires.
     runs-on: ubuntu-latest

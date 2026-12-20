@@ -3414,7 +3414,7 @@ $('#modeSheet').addEventListener('click',e=>{const b=e.target.closest('[data-m]'
 $('#modeSw').onclick=()=>modeOpen();
 
 $('#reloadBtn').onclick=()=>{toast('↻ Getting the latest version…');setTimeout(()=>{try{location.reload()}catch(e){location.href=location.href}},400)};
-(()=>{const V='202612200620';const C=window.Capacitor;if(!C||window.KR_STORE)return;
+(()=>{const V='202612200630';const C=window.Capacitor;if(!C||window.KR_STORE)return;
 const P=C.Plugins||{};
 function install(j,tries){tries=tries|0;const FS=P.Filesystem,FO=P.FileOpener;
  if(!FS||!FO||!FS.downloadFile){window.open(j.apk,'_system');return}
@@ -3431,7 +3431,10 @@ function install(j,tries){tries=tries|0;const FS=P.Filesystem,FO=P.FileOpener;
   msg.textContent='Download complete. Tap Install, then Update on the next screen. Your progress is kept.';
   bt.innerHTML='<button class="btn pri">Install</button><button class="btn">Later</button>';
   bt.children[0].onclick=()=>go().catch(()=>{msg.textContent='Android blocked the installer. Allow Kanji Ronin to install unknown apps in Settings, then tap Install again.'});bt.children[1].onclick=()=>o.remove();go().catch(()=>{})}).catch(fail)}
-fetch('https://munji-stick.github.io/kanji-ronin/version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(!j||!j.v||j.v<=V)return;const b=document.createElement('div');b.className='updbar';b.innerHTML='<span><b>Update available</b><br>A new version of Kanji Ronin is ready.</span><button class="btn pri">Update</button><button class="btn" aria-label="Dismiss">Later</button>';b.children[1].onclick=()=>{b.remove();install(j)};b.children[2].onclick=()=>b.remove();document.body.appendChild(b)}).catch(()=>{})})();
+/* only offer an update once the new APK is really on the release (its notes carry v=<version>), so a half-finished build can't cause an update loop */
+fetch('https://api.github.com/repos/Munji-stick/kanji-ronin/releases/tags/latest',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(rel=>{const m=rel&&/v=(\d{12})/.exec(rel.body||''),a=rel&&(rel.assets||[]).find(x=>x.name==='kanji-ronin.apk'&&x.state==='uploaded');if(!m||!a||m[1]<=V)return;const j={v:m[1],apk:a.browser_download_url};
+ const sk=+(localStorage.getItem('kr-updlater-'+j.v)||0);if(sk&&Date.now()-sk<6*3600e3)return;
+ const b=document.createElement('div');b.className='updbar';b.innerHTML='<span><b>Update available</b><br>A new version of Kanji Ronin is ready.</span><button class="btn pri">Update</button><button class="btn" aria-label="Dismiss">Later</button>';b.children[1].onclick=()=>{b.remove();install(j)};b.children[2].onclick=()=>{try{localStorage.setItem('kr-updlater-'+j.v,Date.now())}catch(e){}b.remove()};document.body.appendChild(b)}).catch(()=>{})})();
 
 /* ---------- tutorial (guided) ---------- */
 const TUTC=[
