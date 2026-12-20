@@ -237,6 +237,17 @@ html[data-mode=dark] .amap{background:linear-gradient(180deg,#1c2f3a,#1a2b22)}
 .ame{position:absolute;transform:translate(0,-60%);font-size:30px;z-index:2;animation:bob 1.6s ease-in-out infinite}@keyframes bob{50%{transform:translate(0,-75%)}}
 .chap{margin-top:12px;padding:16px;border-radius:6px;background:var(--card);border:1px solid var(--line)}.cintro{margin:6px 0 10px;font-size:15px;line-height:1.45}
 .qbar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-bottom:8px}.qbar i{display:block;height:100%;background:#1f8a4c}
+.qtrail{margin-top:4px}.trow{display:flex;align-items:center;padding:6px 2px}
+.tnode{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--mute);background:transparent;padding:0;display:grid;place-items:center;font-size:11px;font-weight:700;color:#fff;cursor:pointer;opacity:.75}
+.tnode.tprac{border-radius:5px;transform:rotate(45deg)}.tnode.tprac.done{font-size:0}
+.tnode.done{background:#1f8a4c;border-color:#1f8a4c;opacity:1}.tnode.on{border-color:#e0a030;background:#b86a00;opacity:1;animation:tpulse 1.6s ease-in-out infinite}
+.tnode.sel{outline:2px solid var(--ink,#fff);outline-offset:3px}
+.tnode.tboss{width:34px;height:34px;border-radius:8px;border:2px solid #7a3a1a;background:#3a1d0f;color:#f0c890;font-size:18px;transform:none}.tnode.tboss.on{border-color:#e0a030;opacity:1}
+.tlink{flex:1;min-width:6px;height:0;border-top:3px dotted var(--mute);opacity:.6;margin:0 3px}.tlink.done{border-top-color:#1f8a4c;opacity:1}
+@keyframes tpulse{0%,100%{box-shadow:0 0 0 0 rgba(224,160,48,.6)}50%{box-shadow:0 0 0 6px rgba(224,160,48,0)}}
+.tmeta{margin:2px 0 8px;font-size:13px;color:var(--mute)}
+.qcur{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:10px}.qcur>div{flex:1;min-width:0}.qcur small{display:block;color:var(--mute)}
+.qcur.done .qdot{background:#1f8a4c;color:#fff}.qcur.on .qdot{background:#b86a00;color:#fff}.qcur.todo{opacity:.8}
 .qlist{list-style:none;margin:0;padding:0}.qlist li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.qlist li:first-child{border-top:0}.qlist li>div{flex:1;min-width:0}.qlist small{display:block;color:var(--mute)}
 .qdot{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--line);color:var(--mute)}
 .qlist li.done .qdot{background:#1f8a4c;color:#fff}.qlist li.done b{color:var(--mute);text-decoration:line-through}.qlist li.on .qdot{background:#b86a00;color:#fff}.qlist li.todo{opacity:.7}
@@ -2616,10 +2627,14 @@ function mapOpen(o){o=o||{};const old=document.querySelector('.mapfull');if(old)
  const rs=()=>{if(!document.body.contains(f)){window.removeEventListener('resize',rs);return}setW(W);clampT(W);apply()};window.addEventListener('resize',rs)}
 
 /* ---------- story & side quests ---------- */
-function storyOf(c){if(!c)return {lv:2,ch:'',intro:'',q:[]};const p=PATHS.find(x=>x.id===c.train),t=ADV.tier[c.id]|0,n=p?p.lessons.length:1,q=[];
- for(let i=0;i<Math.min(3,n);i++)q.push({k:'les',p:c.train,i,t:'Learn: '+(p?p.lessons[i].t:c.topic)});
- const k=c.train==='num'?'num':'quiz';while(q.length<4)q.push({k,n:6+3*t+(q.length-3)*4,t:(k==='num'?'Get ':'Answer ')+(6+3*t+(q.length-3)*4)+(k==='num'?' number answers right':' quiz questions right')});
- return {lv:TIERLV[Math.min(TIERLV.length-1,t)],ch:'Chapter '+(t+1)+' · '+c.topic,intro:c.intro,q}}
+/* steps to each boss vary: harder topics (new scripts, numbers, big word sets, emergencies) get more lessons and practice; later chapters add a practice step */
+const QDIFF={basics:0,talk:0,feel:0,weather:0,num:2,words:2,sick:2,kana1:2,kana2:2,kana3:2};
+function storyOf(c){if(!c)return {lv:2,ch:'',intro:'',q:[],w:0};const p=PATHS.find(x=>x.id===c.train),t=ADV.tier[c.id]|0,n=p?p.lessons.length:1,q=[],w=QDIFF[c.train]??1;
+ const want=Math.min(5,2+w+(t>=3?1:0)),L=Math.min(n,want);
+ for(let i=0;i<L;i++)q.push({k:'les',p:c.train,i,t:'Learn: '+(p?p.lessons[i].t:c.topic)});
+ const P=1+(t>=2?1:0)+(w===2?1:0)+Math.min(2,want-L),k=c.train==='num'?'num':'quiz';
+ for(let j=0;j<P;j++){const m=6+3*t+j*4;q.push({k,n:m,t:(k==='num'?'Get ':'Answer ')+m+(k==='num'?' number answers right':' quiz questions right')})}
+ return {lv:TIERLV[Math.min(TIERLV.length-1,t)],ch:'Chapter '+(t+1)+' · '+c.topic,intro:c.intro,q,w}}
 const STORY=new Proxy({},{get:(o,id)=>storyOf(CITIES.find(c=>c.id===id))});
 const SIDEQ=[
  {k:'quiz',n:8,xp:50,mon:20,t:'Answer 8 quiz questions right',e:''},{k:'quiz',n:15,xp:90,mon:35,t:'Answer 15 quiz questions right',e:''},
@@ -2634,22 +2649,30 @@ function chBase(cid){if(!ADV.cbase[cid])ADV.cbase[cid]={...ADV.cnt};return ADV.c
 function qMet(cid,q){if(q.k==='les'){const p=PATHS.find(x=>x.id===q.p),l=p&&p.lessons[Math.min(q.i,p.lessons.length-1)];return !!(l&&ldone(l))}
  if(q.k==='scene')return !!ADV.played[q.id];const b=chBase(cid);return cnt(q.k)-(b[q.k]||0)>=q.n}
 function qProg(cid,q){if(q.k==='les'||q.k==='scene')return '';const b=chBase(cid);return Math.min(q.n,cnt(q.k)-(b[q.k]||0))+' / '+q.n}
-function bossReady(c){const s=STORY[c.id],miss=[];const left=s.q.filter((q,i)=>!ADV.qdone[c.id+i]).length;if(left)miss.push(left+' quest'+(left>1?'s':'')+' left');const L=advLv().L;if(L<s.lv)miss.push('reach Lv '+s.lv+' (you’re Lv '+L+')');return miss}
+function bossReady(c){const s=STORY[c.id],miss=[];const left=s.q.filter((q,i)=>!ADV.qdone[c.id+i]).length;if(left)miss.push(left+' step'+(left>1?'s':'')+' left');const L=advLv().L;if(L<s.lv)miss.push('reach Lv '+s.lv+' (you’re Lv '+L+')');return miss}
 let _sweep=false;
 function questSweep(){if(_sweep||APPMODE!=='adventure')return;_sweep=true;try{const cur=advCityState(),c=CITIES[cur];if(!c)return;const s=STORY[c.id];
-  s.q.forEach((q,i)=>{if(!ADV.qdone[c.id+i]&&qMet(c.id,q)){ADV.qdone[c.id+i]=1;advSave();advGain(40,20,'<b>Quest complete:</b> '+q.t+(bossReady(c).length?'':'<br><b>'+c.bn+' awaits!</b>'))}})}finally{_sweep=false}}
+  s.q.forEach((q,i)=>{if(!ADV.qdone[c.id+i]&&qMet(c.id,q)){ADV.qdone[c.id+i]=1;QSEL=null;advSave();advGain(40,20,'<b>Quest complete:</b> '+q.t+(bossReady(c).length?'':'<br><b>'+c.bn+' awaits!</b>'))}})}finally{_sweep=false}}
 function sideFill(){const taken=ADV.side.map(x=>x.t);while(ADV.side.length<3){const pool=SIDEQ.map((q,i)=>i).filter(i=>!taken.includes(i)&&!ADV.side.some(x=>x.t===i)&&!ADV.side.some(x=>SIDEQ[x.t].k===SIDEQ[i].k));const t=pool.length?pool[Math.floor(Math.random()*pool.length)]:0;ADV.side.push({t,b:cnt(SIDEQ[t].k)})}advSave()}
 function sideDone(x){const q=SIDEQ[x.t];return cnt(q.k)-x.b>=q.n}
+let QSEL=null;
+function trailHTML(c,s,first,miss){const N=s.q.length,dn=s.q.filter((q,i)=>ADV.qdone[c.id+i]).length;
+ let sel=QSEL&&QSEL.c===c.id?QSEL.i:(first<0?N:first);if(sel>N)sel=N;
+ const dot=i=>{if(i===N)return `<button class="tnode tboss ${miss.length?'':'on'} ${sel===N?'sel':''}" data-qsel="${N}" aria-label="Boss: ${c.bn}">${c.be}</button>`;
+  const d=ADV.qdone[c.id+i],q=s.q[i];return `<button class="tnode ${d?'done':i===first?'on':'todo'} ${q.k==='les'?'':'tprac'} ${sel===i?'sel':''}" data-qsel="${i}" aria-label="Step ${i+1}: ${q.t}">${d?'✓':''}</button>`};
+ let row='';for(let i=0;i<=N;i++){row+=dot(i);if(i<N)row+=`<i class="tlink ${ADV.qdone[c.id+i]?'done':''}"></i>`}
+ const diff=['Light','Steady','Long'][s.w]||'Steady';
+ let card;if(sel===N)card=`<div class="qcur qboss"><span class="qdot">${c.be}</span><div><small>Boss</small><b>${c.bn}</b><small>${miss.length?'Locked: '+miss.join(', '):'Charge & Strike battle. Win to get its weapon: '+((DROPS.find(d=>d.f==='c:'+c.id)||{}).n||'a boss drop')}</small></div>${miss.length?'<span class="qlock"></span>':`<button class="btn sm pri" data-boss="${c.boss}">Fight</button>`}</div>`;
+ else{const q=s.q[sel],d=ADV.qdone[c.id+sel],on=sel===first,go=q.k==='les'?`data-train="${q.p}" data-tl="${q.i}"`:q.k==='scene'?`data-scn="${q.id}"`:`data-hash="${q.k==='num'?'numbers':'quiz'}"`,pr=!d&&qProg(c.id,q);
+  card=`<div class="qcur ${d?'done':on?'on':'todo'}"><span class="qdot">${d?'✓':sel+1}</span><div><small>Step ${sel+1} of ${N}${d?' · done':on?'':' · later'}</small><b>${q.t}</b>${pr?`<small>${pr}</small>`:''}</div>${on?`<button class="btn sm pri" ${go}>Go</button>`:''}</div>`}
+ return `<div class="qtrail"><div class="trow">${row}</div><p class="tmeta">${dn} of ${N} steps · ${diff} trail</p>${card}</div>`}
 function storyHTML(){const cur=advCityState(),c=CITIES[cur],g=nextGoal();sideFill();
  let main=ADV.visit?visitHTML():'';if(ADV.visit)return main;
  if(g.t==='choose')main+=chooseHTML(g);else if(g.t==='region'||g.t==='final')main=regionCardHTML(g);
  else if(g.t==='done'||!c)main=`<div class="aboss"><b>Every province is yours, Tabi Master.</b><br><small>The Shōgun has fallen. Keep doing side quests to summon the Four Guardians.</small></div>`;
  else{const s=STORY[c.id],first=s.q.findIndex((q,i)=>!ADV.qdone[c.id+i]),miss=bossReady(c),dn=s.q.filter((q,i)=>ADV.qdone[c.id+i]).length;
   main=`<div class="chap"><p class="podl">${s.ch} · ${c.k} ${c.n} (${c.now})</p><p class="cintro">${s.intro}</p>
-  <div class="qbar"><i style="width:${Math.round(dn/s.q.length*100)}%"></i></div>
-  <ol class="qlist">${s.q.map((q,i)=>{const d=ADV.qdone[c.id+i],on=i===first;const go=q.k==='les'?`data-train="${q.p}" data-tl="${q.i}"`:q.k==='scene'?`data-scn="${q.id}"`:`data-hash="${q.k==='num'?'numbers':'quiz'}"`;
-   return `<li class="${d?'done':on?'on':'todo'}"><span class="qdot">${d?'✓':i+1}</span><div><b>${q.t}</b>${!d&&qProg(c.id,q)?`<small>${qProg(c.id,q)}</small>`:''}</div>${on?`<button class="btn sm pri" ${go}>Go</button>`:''}</li>`}).join('')}
-   <li class="${miss.length?'todo':'on'} qboss"><span class="qdot">${c.be}</span><div><b>Boss: ${c.bn}</b><small>${miss.length?'Locked: '+miss.join(', '):'Charge & Strike battle. Win to get its weapon: '+((DROPS.find(d=>d.f==='c:'+c.id)||{}).n||'a boss drop')}</small></div>${miss.length?'<span class="qlock"></span>':`<button class="btn sm pri" data-boss="${c.boss}">Fight</button>`}</li></ol></div>`}
+  ${trailHTML(c,s,first,miss)}</div>`}
  const side=`<div class="sideq"><p class="podl">Side quests · optional, for extra XP and mon</p>${ADV.side.map((x,i)=>{const q=SIDEQ[x.t],d=sideDone(x),p=Math.min(q.n,cnt(q.k)-x.b);
    return `<div class="sq ${d?'ready':''}"><span class="sqe">${q.e}</span><div><b>${q.t}</b><small>${d?'Complete!':p+' / '+q.n} · +${q.xp} XP · ${q.mon}</small></div>${d?`<button class="btn sm pri" data-claim="${i}">Claim</button>`:`<button class="btn sm" data-hash="${q.k==='num'?'numbers':q.k==='les'?'learn':q.k==='scene'?'roleplay':q.k==='duel'?'':'quiz'}" ${q.k==='duel'?'data-adv="duels"':''}>Go</button>`}</div>`}).join('')}</div>`;
  return main+side}
@@ -2744,6 +2767,7 @@ $('#home').addEventListener('click',e=>{if(APPMODE!=='adventure')return;const b=
  if(b.dataset.nick){const f=b.closest('form');nickSave(b.dataset.nick,f&&f.querySelector('input').value);homeRender();return}
  if(b.dataset.dq!=null){dqClaim(+b.dataset.dq);homeRender();return}
  if(b.dataset.dojo){LS.path='dojo';DJ.mode='list';location.hash='learn';learnRender();return}
+ if(b.dataset.qsel!=null){const cc=CITIES[advCityState()];if(cc){QSEL={c:cc.id,i:+b.dataset.qsel};homeRender()}return}
  if(b.dataset.claim!=null){const i=+b.dataset.claim,x=ADV.side[i];if(x&&sideDone(x)){const q=SIDEQ[x.t];ADV.side.splice(i,1);sideFill();advGain(q.xp,q.mon,'<b>Side quest done:</b> '+q.t);homeRender()}return}
  if(b.dataset.scn){const id=b.dataset.scn;location.hash='roleplay';setTimeout(()=>rGo(id),30);return}
  if(b.dataset.hash){location.hash=b.dataset.hash;return}
@@ -3271,7 +3295,7 @@ $('#modeSheet').addEventListener('click',e=>{const b=e.target.closest('[data-m]'
 $('#modeSw').onclick=()=>modeOpen();
 
 $('#reloadBtn').onclick=()=>{toast('↻ Getting the latest version…');setTimeout(()=>{try{location.reload()}catch(e){location.href=location.href}},400)};
-(()=>{const V='202612180310';const C=window.Capacitor;if(!C||window.KR_STORE)return;
+(()=>{const V='202612200450';const C=window.Capacitor;if(!C||window.KR_STORE)return;
 const P=C.Plugins||{};
 function install(j){const FS=P.Filesystem,FO=P.FileOpener;
  if(!FS||!FO||!FS.downloadFile){window.open(j.apk,'_system');return}
@@ -3303,8 +3327,8 @@ const TUTA=[
  {s:'.mapbtn',a:1,t:'The map',x:'Tap the map to see the realm of old Japan.'},
  {s:'.mapfull .mfscroll',t:'The world map',x:'Your ronin stands at your current castle. Red flags mark castles you have taken, gold glowing castles are where you can travel next, and grey ones are still locked. Whole regions sit under fog until you beat the region boss before them, and some teach something new, like hiragana. Drag to look around, and pinch or tap + and − to zoom.'},
  {s:'.mapfull [data-mclose]',a:1,t:'Close the map',x:'Tap Close to head back.'},
- {s:'.qlist',t:'Your quests',x:'Each province has quests to do in order. Finish them and reach the level shown to fight the boss. In boss and kaiju fights, answer questions to charge Ki, tap Attack, stack as many moves as your Ki and bond allow, then tap Unleash. Bosses fight in 3 phases (words, then scenarios, then a 5 second speed round), each has a weak topic that hits for bonus damage, and when one winds up a big attack, answer the next question within 5 seconds to parry and counter.'},
- {s:'.qlist li.on .btn',a:1,t:'Start your first quest',x:'Tap Go.'},
+ {s:'.qtrail',t:'Your trail',x:'Each dot on the dotted path is a step to the province boss: round dots are lessons, diamonds are practice. Green means done and the glowing dot is your next step. Tap any dot to see it. Harder topics (kana, numbers, big word sets) have longer trails, and later chapters add extra practice. Finish every step and reach the level shown to fight the boss. In boss and kaiju fights, answer questions to charge Ki, tap Attack, stack as many moves as your Ki and bond allow, then tap Unleash. Bosses fight in 3 phases (words, then scenarios, then a 5 second speed round), each has a weak topic that hits for bonus damage, and when one winds up a big attack, answer the next question within 5 seconds to parry and counter.'},
+ {s:'.qcur.on .btn',a:1,t:'Start your first quest',x:'Tap Go.'},
  {s:'.lgo',t:'Your first lesson',x:'Read the phrases and hooks, then Start practice. Practice mixes styles at random: fill the gap, match pairs, scenarios, building sentences, speed rounds, memory flips, mini stories and more. You start with romaji; kana appears from level 4 and kanji from level 10, or pick your script in Learn. In Adventure, new lessons unlock as you travel, so you always learn in the right order. When you pass a lesson, Continue journey takes you to your next quest and on toward the boss. The smaller Next lesson button just carries on through the lesson list.'},
  {s:'#bellBtn',t:'Notifications',x:'The bell shows duel turns, friend requests, daily quests, reviews due and surprise kaiju attacks. A red number means something is waiting for you.'},
  {s:'#tutBtn',t:'Replay any time',x:'Tap ? to see this tour again. Side quests on the Journey screen give extra XP and mon. In your profile, Duels (online play needs your email, added under ☁ Cloud save) lets you search for friends by name and fight them turn by turn, or tap Find a fair match to wait for a player close to your level and progress (turn on 📍 Nearby to look in your rough area first; your phone asks for location permission the first time); a red badge shows when it’s your move. When you open a duel, your opponent’s moves since you last looked play out against your character (tap to skip). On your turn, answer 3 questions for Ki, then use as many moves as your Ki allows and tap End turn. Buy new moves in the Market’s Moves tab, win gold ones from region bosses, and tap Summon in a fight to see the moves your summon has learned. If fights feel laggy, turn on ⚡ Lite battle effects at the bottom of your profile. Gear makes you stronger in fights: tap any weapon, outfit or hat in the Market or armoury to see green ▲ and red ▼ stat changes and the secret art a weapon brings. Hats and helmets tuck your hair underneath. In duels, both players get the same 3 questions each round, and whoever answers more (or faster) lands a bonus hit. Spend Ki on 🃏 trap cards (Rush, Fog, Hard) to make your opponent’s next turn tougher, and climb the monthly 🏯 ranked season for a seal and mon. Tap the 🔔 bell to turn on phone notifications for a daily streak reminder and duel alerts. Good luck!'}];
