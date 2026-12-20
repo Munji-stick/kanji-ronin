@@ -225,6 +225,7 @@ body.noscroll{overflow:hidden}body.inquiz .askFab,body:has(input:focus,textarea:
 .rmpick{display:block;width:100%;background:none;border:2px solid transparent;border-radius:8px;padding:0 6px;color:inherit;cursor:pointer}.rmpick.on{border-color:#e0a030;background:rgba(224,160,48,.1)}
 .rmboss{display:flex;align-items:center;gap:12px;padding:12px;border-radius:10px;background:#2a1410;color:#f0e6d8;margin:6px 0 10px}.rmboss>div{flex:1}.rmboss small{color:#d8c0a8}.rmbe{font-size:34px;width:52px;height:52px;display:grid;place-items:center;border-radius:10px;background:#5a2a14;border:2px solid #c8322a}
 .rmlog{margin-top:12px;font-size:13px}.rmlog p{margin:4px 0}.rmlog small{color:var(--mute)}.rmrk{margin:4px 0}.rmdet{margin-top:12px}.rmdet summary{color:var(--mute);cursor:pointer}
+.clerr{color:#c8322a;font-size:13px;margin:0 0 6px}.cllost{border:1px solid #e0a030;background:rgba(224,160,48,.12);border-radius:8px;padding:10px;margin:6px 0 12px}
 .pvtrap{background:#3a1f4a;color:#fff;border-radius:6px;padding:8px 12px;margin:0 0 8px;font-size:14px}.pvrr{font-size:13px;color:var(--mute);text-align:center;margin:6px 0}
 .pvtraps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.pvtc{border:2px solid #e0b84a;background:linear-gradient(#5b2a7a,#2b1640);color:#fff;border-radius:8px;padding:6px 4px;font-size:13px}.pvtc b{display:block;font-size:22px}.pvtc small{display:block;font-size:10px;opacity:.85}.pvtc.on{box-shadow:0 0 0 3px var(--ai)}.pvtc:disabled{opacity:.35}
 .seas{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin:10px 0}.seas p{display:flex;gap:8px;margin:3px 0;font-size:14px}.seas p span{width:22px;color:var(--mute)}.seas p b{flex:1;font-weight:600}.seas p i{font-style:normal;font-weight:700}.seas p.me{background:var(--okSoft);border-radius:4px;padding:2px 4px}.seas>small{color:var(--mute);display:block;margin-top:6px}.seas .podl{display:block}
@@ -757,7 +758,7 @@ const $=s=>document.querySelector(s);
 const store={get(k,d){try{const r=localStorage.getItem(k);if(!r)return d;const v=JSON.parse(r);if(d!==undefined&&d!==null&&(v===null||typeof v!==typeof d||Array.isArray(v)!==Array.isArray(d)))return d;return v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 /* ---------- cloud save & account (Supabase) ---------- */
 const SB={url:'https://vqrhavuwnwfzgvyhduqr.supabase.co',key:'sb_publishable_PEIn6b0tLCUUh5lGH7bZLQ_MNRCHZSv'};
-const CL={s:null,rev:0,dirty:false,gen:0,pushing:false,pushT:0,at:0,err:'',conflict:null,mail:null,step:'',del:0};
+const CL={s:null,rev:0,dirty:false,gen:0,pushing:false,pushT:0,at:0,err:'',conflict:null,mail:null,step:'',del:0};try{CL.lost=localStorage.getItem('kr-lost')||''}catch(e){CL.lost=''}
 const lsG=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},lsS=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 CL.s=lsG('kr-auth');{const m=lsG('kr-sync')||{};CL.rev=m.rev|0;CL.dirty=!!m.dirty;CL.at=m.at|0}
 const DEV=lsG('kr-dev')===1;/* developer sandbox: no cloud sync, profiles or duels */
@@ -767,7 +768,9 @@ async function sbReq(url,o){const r=await fetch(SB.url+url,{method:o.method||'GE
  const j=r.status===204?null:await r.json().catch(()=>null);if(!r.ok){const e=new Error((j&&(j.msg||j.error_description||j.message))||'Error '+r.status);e.status=r.status;e.code=j&&(j.error_code||j.code);throw e}return j}
 let clRefP=null;
 async function clToken(){if(!CL.s)return null;if(CL.s.expires_at-60>Date.now()/1000)return CL.s.access_token;
- if(!clRefP)clRefP=sbReq('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:CL.s.refresh_token}}).then(clSetS).catch(e=>{if(e.status>=400&&e.status<500)clSetS(null);throw e}).finally(()=>{clRefP=null});
+ if(!clRefP)clRefP=sbReq('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:CL.s.refresh_token}}).then(clSetS).catch(async e=>{if(e.status>=400&&e.status<500){const used=CL.s&&CL.s.refresh_token,st=lsG('kr-auth',null);
+   if(st&&st.refresh_token&&st.refresh_token!==used){try{clSetS(await sbReq('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:st.refresh_token}}));return}catch(e2){}}
+   const em=CL.s&&CL.s.user&&!CL.s.user.is_anonymous&&CL.s.user.email;if(em){CL.lost=em;try{localStorage.setItem('kr-lost',em)}catch(x){}toast('You were signed out. Open ☁ to sign in again.')}clSetS(null)}throw e}).finally(()=>{clRefP=null});
  await clRefP;return CL.s&&CL.s.access_token}
 async function sb(path,o={}){const tok=await clToken();if(!tok)throw new Error('Not signed in');return sbReq('/rest/v1/'+path,{...o,tok})}
 let clEnsP=null;
@@ -805,23 +808,25 @@ function clRender(open){const m=$('#cloudSheet');if(!m)return;if(open){m.hidden=
   :`<p class="lsub">${CL.dirty?'Backing up…':'Backed up '+clWhen(CL.at)}${CL.err?'<br><small>'+E(CL.err)+'</small>':''}</p>
   ${u.is_anonymous?`<p class="swl">Protect your progress</p><p class="lsub">Add your email to keep your save if you lose this phone, and to load it on another device.</p>`:`<p class="lsub">Signed in as <b>${E(u.email)}</b></p>`}
   ${CL.step==='code'?`<p class="lsub">We sent a 6-digit code to <b>${E(CL.mail.email)}</b>. Enter it below (or tap the link in the email on this device).</p><input id="clCode" class="search" inputmode="numeric" maxlength="10" placeholder="Code" style="margin:6px 0"><button class="btn pri" data-cl="verify" style="width:100%;padding:12px">Confirm</button><button class="lpeek" data-cl="back">Use a different email</button>`
-   :u.is_anonymous?`<input id="clMail" class="search" type="email" placeholder="you@example.com" style="margin:6px 0"><button class="btn pri" data-cl="link" style="width:100%;padding:12px">Save my progress to this email</button><button class="lpeek" data-cl="signin" style="display:block;margin:8px auto 0">Already have an account? Sign in</button>`
+   :u.is_anonymous&&CL.step==='signin'?`<p class="swl">Sign in to your account</p><p class="lsub">Type the email you saved your progress with. We’ll send you a 6-digit code.</p><input id="clMail" class="search" type="email" autocomplete="email" placeholder="you@example.com" value="${E(CL.lost||'')}" style="margin:6px 0">${CL.ferr?`<p class="clerr">${E(CL.ferr)}</p>`:''}<button class="btn pri" data-cl="signin" style="width:100%;padding:12px">Send sign-in code</button><button class="lpeek" data-cl="back" style="display:block;margin:8px auto 0">Back</button>`
+   :u.is_anonymous?`${CL.lost?`<div class="cllost"><b>You were signed out</b><br><small>Sign in again as ${E(CL.lost)} to get your saved progress back.</small><button class="btn pri" data-cl="signinstep" style="width:100%;margin-top:8px">Sign in again</button></div>`:''}<input id="clMail" class="search" type="email" autocomplete="email" placeholder="you@example.com" style="margin:6px 0">${CL.ferr?`<p class="clerr">${E(CL.ferr)}</p>`:''}<button class="btn pri" data-cl="link" style="width:100%;padding:12px">Save my progress to this email</button><button class="btn" data-cl="signinstep" style="width:100%;padding:12px;margin-top:8px">Already have an account? Sign in</button>`
    :`<button class="btn" data-cl="signout" style="width:100%;padding:12px">Sign out</button>`}
   <p style="margin-top:18px;text-align:center"><button class="lpeek" data-cl="delete">${CL.del?'Tap again to permanently delete your cloud account':'Delete my cloud account'}</button></p>`}`}
  m.innerHTML=`<div class="mbox">${b}<button class="lpeek" data-cl="close" style="display:block;margin:10px auto 0">Close</button><p class="lsub" style="text-align:center;margin:8px 0 0"><small><a href="https://munji-stick.github.io/kanji-ronin/privacy.html" target="_blank" rel="noopener">Privacy policy</a> · <a href="https://munji-stick.github.io/kanji-ronin/delete-account.html" target="_blank" rel="noopener">Account deletion</a></small></p></div>`}
 function clClose(){$('#cloudSheet').hidden=true;document.body.classList.remove('noscroll');CL.del=0}
-async function clAct(a){const u=CL.s&&CL.s.user;CL.err='';
+async function clAct(a){const u=CL.s&&CL.s.user;CL.err='';CL.ferr='';
  try{if(a==='close')return clClose();
   if(a==='retry'){await clEnsure();if(CL.s)await clPull()}
   else if(a==='cloud'){const r=CL.conflict;CL.conflict=null;return clApply(r)}
   else if(a==='local'){CL.rev=CL.conflict.rev;CL.conflict=null;CL.dirty=true;clMeta();await clPush()}
-  else if(a==='link'||a==='signin'){const em=($('#clMail')||{}).value||'';if(!/^\S+@\S+\.\S+$/.test(em)){CL.err='Enter your email first';return clRender()}
+  else if(a==='link'||a==='signin'){const em=($('#clMail')||{}).value||'';if(!/^\S+@\S+\.\S+$/.test(em)){CL.ferr=em?'That email doesn’t look right':'Type your email above first';clRender();const i=$('#clMail');i&&i.focus();return}
    if(a==='link'){await sbReq('/auth/v1/user',{method:'PUT',tok:await clToken(),body:{email:em}});CL.mail={email:em,type:'email_change'}}
-   else{await sbReq('/auth/v1/otp?redirect_to='+encodeURIComponent(location.origin+location.pathname),{method:'POST',body:{email:em,create_user:true}});CL.mail={email:em,type:'email'}}CL.step='code'}
+   else{await sbReq('/auth/v1/otp?redirect_to='+encodeURIComponent(location.origin+location.pathname),{method:'POST',body:{email:em,create_user:true}});CL.mail={email:em,type:'email'}}CL.step='code';CL.lost=''}
   else if(a==='verify'){const code=(($('#clCode')||{}).value||'').trim();const s=await sbReq('/auth/v1/verify',{method:'POST',body:{type:CL.mail.type,email:CL.mail.email,token:code}});
    const was=clUid();if(s&&s.access_token)clSetS(s);else if(was){const uu=await sbReq('/auth/v1/user',{tok:await clToken()});CL.s.user={id:uu.id,email:uu.email,is_anonymous:!!uu.is_anonymous};lsS('kr-auth',CL.s)}
-   CL.step='';CL.mail=null;if(clUid()!==was){CL.rev=0;CL.dirty=true;clMeta();DB=null;await clPull()}toast('Progress saved to your email')}
+   CL.step='';CL.mail=null;CL.lost='';try{localStorage.removeItem('kr-lost')}catch(e){}if(clUid()!==was){CL.rev=0;CL.dirty=true;clMeta();DB=null;await clPull()}toast('Progress saved to your email')}
   else if(a==='back'){CL.step='';CL.mail=null}
+  else if(a==='signinstep'){CL.step='signin';clRender();const i=$('#clMail');i&&i.focus();return}
   else if(a==='signout'){await sbReq('/auth/v1/logout',{method:'POST',tok:await clToken()}).catch(()=>{});clSetS(null);CL.rev=0;clMeta();DB=null;await clEnsure()}
   else if(a==='delete'){if(!CL.del){CL.del=1;return clRender()}await sbReq('/functions/v1/delete-account',{method:'POST',tok:await clToken(),body:{}});clSetS(null);CL.rev=0;CL.del=0;clMeta();DB=null;toast('Cloud account deleted. Progress stays on this device.');clClose();return}
  }catch(e){CL.err=e.code==='otp_expired'?'That code is wrong or expired':e.message}clRender()}
