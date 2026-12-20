@@ -3414,16 +3414,19 @@ $('#modeSheet').addEventListener('click',e=>{const b=e.target.closest('[data-m]'
 $('#modeSw').onclick=()=>modeOpen();
 
 $('#reloadBtn').onclick=()=>{toast('↻ Getting the latest version…');setTimeout(()=>{try{location.reload()}catch(e){location.href=location.href}},400)};
-(()=>{const V='202612200610';const C=window.Capacitor;if(!C||window.KR_STORE)return;
+(()=>{const V='202612200620';const C=window.Capacitor;if(!C||window.KR_STORE)return;
 const P=C.Plugins||{};
-function install(j){const FS=P.Filesystem,FO=P.FileOpener;
+function install(j,tries){tries=tries|0;const FS=P.Filesystem,FO=P.FileOpener;
  if(!FS||!FO||!FS.downloadFile){window.open(j.apk,'_system');return}
  const o=document.createElement('div');o.className='updscr';
  o.innerHTML='<div class="updcard"><div class="updlogo">浪</div><h2>Updating Kanji Ronin</h2><p class="updmsg">Downloading the new version…</p><div class="updtrack"><div class="updfill"></div></div><p class="updpct">0%</p><div class="updbtns"></div></div>';
  document.body.appendChild(o);const fill=o.querySelector('.updfill'),pct=o.querySelector('.updpct'),msg=o.querySelector('.updmsg'),bt=o.querySelector('.updbtns');
  let h;Promise.resolve(FS.addListener('progress',e=>{if(e.contentLength>0){const p=Math.min(100,Math.round(e.bytes/e.contentLength*100));fill.style.width=p+'%';pct.textContent=p+'%'}})).then(x=>h=x);
- const fail=err=>{msg.textContent='The download did not finish. Check your signal and try again.';pct.textContent='';bt.innerHTML='<button class="btn pri">Try again</button><button class="btn">Close</button>';bt.children[0].onclick=()=>{o.remove();install(j)};bt.children[1].onclick=()=>o.remove()};
- FS.downloadFile({url:j.apk,path:'kanji-ronin-update.apk',directory:'CACHE',progress:true}).then(r=>{h&&h.remove&&h.remove();fill.style.width='100%';pct.textContent='100%';
+ /* the new APK is uploaded a minute or two after the site updates, and is briefly missing while it is replaced: retry on its own before giving up */
+ const fail=err=>{h&&h.remove&&h.remove();if(tries<8){msg.textContent='The new version is still being prepared. Trying again in a moment…';pct.textContent='';bt.innerHTML='<button class="btn">Cancel</button>';let gone=false;bt.children[0].onclick=()=>{gone=true;o.remove()};setTimeout(()=>{if(gone)return;o.remove();install(j,tries+1)},15000);return}
+  msg.textContent='The download did not finish. Check your signal and try again, or download it in your browser.';pct.textContent='';bt.innerHTML='<button class="btn pri">Try again</button><button class="btn">Browser</button><button class="btn">Close</button>';bt.children[0].onclick=()=>{o.remove();install(j)};bt.children[1].onclick=()=>{window.open(j.apk,'_system')};bt.children[2].onclick=()=>o.remove()};
+ const path='kanji-ronin-'+String(j.v).replace(/\W/g,'')+'-'+tries+'.apk';
+ Promise.resolve(FS.deleteFile?FS.deleteFile({path,directory:'CACHE'}).catch(()=>{}):0).then(()=>FS.downloadFile({url:j.apk+(j.apk.includes('?')?'&':'?')+'v='+encodeURIComponent(j.v)+'.'+tries,path,directory:'CACHE',progress:true})).then(r=>{if(!r||(r.status&&r.status>=400))throw new Error('http '+(r&&r.status));h&&h.remove&&h.remove();fill.style.width='100%';pct.textContent='100%';
   const go=()=>{let p=r.path||'';if(!p.startsWith('file://'))p='file://'+p;return FO.open({filePath:p,contentType:'application/vnd.android.package-archive',openWithDefault:true})};
   msg.textContent='Download complete. Tap Install, then Update on the next screen. Your progress is kept.';
   bt.innerHTML='<button class="btn pri">Install</button><button class="btn">Later</button>';
