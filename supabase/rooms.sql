@@ -38,7 +38,7 @@ language sql stable security definer set search_path to '' as $$
     from public.room_members m where m.room_id = r.id), '[]'::jsonb))
   from public.rooms r where r.id = p_room $$;
 
-create or replace function public._room_dmg(p_lv int) returns int language sql immutable as $$ select (8 + least(greatest(p_lv,1),99) * 2) * 2 $$;
+create or replace function public._room_dmg(p_lv int) returns int language sql immutable set search_path = '' as $$ select (8 + least(greatest(p_lv,1),99) * 2) * 2 $$;
 
 create or replace function public._room_me(p_room uuid) returns public.room_members
 language plpgsql security definer set search_path to '' as $$
