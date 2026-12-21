@@ -874,7 +874,7 @@ function trTZ(){try{return Intl.DateTimeFormat().resolvedOptions().timeZone||''}
 function trUid(){try{return crypto.randomUUID()}catch(e){return 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g,()=>(Math.random()*16|0).toString(16))}}
 function trSess(){const now=Date.now();if(!TR.sid||now-TR.last>30*60000){TR.sid=trUid();TR.s0=now;TR.last=now;TR.newS=1;trState()}TR.last=now}
 function trMeta(){let lv=0;try{lv=advLv().L}catch(e){}const c=navigator.connection||{};
- return {id:TR.sid,ver:'202612212330',pf:window.Capacitor?(window.KR_STORE?'android-play':'android-apk'):(/iPhone|iPad/.test(navigator.userAgent)?'ios-web':/Android/.test(navigator.userAgent)?'android-web':'desktop-web'),
+ return {id:TR.sid,ver:'202612212350',pf:window.Capacitor?(window.KR_STORE?'android-play':'android-apk'):(/iPhone|iPad/.test(navigator.userAgent)?'ios-web':/Android/.test(navigator.userAgent)?'android-web':'desktop-web'),
   bd:window.KR_STORE?'play':window.Capacitor?'apk':'web',sa:!!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches),lang:navigator.language||'',tz:trTZ(),cc:trCC(),
   w:innerWidth,h:innerHeight,dpr:devicePixelRatio||1,cores:navigator.hardwareConcurrency||null,mem:navigator.deviceMemory||null,net:c.effectiveType||'',mode:APPMODE||'',lv,th:document.documentElement.dataset.mode||'light'}}
 function trScreen(){const h=location.hash.slice(1)||'home';let v=h;try{if(h==='home'&&APPMODE==='adventure')v='home/'+(ADV.view||'map');if(h==='learn')v='learn/'+(LS.path||'paths')+'/'+(LS.mode||'')}catch(e){}return v.slice(0,40)}
@@ -895,8 +895,8 @@ async function cnsSync(){if(!CNS||!CL.s)return;await sbReq('/rest/v1/rpc/consent
 setInterval(()=>{if(TR.q.length)trFlush()},30000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){if(trOn()&&TR.sid){T('pause',{secs:Math.round((Date.now()-TR.s0)/1000)})}trFlush(true)}else if(trOn()){const gap=Date.now()-TR.last;trSess();T('resume',{away:Math.round(gap/1000)})}});
 window.addEventListener('hashchange',()=>T('screen',{v:location.hash.slice(1)||'home'}));
-window.addEventListener('error',e=>T('error',{m:String(e.message||'').slice(0,200),f:String(e.filename||'').split('/').pop().slice(0,40),l:e.lineno|0,c:e.colno|0,ver:'202612212330'}));
-window.addEventListener('unhandledrejection',e=>T('error',{m:('promise: '+((e.reason&&e.reason.message)||e.reason||'')).slice(0,200),ver:'202612212330'}));
+window.addEventListener('error',e=>T('error',{m:String(e.message||'').slice(0,200),f:String(e.filename||'').split('/').pop().slice(0,40),l:e.lineno|0,c:e.colno|0,ver:'202612212350'}));
+window.addEventListener('unhandledrejection',e=>T('error',{m:('promise: '+((e.reason&&e.reason.message)||e.reason||'')).slice(0,200),ver:'202612212350'}));
 /* every tap: which control (id, class and data-* keys), never its typed contents */
 document.addEventListener('click',e=>{if(!trOn())return;const b=e.target.closest&&e.target.closest('button,a,[data-node],[data-rboss],summary,[role=button],[role=menuitem]');if(!b)return;
  const d={};for(const k in b.dataset){const v=String(b.dataset[k]);d[k]=/@/.test(v)?'?':v.slice(0,32)}const sh=b.closest('[role=dialog]');
@@ -2500,7 +2500,7 @@ function roNorm(s){return String(s).toLowerCase().normalize('NFD').replace(/[\u0
 function lev(a,b){const d=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[b.length]}
 function typeOk(v,a){const x=roNorm(v),y=roNorm(a);if(!x)return false;return lev(x,y)<=(y.length<=4?0:y.length<=10?1:2)}
 function lStyles(it,tier){const t=lToks(it.ro),k=isKanaIt(it),odd=/[\/(]/.test(it.en),S=['jp2en','tf'];if(!odd)S.push('en2jp');
- if(!k){if(t.length>=2)S.push('fill');if(t.length>=3&&t.length<=7)S.push('build');if(t.length>=3&&t.slice(0,-1).some(w=>PTC.includes(w.toLowerCase())))S.push('spot');
+ if(!k){if(t.length>=2)S.push('fill');if(t.length>=3&&t.length<=7&&!/[\/(…]/.test(it.ro))S.push('build');if(t.length>=3&&t.slice(0,-1).some(w=>PTC.includes(w.toLowerCase())))S.push('spot');
   if(it.rs&&it.rs.length){S.push('heard');if(it.rs.some(rsOk))S.push('scn')}if(emoOf(it))S.push('pic');if(tier>=2&&kanOf(it))S.push('kan')}
  if((k||t.length<=3&&it.ro.length<=22)&&!odd)S.push('type');return S}
 function lMC(it,key,items,pool){const uniq=a=>a.filter((v,i,z)=>v&&z.indexOf(v)===i&&v!==it[key]);const near=shuf(uniq(items.map(x=>x[key])));const far=shuf(uniq(pool.map(x=>x[key])).filter(v=>!near.includes(v)));return shuf([it[key],...near.concat(far).slice(0,3)])}
@@ -2529,15 +2529,17 @@ function lQs(p,l){const pool=p.lessons.flatMap(x=>x.items),items=l.items;
  const tier=scriptTier(),used={},plain=s=>s==='en2jp'||s==='jp2en';let prev='';let qs=[];
  order.forEach((it,k)=>{let S=lStyles(it,tier).filter(s=>s!==prev&&(used[s]||0)<(plain(s)?3:2));if(!S.length)S=['jp2en'];const w=S.map(s=>plain(s)?1:2.2);let r=Math.random()*w.reduce((a,b)=>a+b),i=0;while(i<w.length-1&&r>w[i]){r-=w[i];i++}const ty=S[i];used[ty]=(used[ty]||0)+1;prev=ty;
   let q;try{q=lMk(ty,it,items,pool)}catch(e){q=lMk('jp2en',it,items,pool)}q.rev=rev.includes(it)&&k>=items.length;qs.push(q)});
+ /* quick rounds keep at least three sentences to build when there are enough full sentences */
+ let nb=qs.filter(q=>q.ty==='build').length;qs.forEach((q,i)=>{if(nb<3&&['en2jp','jp2en','tf','type'].includes(q.ty)&&lStyles(q.it,tier).includes('build')){qs[i]=Object.assign(lMk('build',q.it,items,pool),{rev:q.rev});nb++}});
  const uniqN=new Set(pool.map(x=>x.ro)).size;
- if(uniqN>=4&&qs.length>=4){const j=1+Math.floor(Math.random()*(qs.length-2)),g=Math.random()<.5?'match':'mem';qs[j]=Object.assign(lMk(g,qs[j].it,items,pool),{rev:qs[j].rev})}
- const si=qs.findIndex((q,j)=>j>=2&&q.it.rs&&q.it.rs.length&&!['match','mem','heard','scn'].includes(q.ty)&&!/[\/(]/.test(q.it.en));
+ if(uniqN>=4&&qs.length>=4){const nj=qs.map((q,i)=>i).filter(i=>i>0&&i<qs.length-1&&qs[i].ty!=='build'),j=nj.length?nj[Math.floor(Math.random()*nj.length)]:1,g=Math.random()<.5?'match':'mem';qs[j]=Object.assign(lMk(g,qs[j].it,items,pool),{rev:qs[j].rev})}
+ const si=qs.findIndex((q,j)=>j>=2&&q.it.rs&&q.it.rs.length&&!['match','mem','heard','scn','build'].includes(q.ty)&&!/[\/(]/.test(q.it.en));
  if(si>=0&&Math.random()<.6){const it=qs[si].it,a=lMk('en2jp',it,items,pool),b=lMk('heard',it,items,pool);a.story=1;b.story=2;qs.splice(si,1,a,b)}
  qs=qs.slice(0,10);if(qs[qs.length-1].story===1)qs.pop();return qs}
 /* ---------- guided lessons ----------
    First time through: meet two phrases, answer an easy question on each, then see every phrase again in a middle round and a
    harder round (typing or building), and finish with a short real-life scene. A lesson you have passed uses the quick mixed quiz (lQs). */
-const LMAX=18,LEASY=['jp2en','pic'],LMID=['fill','heard','spot','en2jp','tf'],LHARD=['build','type','kan'];
+const LMAX=20,LEASY=['jp2en','pic'],LMID=['fill','heard','spot','en2jp','tf'],LHARD=['build','type','kan'];
 /* one-line grammar tips: [id, test on the romaji, tip]. The first match not shown twice already is used */
 const has=(ro,x)=>new RegExp('(^| )'+x+'( |$)','i').test(lToks(ro).join(' '));
 const TIPS=[
@@ -2608,6 +2610,36 @@ function lScene(l,pool){const its=l.items,P1='<p class="lqp">',K='<p class="lqk"
  const bk=l.sp==='bank',E=shuf(its.filter(i=>hookEx(i,bk))),ex=[...its,...(bk?[]:pool)].map(i=>hookEx(i,bk)).filter(Boolean).map(x=>x.en);
  if(new Set(ex).size>=4)return E.slice(0,2).map(i=>{const h=hookEx(i,bk);return scQ(i,'🎎 In a sentence',`${K}What does this mean?</p>${P1}${h.ro}</p>`,h.en,ex)});
  return []}
+/* ---------- sentence building ----------
+   Every full sentence in a lesson gets built at least once. Then the lesson's pattern comes back with other words in it, so the
+   order of the sentence is learned and not only the phrase. */
+const canBuild=ro=>{const n=lToks(ro).length;return n>=3&&n<=9&&!/[\/(…]/.test(ro)};
+/* pattern id (from TIPS, or nan / nanji) -> "sentence|meaning|help with the new word" */
+const LSWAP={
+ owant:'Ocha o onegaishimasu|Tea, please|ocha = tea;Kōhī o futatsu onegaishimasu|Two coffees, please|kōhī = coffee, futatsu = two;Bīru o mittsu kudasai|Three beers, please|bīru = beer, mittsu = three;Fukuro o kudasai|A bag, please|fukuro = bag;Ohashi o onegaishimasu|Chopsticks, please|ohashi = chopsticks;Reshīto o kudasai|The receipt, please|reshīto = receipt',
+ doko:'Deguchi wa doko desu ka|Where is the exit?|deguchi = exit;Ginkō wa doko desu ka|Where is the bank?|ginkō = bank;Reji wa doko desu ka|Where is the till?|reji = till;Konbini wa doko desu ka|Where is the convenience store?|konbini = convenience store;Erebētā wa doko desu ka|Where is the lift?|erebētā = lift;Basu-tei wa doko desu ka|Where is the bus stop?|basu-tei = bus stop',
+ ikura:'Bentō wa ikura desu ka|How much is the bento?|bentō = boxed lunch;Kippu wa ikura desu ka|How much is a ticket?|kippu = ticket;Kono kasa wa ikura desu ka|How much is this umbrella?|kono = this, kasa = umbrella;Omamori wa ikura desu ka|How much is the charm?|omamori = lucky charm',
+ arim:'Kasa wa arimasu ka|Do you have an umbrella?|kasa = umbrella;Chizu wa arimasu ka|Do you have a map?|chizu = map;Kusuri wa arimasu ka|Do you have medicine?|kusuri = medicine;Jūdenki wa arimasu ka|Do you have a charger?|jūdenki = charger;Motto ōkii no wa arimasu ka|Do you have a bigger one?|motto = more, ōkii = big;Eigo no chizu wa arimasu ka|Do you have an English map?|eigo no = English, chizu = map',
+ dewant:'Genkin de onegaishimasu|In cash, please|genkin = cash;Kādo de onegaishimasu|By card, please|kādo = card;Shio de onegaishimasu|With salt, please|shio = salt',
+ itai:'Nodo ga itai desu|My throat hurts|nodo = throat;Ashi ga itai desu|My foot hurts|ashi = foot, leg;Ha ga itai desu|My tooth hurts|ha = tooth',
+ teii:'Koko ni suwatte mo ii desu ka|May I sit here?|koko ni = here, suwatte = sit;Kore o tsukatte mo ii desu ka|May I use this?|tsukatte = use;Kasa o karite mo ii desu ka|May I borrow an umbrella?|kasa = umbrella, karite = borrow',
+ morau:'Kasa o kashite moraemasu ka|Could you lend me an umbrella?|kasa = umbrella, kashite = lend;Mō ichido itte moraemasu ka|Could you say it again?|mō ichido = once more, itte = say;Eigo de kaite moraemasu ka|Could you write it in English?|eigo de = in English, kaite = write',
+ tekud:'Koko ni kaite kudasai|Please write it here|koko ni = here, kaite = write;Yukkuri hanashite kudasai|Please speak slowly|yukkuri = slowly, hanashite = speak;Mō ichido itte kudasai|Please say it again|mō ichido = once more, itte = say',
+ deki:'Koko de jūden dekimasu ka|Can I charge my phone here?|koko de = here, jūden = charging;Kore wa kōkan dekimasu ka|Can I exchange this?|kōkan = exchange;Kādo de shiharai dekimasu ka|Can I pay by card?|kādo de = by card, shiharai = payment',
+ tai:'Rāmen o tabetai desu|I want to eat ramen|tabetai = want to eat;Onsen ni ikitai desu|I want to go to an onsen|ni ikitai = want to go to;Kippu o kaitai desu|I want to buy a ticket|kippu = ticket, kaitai = want to buy',
+ nanji:'Chekkuauto wa nan-ji desu ka|What time is check-out?|chekkuauto = check-out;Tsugi no basu wa nan-ji desu ka|What time is the next bus?|tsugi no = next, basu = bus;Yoyaku wa nan-ji desu ka|What time is the booking?|yoyaku = booking',
+ nan:'Sore wa nan desu ka|What is that?|sore = that;Kyō no osusume wa nan desu ka|What is today’s recommendation?|kyō no = today’s, osusume = recommendation;Kono sakana wa nan desu ka|What is this fish?|kono = this, sakana = fish'};
+const SWAPID=[['nanji',r=>/wa nan-ji( |$)/i.test(r)],['nan',r=>has(r,'wa nan desu ka')],...TIPS.filter(t=>LSWAP[t[0]])];
+/* number lessons put their numbers into a sentence: {x} is the Japanese, {e} the English */
+const LNUM={'s2.1-to-5':['Basu wa {x} ban desu','The bus is number {e}'],'s2.6-to-10':['Basu wa {x} ban desu','The bus is number {e}'],'s2.11-to-99':['Basu wa {x} ban desu','The bus is number {e}'],'s2.one-thing-to-five-things':['Kore o {x} kudasai','{n} of these, please'],'s2.six-things-to-ten-things':['Kore o {x} kudasai','{n} of these, please'],'s2.counting-people':['{x} de yoyaku shitai desu','I’d like to book for {e}'],'s2.hundreds':['Zenbu de {x} en desu','That’s ¥{e} altogether'],'s2.thousands':['Zenbu de {x} en desu','That’s ¥{e} altogether'],'s2.prices':['Zenbu de {x} desu','That’s {e} altogether'],'s2.bottles':['Bīru o {x} onegaishimasu','{e} of beer, please'],'s2.glasses':['Mizu o {x} onegaishimasu','{e} of water, please'],'s2.tickets-and-eggs':['Kippu o {x} kudasai','{e}, please'],'s2.hours':['Yoyaku wa {x} desu','The booking is at {e}'],'s2.minutes':['Eki made {x} desu','It’s {e} to the station']};
+const NUMHELP={Basu:'basu = bus, ban = number',Kore:'kore o = this one',Zenbu:'zenbu de = altogether',Bīru:'bīru = beer',Mizu:'mizu = water',Kippu:'kippu = ticket',Yoyaku:'yoyaku = booking',Eki:'eki made = to the station','{x}':'de yoyaku shitai desu = I’d like to book for'};
+/* extra sentences to build: words from the lesson in use, a number in a sentence, or the lesson's pattern with other words */
+function lBuilds(l){const its=l.items,mk=(ro,en,help,where)=>({ro,en,jp:'',hook:'',say:ro,help,where}),seen=its.map(i=>i.ro.toLowerCase()),N=LNUM[l.id];
+ if(N)return shuf(its.filter(i=>/\d/.test(i.en)&&!/[\/(]/.test(i.ro+i.en)&&(l.id!=='s2.tickets-and-eggs'||/ticket/.test(i.en)))).map(i=>mk(N[0].replace('{x}',N[0][0]==='{'?i.ro[0].toUpperCase()+i.ro.slice(1):i.ro),N[1].replace('{e}',i.en).replace('{n}',(i.en.match(/\d+/)||[''])[0]),NUMHELP[N[0].split(' ')[0]],'🔢 Use it in a sentence'));
+ const bk=l.sp==='bank',W=shuf(its).map(i=>[i,hookEx(i,bk)]).filter(x=>x[1]&&canBuild(x[1].ro)).map(([i,h])=>mk(h.ro.replace(/[.?!]+$/,''),h.en.replace(/([^m])\.$/,'$1'),i.ro+' = '+i.en,'🧩 Use it in a sentence'));
+ const ids=[...new Set(its.map(i=>(SWAPID.find(t=>t[1](i.ro))||[])[0]).filter(Boolean))],
+ S=shuf(ids).map(k=>shuf(LSWAP[k].split(';'))).flatMap((L,a)=>L.map((x,b)=>[b,x])).sort((a,b)=>a[0]-b[0]).map(x=>x[1].split('|')).filter(x=>!seen.includes(x[0].toLowerCase())).map(x=>mk(x[0],x[1],x[2],'🔁 Same pattern, new sentence'));
+ return bk?W.concat(S):S.concat(W)}
 function lGuided(p,l){const pool=p.lessons.flatMap(x=>x.items),its=l.items,n=its.length,tier=scriptTier(),out=[],used={},met=[];let prev='';
  const can=(it,A)=>{const S=lStyles(it,tier);return A.filter(t=>S.includes(t))};
  const ask=(it,A,cap,fb)=>{let S=can(it,A).filter(t=>(used[t]||0)<cap);const T=S.filter(t=>t!==prev);if(T.length)S=T;const ty=S.length?S[Math.floor(Math.random()*S.length)]:fb&&lStyles(it,tier).includes(fb)?fb:'jp2en';used[ty]=(used[ty]||0)+1;prev=ty;let q;try{q=lMk(ty,it,met,pool)}catch(e){q=lMk('jp2en',it,met,pool)}return q};
@@ -2618,14 +2650,17 @@ function lGuided(p,l){const pool=p.lessons.flatMap(x=>x.items),its=l.items,n=its
   if(n>=6){wait.push(...g);if(wait.length===4&&uniq4(wait)){out.push(match(wait));wait=[]}}else{wait.forEach(x=>out.push(mid(x)));wait=g}}
  shuf(wait).forEach(x=>out.push(mid(x)));
  const sc=lScene(l,pool),left=()=>LMAX-sc.length-out.filter(q=>q.ty!=='teach').length;
- let h=shuf(its);if(h.length>1&&out[out.length-1].it===h[0])h.push(h.shift());h.slice(0,Math.max(0,left())).forEach(x=>out.push(ask(x,LHARD,4,'en2jp')));
+ const full=shuf(its.filter(i=>canBuild(i.ro))),X=lBuilds(l),nx=Math.min(X.length,full.length?Math.max(1,Math.min(2,left()-full.length)):3);
+ let h=full.slice();if(h.length>1&&out[out.length-1].it===h[0])h.push(h.shift());h.forEach(x=>{prev='build';out.push(lMk('build',x,met,pool))});
+ X.slice(0,Math.max(full.length?1:0,Math.min(nx,left()))).forEach(x=>{prev='build';out.push(Object.assign(lMk('build',x,met,pool),{swap:1,where:x.where,help:x.help}))});
+ h=shuf(its.filter(i=>!full.includes(i)));if(h.length>1&&out[out.length-1].it===h[0])h.push(h.shift());h.slice(0,Math.max(0,left())).forEach(x=>out.push(ask(x,LHARD,4,'en2jp')));
  const li=p.lessons.indexOf(l),old=shuf(p.lessons.slice(0,Math.max(0,li)).filter(x=>LP[x.id]!=null).flatMap(x=>x.items).filter(x=>!its.includes(x)));
  old.slice(0,Math.max(0,Math.min(2,left()-1))).forEach(x=>{const q=ask(x,LMID,4,'en2jp');q.rev=true;out.push(q)});
  return out.concat(sc)}
 const lScored=qs=>qs.filter(q=>q.ty!=='teach').length;
 const lCard=(it,i)=>`<div class="litem"><div class="lih"><div><p class="ro">${it.ro}</p>${jpP(it)}<p class="en">${it.en}</p></div><button class="aplay" data-lsay="${i}" aria-label="Play">▶</button></div>${it.hook?`<p class="hook">${it.hook}</p>`:''}</div>`;
 function teachHTML(q){const k=isKanaIt(q.its[0]),w=q.its.length>1?(k?'Two new characters':'Two new ones'):(k?'One new character':'One new one');return `<h2 class="lh lteach">${w}</h2><p class="lsub">Read ${q.its.length>1?'them':'it'} out loud, then try a quick question.</p>${q.its.map((it,i)=>lCard(it,q.at+i)).join('')}${q.tip?`<p class="ltip"><b class="ltk1">Tip</b> ${q.tip}</p>`:''}<button class="btn pri lgo" data-next="1">Got it</button>`}
-function studyHTML(p,l){const dn=ldone(l),n=l.items.length,k=l.items.some(isKanaIt)?'characters':'words and phrases';return `<button class="lback" data-back="list">‹ ${p.name}</button><p class="podl">Lesson ${LS.les+1} of ${p.lessons.length}</p><h2 class="lh">${l.t}</h2><p class="lsub">${dn?'You’ve passed this one. Do a quick mixed round, or take the full lesson again.':`${n} ${k}, two at a time. Each one comes back a few times, from easy to harder, and you finish with a short real-life scene.`}</p><button class="btn pri lgo" data-start="1">${dn?'Quick practice':'Start lesson'}</button>${dn?'<button class="btn lfull" data-start="full">Full lesson again</button>':''}<details class="lall"${dn?' open':''}><summary>See all ${n} ${k}</summary>${l.items.map(lCard).join('')}</details>`}
+function studyHTML(p,l){const dn=ldone(l),n=l.items.length,k=l.items.some(isKanaIt)?'characters':'words and phrases';return `<button class="lback" data-back="list">‹ ${p.name}</button><p class="podl">Lesson ${LS.les+1} of ${p.lessons.length}</p><h2 class="lh">${l.t}</h2><p class="lsub">${dn?'You’ve passed this one. Do a quick mixed round, or take the full lesson again.':`${n} ${k}, two at a time. Each one comes back a few times, from easy to harder, you build full sentences where there are some, and you finish with a short real-life scene.`}</p><button class="btn pri lgo" data-start="1">${dn?'Quick practice':'Start lesson'}</button>${dn?'<button class="btn lfull" data-start="full">Full lesson again</button>':''}<details class="lall"${dn?' open':''}><summary>See all ${n} ${k}</summary>${l.items.map(lCard).join('')}</details>`}
 function lqPrompt(q,A){const it=q.it,bub=r=>`<div class="lbub">${r.ro}${jpOk(r.jp)?`<small lang="ja">${r.jp}</small>`:''}</div>`;
  switch(q.ty){
  case 'en2jp':return `<p class="lqk">${q.story?'You want to say':'How do you say'}</p><p class="lqp">${it.en}</p>`;
@@ -2648,7 +2683,7 @@ function lqView(q,AV=LS.ans,TY=LS.typed){const A=AV!=null,it=q.it;
  case 'jp2en':pr=lqPrompt(q,A);body=mc();break;
  case 'tf':pr=lqPrompt(q,A);body=`<div class="lopts l2">${opt('True','⭕ True')}${opt('False','❌ False')}</div>`;break;
  case 'fill':pr=lqPrompt(q,A);body=mc('lchips');break;
- case 'build':pr=`<p class="lqk">Build the sentence</p><p class="lqp sm">“${it.en}”</p><div class="lbuild">${q.bt.map((ti,j)=>`<button class="lopt" data-bx="${j}" ${A?'disabled':''}>${q.tiles[ti]}</button>`).join('')||'<span class="lqe">Tap the words in order</span>'}</div>`;
+ case 'build':pr=`<p class="lqk">Build the sentence</p><p class="lqp sm">“${it.en}”</p>${q.help?`<p class="lqe">${q.help}</p>`:''}<div class="lbuild">${q.bt.map((ti,j)=>`<button class="lopt" data-bx="${j}" ${A?'disabled':''}>${q.tiles[ti]}</button>`).join('')||'<span class="lqe">Tap the words in order</span>'}</div>`;
   body=`<div class="lopts lchips">${q.tiles.map((w,i)=>q.bt.includes(i)?`<span class="lopt gone">${w}</span>`:`<button class="lopt" data-bt="${i}" ${A?'disabled':''}>${w}</button>`).join('')}</div>${!A&&q.bt.length===q.n?'<button class="btn pri lchk" data-bchk="1">Check</button>':''}`;break;
  case 'spot':pr=lqPrompt(q,A);body=`<div class="lopts lchips">${q.opts.map(o=>opt(o,o.split('|')[1])).join('')}</div>`;break;
  case 'heard':pr=lqPrompt(q,A);body=mc();break;
@@ -2668,7 +2703,7 @@ function lqView(q,AV=LS.ans,TY=LS.typed){const A=AV!=null,it=q.it;
 function lqFb(q){if(LS.ans==null)return '';const ok=LS.ans===q.ans,it=q.it;
  if(q.ty==='match'||q.ty==='mem'){const n=q.ty==='match'?q.mt.miss:q.mm.miss;return `<div class="lfb ${ok?'ok':'no'}">${ok?'✓ All pairs found!':'All found, but with '+n+' slips.'}<br><small>${q.pairs.map(x=>`<b>${x.ro}</b> = ${x.en}`).join(' · ')}</small></div>`}
  const line=q.ty==='heard'||q.ty==='scn'?`<b>${q.r.ro}</b> ${jpOk(q.r.jp)?`<span lang="ja">${q.r.jp}</span>`:''} = ${q.y[1]}${q.ty==='scn'?`<br><small>Next: ${q.y[2]}</small>`:''}`:`<b>${it.ro}</b> ${jpS(it)} = ${it.en}`;
- return `<div class="lfb ${ok?'ok':'no'}">${ok?'✓ Right!':LS.ans==='⏱'?'Time’s up.':'Not quite.'} ${line}${q.note?`<br><small>${q.note}</small>`:''}${!ok&&it.hook?`<br><small>${it.hook}</small>`:''}</div>`}
+ return `<div class="lfb ${ok?'ok':'no'}">${ok?'✓ Right!':LS.ans==='⏱'?'Time’s up.':'Not quite.'} ${line}${q.note?`<br><small>${q.note}</small>`:''}${!ok&&q.ty==='build'?(t=>t?`<br><small>${t[2]}</small>`:'')(TIPS.find(t=>t[1](it.ro))):''}${!ok&&it.hook?`<br><small>${it.hook}</small>`:''}</div>`}
 function lAns(v){if(LS.ans!=null)return;clearTimeout(LS.tfT);const q=LS.qs[LS.n];LS.ans=v;TA('lesson',q.it,q.ty,v===q.ans,Date.now()-(LS.qt||0),v,q.ans,{...trL(),n:LS.n,peek:LS.peek?1:0,typed:LS.typed?1:0});if(v===q.ans){if(!q.again)LS.score++;if(LS.path==='mix'){ADV.cnt=ADV.cnt||{};ADV.cnt.quiz=(ADV.cnt.quiz||0)+1}streakHit();bondAdd(1);compReact(1);try{advSave()}catch(e){}}else{compReact(0);(LS.wrong=LS.wrong||[]).push(q.it);srsLesson(q);lAgain(q)}if(q.ty!=='hear')say(q.it.say)}
 /* taps inside match, memory, builder and typing questions. Returns true if handled */
 function lTap(b,q=LS.qs[LS.n],AV=LS.ans,fin=lAns){if(!q||AV!=null)return false;const d=b.dataset;
@@ -4039,7 +4074,7 @@ $('#modeSw').onclick=()=>modeOpen();
 
 $('#privBtn').onclick=()=>cnsOpen(true);
 $('#reloadBtn').onclick=()=>{toast('↻ Getting the latest version…');setTimeout(()=>{try{location.reload()}catch(e){location.href=location.href}},400)};
-(()=>{const V='202612212330';const C=window.Capacitor;if(!C||window.KR_STORE)return;
+(()=>{const V='202612212350';const C=window.Capacitor;if(!C||window.KR_STORE)return;
 const P=C.Plugins||{};
 function install(j,tries){tries=tries|0;const FS=P.Filesystem,FO=P.FileOpener;
  if(!FS||!FO||!FS.downloadFile){window.open(j.apk,'_system');return}
@@ -4064,7 +4099,7 @@ fetch('https://api.github.com/repos/Munji-stick/kanji-ronin/releases/tags/latest
 /* ---------- tutorial (guided) ---------- */
 const TUTC=[
  {t:'Welcome to Kanji Ronin',x:'A quick tour, about 30 seconds. Tap the highlighted buttons as we go. You can skip any time.'},
- {s:'#tLearn',a:1,t:'Learn',x:'Tap Learn. The path has 8 stages, from first words to handling problems, and the green Continue button always opens your next lesson. Tap any stage to see its lessons, grouped into short parts: tap a part to open it. Kana (hiragana and katakana), the Word bank and Writing sit under Extra practice. Lessons teach two phrases at a time, go from easy questions to harder ones, and end with a short real-life scene. Anything you miss comes back before the lesson ends, and what you learn returns in the Review dojo a few days later. Each practice mixes question styles at random: fill the gap, match pairs, scenarios, sentence building, speed rounds and more. Japanese script grows with you: romaji first, kana from level 4 (or after a Hiragana lesson), kanji later. Change it under Japanese script at the bottom of Learn. Writing practice (筆) lets you trace and write hiragana and kanji with your finger: the あ row is free, the rest is ✦ Premium (⚙ › Premium).'},
+ {s:'#tLearn',a:1,t:'Learn',x:'Tap Learn. The path has 8 stages, from first words to handling problems, and the green Continue button always opens your next lesson. Tap any stage to see its lessons, grouped into short parts: tap a part to open it. Kana (hiragana and katakana), the Word bank and Writing sit under Extra practice. Lessons teach two phrases at a time, go from easy questions to harder ones, have you build full sentences word by word, and end with a short real-life scene. Anything you miss comes back before the lesson ends, and what you learn returns in the Review dojo a few days later. Each practice mixes question styles at random: fill the gap, match pairs, scenarios, sentence building, speed rounds and more. Japanese script grows with you: romaji first, kana from level 4 (or after a Hiragana lesson), kanji later. Change it under Japanese script at the bottom of Learn. Writing practice (筆) lets you trace and write hiragana and kanji with your finger: the あ row is free, the rest is ✦ Premium (⚙ › Premium).'},
  {s:'#tPhr',a:1,t:'Phrases',x:'Tap Phrases. Every phrase in the app is here.'},
  {s:'#q',t:'Search',x:'Type English or Japanese to find a phrase fast, for example “water” or “toilet”. Tap a phrase for a memory hook and the replies you’ll hear.'},
  {s:'.tabs',t:'Practise',x:'Quiz drills phrases, Numbers covers prices and counting, and Role-play walks through real scenes like ordering for six.'},
@@ -4081,7 +4116,7 @@ const TUTA=[
  {s:'.qtrail',t:'Your trail',x:'Each torii gate on the path is a step to the province boss: big gates are lessons, small gates are practice on the same topic, and the round seal halfway is a mini boss. Red gates are done, the glowing gold gate is your next step, and the boss waits in the shrine at the end. Tap any gate to see it. Harder topics (kana, numbers, big word sets) have longer trails, and later chapters add extra practice. Finish every step and reach the level shown to fight the boss, who only asks about lessons you have opened. When the road splits, the suggested province follows the best learning order.'},
  {t:'Boss fights',x:'Every trail has a short mini boss fight halfway and the province boss at the end. Answer questions to charge Ki, tap Attack, stack as many moves as your Ki and bond allow, then tap Unleash. Province bosses fight in 3 phases, mini bosses in 2 (words, scenarios, then a 5 second speed round). Each has a weak topic that takes bonus damage. When one winds up a big attack, answer within 5 seconds to parry and counter.'},
  {s:'.qcur.on .btn',a:1,t:'Start your first quest',x:'Tap Go.'},
- {s:'.lgo',t:'Your first lesson',x:'Tap Start lesson. You meet two phrases at a time, each with a memory hook, then try easy questions before harder ones, and finish with a short real-life scene. Each phrase comes back about three times. Lessons you have passed also offer a quick mixed practice: fill the gap, match pairs, scenarios, building sentences, speed rounds, memory flips, mini stories and more. You start with romaji; kana appears from level 4 and kanji from level 10, or pick your script in Learn. In Adventure, new lessons unlock as you travel, so you always learn in the right order. When you pass a lesson, Continue journey takes you to your next quest and on toward the boss. The smaller Next lesson button just carries on through the lesson list.'},
+ {s:'.lgo',t:'Your first lesson',x:'Tap Start lesson. You meet two phrases at a time, each with a memory hook, then try easy questions before harder ones, and finish with a short real-life scene. Each phrase comes back about three times, and you build every full sentence word by word, then try the same pattern with new words. Lessons you have passed also offer a quick mixed practice: fill the gap, match pairs, scenarios, building sentences, speed rounds, memory flips, mini stories and more. You start with romaji; kana appears from level 4 and kanji from level 10, or pick your script in Learn. In Adventure, new lessons unlock as you travel, so you always learn in the right order. When you pass a lesson, Continue journey takes you to your next quest and on toward the boss. The smaller Next lesson button just carries on through the lesson list.'},
  {s:'#bellBtn',t:'Notifications',x:'The bell shows duel turns, friend requests, daily quests, reviews due and surprise kaiju attacks. A red number means something is waiting for you.'},
  {s:'#setBtn',t:'Settings',x:'Tap ⚙ for ✦ Premium, this tour again, ☁ cloud save and your account, 🔊 sounds on or off, 🔒 Privacy &amp; data (change what we collect, or delete your analytics data), the latest version, and dark mode. Tap the 🔔 bell to turn on phone notifications for a daily streak reminder (pick morning, noon, evening or night) and duel alerts.'},
  {t:'Premium',x:'Hiragana, katakana, every lesson, the map, bosses, duels and daily quests are free. ✦ Premium (⚙ › Premium) adds Writing practice past the あ row, hosting group rooms and practising early in the review dojo. Buy it monthly, yearly or once in the Google Play app; Restore purchases brings it back on a new phone.'},
