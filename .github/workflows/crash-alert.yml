@@ -1,0 +1,32 @@
+name: Crash alert
+# Hourly: asks Supabase how many app errors happened in the last hour (counts only, no personal data).
+# On a spike it opens (or comments on) a "crash-alert" issue, which GitHub emails to the repo owner.
+on:
+  schedule:
+    - cron: '7 * * * *'
+  workflow_dispatch:
+permissions:
+  issues: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check error rate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SB_URL: https://vqrhavuwnwfzgvyhduqr.supabase.co
+          SB_KEY: sb_publishable_PEIn6b0tLCUUh5lGH7bZLQ_MNRCHZSv
+        run: |
+          set -e
+          J=$(curl -sf -X POST "$SB_URL/rest/v1/rpc/error_pulse" -H "apikey: $SB_KEY" -H "Content-Type: application/json" -d '{}' || echo '{}')
+          echo "$J"
+          N=$(echo "$J" | jq -r '.last_hour // 0'); AVG=$(echo "$J" | jq -r '.avg_hour_7d // 0'); P=$(echo "$J" | jq -r '.players_hour // 0')
+          SPIKE=$(jq -n --argjson n "$N" --argjson a "$AVG" '$n >= 5 and $n > ($a * 3)')
+          echo "errors last hour=$N avg=$AVG players=$P spike=$SPIKE"
+          [ "$SPIKE" = "true" ] || exit 0
+          TOP=$(echo "$J" | jq -r '.top[]? | "- \(.n)× `\(.m)`"')
+          BODY=$(printf 'Kanji Ronin had **%s errors** from **%s players** in the last hour (7-day average: %s per hour).\n\nTop errors:\n%s\n\nOpen the app in dev mode › 📊 Analytics dashboard › Errors for details.' "$N" "$P" "$AVG" "$TOP")
+          gh label create crash-alert --color B60205 --description "Automatic error spike alert" --repo "$GITHUB_REPOSITORY" 2>/dev/null || true
+          OPEN=$(gh issue list --repo "$GITHUB_REPOSITORY" --label crash-alert --state open --json number --jq '.[0].number // empty')
+          if [ -n "$OPEN" ]; then gh issue comment "$OPEN" --repo "$GITHUB_REPOSITORY" --body "$BODY"
+          else gh issue create --repo "$GITHUB_REPOSITORY" --title "Crash alert: $N errors in the last hour" --label crash-alert --body "$BODY"; fi
