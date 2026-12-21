@@ -275,6 +275,7 @@ html[data-mode=dark] .amap{background:linear-gradient(180deg,#1c2f3a,#1a2b22)}
 .ajt{display:flex;gap:12px;align-items:center;width:100%;padding:10px 12px;margin-bottom:8px;border-radius:6px;border:1px solid var(--line);background:var(--card);text-align:left;color:var(--ink)}.ajt.lock{opacity:.55}.ajt .ic{width:40px;height:40px;border-radius:6px;display:grid;place-items:center;font-size:20px;background:var(--aiSoft);flex:none}.ajt .t{flex:1;display:flex;flex-direction:column}.ajt small{color:var(--mute)}
 .smg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.smc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}.smc.eq{outline:2px solid var(--ai)}.smc small{color:var(--mute);font-size:12px;min-height:30px}.se{font-size:42px}
 .rr{position:absolute;top:8px;left:8px;font-size:11px;font-weight:800;border-radius:6px;padding:2px 6px;text-transform:uppercase}.r-Common{background:var(--aiSoft);color:var(--ai)}.r-Rare{background:#e3e5fb;color:#4b4fc4}.r-Legend{background:var(--redSoft);color:var(--red)}
+#consentSheet{z-index:62}.cnsage{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.cnst{display:flex;gap:10px;align-items:flex-start;padding:12px;margin:8px 0;border:1.5px solid var(--line);border-radius:8px;background:var(--card)}.cnst input{margin-top:3px;width:20px;height:20px;flex:none}.cnst small{display:block;color:var(--mute);line-height:1.4;margin-top:3px}.cnst.off{opacity:.55}.cnsbtn{display:grid;gap:8px;margin-top:14px}.cnsnote{background:var(--card);padding:8px 10px;border-radius:6px}
 .modeSheet{position:fixed;inset:0;z-index:60;background:var(--bg);overflow:auto;display:flex;justify-content:center}.modeSheet[hidden]{display:none}
 .mbox{width:min(100%,520px);padding:28px 18px calc(28px + env(safe-area-inset-bottom))}.mbox h2{text-align:center;font-size:24px;margin:6px 0 4px}
 .mlogo{width:56px;height:56px;border-radius:50%;background:var(--ai);color:var(--aiInk);display:grid;place-items:center;font-size:26px;font-weight:800;margin:20px auto 8px}
@@ -532,7 +533,7 @@ body.advm :is(.today,.chap,.aq,.lpath,.lscript){background:var(--paper);border:2
 <div class="spl-slash"></div><div class="spl-title"><b>漢字浪人</b><span>KANJI RONIN</span><small>Learn the words. Walk the road.</small></div></div>
 <script>(()=>{const s=document.getElementById('splash');const go=()=>{if(!s.isConnected)return;s.classList.add('out');setTimeout(()=>s.remove(),600)};s.addEventListener('click',go);let seen=0;try{seen=localStorage.getItem('pj-splash');localStorage.setItem('pj-splash','1')}catch(e){}setTimeout(go,seen?700:2000)})()</script>
 <header>
- <div class="top"><svg class="logo" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="6" fill="#14241b"/><circle cx="44" cy="22" r="12" fill="#c8322a"/><path d="M8 40 32 26l24 14q-24 5-48 0z" fill="#d8b36a" stroke="#8a6a2a" stroke-width="1.2"/><path d="M25 41h14l-2 9H27z" fill="#05080a"/><path d="M12 58 56 30" stroke="#e5e8ec" stroke-width="2.6" stroke-linecap="round"/><path d="M12 58l7-5" stroke="#b86a00" stroke-width="4.5" stroke-linecap="round"/></svg><h1>Kanji Ronin<small class="tag"> 漢字浪人</small></h1><button class="obtn mbtn" id="modeSw" aria-label="Mode">書</button><button class="obtn mb2" id="bellBtn" aria-label="Notifications">🔔<span class="nfb" hidden></span></button><button class="obtn mb2" id="setBtn" aria-label="Settings" aria-haspopup="true" aria-expanded="false">⚙</button><div class="setm" id="setMenu" role="menu" hidden><button id="cloudBtn" role="menuitem"><i>☁</i><span>Cloud save &amp; account</span></button><button id="tutBtn" role="menuitem"><i>?</i><span>Tour of the app</span></button><button id="reloadBtn" role="menuitem"><i>↻</i><span>Get the latest version</span></button><button id="modeBtn" role="menuitem"><i>☾</i><span>Dark mode</span></button></div><button class="obtn" id="offBtn" aria-expanded="false" hidden>Offline</button></div>
+ <div class="top"><svg class="logo" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="6" fill="#14241b"/><circle cx="44" cy="22" r="12" fill="#c8322a"/><path d="M8 40 32 26l24 14q-24 5-48 0z" fill="#d8b36a" stroke="#8a6a2a" stroke-width="1.2"/><path d="M25 41h14l-2 9H27z" fill="#05080a"/><path d="M12 58 56 30" stroke="#e5e8ec" stroke-width="2.6" stroke-linecap="round"/><path d="M12 58l7-5" stroke="#b86a00" stroke-width="4.5" stroke-linecap="round"/></svg><h1>Kanji Ronin<small class="tag"> 漢字浪人</small></h1><button class="obtn mbtn" id="modeSw" aria-label="Mode">書</button><button class="obtn mb2" id="bellBtn" aria-label="Notifications">🔔<span class="nfb" hidden></span></button><button class="obtn mb2" id="setBtn" aria-label="Settings" aria-haspopup="true" aria-expanded="false">⚙</button><div class="setm" id="setMenu" role="menu" hidden><button id="cloudBtn" role="menuitem"><i>☁</i><span>Cloud save &amp; account</span></button><button id="tutBtn" role="menuitem"><i>?</i><span>Tour of the app</span></button><button id="privBtn" role="menuitem"><i>🔒</i><span>Privacy &amp; data</span></button><button id="reloadBtn" role="menuitem"><i>↻</i><span>Get the latest version</span></button><button id="modeBtn" role="menuitem"><i>☾</i><span>Dark mode</span></button></div><button class="obtn" id="offBtn" aria-expanded="false" hidden>Offline</button></div>
  <div class="top"><div class="panel" id="offPanel" hidden></div></div>
 </header>
 <nav class="tabs" role="tablist" aria-label="Sections">
@@ -787,7 +788,7 @@ CL.s=lsG('kr-auth');{const m=lsG('kr-sync')||{};CL.rev=m.rev|0;CL.dirty=!!m.dirt
 const DEV=lsG('kr-dev')===1;/* developer sandbox: no cloud sync, profiles or duels */
 function clMeta(){lsS('kr-sync',{rev:CL.rev,dirty:CL.dirty,at:CL.at})}
 function clSetS(s){if(s&&s.access_token){const u=s.user||(CL.s&&CL.s.user)||{};CL.s={access_token:s.access_token,refresh_token:s.refresh_token,expires_at:s.expires_at||Math.floor(Date.now()/1000)+(s.expires_in||3600),user:{id:u.id,email:u.email||null,is_anonymous:!!u.is_anonymous}}}else CL.s=null;lsS('kr-auth',CL.s)}
-async function sbReq(url,o){const r=await fetch(SB.url+url,{method:o.method||'GET',headers:{apikey:SB.key,'Content-Type':'application/json',...(o.tok?{Authorization:'Bearer '+o.tok}:{}),...(o.prefer?{Prefer:o.prefer}:{})},body:o.body!==undefined?JSON.stringify(o.body):undefined});
+async function sbReq(url,o){const r=await fetch(SB.url+url,{method:o.method||'GET',headers:{apikey:SB.key,'Content-Type':'application/json',...(o.tok?{Authorization:'Bearer '+o.tok}:{}),...(o.prefer?{Prefer:o.prefer}:{})},body:o.body!==undefined?JSON.stringify(o.body):undefined,keepalive:!!o.keep});
  const j=r.status===204?null:await r.json().catch(()=>null);if(!r.ok){const e=new Error((j&&(j.msg||j.error_description||j.message))||'Error '+r.status);e.status=r.status;e.code=j&&(j.error_code||j.code);throw e}return j}
 let clRefP=null;
 async function clToken(){if(!CL.s)return null;if(CL.s.expires_at-60>Date.now()/1000)return CL.s.access_token;
@@ -835,7 +836,7 @@ function clRender(open){const m=$('#cloudSheet');if(!m)return;if(open){m.hidden=
    :u.is_anonymous?`${CL.lost?`<div class="cllost"><b>You were signed out</b><br><small>Sign in again as ${E(CL.lost)} to get your saved progress back.</small><button class="btn pri" data-cl="signinstep" style="width:100%;margin-top:8px">Sign in again</button></div>`:''}<input id="clMail" class="search" type="email" autocomplete="email" placeholder="you@example.com" style="margin:6px 0">${CL.ferr?`<p class="clerr">${E(CL.ferr)}</p>`:''}<button class="btn pri" data-cl="link" style="width:100%;padding:12px">Save my progress to this email</button><button class="btn" data-cl="signinstep" style="width:100%;padding:12px;margin-top:8px">Already have an account? Sign in</button>`
    :`<button class="btn" data-cl="signout" style="width:100%;padding:12px">Sign out</button>`}
   <p style="margin-top:18px;text-align:center"><button class="lpeek" data-cl="delete">${CL.del?'Tap again to permanently delete your cloud account':'Delete my cloud account'}</button></p>`}`}
- m.innerHTML=`<div class="mbox">${b}<button class="lpeek" data-cl="close" style="display:block;margin:10px auto 0">Close</button><p class="lsub" style="text-align:center;margin:8px 0 0"><small><a href="https://munji-stick.github.io/kanji-ronin/privacy.html" target="_blank" rel="noopener">Privacy policy</a> · <a href="https://munji-stick.github.io/kanji-ronin/delete-account.html" target="_blank" rel="noopener">Account deletion</a></small></p></div>`}
+ m.innerHTML=`<div class="mbox">${b}<button class="lpeek" data-cl="close" style="display:block;margin:10px auto 0">Close</button><p class="lsub" style="text-align:center;margin:8px 0 0"><small><a href="https://munji-stick.github.io/kanji-ronin/privacy.html" target="_blank" rel="noopener">Privacy policy</a> · <a href="https://munji-stick.github.io/kanji-ronin/terms.html" target="_blank" rel="noopener">Terms</a> · <a href="https://munji-stick.github.io/kanji-ronin/delete-account.html" target="_blank" rel="noopener">Account deletion</a></small></p></div>`}
 function clClose(){$('#cloudSheet').hidden=true;document.body.classList.remove('noscroll');CL.del=0}
 async function clAct(a){const u=CL.s&&CL.s.user;CL.err='';CL.ferr='';
  try{if(a==='close')return clClose();
@@ -853,6 +854,70 @@ async function clAct(a){const u=CL.s&&CL.s.user;CL.err='';CL.ferr='';
   else if(a==='signout'){await sbReq('/auth/v1/logout',{method:'POST',tok:await clToken()}).catch(()=>{});clSetS(null);CL.rev=0;clMeta();DB=null;await clEnsure()}
   else if(a==='delete'){if(!CL.del){CL.del=1;return clRender()}await sbReq('/functions/v1/delete-account',{method:'POST',tok:await clToken(),body:{}});clSetS(null);CL.rev=0;CL.del=0;clMeta();DB=null;toast('Cloud account deleted. Progress stays on this device.');clClose();return}
  }catch(e){CL.err=e.code==='otp_expired'?'That code is wrong or expired':e.message}clRender()}
+/* ---------- privacy consent + learning analytics (opt-in; nothing is tracked without consent) ---------- */
+const CNS_V=1,TOS_V=1;let CNS=lsG('kr-consent');
+const kidAge=()=>!!(CNS&&CNS.age==='u13'),young=()=>!CNS||['u13','13-15'].includes(CNS.age);
+function trOn(){return !DEV&&!!CNS&&CNS.v===CNS_V&&!!CNS.an&&!young()}
+const TR={q:[],sid:null,last:0,t:0,busy:0,s0:0};try{const q=lsG('kr-trq');if(Array.isArray(q))TR.q=q.slice(-800)}catch(e){}
+function trCC(){const m=(navigator.language||'').match(/[-_]([A-Za-z]{2})\b/);return m?m[1].toUpperCase():''}
+function trTZ(){try{return Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){return ''}}
+function trUid(){try{return crypto.randomUUID()}catch(e){return 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g,()=>(Math.random()*16|0).toString(16))}}
+function trSess(){const now=Date.now();if(!TR.sid||now-TR.last>30*60000){TR.sid=trUid();TR.s0=now;TR.last=now;TR.newS=1;trState()}TR.last=now}
+function trMeta(){let lv=0;try{lv=advLv().L}catch(e){}const c=navigator.connection||{};
+ return {id:TR.sid,ver:'202612211300',pf:window.Capacitor?(window.KR_STORE?'android-play':'android-apk'):(/iPhone|iPad/.test(navigator.userAgent)?'ios-web':/Android/.test(navigator.userAgent)?'android-web':'desktop-web'),
+  bd:window.KR_STORE?'play':window.Capacitor?'apk':'web',sa:!!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches),lang:navigator.language||'',tz:trTZ(),cc:trCC(),
+  w:innerWidth,h:innerHeight,dpr:devicePixelRatio||1,cores:navigator.hardwareConcurrency||null,mem:navigator.deviceMemory||null,net:c.effectiveType||'',mode:APPMODE||'',lv,th:document.documentElement.dataset.mode||'light'}}
+function trScreen(){const h=location.hash.slice(1)||'home';let v=h;try{if(h==='home'&&APPMODE==='adventure')v='home/'+(ADV.view||'map');if(h==='learn')v='learn/'+(LS.path||'paths')+'/'+(LS.mode||'')}catch(e){}return v.slice(0,40)}
+function trPush(x){TR.q.push(x);if(TR.q.length>800)TR.q.splice(0,TR.q.length-800);lsS('kr-trq',TR.q);clearTimeout(TR.t);TR.t=setTimeout(trFlush,TR.q.length>=40?500:15000)}
+/* T: any app event. TA: one answered question anywhere in the app. Never send typed text (emails, names, Ask questions). */
+function T(n,p){if(!trOn())return;try{trSess();trPush({k:'e',n,at:new Date().toISOString(),sc:trScreen(),p:p||null})}catch(e){}}
+function TA(src,it,st,ok,ms,gv,ex,x){if(!trOn())return;try{trSess();const key=v=>v==null?null:typeof v==='object'?String(v.jp||v.ro||v.c||v.id||v.en||''):String(v);
+ let lv=null,sx=null;try{lv=advLv().L;sx=typeof scriptTier==='function'?String(scriptTier()):null}catch(e){}
+ trPush({k:'a',src,it:key(it),st:st||null,ok:!!ok,ms:ms>0&&ms<6e5?Math.round(ms):null,gv:gv==null?null:String(gv).slice(0,80),ex:ex==null?null:String(ex).slice(0,80),lv,sx,x:x||null,at:new Date().toISOString()})}catch(e){}}
+function trState(){try{const owned=(ADV.owned||[]).length;TR.q.push({k:'e',n:'state',at:new Date().toISOString(),sc:trScreen(),p:{lv:advLv().L,xp:ADV.xp|0,mon:ADV.mon|0,streak:STK.n|0,best:STK.best|0,lessons:Object.keys(LP).length,passed:Object.values(LP).filter(v=>v>=.75).length,
+ srs:Object.keys(SRS.c||{}).length,owned,wins:(ADV.cnt&&ADV.cnt.win)|0,right:(ADV.cnt&&ADV.cnt.right)|0,at:ADV.at||'',mode:APPMODE||'',prem:!!isPrem(),email:!!(CL.s&&CL.s.user&&!CL.s.user.is_anonymous),
+ notif:typeof nfOn==='function'&&!!nfOn(),tut:!!store.get('pj-tut',0),script:store.get('kr-script','auto'),write:Object.keys(store.get('pj-write',{})||{}).length,dojoDue:(()=>{try{return srsDue().length}catch(e){return null}})()}})}catch(e){}}
+async function trFlush(keep){clearTimeout(TR.t);if(!trOn()){if(TR.q.length){TR.q=[];lsS('kr-trq',null)}return}if(TR.busy||!TR.q.length||!CL.s||navigator.onLine===false)return;
+ TR.busy=1;const batch=TR.q.slice(0,250);try{if(CNS.sync!==1)await cnsSync();
+  const r=await sbReq('/rest/v1/rpc/track',{method:'POST',tok:await clToken(),keep,body:{p:{s:trMeta(),e:batch.filter(x=>x.k==='e').map(({k,...x})=>x),a:batch.filter(x=>x.k==='a').map(({k,...x})=>x)}}});
+  if(r===-2){CNS.sync=0;lsS('kr-consent',CNS)}else{TR.q.splice(0,batch.length);lsS('kr-trq',TR.q)}}catch(e){}TR.busy=0;if(TR.q.length>=40)TR.t=setTimeout(trFlush,3000)}
+async function cnsSync(){if(!CNS||!CL.s)return;await sbReq('/rest/v1/rpc/consent_set',{method:'POST',tok:await clToken(),body:{p:{age:CNS.age,analytics:!!CNS.an,research:!!CNS.rs,country:trCC(),tz:trTZ(),pv:CNS_V,tv:TOS_V,src:CNS.src||'app'}}});CNS.sync=1;lsS('kr-consent',CNS)}
+setInterval(()=>{if(TR.q.length)trFlush()},30000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){if(trOn()&&TR.sid){T('pause',{secs:Math.round((Date.now()-TR.s0)/1000)})}trFlush(true)}else if(trOn()){const gap=Date.now()-TR.last;trSess();T('resume',{away:Math.round(gap/1000)})}});
+window.addEventListener('hashchange',()=>T('screen',{v:location.hash.slice(1)||'home'}));
+window.addEventListener('error',e=>T('error',{m:String(e.message||'').slice(0,200),f:String(e.filename||'').split('/').pop().slice(0,40),l:e.lineno|0,c:e.colno|0,ver:'202612211300'}));
+window.addEventListener('unhandledrejection',e=>T('error',{m:('promise: '+((e.reason&&e.reason.message)||e.reason||'')).slice(0,200),ver:'202612211300'}));
+/* every tap: which control (id, class and data-* keys), never its typed contents */
+document.addEventListener('click',e=>{if(!trOn())return;const b=e.target.closest&&e.target.closest('button,a,[data-node],[data-rboss],summary,[role=button],[role=menuitem]');if(!b)return;
+ const d={};for(const k in b.dataset){const v=String(b.dataset[k]);d[k]=/@/.test(v)?'?':v.slice(0,32)}const sh=b.closest('[role=dialog]');
+ T('tap',{id:b.id||null,cl:(b.className&&b.className.baseVal==null?String(b.className):'').split(' ')[0].slice(0,24)||null,tag:b.tagName.toLowerCase(),d:Object.keys(d).length?d:null,sheet:sh&&sh.id||null})},true);
+/* consent sheet */
+function cnsOpen(manage){const m=$('#consentSheet');if(!m)return;const c=CNS&&CNS.v===CNS_V?{...CNS}:{age:CNS&&CNS.age||'',an:false,rs:false};CNSD={c,manage};cnsDraw();m.hidden=false;document.body.classList.add('noscroll')}
+let CNSD=null;
+function cnsDraw(){const m=$('#consentSheet'),{c,manage}=CNSD,yg=['u13','13-15'].includes(c.age),ages=[['u13','Under 13'],['13-15','13–15'],['16-17','16–17'],['18+','18 or older']];
+ m.innerHTML=`<div class="mbox cns"><h2>${manage?'Privacy &amp; data':'Before you start'}</h2>
+ <p class="lsub">Kanji Ronin saves your progress on this phone and backs it up to the cloud. You choose what else we collect. You can change this any time in ⚙ › Privacy &amp; data.</p>
+ <p class="swl">How old are you?</p><div class="cnsage">${ages.map(([k,t])=>`<button class="btn sm${c.age===k?' pri':''}" data-cn="age" data-v="${k}">${t}</button>`).join('')}</div>
+ ${c.age==='u13'?`<p class="lsub cnsnote">Players under 13 can learn and play solo. Online play (duels, friends, group rooms) and analytics are turned off.</p>`:c.age==='13-15'?`<p class="lsub cnsnote">For players under 16 we don’t collect analytics.</p>`:''}
+ <label class="cnst${yg||!c.age?' off':''}"><input type="checkbox" data-cn="an" ${c.an&&!yg?'checked':''} ${yg||!c.age?'disabled':''}><span><b>Learning analytics</b><small>Which questions you get right or wrong, how long you take, which screens and buttons you use, lessons you finish or leave, battle and duel results, writing practice scores, app errors, and device details (model type, screen size, language, time zone, app version). Linked to your random account ID, never to ads. We use it to make lessons smarter and fix problems.</small></span></label>
+ <label class="cnst${yg||!c.age||!c.an?' off':''}"><input type="checkbox" data-cn="rs" ${c.rs&&c.an&&!yg?'checked':''} ${yg||!c.age||!c.an?'disabled':''}><span><b>Anonymous research insights</b><small>Let us include your answers in combined statistics (for example “72% of learners mix up シ and ツ”) that we may share with or sell to education partners and publishers. Only groups of 10 or more players, never your email, name or account ID. Leaving this off means <b>Do not sell or share my personal information</b>.</small></span></label>
+ <div class="cnsbtn">${manage?`<button class="btn pri" data-cn="save" ${c.age?'':'disabled'}>Save choices</button>`:`<button class="btn pri" data-cn="all" ${c.age&&!yg?'':'disabled'}>Accept all</button><button class="btn pri" data-cn="ess" ${c.age?'':'disabled'}>Essential only</button><button class="lpeek" data-cn="save" ${c.age?'':'disabled'}>Save my choices</button>`}</div>
+ <p class="lsub" style="text-align:center;margin-top:10px"><small>${manage?'':'By continuing you agree to the '}<a href="https://munji-stick.github.io/kanji-ronin/terms.html" target="_blank" rel="noopener">Terms of Service</a> · <a href="https://munji-stick.github.io/kanji-ronin/privacy.html" target="_blank" rel="noopener">Privacy policy</a></small></p>
+ ${manage?`<p style="text-align:center"><button class="lpeek" data-cn="del">${CNSD.del?'Tap again to delete your analytics data':'Delete my analytics data'}</button></p><button class="lpeek" data-cn="close" style="display:block;margin:6px auto 0">Close</button>`:''}</div>`}
+function cnsDone(c,src){const was=CNS&&CNS.an,y=['u13','13-15'].includes(c.age);CNS={v:CNS_V,tv:TOS_V,age:c.age,an:!!c.an&&!y,rs:!!c.rs&&!!c.an&&!y,at:new Date().toISOString(),src,sync:0};lsS('kr-consent',CNS);
+ if(!CNS.an){TR.q=[];lsS('kr-trq',null)}cnsSync().catch(()=>{});$('#consentSheet').hidden=true;if($('#modeSheet').hidden)document.body.classList.remove('noscroll');
+ if(CNS.an){TR.sid=null;T(was?'consent_change':'consent',{an:1,rs:CNS.rs?1:0,age:CNS.age})}setTimeout(tutMaybe,400);try{homeRender()}catch(e){}}
+document.body.insertAdjacentHTML('beforeend','<div class="modeSheet" id="consentSheet" hidden role="dialog" aria-modal="true" aria-label="Privacy choices"></div>');
+$('#consentSheet').addEventListener('click',async e=>{const b=e.target.closest('[data-cn]');if(!b||b.disabled)return;const a=b.dataset.cn,c=CNSD.c;
+ if(a==='age'){c.age=b.dataset.v;if(['u13','13-15'].includes(c.age)){c.an=false;c.rs=false}}
+ else if(a==='an'){c.an=b.checked;if(!c.an)c.rs=false}else if(a==='rs')c.rs=b.checked
+ else if(a==='all')return cnsDone({...c,an:true,rs:true},'accept_all')
+ else if(a==='ess')return cnsDone({...c,an:false,rs:false},'essential')
+ else if(a==='save'){toast(CNSD.manage?'Privacy choices saved':'Thanks. You can change this any time in ⚙.');return cnsDone(c,CNSD.manage?'settings':'custom')}
+ else if(a==='close'){$('#consentSheet').hidden=true;if($('#modeSheet').hidden)document.body.classList.remove('noscroll');return}
+ else if(a==='del'){if(!CNSD.del){CNSD.del=1;return cnsDraw()}CNSD.del=0;TR.q=[];lsS('kr-trq',null);try{await sbReq('/rest/v1/rpc/analytics_delete_mine',{method:'POST',tok:await clToken(),body:{}});toast('Your analytics data was deleted.')}catch(x){toast('Couldn’t reach the cloud. Try again when you’re online.')}}
+ cnsDraw()});
+if(!CNS||CNS.v!==CNS_V)setTimeout(()=>cnsOpen(false),0);
 let stars=new Set(store.get('pj-stars',[])),cur=store.get('pj-sc','all'),open=new Set();
 const plain=h=>h.replace(/<[^>]+>/g,'');
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
@@ -1572,7 +1637,7 @@ $('#quiz').addEventListener('click',e=>{
  if(b.dataset.cat){Q.cat=b.dataset.cat;start();return}
  if(b.dataset.dir){Q.dir=b.dataset.dir;store.set('pj-qd',Q.dir);start();return}
  if(b.dataset.lv){Q.lvl=b.dataset.lv;store.set('pj-ql',Q.lvl);start();return}
- if(b.dataset.o!=null&&Q.picked==null){const it=Q.list[Q.n];Q.picked=+b.dataset.o;if(it.opts[Q.picked]===it.ans){Q.score++;streakHit();advGain(3,1,'','quiz')}else{Q.miss.push(it);compReact(0);srsAdd(it.prompt,it.ans,Q.mode==='read'||Q.mode==='hear'||(Q.mode==='words'&&Q.dir!=='say')?'en':'ro',it.jp,'')};quiz();return}
+ if(b.dataset.o!=null&&Q.picked==null){const it=Q.list[Q.n];Q.picked=+b.dataset.o;TA('quiz',it.prompt,Q.mode+'/'+Q.dir,it.opts[Q.picked]===it.ans,null,it.opts[Q.picked],it.ans,{lvl:Q.lvl});if(it.opts[Q.picked]===it.ans){Q.score++;streakHit();advGain(3,1,'','quiz')}else{Q.miss.push(it);compReact(0);srsAdd(it.prompt,it.ans,Q.mode==='read'||Q.mode==='hear'||(Q.mode==='words'&&Q.dir!=='say')?'en':'ro',it.jp,'')};quiz();return}
  if(b.id==='hint'){Q.hint=true;quiz();return}
  if(b.id==='next'){SP.heard='';SP.score=null;Q.hint=false;Q.picked=null;Q.n++;if(Q.n>=Q.list.length)Q.done=true;quiz();$('#vQuiz').scrollIntoView({block:'start'});return}
  if(b.id==='qsay'){const it=Q.list[Q.n];say(it.jp||it.sub);return}
@@ -1714,7 +1779,7 @@ function breakdown(q){
  }
  return rows.length?`<div class="bd"><div class="bdh">Breakdown: ${q.ro}</div>${rows.join('')}</div>`:'';
 }
-function nMark(ok){const q=N.list[N.n];if(ok){N.score++;streakHit();advGain(3,1,'','num')}else{N.miss.push(q);compReact(0)}}
+function nMark(ok){const q=N.list[N.n];TA('numbers',q.jp||q.v,N.sys+'/'+N.drill,ok,null,null,q.ans||q.v,{lvl:N.lvl});if(ok){N.score++;streakHit();advGain(3,1,'','num')}else{N.miss.push(q);compReact(0)}}
 $('#num').addEventListener('submit',e=>{e.preventDefault();const v=$('#nIn').value.normalize('NFKC').replace(/[^\d]/g,'');if(!v){toast('Type the number using digits, like 1200.');return}N.ans=v;nMark(+v===N.list[N.n].v);nRender()});
 $('#num').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const q=N.list[N.n];
@@ -1752,7 +1817,7 @@ $('#quiz').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||Q.mode!=='speak')return;const it=Q.list[Q.n];
  if(b.id==='spListen'){say(it.jp);return}
  if(b.id==='spHint'){Q.hint=true;quiz();return}
- if(b.dataset.self!=null&&Q.picked==null){Q.lastOk=b.dataset.self==='1';SP.score=null;Q.picked=0;if(Q.lastOk){Q.score++;streakHit();advGain(3,1,'','quiz')}else{Q.miss.push(it);compReact(0)};quiz();return}
+ if(b.dataset.self!=null&&Q.picked==null){Q.lastOk=b.dataset.self==='1';SP.score=null;Q.picked=0;TA('quiz',it.jp||it.prompt,'self',Q.lastOk);if(Q.lastOk){Q.score++;streakHit();advGain(3,1,'','quiz')}else{Q.miss.push(it);compReact(0)};quiz();return}
  if(b.id==='spMic'&&DICT){
   if(SP.busy){DICT.stop().catch(()=>{});return}
   SP.heard='';DICT.start({language:'ja'}).catch(err=>{SP.busy=false;if(err&&(err.code==='not_granted'||err.code==='unavailable'))DICT=null;quiz()});
@@ -1770,7 +1835,7 @@ function offRender(){
 $('#offBtn').addEventListener('click',()=>{const p=$('#offPanel');p.hidden=!p.hidden;$('#offBtn').setAttribute('aria-expanded',String(!p.hidden));offRender()});
 $('#offPanel').addEventListener('click',e=>{const b=e.target.closest('#dlGo');if(!b||!DLC)return;$('#dlMsg').textContent='';snapAud().then(data=>DLC.save({filename:'kanji-ronin.html',data})).then(()=>{$('#dlMsg').textContent='Saved.'}).catch(err=>{$('#dlMsg').textContent=err&&err.code==='declined'?'':'Couldn’t save here. Try in a browser or on a computer.'})});
 if(IS_FILE)$('#offBtn').textContent='✓ Offline copy';
-function applyMode(m){document.documentElement.dataset.mode=m;const b=$('#modeBtn');if(b)b.innerHTML=m==='dark'?'<i>☀</i><span>Light mode</span>':'<i>☾</i><span>Dark mode</span>'}
+function applyMode(m){document.documentElement.dataset.mode=m;T('theme',{m});const b=$('#modeBtn');if(b)b.innerHTML=m==='dark'?'<i>☀</i><span>Light mode</span>':'<i>☾</i><span>Dark mode</span>'}
 function setMenu(o){const m=$('#setMenu'),b=$('#setBtn');if(!m)return;m.hidden=!o;b.setAttribute('aria-expanded',String(!!o))}
 document.addEventListener('click',e=>{if(e.target.closest('#setBtn')){setMenu($('#setMenu').hidden);return}if(!$('#setMenu').hidden&&(!e.target.closest('#setMenu')||e.target.closest('#setMenu button')))setTimeout(()=>setMenu(false),0)});
 applyMode(store.get('pj-mode','light'));
@@ -1906,9 +1971,9 @@ function rRender(){
  h+='</div>';
  $('#role').innerHTML=h;
 }
-function rAnswer(ok,you){const sc=SCENES.find(s=>s.id===R.sc),st=sc.steps[R.i];if(ok)R.score++;rRender();
+function rAnswer(ok,you){const sc=SCENES.find(s=>s.id===R.sc),st=sc.steps[R.i];TA('roleplay',R.sc+':'+R.i,'scene',ok);if(ok)R.score++;rRender();
  R.pend=(st.s?bub('them',st.s[0],st.s[1],st.s[2]):'')+(you?bub('you',you[0],'',you[1]):'')}
-function rGo(id){R.sc=id;R.i=0;R.paid=0;R.score=0;R.ans=null;R.log=[];R.ro=false;R.en=false;SCENES.find(s=>s.id===id).steps.forEach(s=>delete s.mo);rRender();const st=SCENES.find(s=>s.id===id).steps[0];if(st.s)say(st.s[1])}
+function rGo(id){T('roleplay_start',{sc:id});R.sc=id;R.i=0;R.paid=0;R.score=0;R.ans=null;R.log=[];R.ro=false;R.en=false;SCENES.find(s=>s.id===id).steps.forEach(s=>delete s.mo);rRender();const st=SCENES.find(s=>s.id===id).steps[0];if(st.s)say(st.s[1])}
 $('#role').addEventListener('submit',e=>{e.preventDefault();const v=$('#rIn').value.normalize('NFKC').replace(/[^\d]/g,'');if(!v){toast('Type the amount using digits, like 1200.');return}R.ans=v;const st=SCENES.find(s=>s.id===R.sc).steps[R.i];rAnswer(+v===st.v,['¥'+fmt(+v),''])});
 $('#role').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
@@ -2017,7 +2082,7 @@ function askClose(){$('#askSheet').hidden=true;document.body.classList.remove('n
 function askInit(){const c=aiCfg();if(c){ASK.s=byoSession(c);ASK.img=true;askRender();return}if(!(window.claude&&claude.use)){ASK.s=null;askRender();return}
  claude.use('sample').then(s=>{ASK.s=s||null;if(s&&s.limits)s.limits().then(l=>{ASK.img=!!(l&&l.images);askRender()}).catch(()=>{});askRender()}).catch(()=>{ASK.s=null;askRender()})}
 function shrink(file){return new Promise((res,rej)=>{const im=new Image(),u=URL.createObjectURL(file);im.onload=()=>{const k=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error('img')),'image/jpeg',.85)};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('img'))};im.src=u})}
-async function askSend(text){text=(text||'').trim();const pic=ASK.pic;if((!text&&!pic)||ASK.busy)return;
+async function askSend(text){text=(text||'').trim();const pic=ASK.pic;if((!text&&!pic)||ASK.busy)return;T('ask',{pic:pic?1:0,chars:text.length});
  if(!ASK.s){askRender();return}
  if(!text)text='What does this say, and how do I order or use it?';
  ASK.log.push({r:'u',t:text,img:!!pic});ASK.pic=null;ASK.busy=true;$('#askIn').value='';askRender();
@@ -2232,7 +2297,7 @@ function lqFb(q){if(LS.ans==null)return '';const ok=LS.ans===q.ans,it=q.it;
  if(q.ty==='match'||q.ty==='mem'){const n=q.ty==='match'?q.mt.miss:q.mm.miss;return `<div class="lfb ${ok?'ok':'no'}">${ok?'✓ All pairs found!':'All found, but with '+n+' slips.'}<br><small>${q.pairs.map(x=>`<b>${x.ro}</b> = ${x.en}`).join(' · ')}</small></div>`}
  const line=q.ty==='heard'||q.ty==='scn'?`<b>${q.r.ro}</b> ${jpOk(q.r.jp)?`<span lang="ja">${q.r.jp}</span>`:''} = ${q.y[1]}${q.ty==='scn'?`<br><small>Next: ${q.y[2]}</small>`:''}`:`<b>${it.ro}</b> ${jpS(it)} = ${it.en}`;
  return `<div class="lfb ${ok?'ok':'no'}">${ok?'✓ Right!':LS.ans==='⏱'?'Time’s up.':'Not quite.'} ${line}${q.note?`<br><small>${q.note}</small>`:''}${!ok&&it.hook?`<br><small>${it.hook}</small>`:''}</div>`}
-function lAns(v){if(LS.ans!=null)return;clearTimeout(LS.tfT);const q=LS.qs[LS.n];LS.ans=v;if(v===q.ans){LS.score++;streakHit();bondAdd(1);compReact(1);try{advSave()}catch(e){}}else{compReact(0);(LS.wrong=LS.wrong||[]).push(q.it);srsLesson(q)}if(q.ty!=='hear')say(q.it.say)}
+function lAns(v){if(LS.ans!=null)return;clearTimeout(LS.tfT);const q=LS.qs[LS.n];LS.ans=v;TA('lesson',q.it,q.ty,v===q.ans,Date.now()-(LS.qt||0),v,q.ans,{path:LS.path,les:LS.les,n:LS.n,peek:LS.peek?1:0,typed:LS.typed?1:0});if(v===q.ans){LS.score++;streakHit();bondAdd(1);compReact(1);try{advSave()}catch(e){}}else{compReact(0);(LS.wrong=LS.wrong||[]).push(q.it);srsLesson(q)}if(q.ty!=='hear')say(q.it.say)}
 /* taps inside match, memory, builder and typing questions. Returns true if handled */
 function lTap(b,q=LS.qs[LS.n],AV=LS.ans,fin=lAns){if(!q||AV!=null)return false;const d=b.dataset;
  if(d.bt!=null){if(!q.bt.includes(+d.bt)&&q.bt.length<q.n)q.bt.push(+d.bt);return true}
@@ -2258,14 +2323,14 @@ $('#learn').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='lt
 $('#learn').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.script){store.set('kr-script',b.dataset.script);learnRender();return}if(b.dataset.relearn){if(!(LS.rlc&&Date.now()-LS.rlc<6000)){LS.rlc=Date.now();learnRender();return}LS.rlc=0;relearn();learnRender();toast('↺ <b>Learning restarted.</b> Lessons and script are back to the start. Your level, summons, gear, mon and streak are kept.');return}if(LS.mode==='quiz'&&LS.path!=='dojo'&&lTap(b)){learnRender();if(LS.ans!=null){const f=$('#learn .lgo');f&&f.scrollIntoView&&f.scrollIntoView({block:'nearest',behavior:'smooth'})}else if(b.dataset.tchk==null){const t=$('#ltype');t&&t.focus()}return}if(b.dataset.jgo){jGo();return}if(b.dataset.wr||LS.path==='write'){if(b.dataset.back){LS.path=null;learnRender();window.scrollTo({top:0});return}const d=b.dataset,r=writeClick(b);if(r===1){learnRender();if(d.wr||d.wset||d.wsets||d.wnext||d.wprev)window.scrollTo({top:0})}return}if(b.dataset.dojo)DJ.from=null;if(b.dataset.djprof){DJ.from=null;LS.path=null;DJ.mode='list';ADV.view='profile';location.hash='home';homeRender();window.scrollTo({top:0});return}if(b.dataset.dojo||(LS.path==='dojo'&&!b.dataset.back)){const r=dojoClick(b);if(r===1){learnRender();if(b.dataset.djo){const f=$('#learn .lgo');f&&f.scrollIntoView&&f.scrollIntoView({block:'nearest',behavior:'smooth'})}else window.scrollTo({top:0})}return}if(b.dataset.back&&LS.path==='dojo'){LS.path=null;DJ.mode='list';learnRender();window.scrollTo({top:0});return}const p=PATHS.find(x=>x.id===LS.path);
  if(b.dataset.path){LS.path=b.dataset.path;LS.mode='list'}
  else if(b.dataset.open){LOPEN[p.id]=1;store.set('pj-lopen',LOPEN)}
- else if(b.dataset.back){if(b.dataset.back==='paths')LS.path=null;LS.mode='list'}
+ else if(b.dataset.back){if(LS.mode==='quiz'&&LS.n<LS.qs.length)T('lesson_quit',{path:p.id,les:LS.les,at:LS.n,n:LS.qs.length,score:LS.score});if(b.dataset.back==='paths')LS.path=null;LS.mode='list'}
  else if(b.dataset.les!=null){LS.les=+b.dataset.les;LS.mode='study'}
  else if(b.dataset.lsay!=null){say(p.lessons[LS.les].items[+b.dataset.lsay].say);return}
- else if(b.dataset.start){LS.qs=lQs(p,p.lessons[LS.les]);LS.peek=false;LS.n=0;LS.score=0;LS.ans=null;LS.wrong=[];LS.gain=null;LS.mode='quiz';learnRender();window.scrollTo({top:0});const q=LS.qs[0];if(q.ty==='hear')say(q.it.say);return}
+ else if(b.dataset.start){LS.qs=lQs(p,p.lessons[LS.les]);LS.qt=LS.t0=Date.now();T('lesson_start',{path:p.id,les:LS.les,qs:LS.qs.length,styles:LS.qs.map(x=>x.ty).join(',')});LS.peek=false;LS.n=0;LS.score=0;LS.ans=null;LS.wrong=[];LS.gain=null;LS.mode='quiz';learnRender();window.scrollTo({top:0});const q=LS.qs[0];if(q.ty==='hear')say(q.it.say);return}
  else if(b.dataset.lsayq){say(LS.qs[LS.n].it.say);return}
- else if(b.dataset.peek){if(!useHint())return;LS.peek=true}
+ else if(b.dataset.peek){if(!useHint())return;LS.peek=true;T('hint',{path:p.id,les:LS.les,n:LS.n})}
  else if(b.dataset.opt!=null){if(LS.ans!=null)return;lAns(decodeURIComponent(b.dataset.opt))}
- else if(b.dataset.next){clearTimeout(LS.tfT);LS.n++;LS.ans=null;LS.typed='';LS.peek=false;if(LS.n>=LS.qs.length){const l=p.lessons[LS.les],pc=LS.score/LS.qs.length,first=!ldone(l);LS.fresh=first&&pc>=.75?l.items:[];LP[l.id]=Math.max(LP[l.id]||0,pc);if(pc>=1){ADV.cnt=ADV.cnt||{};ADV.cnt.perf=(ADV.cnt.perf||0)+1}LS.gain=pc>=.75?advGain(LS.score*10+40,first?50:20,'','les'):advGain(LS.score*10,5,'');store.set('pj-learn',LP);LS.mode='done'}else{const q=LS.qs[LS.n];if(q.ty==='hear')say(q.it.say)}}
+ else if(b.dataset.next){clearTimeout(LS.tfT);LS.n++;LS.qt=Date.now();LS.ans=null;LS.typed='';LS.peek=false;if(LS.n>=LS.qs.length){const l=p.lessons[LS.les],pc=LS.score/LS.qs.length,first=!ldone(l);LS.fresh=first&&pc>=.75?l.items:[];LP[l.id]=Math.max(LP[l.id]||0,pc);if(pc>=1){ADV.cnt=ADV.cnt||{};ADV.cnt.perf=(ADV.cnt.perf||0)+1}LS.gain=pc>=.75?advGain(LS.score*10+40,first?50:20,'','les'):advGain(LS.score*10,5,'');T('lesson_end',{path:p.id,les:LS.les,score:LS.score,n:LS.qs.length,pc:Math.round(pc*100)/100,first:first?1:0,secs:Math.round((Date.now()-(LS.t0||Date.now()))/1000)});store.set('pj-learn',LP);LS.mode='done'}else{const q=LS.qs[LS.n];if(q.ty==='hear')say(q.it.say)}}
  learnRender();if(b.dataset.opt){const f=$('#learn .lgo');f&&f.scrollIntoView&&f.scrollIntoView({block:'nearest',behavior:'smooth'})}else if(!b.dataset.peek)window.scrollTo({top:0})});
 
 /* ---------- adventure ---------- */
@@ -2403,7 +2468,7 @@ function tEarned(t){const p=PATHS.find(x=>x.id===t.req[0]);return p?p.lessons.fi
 function tHave(t){return ADV.techs.includes(t.id)||tEarned(t)}
 function cityBeat(id){return !!ADV.beat[id]}
 function reqOk(x){const lv=advLv().L;if(x.drop&&!ADV.owned.includes('g:'+x.id))return 'Drop: '+dropBoss(DROPW[x.id]);if(x.lv&&lv<x.lv)return 'Reach Lv '+x.lv;if(x.city){const c=CITIES.find(c=>c.id===x.city);if(c&&!cityBeat(c.id))return 'Defeat the '+c.n+' boss'}return ''}
-function advGain(xp,mon,msg,k){if(APPMODE!=='adventure')return;if(k==='quiz'||k==='num'){bondAdd(1);compReact(1)}if(k==='les')bondAdd(5);if(k){ADV.cnt=ADV.cnt||{};ADV.cnt[k]=(ADV.cnt[k]||0)+1}const L0=advLv().L,t0=TECHS.filter(tEarned).length,T=advTech();xp=Math.round(xp*(1+advComp().b+hearts(ADV.comp)*.01+(T?T.xp:0)));mon=Math.round(mon*(1+(T?T.mon:0)));ADV.xp+=xp;ADV.mon+=mon;advSave();const L1=advLv().L,t1=TECHS.filter(tEarned);
+function advGain(xp,mon,msg,k){if(APPMODE!=='adventure')return;if(k==='quiz'||k==='num'){bondAdd(1);compReact(1)}if(k==='les')bondAdd(5);if(k){ADV.cnt=ADV.cnt||{};ADV.cnt[k]=(ADV.cnt[k]||0)+1}const L0=advLv().L,t0=TECHS.filter(tEarned).length,T=advTech();xp=Math.round(xp*(1+advComp().b+hearts(ADV.comp)*.01+(T?T.xp:0)));mon=Math.round(mon*(1+(T?T.mon:0)));ADV.xp+=xp;ADV.mon+=mon;advSave();const L1=advLv().L;if(L1>L0)T('level_up',{to:L1,k:k||''});const t1=TECHS.filter(tEarned);
  const parts=[];if(msg)parts.push(msg);if(L1>L0)parts.push('<b>Level '+L1+'!</b> '+advTitle(L1));if(t1.length>t0)parts.push('Technique learned: <b>'+t1[t1.length-1].n+'</b>');
  if(msg||L1>L0||t1.length>t0)toast(parts.join('<br>')+'<br><small>+'+xp+' XP · +'+mon+' mon</small>');if(typeof questSweep==='function')setTimeout(questSweep,1800);return {xp,mon}}
 function advCityState(){const g=typeof nextGoal==='function'?nextGoal():null;return g&&g.t==='city'?CITIES.indexOf(g.c):CITIES.length}
@@ -2525,10 +2590,10 @@ function dojoRender(el){const back=DJ.from==='profile'?'<button class="lback" da
  ${a?n?`<button class="btn pri lgo" data-djs="1">Review ${Math.min(10,n)} now${n>10?' ('+n+' due)':''}</button>`:`<p class="lsub"><b>All caught up.</b> Next review ${nd<=1?'tomorrow':'in '+nd+' days'}.</p><button class="btn lgo" data-djs="2">Practise early</button>`:'<p class="lsub"><b>Your deck is empty.</b> Miss a word in a lesson or the quiz and it will show up here.</p>'}`}
 function dojoClick(b){
  if(b.dataset.dojo){LS.path='dojo';DJ.mode='list';return 1}
- if(b.dataset.djs){dojoStart(b.dataset.djs==='2');return 1}
- if(b.dataset.djo!=null){const q=DJ.qs[DJ.n];if(!q||DJ.ans!=null)return 2;const c=SRS.c[q.id]||q.c;DJ.ans=decodeURIComponent(b.dataset.djo);
+ if(b.dataset.djs){dojoStart(b.dataset.djs==='2');DJ.qt=Date.now();T('dojo_start',{n:(DJ.qs||[]).length});return 1}
+ if(b.dataset.djo!=null){const q=DJ.qs[DJ.n];if(!q||DJ.ans!=null)return 2;const c=SRS.c[q.id]||q.c;DJ.ans=decodeURIComponent(b.dataset.djo);TA('dojo',q.c&&(q.c.q||q.c.p)||q.id,DJ.mode,DJ.ans===q.c.a,Date.now()-(DJ.qt||0),DJ.ans,q.c.a,{box:c&&c.b});DJ.qt=Date.now();
   if(DJ.ans===q.c.a){DJ.score++;streakHit();advGain(3,1,'','quiz');if(SRS.c[q.id]){if(c.b>=4)delete SRS.c[q.id];else{c.b++;c.d=dayN()+SRSI[c.b]}}}else{compReact(0);DJ.wrong.push(q.c);if(SRS.c[q.id]){c.b=0;c.d=dayN()+1}}srsSave();return 1}
- if(b.dataset.djn){DJ.n++;DJ.ans=null;if(DJ.n>=DJ.qs.length){DJ.mode='done';DJ.gain=advGain(10+DJ.score*4,8,'','dojo')}return 1}
+ if(b.dataset.djn){DJ.n++;DJ.qt=Date.now();DJ.ans=null;if(DJ.n>=DJ.qs.length){DJ.mode='done';DJ.gain=advGain(10+DJ.score*4,8,'','dojo');T('dojo_end',{score:DJ.score,n:DJ.qs.length})}return 1}
  return 0}
 
 /* ---------- writing practice (premium; free taster: hiragana a-row) ---------- */
@@ -2578,12 +2643,12 @@ function writeRender(el){premCheck();const P=isPrem(),B=wBest(),s=WSETS.find(x=>
 function writeClick(b){const s=WSETS.find(x=>x.id===WR.set),d=b.dataset;
  if(d.wr){LS.path='write';WR.set=null;premCheck(1);return 1}
  if(d.wsets){WR.set=null;return 1}
- if(d.wset){const x=WSETS.find(y=>y.id===d.wset);if(!x)return 1;if(!wOpen(x)){toast('🔒 <b>Premium.</b> This set unlocks with Premium. The Hiragana あ row is free to try.');return 2}WR={set:x.id,i:0,guide:true,st:[],res:null};return 1}
+ if(d.wset){const x=WSETS.find(y=>y.id===d.wset);if(!x)return 1;if(!wOpen(x)){T('paywall',{f:'write',set:x.id});toast('🔒 <b>Premium.</b> This set unlocks with Premium. The Hiragana あ row is free to try.');return 2}WR={set:x.id,i:0,guide:true,st:[],res:null};return 1}
  if(!s)return 0;const it=s.items[WR.i];
  if(d.wguide){WR.guide=!WR.guide;return 1}
  if(d.wundo){WR.st.pop();return 1}
  if(d.wclr){WR.st=[];return 1}
- if(d.wchk){const r=wScore(it.c,WR.st);WR.res=r;const B=wBest(),o=B[it.c]||{};if(o.s==null||r>o.s)o.s=r;if(r>=WPASS){if(!WR.guide)o.m=1;streakHit();advGain(WR.guide?2:4,1,'','write')}B[it.c]=o;store.set('pj-write',B);return 1}
+ if(d.wchk){const r=wScore(it.c,WR.st);WR.res=r;TA('write',it.c,WR.guide?'trace':'free',r>=WPASS,null,null,null,{score:Math.round(r),strokes:WR.st.length,set:s.id});const B=wBest(),o=B[it.c]||{};if(o.s==null||r>o.s)o.s=r;if(r>=WPASS){if(!WR.guide)o.m=1;streakHit();advGain(WR.guide?2:4,1,'','write')}B[it.c]=o;store.set('pj-write',B);return 1}
  if(d.wagain){WR.st=[];WR.res=null;return 1}
  if(d.wprev){WR.i=Math.max(0,WR.i-1);WR.st=[];WR.res=null;return 1}
  if(d.wnext){WR.st=[];WR.res=null;if(WR.i+1<s.items.length)WR.i++;else{toast(`✦ <b>${s.name} done.</b> ${wDone(s)} of ${s.items.length} written well.`);WR.set=null}return 1}
@@ -2601,7 +2666,7 @@ function dqCnt(k){return (ADV.cnt&&ADV.cnt[k])||0}
 function dqGet(){const d=dKey(new Date());if(!ADV.dq||ADV.dq.d!==d||!Array.isArray(ADV.dq.q)){const r=DQT.map((q,i)=>i),pick=[Math.random()<.6?0:1],ks=['right'];shuf(r.slice(2)).forEach(i=>{const q=DQT[i];if(pick.length<3&&!ks.includes(q.k)&&(!q.need||q.need())){pick.push(i);ks.push(q.k)}});ADV.dq={d,q:pick.map(i=>({i,b:dqCnt(DQT[i].k),c:0})),all:0};advSave()}return ADV.dq}
 function dqProg(x){const q=DQT[x.i];return Math.min(q.n,dqCnt(q.k)-x.b)}
 function dqHTML(){const D=dqGet(),n=D.q.filter(x=>x.c).length;return `<div class="dq"><div class="row2"><p class="podl">今日 Daily quests · ${n}/3</p><small>${n===3?'All done. New quests tomorrow.':'Finish all 3 for +40 mon'}</small></div>${D.q.map((x,j)=>{const q=DQT[x.i],p=dqProg(x),ok=p>=q.n;return `<div class="sq ${x.c?'dqc':ok?'ready':''}"><span class="sqe">${x.c?'✓':ok?'!':'◦'}</span><div><b>${q.t}</b><small>${x.c?'Claimed':p+' / '+q.n} · ${q.m} mon · +${q.b} bond</small><span class="lbar"><i style="width:${Math.round(p/q.n*100)}%"></i></span></div>${!x.c&&ok?`<button class="btn sm pri" data-dq="${j}">Claim</button>`:''}</div>`}).join('')}</div>`}
-function dqClaim(j){const D=dqGet(),x=D.q[j];if(!x||x.c)return;const q=DQT[x.i];if(dqProg(x)<q.n)return;x.c=1;ADV.mon+=q.m;bondAdd(q.b,1);let m='<b>Quest done:</b> '+q.t+'<br><small>+'+q.m+' mon · +'+q.b+' bond</small>';if(!D.all&&D.q.every(y=>y.c)){D.all=1;ADV.mon+=40;bondAdd(5,1);m+='<br>🎉 <b>All 3 done!</b> +40 mon · +5 bond'}advSave();toast(m)}
+function dqClaim(j){const D=dqGet(),x=D.q[j];if(!x||x.c)return;const q=DQT[x.i];if(dqProg(x)<q.n)return;T('quest_claim',{q:x.i});x.c=1;ADV.mon+=q.m;bondAdd(q.b,1);let m='<b>Quest done:</b> '+q.t+'<br><small>+'+q.m+' mon · +'+q.b+' bond</small>';if(!D.all&&D.q.every(y=>y.c)){D.all=1;ADV.mon+=40;bondAdd(5,1);m+='<br>🎉 <b>All 3 done!</b> +40 mon · +5 bond'}advSave();toast(m)}
 
 
 const JPD='M899 50 902 51 916 47 914 61 912 76 913 100 914 111 917 121 923 129 931 134 942 152 948 173 953 183 956 194 957 199 957 204 956 210 957 216 956 233 951 253 950 263 946 265 943 269 941 272 938 273 934 274 932 276 931 281 929 286 926 291 923 296 921 308 920 321 917 329 910 332 901 332 890 336 887 338 879 354 876 363 876 372 879 384 882 396 884 418 882 451 879 462 874 469 869 472 866 476 861 487 853 509 853 514 853 520 851 527 849 534 850 543 853 550 863 571 867 577 872 582 854 588 851 591 840 602 837 613 837 625 835 629 833 633 830 636 818 641 810 647 803 655 800 660 794 658 790 654 794 649 793 643 794 628 792 622 798 618 801 610 808 605 812 599 813 595 809 591 805 587 799 587 793 588 789 593 788 598 788 601 788 604 779 612 780 620 783 624 786 626 785 629 781 636 778 637 772 627 766 622 757 622 749 624 742 630 740 636 738 641 739 654 736 665 731 675 728 679 722 685 717 686 714 683 711 679 715 662 715 653 722 648 716 641 708 639 697 642 694 646 692 651 687 658 680 665 673 675 668 688 652 684 643 683 634 683 619 682 602 685 582 690 583 686 599 678 600 676 599 672 595 671 585 673 580 672 578 668 575 666 573 668 573 676 571 678 568 675 569 669 567 659 566 652 570 647 566 645 563 646 558 648 554 652 545 670 542 681 548 689 566 701 569 704 569 709 566 714 562 716 543 720 527 728 522 736 507 765 495 786 478 793 460 787 456 779 452 771 445 763 439 754 435 744 436 727 433 717 436 715 446 709 449 705 455 697 457 693 457 686 453 683 441 683 429 685 420 682 409 674 406 672 394 672 385 673 377 676 368 677 365 679 355 689 347 695 340 698 325 699 318 701 310 704 307 704 299 708 290 712 284 716 275 713 256 720 247 721 238 717 230 711 221 714 216 723 213 741 210 750 209 760 204 758 180 740 178 740 158 743 153 744 146 748 139 749 133 747 127 743 121 744 115 747 113 720 114 716 118 712 122 707 132 706 141 707 149 706 154 700 161 693 168 686 177 682 187 676 195 668 203 660 210 653 217 648 229 636 245 621 251 611 254 608 268 602 286 598 294 598 302 607 307 606 311 603 320 602 330 604 339 604 348 602 366 599 375 596 384 591 417 588 439 580 442 580 446 582 446 588 443 594 446 598 450 601 471 601 477 603 486 598 494 593 503 586 509 578 503 568 502 557 507 545 513 535 521 529 529 522 544 502 555 486 559 466 556 443 566 426 575 423 593 415 602 413 604 416 603 421 589 435 581 441 576 443 572 446 570 451 577 459 579 466 579 472 579 477 587 483 596 485 600 485 604 483 614 469 617 466 647 456 662 448 670 445 678 441 695 425 702 417 708 409 712 399 716 389 721 382 748 367 757 358 760 354 763 342 766 330 769 320 774 311 780 302 787 293 791 284 796 263 799 252 801 248 804 244 806 240 808 235 809 230 811 214 810 203 805 193 801 190 797 190 791 191 786 187 787 183 792 182 796 180 799 177 804 166 806 155 807 149 803 140 800 129 800 123 803 116 808 110 812 109 817 108 821 106 825 103 827 99 830 90 832 84 830 70 832 66 835 63 839 65 843 65 848 65 853 66 854 70 857 95 859 98 862 101 866 100 870 97 872 91 877 90 891 96 896 92 899 86 902 75 900 65 897 62 893 63 890 65 887 67 866 72 867 61 871 45 873 40 877 37 885 40 890 42 899 50ZM1096 -209 1106 -208 1110 -209 1117 -207 1146 -193 1155 -191 1164 -191 1170 -192 1176 -196 1193 -214 1212 -229 1214 -229 1214 -224 1212 -220 1204 -205 1195 -186 1193 -176 1196 -166 1202 -158 1206 -147 1212 -132 1219 -130 1223 -130 1230 -135 1237 -140 1243 -141 1249 -140 1241 -136 1233 -131 1226 -122 1224 -120 1216 -121 1212 -120 1203 -116 1195 -112 1188 -107 1180 -104 1171 -103 1158 -99 1149 -98 1133 -102 1125 -101 1107 -92 1092 -80 1078 -66 1066 -49 1062 -40 1059 -30 1058 -24 1057 -17 1055 -13 1052 -9 1042 -12 1026 -21 996 -34 964 -54 946 -64 913 -61 881 -42 878 -43 865 -57 860 -62 852 -63 847 -63 842 -62 835 -55 832 -50 830 -45 830 -41 830 -37 837 -28 846 -22 850 -21 858 -21 861 -20 875 -7 890 5 893 9 888 13 882 15 875 15 868 13 856 8 851 12 843 21 838 31 835 36 826 42 817 45 812 44 808 40 806 36 805 30 807 19 812 9 814 -1 810 -16 807 -19 798 -27 793 -36 792 -46 793 -52 795 -64 797 -71 802 -73 807 -74 814 -78 823 -84 831 -91 838 -99 843 -108 836 -119 834 -126 835 -132 843 -136 850 -133 865 -124 868 -123 878 -123 892 -121 900 -121 904 -122 910 -130 913 -140 912 -152 912 -164 916 -174 927 -190 931 -200 932 -223 936 -233 939 -243 941 -265 936 -287 931 -297 926 -307 927 -316 931 -325 931 -328 932 -330 941 -332 945 -333 948 -338 953 -340 956 -338 959 -333 971 -323 989 -304 1011 -275 1025 -261 1039 -248 1056 -235 1073 -224 1083 -219 1091 -210 1096 -209ZM135 782 145 785 149 785 153 784 160 780 166 777 170 779 175 782 177 787 176 791 168 802 162 813 176 815 190 815 187 822 186 828 190 830 194 834 193 838 191 841 198 846 198 850 196 853 177 877 172 889 168 902 165 912 162 922 160 933 157 944 158 954 157 964 147 989 141 989 132 986 127 986 124 992 129 1003 114 1017 98 1026 98 1022 99 1018 102 1016 103 1013 106 1002 104 991 99 978 99 973 103 971 105 970 106 968 106 964 105 961 100 960 95 960 92 965 88 974 86 984 87 989 89 994 95 1002 93 1007 90 1010 69 1002 65 1001 61 1000 57 989 65 986 68 985 69 981 70 971 66 962 63 958 60 955 62 947 60 938 60 924 62 922 70 919 76 912 81 904 88 890 94 875 88 874 83 871 89 864 87 855 79 843 75 830 67 824 64 822 59 825 55 829 59 838 58 845 59 853 62 853 67 851 70 853 72 857 73 862 71 867 68 869 64 869 60 866 57 862 50 860 42 865 34 874 28 879 31 872 32 865 29 859 22 850 20 845 20 839 21 833 29 840 33 849 38 853 45 853 40 840 38 837 30 831 20 821 14 816 16 806 20 804 23 805 34 808 35 803 33 801 32 798 39 793 51 790 53 788 56 784 58 782 67 782 73 779 79 770 80 764 82 760 96 752 100 751 109 752 118 757 122 766 126 775 135 782ZM377 720 387 724 398 723 398 740 399 746 402 751 401 759 406 761 391 770 378 781 373 789 368 797 365 806 363 815 359 812 346 796 339 792 326 790 322 791 295 805 292 815 285 831 281 836 277 838 275 840 272 854 264 862 259 862 250 860 246 861 251 848 243 846 235 847 235 838 230 833 234 827 234 822 236 819 237 815 236 811 231 810 228 808 229 798 226 798 219 799 204 807 200 807 206 802 219 794 225 790 238 779 246 774 251 764 252 758 255 753 257 745 261 742 269 736 273 736 277 745 284 751 288 751 296 747 300 747 309 747 318 743 321 738 323 732 319 722 323 723 327 722 336 716 346 712 355 711 366 714 377 720ZM680 384 673 385 671 384 675 381 675 377 678 370 678 368 672 368 673 360 677 352 689 340 692 338 692 343 689 356 688 360 697 361 691 377 680 384ZM-1 711 -3 716 -8 712 -10 710 -5 695 -6 690 -6 687 4 680 6 681 6 683 5 686 6 694 -1 705 -1 711ZM52 911 46 915 45 911 43 910 47 905 47 903 44 900 47 889 46 884 58 882 61 887 61 901 52 911ZM420 717 412 725 405 725 402 721 400 717 407 710 413 700 418 696 423 693 426 693 418 707 420 717ZM218 750 222 753 230 752 231 753 229 756 225 759 218 757 213 756 213 751 213 749 218 750ZM376 699 375 701 374 700 369 705 368 700 364 698 363 696 374 694 378 695 376 699ZM7 818 2 822 -2 822 1 817 2 814 5 808 10 805 13 805 8 812 7 818ZM302 537 298 540 292 539 288 534 289 528 296 524 303 533 302 537ZM75 893 68 893 65 892 64 889 73 883 81 884 77 890 75 893ZM242 734 239 737 233 736 235 733 237 729 239 728 240 733 242 734ZM794 833 792 834 789 831 788 829 789 827 791 827 796 830 794 833Z',JPF={"M":[[856,159,10],[885,173,17],[887,175,10],[862,175,15],[894,216,13],[868,225,12],[841,230,12],[850,230,12],[834,283,15],[865,284,12],[851,300,12],[862,305,11],[848,337,13],[869,342,11],[877,343,10],[846,363,14],[797,425,16],[793,427,14],[820,440,13],[813,442,17],[637,486,14],[614,486,17],[779,497,16],[740,499,12],[625,500,11],[636,501,12],[741,511,11],[762,512,15],[604,514,13],[608,515,13],[608,529,12],[647,537,15],[707,544,14],[751,546,12],[612,553,12],[648,556,12],[751,556,13],[750,565,10],[638,573,16],[655,576,16],[652,592,11],[665,594,13],[669,596,16],[635,604,10],[329,620,10],[319,623,17],[368,623,16],[359,623,11],[249,627,11],[358,629,10],[248,630,15],[391,631,10],[298,632,15],[266,634,11],[301,638,11],[314,647,13],[248,666,16],[229,678,15],[205,681,11],[195,683,14],[494,713,11],[519,730,16],[485,731,16],[502,736,14],[515,738,16],[273,747,16],[264,753,14],[344,753,16],[496,758,17],[485,760,17],[352,768,16],[293,771,16],[307,771,11],[337,771,11],[268,778,15],[103,833,14],[109,844,15],[145,847,14],[129,860,14],[115,861,16],[132,863,14],[99,876,17],[107,886,12]],"T":[[693,633],[844,499],[168,901],[114,1001],[179,740],[843,107],[546,557],[719,405],[538,560],[711,615],[845,74],[291,533],[549,710],[104,785],[525,552],[581,587],[441,754],[838,592],[765,344],[602,629],[469,690],[824,35],[928,176],[898,128],[942,208],[556,480],[439,652],[164,818],[527,641],[718,591],[880,409],[816,162],[821,11],[445,718],[582,579],[701,511],[233,802],[871,130],[506,593],[152,809],[563,636],[571,483],[673,518],[67,820],[776,457],[319,699],[824,572],[191,833],[427,673],[787,386],[676,362],[270,851],[81,937],[867,435],[403,721],[852,493],[106,768],[832,628],[74,982],[570,456],[563,560],[409,600],[243,846],[765,603],[808,540],[147,919],[739,606],[357,683],[569,435],[824,541],[810,379],[566,543],[927,238],[66,793],[117,962],[86,802],[797,655],[814,544],[550,540],[91,950],[661,650],[112,796],[851,552],[817,617],[442,581]]};
@@ -2678,7 +2743,7 @@ function nextGoal(){if(!ADV.beat.narita)return {t:'city',c:CITIES[0]};
  if(ADV.at&&!ADV.beat[ADV.at]){const c=CITIES.find(x=>x.id===ADV.at);if(c)return {t:'city',c}}
  const o=frontier(),rg=regsReady();if(o.length||rg.length)return {t:'choose',opts:o,regs:rg};
  return ADV.rbeat.final?{t:'done'}:{t:'final'}}
-function travelTo(id){if(!frontier().includes(id))return;const c=CITIES.find(x=>x.id===id);ADV.at=id;ADV.tier[id]=Object.keys(ADV.beat).filter(k=>ADV.beat[k]).length;ADV.cbase[id]={...ADV.cnt};ADV.visit=null;advSave();toast('<b>The road to '+c.n+' ('+c.now+') opens.</b><br>New topic: '+c.topic)}
+function travelTo(id){if(!frontier().includes(id))return;const c=CITIES.find(x=>x.id===id);T('travel',{from:ADV.at,to:id});ADV.at=id;ADV.tier[id]=Object.keys(ADV.beat).filter(k=>ADV.beat[k]).length;ADV.cbase[id]={...ADV.cnt};ADV.visit=null;advSave();toast('<b>The road to '+c.n+' ('+c.now+') opens.</b><br>New topic: '+c.topic)}
 function advLessonOk(p,i){if(APPMODE!=='adventure')return true;const g=nextGoal(),cur=g.t==='city'?g.c.id:null;
  return CITIES.some(c=>c.train===p.id&&(ADV.beat[c.id]||(c.id===cur&&i<=2)))||(p.id==='basics'&&i<=2)}
 function advPathCity(p){return CITIES.find(c=>c.train===p.id)}
@@ -2942,7 +3007,7 @@ const pvMvUsed=()=>{const u=PV?pvUsed(PV.id):[],q=PV?PV.q:[];return [...u.filter
 const TRAPS={rush:['速','Rush','5 second timer',3],fog:['霧','Fog','no romaji',4],hard:['難','Hard','questions from any lesson',5]};
 function power(){const w=WEPS[ADV.look.wep]||WEPS.katana,T=advTech(),cp=advComp(),lv=advLv().L;return {w,T,cp,base:w.d*(1+lv*.03)*(1+TECHS.filter(tHave).length*.05)*(1+gearBon().at/100),tm:T?1+(T.xp+T.mon)*2:1}}
 function duelStart(c,role){DS={c,role,qs:duelQs(c.seed),n:0,hp:{me:250,op:250},streak:0,dmg:[],ans:null,t0:Date.now(),log:'',opp:role==='def'?c.from:c.to};ADV.view='duel';homeRender();window.scrollTo({top:0})}
-function duelAnswer(o){const q=DS.qs[DS.n];if(DS.ans!=null)return;DS.ans=o;const ok=o===q.ans,P=power(),secs=(Date.now()-DS.t0)/1000;let d=0,msg='';
+function duelAnswer(o){const q=DS.qs[DS.n];if(DS.ans!=null)return;DS.ans=o;TA('duel_async',q.it,q.ty,o===q.ans,Date.now()-DS.t0,o,q.ans);const ok=o===q.ans,P=power(),secs=(Date.now()-DS.t0)/1000;let d=0,msg='';
  if(ok){DS.streak++;const combo=Math.min(2,1+(DS.streak-1)*.2),sp=secs<6?(P.w.sp||1.25):1;d=Math.round(P.base*P.tm*combo*sp);msg=`<b>${P.T?P.T.k+' '+P.T.n:P.w.m}!</b> ${d} dmg${combo>1?' · combo ×'+combo.toFixed(1):''}${sp>1?' · swift ×'+sp:''}`;
   if(DS.streak%3===0){const sd=Math.round(P.w.d*(1+P.cp.b*4));d+=sd;msg+=`<br>${P.cp.e} <b>${P.cp.n}</b> joins the attack! +${sd}`}}
  else{DS.streak=0;msg='Missed! Your guard breaks.'}
@@ -3058,7 +3123,7 @@ function btStart(kind,id){const P=power(),U=Math.max(6,Math.round(P.base*P.tm)),
  else{const r=id==='final'?FINAL:REGIONS.find(x=>x.id===id);name=id==='final'?r.n:r.bn;look=r.look;pool=id==='final'?PATHS.flatMap(p=>p.lessons):PATHS.filter(p=>r.cities.some(ci=>{const cc=CITIES.find(x=>x.id===ci);return cc&&cc.train===p.id})).flatMap(p=>p.lessons);if(!pool.length)pool=PATHS.flatMap(p=>p.lessons);mul=id==='final'?30:24}
  pool=pool.filter(l=>l.items&&l.items.length>=4);if(!pool.length)pool=PATHS.flatMap(p=>p.lessons).filter(l=>l.items&&l.items.length>=4);
  const mmax=100+L*10+gearBon().hp,seen=ADV.mvs|0,nw=BMOVES.filter(m=>!m.p&&!m.r&&m.lv<=L&&m.lv>seen&&m.lv>1);ADV.mvs=Math.max(seen,L);advSave();
- const W=btWeak(kind+':'+(kj||id));BT={kind,id,c,ready,name,look,kj,t0:Date.now(),pool,dpool:pool.flatMap(l=>l.items),weak:W&&W.p,wpool:W?W.L:[],U,hp:U*mul,max:U*mul,me:mmax,mmax,ki:0,bond:0,CLK:4,clock:4,tele:null,phase:1,guard:false,stun:0,burn:0,shield:0,oni:2,miss:[],wrong:0,right:0,streak:0,cyc:0,menu:false,mq:[],done:false,fx:[],log:(nw.length?'<b>New move'+(nw.length>1?'s':'')+' learned:</b> '+nw.map(m=>m.k+' '+btMoveName(m)).join(', ')+'<br>':'')+(W?`弱 <b>Weak to ${W.p.name}:</b> bonus damage. `:'')+'Answer to charge Ki, then attack.'};
+ const W=btWeak(kind+':'+(kj||id));BT={kind,id,c,ready,name,look,kj,st0:Date.now(),t0:Date.now(),pool,dpool:pool.flatMap(l=>l.items),weak:W&&W.p,wpool:W?W.L:[],U,hp:U*mul,max:U*mul,me:mmax,mmax,ki:0,bond:0,CLK:4,clock:4,tele:null,phase:1,guard:false,stun:0,burn:0,shield:0,oni:2,miss:[],wrong:0,right:0,streak:0,cyc:0,menu:false,mq:[],done:false,fx:[],log:(nw.length?'<b>New move'+(nw.length>1?'s':'')+' learned:</b> '+nw.map(m=>m.k+' '+btMoveName(m)).join(', ')+'<br>':'')+(W?`弱 <b>Weak to ${W.p.name}:</b> bonus damage. `:'')+'Answer to charge Ki, then attack.'};
  btQ();ADV.view='battle';homeRender();window.scrollTo({top:0});if(kj)setTimeout(()=>cutIn({mv:'kaiju',art:kaijuSVG(kj),k:'怪獣',who:KJ[kj].n,n:'A kaiju rises over the city!',foe:1,t:'s'}),350)}
 function btFx(t,c,side){BT.fx.push({t,c,side})}
 function btHitMe(d,why){const B=BT;d=Math.round(d*(1-Math.min(40,gearBon().df)/100));if(B.shield){d=Math.round(d*.3);B.shield--}if(B.guard){d=Math.round(d/2);B.guard=false;why+=' (guarded)'}B.me=Math.max(0,B.me-d);btFx('−'+d,'r','me');return why+': −'+d+' HP'}
@@ -3067,7 +3132,7 @@ function btHitBoss(d){const B=BT;d=Math.round(d);B.hp=Math.max(0,B.hp-d);btFx('�
 function btBossTurn(){const B=BT;let m='';B.cyc++;if(B.burn){B.burn--;m+='<br>🔥 Burn: '+btHitBoss(B.U*1.2).replace(/^<br>/,' ')+' −'+Math.round(B.U*1.2)}
  if(B.stun){B.stun--;m+='<br>'+AE(B.name)+' is stunned and loses its turn.'}else m+='<br>'+btHitMe(Math.round(B.mmax*(B.phase>2?.16:B.phase>1?.13:.1)),AE(B.name)+' attacks');
  B.clock=B.CLK;if(!B.tele&&B.hp>0&&B.cyc%2===0)B.tele={dmg:B.phase>1?.4:.32,nm:B.phase>1?'大波 Great wave':'重撃 Crushing blow'};return m}
-function btAnswer(o){const B=BT;if(B.ans!=null||B.done)return;clearTimeout(B.tm);B.ans=o;const ok=o===B.q.ans,dt=Date.now()-B.t0,fast=dt<6000;let m='';
+function btAnswer(o){const B=BT;if(B.ans!=null||B.done)return;clearTimeout(B.tm);B.ans=o;const ok=o===B.q.ans,dt=Date.now()-B.t0,fast=dt<6000;TA('boss',B.q.it,B.q.ty,ok,dt,o,B.q.ans,{kind:B.kind,id:B.id,weak:B.q.weak?1:0,tele:B.tele?1:0});let m='';
  if(ok){B.right++;B.streak++;const g=fast?2:1;B.ki=Math.min(BKI,B.ki+g);B.bond=Math.min(100,B.bond+(fast?14:9)+(B.streak>=3?4:0));m=`<b>正解!</b> +${g} 気${fast?' (fast)':''}`;btFx('+'+g+' 気','y','me');if(B.q.weak&&!B.tele){B.ki=Math.min(BKI,B.ki+1);m+=` · 弱 <b>WEAK POINT!</b> +1 気 −${Math.round(B.U*1.2)}`+btHitBoss(B.U*1.2);btFx('WEAK POINT!','y','op')}}
  else{B.wrong++;B.streak=0;B.miss.push(B.q.it);m=btHitMe(Math.round(B.mmax*.07),(o==='⏱'?'<b>Too slow.</b> ':'<b>Wrong.</b> ')+AE(B.name)+' strikes');m+='<br>'+AE(B.q.it.ro)+' = '+AE(B.q.it.en)}
  if(B.tele&&B.q.lim){const T=B.tele;B.tele=null;B.clock=B.CLK;
@@ -3100,7 +3165,7 @@ function btGo(){const B=BT,ids=(B.mq||[]).splice(0),L=[];for(const id of ids){if
 const SKT={burn:'b',heal:'d',stun:'s',shield:'d',dmg:'d'};
 function btTg(){const B=BT;return B?(B.kj?kaijuSVG(B.kj):avatarSVG(cleanLook(B.look))):''}
 function btCut(s,st,S,d,id){cutIn({tg:btTg(),mv:id||'super',kind:S[2],art:sumSVG(s,'',st),k:S[0],who:sumName(s),n:S[1],sub:'★'.repeat(st)+'☆'.repeat(3-st),d,t:SKT[S[2]]})}
-function btCheck(){const B=BT;if(B.hp<=0){B.done=true;B.win=true;btReward();if(B.drop)setTimeout(()=>dropFx(B.drop),Math.max(700,cutUntil-Date.now()+250));const nm=B.kind==='region'&&BMOVES.find(x=>x.r===B.id);if(nm)setTimeout(()=>toast('武 <b>New move learned:</b> '+nm.k+' '+nm.n),Math.max(800,cutUntil-Date.now()+400))}else if(B.me<=0){B.done=true;B.win=false;advGain(10+B.right*3,5,'')}}
+function btCheck(){const B=BT;if(!B.done&&(B.hp<=0||B.me<=0))T('boss_end',{kind:B.kind,id:B.id,win:B.hp<=0,right:B.right,wrong:B.wrong,secs:Math.round((Date.now()-(B.st0||Date.now()))/1000)});if(B.hp<=0){B.done=true;B.win=true;btReward();if(B.drop)setTimeout(()=>dropFx(B.drop),Math.max(700,cutUntil-Date.now()+250));const nm=B.kind==='region'&&BMOVES.find(x=>x.r===B.id);if(nm)setTimeout(()=>toast('武 <b>New move learned:</b> '+nm.k+' '+nm.n),Math.max(800,cutUntil-Date.now()+400))}else if(B.me<=0){B.done=true;B.win=false;advGain(10+B.right*3,5,'')}}
 function btRank(){return BT.wrong===0?['金','Gold']:BT.wrong<=3?['銀','Silver']:['銅','Bronze']}
 function btReward(){const B=BT,gold=B.wrong===0;bondAdd(3);ADV.cnt=ADV.cnt||{};ADV.cnt.win=(ADV.cnt.win||0)+1;
  if(B.kind==='wild'){ADV.wild=null;ADV.mon+=60+(gold?40:0);ADV.hints+=1;advSave();advGain(120,20,'怪 <b>Kaiju defeated!</b> +'+(60+(gold?40:0))+' mon, +1 hint scroll');return}
@@ -3204,7 +3269,7 @@ function pvQ(a){const P=PV||{q:[]},q=P.q||[];let ki=Math.min(BKI,(a.ki|0)+(P.rig
 function pvAdd(id){const m=MATCHES.find(x=>x.id===PV.id);if(!m)return;const a=m.state[pvMe(m)],Q=pvQ(a),s=advComp(),st=a.st|0||evoSt(s.id);if(PV.q.length>=10)return;if(pvStun(id)&&pvMvUsed().includes(id))return;
  const mv=BMOVES.find(x=>x.id===id);if(mv){if(!mvOwn(mv,a.lv|0)||Q.ki<mv.ki||((id==='guard'||mv.g)&&(a.guard||Q.guard)))return}else if(id==='oni'){if(Q.oni<=0)return}else{const M=sMoves(s,st).find(x=>x.id===id);if(!M||M.lk||Q.bond<M.b)return;PV.sm=false}
  PV.q.push(id);homeRender()}
-function pvAnswer(o){const P=PV,q=P.qs[P.i];if(P.ans!=null)return;clearTimeout(P.tm);P.ans=o;P.lastFast=false;P.ms+=Math.min(20000,Date.now()-P.t0);if(o===q.ans){P.right++;if(Date.now()-P.t0<(PVSLOW.includes(q.ty)?15000:6000)){P.fast++;P.lastFast=true}}else P.wrong++;homeRender()}
+function pvAnswer(o){const P=PV,q=P.qs[P.i];if(P.ans!=null)return;clearTimeout(P.tm);P.ans=o;TA('duel',q.it,q.ty,o===q.ans,Date.now()-P.t0,o,q.ans);P.lastFast=false;P.ms+=Math.min(20000,Date.now()-P.t0);if(o===q.ans){P.right++;if(Date.now()-P.t0<(PVSLOW.includes(q.ty)?15000:6000)){P.fast++;P.lastFast=true}}else P.wrong++;homeRender()}
 $('#home').addEventListener('click',e=>{if(APPMODE!=='adventure')return;const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(b.closest('.rmqv')||Object.keys(d).some(k=>/^rm[a-z]/.test(k))){rmClick(b);return}
  if(PV&&b.closest('.pvqv')){const q=PV.qs[PV.i];if(q&&q.v){if(d.opt!=null)pvAnswer(decodeURIComponent(d.opt));else if(lTap(b,q,PV.ans,pvAnswer)&&PV.ans==null)homeRender();return}}
@@ -3222,7 +3287,7 @@ $('#home').addEventListener('click',e=>{if(APPMODE!=='adventure')return;const b=
  else if(d.pvopen)pvOpen(d.pvopen)});
 /* fair matchmaking: queue pairs players close in level and lessons done, widening with wait. Nearby = opt-in, 4-char geohash (~40 km) only */
 /* REQ_MAIL: online play needs a verified email. Off until custom SMTP (Gmail) is set up; then flip to true and run email-required.sql */
-const REQ_MAIL=true,needMail=()=>REQ_MAIL&&!(CL.s&&CL.s.user&&CL.s.user.email&&!CL.s.user.is_anonymous);
+const REQ_MAIL=true,needMail=()=>kidAge()||REQ_MAIL&&!(CL.s&&CL.s.user&&CL.s.user.email&&!CL.s.user.is_anonymous);
 let MM=null,mmIv=0;const GH='0123456789bcdefghjkmnpqrstuvwxyz';
 function geohash4(la,lo){let a=[-90,90],b=[-180,180],h='',bit=0,ch=0,ev=true;while(h.length<4){const r=ev?b:a,v=ev?lo:la,m=(r[0]+r[1])/2;if(v>=m){ch=ch*2+1;r[0]=m}else{ch=ch*2;r[1]=m}ev=!ev;if(++bit===5){h+=GH[ch];bit=0;ch=0}}return h}
 let MMERR='';
@@ -3231,7 +3296,7 @@ function mmArea(){MMERR='';return new Promise(res=>{if(!navigator.geolocation){M
 function mmErrMsg(){return MMERR==='denied'?'📍 <b>Location permission is blocked.</b><br>Allow it for Kanji Ronin: on the app, phone Settings → Apps → Kanji Ronin → Permissions → Location; in a browser, tap the lock or ⓘ by the address. Then turn Nearby on again. Normal matchmaking still works.':MMERR==='none'?'📍 This device can’t share a location, so Nearby is off. Normal matchmaking still works.':'📍 <b>Couldn’t get your location.</b><br>Turn on Location on your phone and try again. Normal matchmaking still works.'}
 const mmProg=()=>PATHS.flatMap(p=>p.lessons).filter(ldone).length;
 function mmWin(w){return w>=180?null:{lv:Math.floor(1+w/8),pr:Math.floor(2+w/5)}}
-async function mmStart(){if(needMail())return homeRender();if(DEV||!DB||!ME||MM)return;PV=null;MM={t0:Date.now(),wait:0,others:0,near:!!ADV.near,area:null,busy:1};homeRender();pushMe(true);
+async function mmStart(){if(needMail())return homeRender();if(DEV||!DB||!ME||MM)return;T('match_search',{near:ADV.near?1:0});PV=null;MM={t0:Date.now(),wait:0,others:0,near:!!ADV.near,area:null,busy:1};homeRender();pushMe(true);
  if(ADV.near){MM.area=await mmArea();if(!MM)return;if(!MM.area){MM.near=false;toast(MMERR==='denied'?'📍 Location is blocked, so searching everyone instead':'📍 No location right now, so searching everyone instead')}}
  await new Promise(r=>setTimeout(r,400));if(!MM)return;
  try{mmGot(await sb('rpc/mm_join',{method:'POST',body:{...pvMine(),p_prog:mmProg(),p_near:MM.near,p_area:MM.area}}))}catch(e){MM=null;toast(AE(e.message));homeRender();return}
@@ -3259,7 +3324,7 @@ function duelsView(el){const P=power(),fr=FRIENDS,busy=new Set(MATCHES.filter(m=
  const who=(id,v,extra,btns)=>`<div class="aq"><div class="row2" style="justify-content:flex-start;gap:10px"><div class="fmini">${avatarSVG(cleanLook(v.look))}</div><div><b>${AE(String(v.name||'Traveller').slice(0,18))}</b> <small>${v.tag!=null?'#'+String(v.tag).padStart(4,'0'):''}</small><br><small>Lv ${v.lv|0}${extra||''}</small></div></div><div class="row2" style="gap:6px">${btns}</div></div>`;
  let body='';
  if(DB===false)body=`<div class="aq"><div><b>${DEV?'Duels are off in developer mode':'Duels need an internet connection'}</b><br><small>${DEV?'Exit developer mode to duel friends.':'Connect to the internet, then open the dojo again.'}</small></div><button class="btn" data-dretry="1">Retry</button><div></div></div>`;
- else if(needMail())body=`<div class="aq"><div><b>Add your email to play online</b><br><small>Duels, matchmaking and friends are tied to your email so your character stays yours. Solo play doesn’t need it.</small></div><button class="btn pri" data-mailgo="1">Add email</button><div></div></div>`;
+ else if(needMail())body=kidAge()?`<div class="aq"><div><b>Online play is off</b><br><small>Duels, friends and group rooms are for players 13 and older. Solo adventures, bosses and lessons are all yours.</small></div><div></div></div>`:`<div class="aq"><div><b>Add your email to play online</b><br><small>Duels, matchmaking and friends are tied to your email so your character stays yours. Solo play doesn’t need it.</small></div><button class="btn pri" data-mailgo="1">Add email</button><div></div></div>`;
  else if(!DB||!ME)body='<p class="lsub">Connecting to the dojo…</p>';
  else{const mine=MATCHES.filter(pvNeedsMe),wait=MATCHES.filter(m=>(m.status==='active'||m.status==='pending')&&!pvNeedsMe(m)),done=MATCHES.filter(m=>m.status==='done').slice(0,5);
  const chal=(id,open)=>busy.has(id)?'<small>In a duel</small>':(FRIENDS.includes(id)||open)?`<button class="btn" data-chal="${AE(id)}">Challenge</button>`:'';
@@ -3308,7 +3373,7 @@ function rmQs(){const me=rmMe()||{},tr=RM.mode==='race'?'':me.trap||'',sd=(RM.se
  if(!tr){const v=[];for(let i=0;i<qs.length;i+=3)v.push(...pvVary(qs.slice(i,i+3),(sd+i)>>>0,L));qs=v}return {qs,tr}}
 function rmStartQs(){const {qs,tr}=rmQs();RQ={id:RM.id,round:RM.round,qs,tr,i:0,right:0,ms:0,ans:null,t0:Date.now(),target:null,trap:null,sent:false};rmRush()}
 function rmRush(){clearTimeout(RQ&&RQ.tm);if(RQ&&RQ.tr==='rush'&&RQ.ans==null&&RQ.i<RQ.qs.length){const q=RQ.qs[RQ.i];RQ.tm=setTimeout(()=>{if(RQ&&RQ.qs[RQ.i]===q&&RQ.ans==null)rmAnswer('⏱')},5000)}}
-function rmAnswer(o){const P=RQ,q=P&&P.qs[P.i];if(!q||P.ans!=null)return;clearTimeout(P.tm);P.ans=o;P.ms+=Math.min(60000,Date.now()-P.t0);if(o===q.ans)P.right++;homeRender()}
+function rmAnswer(o){const P=RQ,q=P&&P.qs[P.i];if(!q||P.ans!=null)return;clearTimeout(P.tm);P.ans=o;TA('room',q.it,q.ty,o===q.ans,Date.now()-P.t0,o,q.ans);P.ms+=Math.min(60000,Date.now()-P.t0);if(o===q.ans)P.right++;homeRender()}
 function rmNext(){RQ.i++;RQ.ans=null;RQ.t0=Date.now();rmRush();homeRender();window.scrollTo({top:0})}
 async function rmSend(){if(!RQ||RQ.sent)return;RQ.sent=true;const r=await rmCall('room_submit',{p_room:RM.id,p_n:RQ.round,p_right:RQ.right,p_ms:Math.round(RQ.ms),p_target:RQ.target,p_trap:RQ.trap});
  if(r){RM=r;if(RQ.trap)pvUse('room:'+r.id,RQ.trap)}else{RQ.sent=false;RQ.fail=true}homeRender();window.scrollTo({top:0})}
@@ -3513,8 +3578,9 @@ $('#modeSheet').addEventListener('click',e=>{const b=e.target.closest('[data-m]'
  if(m==='classic'){APPMODE='classic';store.set('pj-appmode',APPMODE);modeClose();homeRender()}else if(m==='adventure'){if(ADV.setup){APPMODE='adventure';store.set('pj-appmode',APPMODE);ADV.view='map';modeClose();location.hash='home';homeRender()}else modeOpen('setup')}});
 $('#modeSw').onclick=()=>modeOpen();
 
+$('#privBtn').onclick=()=>cnsOpen(true);
 $('#reloadBtn').onclick=()=>{toast('↻ Getting the latest version…');setTimeout(()=>{try{location.reload()}catch(e){location.href=location.href}},400)};
-(()=>{const V='202612211100';const C=window.Capacitor;if(!C||window.KR_STORE)return;
+(()=>{const V='202612211300';const C=window.Capacitor;if(!C||window.KR_STORE)return;
 const P=C.Plugins||{};
 function install(j,tries){tries=tries|0;const FS=P.Filesystem,FO=P.FileOpener;
  if(!FS||!FO||!FS.downloadFile){window.open(j.apk,'_system');return}
@@ -3545,7 +3611,7 @@ const TUTC=[
  {s:'.tabs',t:'Practise',x:'Quiz drills phrases, Numbers covers prices and counting, and Role-play walks through real scenes like ordering for six.'},
  {s:'#askFab',t:'Ask',x:'Ask how to say anything, or snap a menu or sign. Connect your own Claude, ChatGPT or Gemini API key with ⚙ the first time. The key stays on your phone.'},
  {s:'#modeSw',t:'Adventure mode',x:'Tap here any time to switch modes. Classic is a plain phrasebook. Adventure turns the same lessons into a quest.'},
- {s:'#tHome',a:1,t:'You’re ready',x:'Tap Home to finish. Tap ⚙ for this tour again, cloud save, updates and dark mode.'}];
+ {s:'#tHome',a:1,t:'You’re ready',x:'Tap Home to finish. Tap ⚙ for this tour again, cloud save, privacy choices, updates and dark mode.'}];
 const TUTA=[
  {t:'Welcome, traveller',x:'This is Adventure mode. Your Journey screen is your home base. Let’s walk through it. Tap the highlighted buttons as we go. You can skip any time.',pre:()=>{ADV.view='map';ADV.visit=null;if(location.hash!=='#home')location.hash='home'}},
  {s:'.ahero',t:'Your traveller',x:'Your level, XP, mon (money) and hint scrolls. Tap your traveller any time to open your profile: stats, the Market for gear, summons and hints (your mon is always shown at the top), duels, summon book, review dojo and Writing practice (trace and write hiragana and kanji with your finger; the あ row is free, the rest is Premium). Every screen has a ‹ back button at the top, and your phone’s back button works too.'},
@@ -3558,17 +3624,17 @@ const TUTA=[
  {s:'.qcur.on .btn',a:1,t:'Start your first quest',x:'Tap Go.'},
  {s:'.lgo',t:'Your first lesson',x:'Read the phrases and hooks, then Start practice. Practice mixes styles at random: fill the gap, match pairs, scenarios, building sentences, speed rounds, memory flips, mini stories and more. You start with romaji; kana appears from level 4 and kanji from level 10, or pick your script in Learn. In Adventure, new lessons unlock as you travel, so you always learn in the right order. When you pass a lesson, Continue journey takes you to your next quest and on toward the boss. The smaller Next lesson button just carries on through the lesson list.'},
  {s:'#bellBtn',t:'Notifications',x:'The bell shows duel turns, friend requests, daily quests, reviews due and surprise kaiju attacks. A red number means something is waiting for you.'},
- {s:'#setBtn',t:'Settings',x:'Tap ⚙ for this tour again, ☁ cloud save and your account, the latest version, and dark mode. Tap the 🔔 bell to turn on phone notifications for a daily streak reminder and duel alerts.'},
+ {s:'#setBtn',t:'Settings',x:'Tap ⚙ for this tour again, ☁ cloud save and your account, 🔒 Privacy &amp; data (change what we collect, or delete your analytics data), the latest version, and dark mode. Tap the 🔔 bell to turn on phone notifications for a daily streak reminder and duel alerts.'},
  {t:'Duels',x:'Open Duels from your profile. Online play needs your email (⚙ › Cloud save). Search for friends by name, or tap Find a fair match for a player near your level (📍 Nearby looks in your rough area first). A red badge means it’s your move, and your opponent’s last moves replay when you open the duel (tap to skip). On your turn, answer 3 questions for Ki, use as many moves as your Ki allows, then tap End turn. Both players get the same mixed questions, and whoever answers more (or faster) lands a bonus hit.'},
  {t:'Traps and seasons',x:'Spend Ki on 🃏 trap cards: Rush, Hard, and Fog (hides the romaji; a purple label says who set it). Each trap and each stun move can be played once per duel. Climb the monthly 🏯 ranked season for a seal and mon.'},
  {t:'Group play',x:'Up to 6 of you can play together from Duels: Party raid (team up on one boss), Free-for-all (pick who to hit), Team duel (2v2 or 3v3, a perfect round covers a teammate) and Quiz race (10 questions, fastest wins). Create a room and share its code, or invite friends.'},
  {t:'Gear and moves',x:'Buy moves in the Market’s Moves tab and win gold ones from region bosses. Tap Summon in a fight to see your summon’s moves. Tap any weapon, outfit or hat to see green ▲ and red ▼ stat changes and a weapon’s secret art. If fights feel laggy, turn on ⚡ Lite battle effects at the bottom of your profile. Good luck!'}];
 let TU=null;
 function tutSteps(){return APPMODE==='adventure'?TUTA:TUTC}
-function tutEnd(){store.set('pj-tut',1);TU=null;document.querySelectorAll('.tutspot,.tuttip,.tutov').forEach(x=>x.remove())}
+function tutEnd(){if(TU)T('tut_end',{at:TU.i,of:tutSteps().length});store.set('pj-tut',1);TU=null;document.querySelectorAll('.tutspot,.tuttip,.tutov').forEach(x=>x.remove())}
 function tutOpen(){tutEnd();TU={i:0,el:null};const sp=document.createElement('div');sp.className='tutspot';const tp=document.createElement('div');tp.className='tuttip';document.body.append(sp,tp);
  tp.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t==='skip')return tutEnd();if(b.dataset.t==='next')tutGo(TU.i+1)});tutGo(0);requestAnimationFrame(tutTick)}
-function tutGo(i){if(!TU)return;const S=tutSteps();if(i>=S.length)return tutEnd();TU.i=i;const st=S[i];if(st.pre)st.pre();TU.el=null;let n=0;
+function tutGo(i){if(!TU)return;const S=tutSteps();if(i>=S.length)return tutEnd();TU.i=i;T('tut_step',{i,t:S[i].t});const st=S[i];if(st.pre)st.pre();TU.el=null;let n=0;
  const find=()=>{if(!TU||TU.i!==i)return;const el=st.s?[...document.querySelectorAll(st.s)].find(x=>x.offsetParent!==null||x.getClientRects().length):null;
   if(st.s&&!el){if(++n<30)return setTimeout(find,100);return tutGo(i+1)}TU.el=el;if(el)el.scrollIntoView({block:'center',behavior:'instant'});tutDraw()};find()}
 function tutDraw(){if(!TU)return;const S=tutSteps(),st=S[TU.i],sp=document.querySelector('.tutspot'),tp=document.querySelector('.tuttip');if(!sp||!tp)return;const el=TU.el;
@@ -3580,7 +3646,7 @@ function tutTick(){if(!TU)return;if(TU.el){const r=TU.el.getBoundingClientRect()
 document.addEventListener('click',e=>{if(!TU)return;if(e.target.closest('.tuttip'))return;const st=tutSteps()[TU.i];
  if(st.a&&TU.el&&TU.el.contains(e.target)){const i=TU.i;setTimeout(()=>tutGo(i+1),450);return}
  e.preventDefault();e.stopPropagation()},true);
-function tutMaybe(){if(APPMODE&&!store.get('pj-tut',0)&&!TU&&!document.querySelector('#modeSheet:not([hidden])'))tutOpen()}
+function tutMaybe(){if(APPMODE&&!store.get('pj-tut',0)&&!TU&&!document.querySelector('#modeSheet:not([hidden]),#consentSheet:not([hidden])'))tutOpen()}
 document.addEventListener('click',e=>{if(e.target.closest('#tutBtn')&&!TU)tutOpen()});
 setTimeout(tutMaybe,2700);
 /* ---------- developer mode (hidden: tap the logo 7 times) ---------- */
@@ -3655,7 +3721,7 @@ if(!MODES.some(m=>m[0]===Q.mode))Q.mode='say';
 if(!LV.some(l=>l[0]===Q.lvl))Q.lvl='mix';
 if(!DIRS.some(d=>d[0]===Q.dir))Q.dir='understand';
 if(cur!=='all'&&cur!=='star'&&!SC.some(s=>s[0]===cur))cur='all';
-modeUI();chips();render();show(location.hash.slice(1));if(!APPMODE)modeOpen();
+modeUI();chips();render();show(location.hash.slice(1));if(!APPMODE)modeOpen();T('open',{hash:location.hash.slice(1)||'home',ref:document.referrer?new URL(document.referrer).hostname.slice(0,40):''});
 try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}catch(e){}
 initCaps();
 }
