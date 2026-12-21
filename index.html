@@ -869,7 +869,7 @@ function trTZ(){try{return Intl.DateTimeFormat().resolvedOptions().timeZone||''}
 function trUid(){try{return crypto.randomUUID()}catch(e){return 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g,()=>(Math.random()*16|0).toString(16))}}
 function trSess(){const now=Date.now();if(!TR.sid||now-TR.last>30*60000){TR.sid=trUid();TR.s0=now;TR.last=now;TR.newS=1;trState()}TR.last=now}
 function trMeta(){let lv=0;try{lv=advLv().L}catch(e){}const c=navigator.connection||{};
- return {id:TR.sid,ver:'202612211700',pf:window.Capacitor?(window.KR_STORE?'android-play':'android-apk'):(/iPhone|iPad/.test(navigator.userAgent)?'ios-web':/Android/.test(navigator.userAgent)?'android-web':'desktop-web'),
+ return {id:TR.sid,ver:'202612211800',pf:window.Capacitor?(window.KR_STORE?'android-play':'android-apk'):(/iPhone|iPad/.test(navigator.userAgent)?'ios-web':/Android/.test(navigator.userAgent)?'android-web':'desktop-web'),
   bd:window.KR_STORE?'play':window.Capacitor?'apk':'web',sa:!!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches),lang:navigator.language||'',tz:trTZ(),cc:trCC(),
   w:innerWidth,h:innerHeight,dpr:devicePixelRatio||1,cores:navigator.hardwareConcurrency||null,mem:navigator.deviceMemory||null,net:c.effectiveType||'',mode:APPMODE||'',lv,th:document.documentElement.dataset.mode||'light'}}
 function trScreen(){const h=location.hash.slice(1)||'home';let v=h;try{if(h==='home'&&APPMODE==='adventure')v='home/'+(ADV.view||'map');if(h==='learn')v='learn/'+(LS.path||'paths')+'/'+(LS.mode||'')}catch(e){}return v.slice(0,40)}
@@ -890,8 +890,8 @@ async function cnsSync(){if(!CNS||!CL.s)return;await sbReq('/rest/v1/rpc/consent
 setInterval(()=>{if(TR.q.length)trFlush()},30000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){if(trOn()&&TR.sid){T('pause',{secs:Math.round((Date.now()-TR.s0)/1000)})}trFlush(true)}else if(trOn()){const gap=Date.now()-TR.last;trSess();T('resume',{away:Math.round(gap/1000)})}});
 window.addEventListener('hashchange',()=>T('screen',{v:location.hash.slice(1)||'home'}));
-window.addEventListener('error',e=>T('error',{m:String(e.message||'').slice(0,200),f:String(e.filename||'').split('/').pop().slice(0,40),l:e.lineno|0,c:e.colno|0,ver:'202612211700'}));
-window.addEventListener('unhandledrejection',e=>T('error',{m:('promise: '+((e.reason&&e.reason.message)||e.reason||'')).slice(0,200),ver:'202612211700'}));
+window.addEventListener('error',e=>T('error',{m:String(e.message||'').slice(0,200),f:String(e.filename||'').split('/').pop().slice(0,40),l:e.lineno|0,c:e.colno|0,ver:'202612211800'}));
+window.addEventListener('unhandledrejection',e=>T('error',{m:('promise: '+((e.reason&&e.reason.message)||e.reason||'')).slice(0,200),ver:'202612211800'}));
 /* every tap: which control (id, class and data-* keys), never its typed contents */
 document.addEventListener('click',e=>{if(!trOn())return;const b=e.target.closest&&e.target.closest('button,a,[data-node],[data-rboss],summary,[role=button],[role=menuitem]');if(!b)return;
  const d={};for(const k in b.dataset){const v=String(b.dataset[k]);d[k]=/@/.test(v)?'?':v.slice(0,32)}const sh=b.closest('[role=dialog]');
@@ -2141,6 +2141,16 @@ function navArm(){try{if(!(history.state&&(history.state.nav||history.state.adv|
 document.addEventListener('click',()=>setTimeout(navArm,0));
 let ADVBACK='map';$('#advHomeBtn').onclick=()=>{ADV.view=ADVBACK;location.hash='home';window.scrollTo({top:0})};function advBackTo(v){ADVBACK=v;$('#advHomeBtn').textContent=v==='profile'?'‹ Profile':'‹ Journey'}
 window.addEventListener('popstate',()=>{{const mf=document.querySelector('.mapfull');if(mf){mf.remove();return}}if($('#askSheet').hidden&&!$('#big').classList.contains('show')){const bb=navBackBtn();if(bb){bb.click();setTimeout(navArm,0);return}if(APPMODE==='adventure'&&ADV.view!=='map'&&location.hash==='#home'){ADV.view='map';ADV.try=null;DS=null;advSave();homeRender();return}}if(!$('#askSheet').hidden)askClose();if($('#big').classList.contains('show'))bigClose()});
+/* Android app: the system back gesture/button goes back inside the app (needs @capacitor/app); only the home screen minimises */
+(function(){const C=window.Capacitor,A=C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.App;if(!A||!A.addListener)return;
+ A.addListener('backButton',e=>{try{const sm=$('#setMenu');if(sm&&!sm.hidden){setMenu(false);return}
+  const sh=[...document.querySelectorAll('.modeSheet')].filter(x=>!x.hidden&&x.id!=='consentSheet'&&!(x.id==='modeSheet'&&!APPMODE));
+  if(sh.length){const m=sh[sh.length-1],c=m.querySelector('[data-pclose],[data-nf="close"],[data-cl="close"],[data-close],.mclose');if(c)c.click();else m.hidden=true;if(!document.querySelector('.modeSheet:not([hidden])'))document.body.classList.remove('noscroll');return}
+  if(document.querySelector('.mapfull')||!$('#askSheet').hidden||$('#big').classList.contains('show')||(history.state&&(history.state.nav||history.state.adv||history.state.ov))){history.back();return}
+  const bb=navBackBtn();if(bb){bb.click();setTimeout(navArm,0);return}
+  if(APPMODE==='adventure'&&ADV.view!=='map'&&(location.hash==='#home'||!location.hash)){ADV.view='map';ADV.try=null;DS=null;advSave();homeRender();return}
+  if(location.hash&&location.hash!=='#home'){location.hash='home';return}
+  A.minimizeApp?A.minimizeApp():A.exitApp()}catch(x){}})})();
 $('#askSheet').addEventListener('click',e=>{if(e.target.id==='askSheet'){askClose();ovPop()}const b=e.target.closest('[data-say]');if(b)say(b.dataset.say);const q=e.target.closest('[data-q]');if(q){const i=$('#askIn');i.value=q.dataset.q;i.focus();const p=i.value.indexOf('”');i.setSelectionRange(p>0?p:i.value.length,p>0?p:i.value.length)}});
 $('#askClear').onclick=()=>{ASK.log=[];askSave();askRender()};
 $('#askForm').onsubmit=e=>{e.preventDefault();askSend($('#askIn').value)};
@@ -3650,7 +3660,7 @@ $('#modeSw').onclick=()=>modeOpen();
 
 $('#privBtn').onclick=()=>cnsOpen(true);
 $('#reloadBtn').onclick=()=>{toast('↻ Getting the latest version…');setTimeout(()=>{try{location.reload()}catch(e){location.href=location.href}},400)};
-(()=>{const V='202612211700';const C=window.Capacitor;if(!C||window.KR_STORE)return;
+(()=>{const V='202612211800';const C=window.Capacitor;if(!C||window.KR_STORE)return;
 const P=C.Plugins||{};
 function install(j,tries){tries=tries|0;const FS=P.Filesystem,FO=P.FileOpener;
  if(!FS||!FO||!FS.downloadFile){window.open(j.apk,'_system');return}
@@ -3684,7 +3694,7 @@ const TUTC=[
  {s:'#tHome',a:1,t:'You’re ready',x:'Tap Home to finish. Tap ⚙ for this tour again, cloud save, privacy choices, updates and dark mode.'}];
 const TUTA=[
  {t:'Welcome, traveller',x:'This is Adventure mode. Your Journey screen is your home base. Let’s walk through it. Tap the highlighted buttons as we go. You can skip any time.',pre:()=>{ADV.view='map';ADV.visit=null;if(location.hash!=='#home')location.hash='home'}},
- {s:'.ahero',t:'Your traveller',x:'Your level, XP, mon (money) and hint scrolls. Tap your traveller any time to open your profile: stats, the Market for gear, summons and hints (your mon is always shown at the top), duels, summon book, review dojo and Writing practice (trace and write hiragana and kanji with your finger; the あ row is free, the rest is Premium). Every screen has a ‹ back button at the top, and your phone’s back button works too.'},
+ {s:'.ahero',t:'Your traveller',x:'Your level, XP, mon (money) and hint scrolls. Tap your traveller any time to open your profile: stats, the Market for gear, summons and hints (your mon is always shown at the top), duels, summon book, review dojo and Writing practice (trace and write hiragana and kanji with your finger; the あ row is free, the rest is Premium). Every screen has a ‹ back button at the top, and your phone’s back button or back swipe works too.'},
  {s:'.today',t:'Today',x:'Your streak, daily quests and side quests fold into this one line. Tap it to open them. A gold number means a reward is ready to claim.'},
  {s:'.mapbtn',a:1,t:'The map',x:'Tap the map to see the realm of old Japan.'},
  {s:'.mapfull .mfscroll',t:'The world map',x:'Your ronin stands at your current castle. Red flags mark castles you have taken, gold glowing castles are where you can travel next, and grey ones are still locked. Whole regions sit under fog until you beat the region boss before them, and some teach something new, like hiragana. Drag to look around, and pinch or tap + and − to zoom.'},
