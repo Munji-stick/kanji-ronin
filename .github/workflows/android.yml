@@ -98,7 +98,7 @@ jobs:
           grep -c KR_STORE=1 build/www/index.html
           cd build
           npm init -y >/dev/null
-          npm i @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/local-notifications@7
+          npm i @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/local-notifications@7 @capgo/native-purchases@7.19.3
           npx cap init "Kanji Ronin" com.munjistick.kanjironin --web-dir www
           node -e "const f='capacitor.config.json',c=JSON.parse(require('fs').readFileSync(f));c.android={...(c.android||{}),adjustMarginsForEdgeToEdge:'force'};require('fs').writeFileSync(f,JSON.stringify(c,null,2))"
           npx cap add android
