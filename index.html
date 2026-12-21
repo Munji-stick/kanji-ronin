@@ -176,6 +176,9 @@ body.noscroll{overflow:hidden}body.inquiz .askFab,body:has(input:focus,textarea:
 .tabs button span{white-space:nowrap;font-size:11px}@media(max-width:370px){.tabs{gap:0;padding-inline:2px}}
 .lh{font-size:24px;font-weight:800;margin:14px 2px 4px}.lh span{font-size:15px;font-weight:500;color:var(--mute)}.lsub{color:var(--mute);margin:0 2px 16px;line-height:1.45}
 .lcont{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px 16px;margin:0 0 14px;border:0;border-radius:6px;background:var(--ai);color:#fff;font:inherit;cursor:pointer}.lcont span{flex:1;min-width:0}.lcont b{display:block;font-size:17px}.lcont small{display:block;opacity:.92}.lcont i{font-style:normal;font-size:22px}.lduo{margin-bottom:10px}.lside{margin:22px 2px 2px;font-size:18px}.lpaths+.lscript{margin-top:18px}
+.lgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.lgrid+.lscript{margin-top:18px}.ltile{display:grid;grid-template-columns:auto 1fr;gap:1px 10px;align-items:center;padding:10px 12px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-align:left;font:inherit;cursor:pointer;min-width:0}
+.ltk{grid-row:1/3;min-width:32px;height:36px;padding:0 5px;border-radius:6px;background:var(--aiSoft);color:var(--ai);display:grid;place-items:center;font-weight:700;font-size:14px}.ltile b{font-size:14px;line-height:1.2;overflow-wrap:anywhere}.ltile small{font-size:12px;color:var(--mute)}.ltile small em{font-style:normal;font-weight:700;color:var(--red)}.ltile .lbar{grid-column:1/3;height:4px;margin-top:5px}
+.lparts{display:flex;flex-direction:column;gap:8px}.lparth{display:flex;align-items:center;gap:10px;width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer}.lparth b{flex:1;font-size:16px}.lparth small{color:var(--mute);font-size:13px}.lparth i{font-style:normal;color:var(--mute);transition:transform .15s}.lpart.open .lparth i{transform:rotate(180deg)}.lpart.open .lsteps{padding-top:12px}
 .lpaths{display:flex;flex-direction:column;gap:10px}.lpath{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:6px;border:1px solid var(--line);background:var(--card);text-align:left;color:var(--ink)}
 .ljp{flex:none;width:48px;height:48px;border-radius:6px;background:var(--aiSoft);color:var(--ai);display:grid;place-items:center;font-weight:700;font-size:15px}
 .lpt{flex:1;display:flex;flex-direction:column;gap:2px}.lpt small{color:var(--mute);font-size:13px}.lbar{display:block;height:6px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}.lbar i{display:block;height:100%;background:var(--ai);border-radius:3px}
@@ -258,7 +261,7 @@ html[data-mode=dark] .amap{background:linear-gradient(180deg,#1c2f3a,#1a2b22)}
 .tgate.on svg{stroke:#e0a030;opacity:1;animation:tglow 1.8s ease-in-out infinite}.tgate.on small{color:#e0a030}
 .tgate.sel::before{content:'';position:absolute;inset:-2px 0 14px;border-radius:8px;background:rgba(127,127,127,.14)}
 .tgate.lit svg{animation:tlit 1.2s ease-out}
-.tgate.tboss{max-width:52px}.tgate.tboss svg{width:40px;height:34px;opacity:.8}.tgate.tboss em{position:absolute;top:19px;font-style:normal;font-size:13px;color:#f0c890}.tgate.tboss.on svg{opacity:1;filter:drop-shadow(0 0 6px rgba(216,53,42,.8))}.tgate.tboss.on small{color:#d8352a}
+.tgate.tmini svg{width:26px;height:26px;margin:4px 0 2px;stroke-width:3.5}.tgate.tmini em{position:absolute;top:11px;font-style:normal;font-weight:700;font-size:13px;color:var(--ink)}.tgate.tboss{max-width:52px}.tgate.tboss svg{width:40px;height:34px;opacity:.8}.tgate.tboss em{position:absolute;top:19px;font-style:normal;font-size:13px;color:#f0c890}.tgate.tboss.on svg{opacity:1;filter:drop-shadow(0 0 6px rgba(216,53,42,.8))}.tgate.tboss.on small{color:#d8352a}
 @keyframes tglow{0%,100%{filter:drop-shadow(0 0 3px rgba(224,160,48,.5))}50%{filter:drop-shadow(0 0 9px rgba(224,160,48,1))}}
 @keyframes tlit{0%{stroke:#e0a030;transform:scale(1.35);filter:drop-shadow(0 0 14px #ff6a3a)}100%{transform:scale(1);filter:none}}
 .tmeta{margin:2px 0 8px;font-size:13px;color:var(--mute)}
@@ -870,7 +873,7 @@ function trTZ(){try{return Intl.DateTimeFormat().resolvedOptions().timeZone||''}
 function trUid(){try{return crypto.randomUUID()}catch(e){return 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g,()=>(Math.random()*16|0).toString(16))}}
 function trSess(){const now=Date.now();if(!TR.sid||now-TR.last>30*60000){TR.sid=trUid();TR.s0=now;TR.last=now;TR.newS=1;trState()}TR.last=now}
 function trMeta(){let lv=0;try{lv=advLv().L}catch(e){}const c=navigator.connection||{};
- return {id:TR.sid,ver:'202612212200',pf:window.Capacitor?(window.KR_STORE?'android-play':'android-apk'):(/iPhone|iPad/.test(navigator.userAgent)?'ios-web':/Android/.test(navigator.userAgent)?'android-web':'desktop-web'),
+ return {id:TR.sid,ver:'202612212240',pf:window.Capacitor?(window.KR_STORE?'android-play':'android-apk'):(/iPhone|iPad/.test(navigator.userAgent)?'ios-web':/Android/.test(navigator.userAgent)?'android-web':'desktop-web'),
   bd:window.KR_STORE?'play':window.Capacitor?'apk':'web',sa:!!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches),lang:navigator.language||'',tz:trTZ(),cc:trCC(),
   w:innerWidth,h:innerHeight,dpr:devicePixelRatio||1,cores:navigator.hardwareConcurrency||null,mem:navigator.deviceMemory||null,net:c.effectiveType||'',mode:APPMODE||'',lv,th:document.documentElement.dataset.mode||'light'}}
 function trScreen(){const h=location.hash.slice(1)||'home';let v=h;try{if(h==='home'&&APPMODE==='adventure')v='home/'+(ADV.view||'map');if(h==='learn')v='learn/'+(LS.path||'paths')+'/'+(LS.mode||'')}catch(e){}return v.slice(0,40)}
@@ -891,8 +894,8 @@ async function cnsSync(){if(!CNS||!CL.s)return;await sbReq('/rest/v1/rpc/consent
 setInterval(()=>{if(TR.q.length)trFlush()},30000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){if(trOn()&&TR.sid){T('pause',{secs:Math.round((Date.now()-TR.s0)/1000)})}trFlush(true)}else if(trOn()){const gap=Date.now()-TR.last;trSess();T('resume',{away:Math.round(gap/1000)})}});
 window.addEventListener('hashchange',()=>T('screen',{v:location.hash.slice(1)||'home'}));
-window.addEventListener('error',e=>T('error',{m:String(e.message||'').slice(0,200),f:String(e.filename||'').split('/').pop().slice(0,40),l:e.lineno|0,c:e.colno|0,ver:'202612212200'}));
-window.addEventListener('unhandledrejection',e=>T('error',{m:('promise: '+((e.reason&&e.reason.message)||e.reason||'')).slice(0,200),ver:'202612212200'}));
+window.addEventListener('error',e=>T('error',{m:String(e.message||'').slice(0,200),f:String(e.filename||'').split('/').pop().slice(0,40),l:e.lineno|0,c:e.colno|0,ver:'202612212240'}));
+window.addEventListener('unhandledrejection',e=>T('error',{m:('promise: '+((e.reason&&e.reason.message)||e.reason||'')).slice(0,200),ver:'202612212240'}));
 /* every tap: which control (id, class and data-* keys), never its typed contents */
 document.addEventListener('click',e=>{if(!trOn())return;const b=e.target.closest&&e.target.closest('button,a,[data-node],[data-rboss],summary,[role=button],[role=menuitem]');if(!b)return;
  const d={};for(const k in b.dataset){const v=String(b.dataset[k]);d[k]=/@/.test(v)?'?':v.slice(0,32)}const sh=b.closest('[role=dialog]');
@@ -2458,7 +2461,7 @@ bank.stations-and-streets=words:37,wplace:6;words:37,wplace:6;words:37,wplace:6;
 let LS={path:null,les:null,mode:'list',qs:[],n:0,score:0,ans:null};
 const ldone=l=>(LP[l.id]||0)>=.75;
 const LOPEN=store.get('pj-lopen',{});
-function lUnlocked(p,i){return i===0||LOPEN[p.id]||ldone(p.lessons[i-1])||LP[p.lessons[i].id]!=null}
+function lUnlocked(p,i){return i===0||p.id==='bank'||LOPEN[p.id]||ldone(p.lessons[i-1])||LP[p.lessons[i].id]!=null}
 /* ---------- lesson styles (12 kinds, mixed at random) + script progression ---------- */
 const KJRE=/[\u4e00-\u9fff々]/;
 /* how much Japanese script to show: 0 romaji (+ tiny kana words), 1 kana (no kanji), 2 full. Auto goes by level and hiragana lessons passed */
@@ -2579,7 +2582,7 @@ function learnRender(){const el=$('#learn');document.body.classList.toggle('inqu
  if(!p){el.innerHTML=learnHome();return}
  const l=p.lessons[LS.les];
  if(LS.mode==='list'||!l){const cur=p.lessons.findIndex(x=>!ldone(x));
-  el.innerHTML=`<button class="lback" data-back="paths">‹ All paths</button>${p.no?`<p class="podl">Stage ${p.no} of 8</p>`:''}<h2 class="lh">${p.name} <span lang="ja">${p.jp}</span></h2><p class="lsub">${p.intro}</p>${APPMODE==='adventure'||LOPEN[p.id]||p.lessons.every((x,i)=>lUnlocked(p,i))?'':`<button class="lpeek" data-open="1">Already know some? Unlock all lessons</button>`}<ol class="lsteps">${p.lessons.map((x,i)=>{const dn=ldone(x),aok=advLessonOk(p,i),un=lUnlocked(p,i)&&aok;return `<li class="${dn?'dn':''} ${i===cur?'cur':''} ${un?'':'lock'}"><button data-les="${i}" ${un?'':'disabled'}><span class="lnum">${dn?'✓':un?i+1:''}</span><span class="lst"><b>${x.t}</b><small>${aok?'':'Unlocks further on your journey · '}${x.items.length} to learn${LP[x.id]!=null?' · best '+Math.round(LP[x.id]*100)+'%':''}</small></span></button></li>`}).join('')}</ol>`;return}
+  el.innerHTML=`<button class="lback" data-back="paths">‹ All paths</button>${p.no?`<p class="podl">Stage ${p.no} of 8</p>`:''}<h2 class="lh">${p.name} <span lang="ja">${p.jp}</span></h2><p class="lsub">${p.intro}</p>${APPMODE==='adventure'||LOPEN[p.id]||p.lessons.every((x,i)=>lUnlocked(p,i))?'':`<button class="lpeek" data-open="1">Already know some? Unlock all lessons</button>`}${lStepsHTML(p,cur)}`;return}
  if(LS.mode==='study'){aPrefetch(l.items.map(i=>i.say));el.innerHTML=`<button class="lback" data-back="list">‹ ${p.name}</button><p class="podl">Lesson ${LS.les+1} of ${p.lessons.length}</p><h2 class="lh">${l.t}</h2><p class="lsub">${SOUND?'Tap ▶ to hear each one, read the hook, then practise.':l.items.some(i=>i.hook)?'Read each one and its memory hook, then practise.':'Read each one, then practise.'}</p>${l.items.map((it,i)=>`<div class="litem"><div class="lih"><div><p class="ro">${it.ro}</p>${jpP(it)}<p class="en">${it.en}</p></div><button class="aplay" data-lsay="${i}" aria-label="Play">▶</button></div>${it.hook?`<p class="hook">${it.hook}</p>`:''}</div>`).join('')}<button class="btn pri lgo" data-start="1">Start practice</button>`;return}
  if(LS.mode==='quiz'){const q=LS.qs[LS.n];if(!AUDIO_Q&&q.ty==='hear')q.ty='jp2en';
   el.innerHTML=`<button class="lback" data-back="list">‹ ${p.name}</button><div class="lprog"><i style="width:${Math.round(LS.n/LS.qs.length*100)}%"></i></div><p class="podl">${l.t} · ${q.again?'One more try at the ones you missed':LS.n+1+' of '+LS.tot}${q.rev&&!q.again?' · Review from earlier':''}</p>${lqView(q)}${lqFb(q)}${LS.ans==null?'':`<button class="btn pri lgo" data-next="1">${LS.n+1<LS.qs.length?'Next':'See result'}</button>`}`;lTimer();return}
@@ -2587,15 +2590,29 @@ function learnRender(){const el=$('#learn');document.body.classList.toggle('inqu
   el.innerHTML=`<button class="lback" data-back="list">‹ ${p.name}</button>${recapHTML({title:l.t+(pass?' · Passed':' · Not passed yet'),score:LS.score,total:LS.tot,gain:LS.gain,fresh:LS.fresh||[],wrong:[...new Set(LS.wrong||[])],sub:mix?'Practice done. Right answers count towards your quest.':pass?(nx?'Lesson passed. The next one is unlocked.':'You reached the end of '+p.name+'!'):'You need 75% to pass. Have another look and try again.'})}
   <div class="ldone"><div class="ldbtn">${(()=>{const js=pass&&APPMODE==='adventure'?jStep():null;if(!js)return pass&&nx?`<button class="btn pri" data-les="${LS.les+1}">Next: ${nx.t}</button>`:ct?`<button class="btn pri" data-cont="1">Next stage: ${ct.p.name}</button>`:'';const dup=js.q&&js.q.k==='les'&&js.q.p===p.id&&+js.q.i===LS.les+1;return `<button class="btn pri jgo" data-jgo="1">Continue journey${js.sub?`<small>${js.sub}</small>`:''}</button>${nx&&!dup&&advLessonOk(p,LS.les+1)?`<button class="btn sm jnl" data-les="${LS.les+1}">Next lesson: ${nx.t}</button>`:''}`})()}<button class="btn${pass?'':' pri'}" data-start="1">Practise again</button>${mix?'':`<button class="btn" data-les="${LS.les}">Review lesson</button>`}</div></div>`}}
 function learnHomeCards(L){return L.map(p=>{const d=p.lessons.filter(ldone).length,t=p.lessons.length,ok=p.lessons.some((x,i)=>advLessonOk(p,i)),pc=advPathCity(p);return `<button class="lpath ${ok?'':'lock'}" data-path="${p.id}" ${ok?'':'disabled'}><span class="ljp" lang="ja">${p.no||p.jp}</span><span class="lpt"><b>${p.name}</b><small>${!ok&&pc?'Unlocks in '+pc.n+' ('+pc.now+')':d===t?'✓ Complete':d?d+' of '+t+' lessons done':t+(t===1?' lesson':' lessons')}</small><span class="lbar"><i style="width:${Math.round(d/t*100)}%"></i></span></span></button>`}).join('')}
+/* long stages fold into parts ("name:lessons|…"); kana and the word bank fold by topic. Only the part you are in starts open */
+const PARTS={s1:'The essentials:4|Getting by:4',s2:'Counting to ten:5|Big numbers and prices:4|Drinks and tickets:3|Time and ordering:3',s3:'At the table:5|Food and allergies:3|Drinks and izakaya:4|Bookings and problems:3',s4:'Asking the way:3|Trains:4|Buses and taxis:2',s5:'Prices and paying:3|Clothes and shoes:5|Konbini and bakery:3|Gifts and tax-free:2',s6:'Your stay:4|Onsen:3|Problems and requests:2',s7:'Small talk:4|Feelings:2|Weather:2|Temples:2'};
+function partsOf(p){let i=0;if(PARTS[p.id])return PARTS[p.id].split('|').map(x=>{const [t,n]=x.split(':'),a=i;i+=+n;return {t,a,b:i}});
+ if(p.id!=='kana'&&p.id!=='bank')return null;const G=[];p.lessons.forEach((l,k)=>{const g=G[G.length-1];if(g&&g.u===l.u&&g.b-g.a<(l.u==='kata'?5:99))g.b=k+1;else G.push({u:l.u,t:(UNAME[l.u]||[l.u])[0],a:k,b:k+1})});
+ const kt=G.filter(g=>g.u==='kata');if(kt.length>1)kt.forEach((g,k)=>g.t+=' '+(k+1));return G}
+const LPART={};
+function lStep(p,x,i,cur){const dn=ldone(x),aok=advLessonOk(p,i),un=lUnlocked(p,i)&&aok;return `<li class="${dn?'dn':''} ${i===cur?'cur':''} ${un?'':'lock'}"><button data-les="${i}" ${un?'':'disabled'}><span class="lnum">${dn?'✓':un?i+1:''}</span><span class="lst"><b>${x.t}</b><small>${aok?'':'Unlocks further on your journey · '}${x.items.length} to learn${LP[x.id]!=null?' · best '+Math.round(LP[x.id]*100)+'%':''}</small></span></button></li>`}
+function lStepsHTML(p,cur){const G=partsOf(p);if(!G)return `<ol class="lsteps">${p.lessons.map((x,i)=>lStep(p,x,i,cur)).join('')}</ol>`;
+ const at=Math.max(0,G.findIndex(g=>cur>=g.a&&cur<g.b)),op=LPART[p.id]??at;
+ return `<div class="lparts">${G.map((g,k)=>{const L=p.lessons.slice(g.a,g.b),d=L.filter(ldone).length,o=k===op;return `<section class="lpart ${o?'open':''}"><button class="lparth" data-part="${k}" aria-expanded="${o}"><b>${g.t}</b><small>${d===L.length?'✓ Done':d?d+' of '+L.length+' done':L.length+' lessons'}</small><i aria-hidden="true">▾</i></button>${o?`<ol class="lsteps">${L.map((x,i)=>lStep(p,x,g.a+i,cur)).join('')}</ol>`:''}</section>`}).join('')}</div>`}
+function lTile(o){return `<button class="ltile" ${o.at}><span class="ltk" lang="ja">${o.k}</span><b>${o.t}</b><small>${o.s}</small>${o.pc!=null?`<span class="lbar"><i style="width:${o.pc}%"></i></span>`:''}</button>`}
+function lPathTile(p){const d=p.lessons.filter(ldone).length,t=p.lessons.length;return lTile({at:`data-path="${p.id}"`,k:p.no||p.jp,t:p.name,s:d===t?'✓ Complete':d+' of '+t,pc:Math.round(d/t*100)})}
 function learnHome(){const adv=APPMODE==='adventure';
  if(adv)return `<h2 class="lh">Lessons</h2><p class="lsub">New topics unlock as you travel.</p><div class="lpaths">${dojoCard()}${writeCard()}${learnHomeCards(UNITS)}</div>${scriptHTML()}`;
- return `<h2 class="lh">Learning path</h2><p class="lsub">Eight stages, from first words to handling problems. Follow the order, or jump to the stage you need today.</p>${contHTML()}${srsDue().length?`<div class="lpaths lduo">${dojoCard()}</div>`:''}<div class="lpaths">${learnHomeCards(PATHS.filter(p=>p.no))}</div><h3 class="lside">Side tracks</h3><p class="lsub">Use these alongside the stages. Kana is a good second step after First words.</p><div class="lpaths">${learnHomeCards(PATHS.filter(p=>!p.no))}${writeCard()}${srsDue().length?'':dojoCard()}</div>${scriptHTML()}`}
+ const due=srsDue().length,all=srsAll(),dj=lTile({at:'data-dojo="1"',k:'復習',t:'Review dojo',s:due?`<em>${due} to review</em>`:all?'All caught up':'Words you miss'});
+ return `<h2 class="lh">Learning path</h2>${contHTML()}<h3 class="lside">Stages</h3><div class="lgrid">${PATHS.filter(p=>p.no).map(lPathTile).join('')}</div><h3 class="lside">Extra practice</h3><div class="lgrid">${dj}${PATHS.filter(p=>!p.no).map(lPathTile).join('')}${lTile({at:'data-wr="1"',k:'筆',t:'Writing',s:isPrem()?'Trace by hand':'Trace by hand · <span class="wprem">✦</span>'})}</div>${scriptHTML()}`}
 $('#learn').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='ltype'){e.preventDefault();const b=$('#learn [data-tchk]');b&&b.click()}});
 $('#learn').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.cont){contGo();return}if(b.dataset.back&&LS.path==='mix'){LS.path=null;LS.mode='list';location.hash='home';homeRender();window.scrollTo({top:0});return}if(b.dataset.script){store.set('kr-script',b.dataset.script);learnRender();return}if(b.dataset.relearn){if(!(LS.rlc&&Date.now()-LS.rlc<6000)){LS.rlc=Date.now();learnRender();return}LS.rlc=0;relearn();learnRender();toast('↺ <b>Learning restarted.</b> Lessons and script are back to the start. Your level, summons, gear, mon and streak are kept.');return}if(LS.mode==='quiz'&&LS.path!=='dojo'&&lTap(b)){learnRender();if(LS.ans!=null){const f=$('#learn .lgo');f&&f.scrollIntoView&&f.scrollIntoView({block:'nearest',behavior:'smooth'})}else if(b.dataset.tchk==null){const t=$('#ltype');t&&t.focus()}return}if(b.dataset.jgo){jGo();return}if(b.dataset.wr||LS.path==='write'){if(b.dataset.back){LS.path=null;learnRender();window.scrollTo({top:0});return}const d=b.dataset,r=writeClick(b);if(r===1){learnRender();if(d.wr||d.wset||d.wsets||d.wnext||d.wprev)window.scrollTo({top:0})}return}if(b.dataset.dojo)DJ.from=null;if(b.dataset.djprof){DJ.from=null;LS.path=null;DJ.mode='list';ADV.view='profile';location.hash='home';homeRender();window.scrollTo({top:0});return}if(b.dataset.dojo||(LS.path==='dojo'&&!b.dataset.back)){const r=dojoClick(b);if(r===1){learnRender();if(b.dataset.djo){const f=$('#learn .lgo');f&&f.scrollIntoView&&f.scrollIntoView({block:'nearest',behavior:'smooth'})}else window.scrollTo({top:0})}return}if(b.dataset.back&&LS.path==='dojo'){LS.path=null;DJ.mode='list';learnRender();window.scrollTo({top:0});return}const p=findP(LS.path);
- if(b.dataset.path){LS.path=b.dataset.path;LS.mode='list';if(/^s\d/.test(LS.path))lsS('kr-lastp',LS.path)}
+ if(b.dataset.path){LS.path=b.dataset.path;LS.mode='list';delete LPART[LS.path];if(/^s\d/.test(LS.path))lsS('kr-lastp',LS.path)}
+ else if(b.dataset.part!=null){const k=+b.dataset.part,o=b.getAttribute('aria-expanded')==='true';LPART[p.id]=o?-1:k;learnRender();const h=$('#learn [data-part="'+k+'"]');if(h&&h.getBoundingClientRect().top<70)h.scrollIntoView({block:'center'});return}
  else if(b.dataset.open){LOPEN[p.id]=1;store.set('pj-lopen',LOPEN)}
  else if(b.dataset.back){if(LS.mode==='quiz'&&LS.n<LS.qs.length)T('lesson_quit',{...trL(),at:LS.n,n:LS.qs.length,score:LS.score});if(b.dataset.back==='paths')LS.path=null;LS.mode='list'}
- else if(b.dataset.les!=null){LS.les=+b.dataset.les;LS.mode='study'}
+ else if(b.dataset.les!=null){LS.les=+b.dataset.les;LS.mode='study';if(p)delete LPART[p.id]}
  else if(b.dataset.lsay!=null){say(p.lessons[LS.les].items[+b.dataset.lsay].say);return}
  else if(b.dataset.start){if(p.id==='mix')mixFill(p.u);LS.qs=lQs(p,p.lessons[LS.les]);LS.qt=LS.t0=Date.now();T('lesson_start',{...trL(),qs:LS.qs.length,styles:LS.qs.map(x=>x.ty).join(',')});LS.peek=false;LS.tot=LS.qs.length;LS.n=0;LS.score=0;LS.ans=null;LS.wrong=[];LS.gain=null;LS.mode='quiz';learnRender();window.scrollTo({top:0});const q=LS.qs[0];if(q.ty==='hear')say(q.it.say);return}
  else if(b.dataset.lsayq){say(LS.qs[LS.n].it.say);return}
@@ -2651,7 +2668,7 @@ function avatarSVG(L,o={}){const WB=(DROPW[L.wep]||{}).b||L.wep,id='av'+(++AVN),
 const ADV=Object.assign({name:'',comp:'kitsune',owned:['kitsune','katana','plain','seigaiha','none'],xp:0,mon:50,beat:{},view:'map',tech:null,techs:[]},store.get('pj-adv',{}));
 if(!ADV.look||typeof ADV.look!=='object')ADV.look={skin:0,hair:'spiky',hc:0,hao:0,pat:'seigaiha',wep:'katana',head:'none'};
 {const O=o=>o&&typeof o==='object'&&!Array.isArray(o)?o:{},N=(v,d)=>Number.isFinite(+v)?Math.max(0,Math.min(1e7,+v)):d;
- ADV.owned=Array.isArray(ADV.owned)?ADV.owned.filter(x=>typeof x==='string'):[];['beat','rbeat','qdone','played','cnt','cbase','tier','friends'].forEach(k=>{if(k in ADV||k!=='friends')ADV[k]=O(ADV[k])});
+ ADV.owned=Array.isArray(ADV.owned)?ADV.owned.filter(x=>typeof x==='string'):[];['beat','rbeat','qdone','played','mini','cnt','cbase','tier','friends'].forEach(k=>{if(k in ADV||k!=='friends')ADV[k]=O(ADV[k])});
  ADV.xp=N(ADV.xp,0);ADV.mon=N(ADV.mon,50);if(!Number.isInteger(ADV.hints)||ADV.hints<0)ADV.hints=5;if(!Array.isArray(ADV.techs))ADV.techs=[];
  ADV.side=Array.isArray(ADV.side)?ADV.side.filter(x=>x&&Number.isInteger(x.t)&&x.t>=0&&x.t<9&&Number.isFinite(x.b)):[];
  if(typeof ADV.at!=='string')ADV.at=null;if(typeof ADV.visit!=='string')ADV.visit=null;
@@ -3057,15 +3074,15 @@ function nextGoal(){if(!ADV.beat.narita)return {t:'city',c:CITIES[0]};
 function travelTo(id){if(!frontier().includes(id))return;const c=CITIES.find(x=>x.id===id);T('travel',{from:ADV.at,to:id});ADV.at=id;ADV.tier[id]=Object.keys(ADV.beat).filter(k=>ADV.beat[k]).length;ADV.cbase[id]={...ADV.cnt};ADV.visit=null;advSave();toast('<b>The road to '+c.n+' ('+c.now+') opens.</b><br>New topic: '+c.topic)}
 /* a lesson opens in Adventure once its province is reached (first 5) or beaten (all). Katakana follows Hiragana 3 */
 function advLessonOk(p,i){if(APPMODE!=='adventure')return true;const l=p.lessons[i];if(!l)return false;if(l.u==='kata')return !!ADV.beat.aomori;const g=nextGoal(),cur=g.t==='city'?g.c.id:null;
- return CITIES.some(c=>c.train===l.u&&(ADV.beat[c.id]||(c.id===cur&&l.ui<=4)))||(l.u==='basics'&&l.ui<=2)}
+ return CITIES.some(c=>c.train===l.u&&(ADV.beat[c.id]||(c.id===cur&&l.ui<=4)))||CITIES.some(c=>(ADV.beat[c.id]||c.id===cur)&&trailLes(c).includes(l))||(l.u==='basics'&&l.ui<=2)}
 function advPathCity(p){return CITIES.find(c=>c.train===(p.id==='kata'?'kana3':p.id))}
 /* the open province whose topic comes first in the 8 stages */
 function advSuggest(o){const rk=id=>UNITS.findIndex(u=>u.id===(CITIES.find(c=>c.id===id)||{}).train);return o.length>1?o.slice().sort((a,b)=>rk(a)-rk(b))[0]:null}
 function jStep(){if(APPMODE!=='adventure')return null;const g=nextGoal();if(g.t!=='city'||!g.c)return {k:'map',sub:g.t==='choose'?'Choose your next province':g.t==='region'||g.t==='final'?'A region boss awaits':''};
- const c=g.c,s=STORY[c.id],i=s.q.findIndex((q,j)=>!ADV.qdone[c.id+j]&&!qMet(c.id,q));if(i>=0)return {k:'q',q:s.q[i],sub:'Next: '+s.q[i].t};
+ const c=g.c,s=STORY[c.id],i=s.q.findIndex(q=>!qDone(c.id,q,s)&&!qMet(c.id,q));if(i>=0)return {k:'q',q:s.q[i],sub:'Next: '+s.q[i].t};
  if(advLv().L<s.lv)return {k:'map',sub:'Reach Lv '+s.lv+' to face '+c.bn};return {k:'boss',c,sub:'Boss: '+c.bn}}
-function jGo(){const st=jStep();if(!st)return;if(st.k==='q'){const q=st.q;if(q.k==='les'){LS.path=q.p;LS.mode='study';LS.les=+q.i;learnRender();window.scrollTo({top:0});return}if(q.k==='scene'){location.hash='roleplay';setTimeout(()=>rGo(q.id),30);return}if(q.k==='quiz'&&q.p){mixGo(q.p);return}location.hash=q.k==='num'?'numbers':'quiz';return}
- try{questSweep()}catch(e){}ADV.view='map';ADV.visit=null;location.hash='home';setTimeout(()=>{if(st.k==='boss')btStart('city',st.c.boss);else{homeRender();window.scrollTo({top:0})}},40)}
+function jGo(){const st=jStep();if(!st)return;if(st.k==='q'){const q=st.q;if(q.k==='les'){LS.path=q.p;LS.mode='study';LS.les=+q.i;learnRender();window.scrollTo({top:0});return}if(q.k==='scene'){location.hash='roleplay';setTimeout(()=>rGo(q.id),30);return}if(q.k==='quiz'&&q.p){mixGo(q.p);return}if(q.k!=='mini'){location.hash=q.k==='num'?'numbers':'quiz';return}}
+ try{questSweep()}catch(e){}ADV.view='map';ADV.visit=null;location.hash='home';setTimeout(()=>{if(st.k==='boss')btStart('city',st.c.boss);else if(st.q&&st.q.k==='mini')btStart('mini',st.q.c);else{homeRender();window.scrollTo({top:0})}},40)}
 function advSceneOk(id){if(APPMODE!=='adventure')return true;const g=nextGoal(),cur=g.t==='city'?g.c.id:null;return CITIES.some(c=>c.boss===id&&(ADV.beat[c.id]||c.id===cur))}
 function chooseHTML(g){return `<div class="chap rboss"><p class="podl">Choose your path</p><p class="cintro">The road splits. Each province teaches a new topic, and the further you travel the harder its trials get. You can also pick it on the map.</p>${g.opts.map(id=>{const sg=advSuggest(g.opts)===id;const c=CITIES.find(x=>x.id===id),t=Object.keys(ADV.beat).filter(k=>ADV.beat[k]).length;return `<button class="pathopt" data-route="${id}"><b>${c.k} ${c.n} (${c.now})${sg?' · Suggested next':''}</b><small>Topic: ${c.topic} · Boss: ${c.bn} · Lv ${TIERLV[Math.min(TIERLV.length-1,t)]}</small></button>`}).join('')}${(g.regs||[]).map(id=>{const r=REGIONS.find(x=>x.id===id),lk=advLv().L<r.lv;return `<button class="pathopt" data-rboss="${id}" ${lk?'disabled':''}><b>Region boss · ${r.k} ${r.bn}</b><small>${lk?'Locked: reach Lv '+r.lv+' (you’re Lv '+advLv().L+')':'Charge & Strike battle across everything you learned in '+r.n}</small></button>`}).join('')}<button class="btn" data-mapopen="1" style="width:100%;margin-top:8px">Choose on the map</button></div>`}
 function visitHTML(){const c=CITIES.find(x=>x.id===ADV.visit);if(!c)return '';const p=findP(c.train);return `<div class="chap"><p class="podl">Revisiting · ${c.k} ${c.n} (${c.now})</p><p class="cintro">You hold this province. Review its topic or face its boss again for practice XP.</p><div class="abtns"><button class="btn" data-train="${c.train}">${p?p.name:c.topic} lessons</button><button class="btn" data-boss="${c.boss}">Replay boss</button></div><button class="btn pri" data-visit="" style="width:100%;margin-top:8px">Back to your journey</button></div>`}
@@ -3110,12 +3127,25 @@ function mapOpen(o){o=o||{};const old=document.querySelector('.mapfull');if(old)
 /* ---------- story & side quests ---------- */
 /* steps to each boss vary: harder topics (new scripts, numbers, big word sets, emergencies) get more lessons and practice; later chapters add a practice step */
 const QDIFF={basics:0,talk:0,feel:0,weather:0,num:2,words:2,sick:2,kana1:2,kana2:2,kana3:2};
-function storyOf(c){if(!c)return {lv:2,ch:'',intro:'',q:[],w:0};const p=findP(c.train),t=ADV.tier[c.id]|0,n=p?p.lessons.length:1,q=[],w=QDIFF[c.train]??1;
- const want=Math.min(5,2+w+(t>=3?1:0)),L=Math.min(n,want);
- for(let i=0;i<L;i++)q.push({k:'les',p:c.train,i,t:'Learn: '+(p?p.lessons[i].t:c.topic)});
- const P=1+(t>=2?1:0)+(w===2?1:0)+Math.min(2,want-L),k=c.train==='num'?'num':'quiz';
- for(let j=0;j<P;j++){const m=6+3*t+j*4;q.push({k,n:m,p:c.train,t:k==='num'?'Get '+m+' number answers right':'Practise '+c.topic+': get '+m+' right'})}
- return {lv:TIERLV[Math.min(TIERLV.length-1,t)],ch:'Chapter '+(t+1)+' · '+c.topic,intro:c.intro,q,w}}
+/* small topics borrow related lessons ("unit:index") so every trail teaches enough before its boss */
+const TEXTRA={talk:['wpeople:0'],ask:['wplace:0','wplace:1'],temple:['wplace:1','wobj:4'],weather:['wadj:1','words:1'],feel:['wadj:3','wadj:2'],sick:['wpeople:1'],wfood:['food:7'],wpeople:['talk:1']};
+/* every trail: lessons, a mini boss halfway, more lessons, practice, then the province boss. "key" names a step in the save;
+   "old" is its place in trails from before mini bosses, so steps finished back then still count (see qDone) */
+function storyOf(c){if(!c)return {lv:2,ch:'',intro:'',q:[],w:0,oldN:0};const p=findP(c.train),t=ADV.tier[c.id]|0,n=p?p.lessons.length:1,q=[],w=QDIFF[c.train]??1;
+ const want=Math.min(5,2+w+(t>=3?1:0)),L0=Math.min(n,want),L=Math.min(n,6,L0+(n>=8?2:1));
+ for(let i=0;i<L;i++)q.push({k:'les',p:c.train,i,key:c.train+i,old:i<L0?i:-1});
+ (TEXTRA[c.train]||[]).slice(0,Math.max(0,L0+2-L)).forEach(x=>{const [u,i]=x.split(':');q.push({k:'les',p:u,i:+i,key:u+i,old:-1})});
+ q.forEach(x=>{const l=findP(x.p).lessons[x.i];x.t='Learn: '+(l?l.t:c.topic)});
+ q.splice(Math.ceil(q.length/2),0,{k:'mini',c:c.id,key:'mini',old:-1,t:'Mini boss: '+miniOf(c).n});
+ const P0=1+(t>=2?1:0)+(w===2?1:0)+Math.min(2,want-L0),P=Math.max(1,P0-1),k=c.train==='num'?'num':'quiz';
+ for(let j=0;j<P;j++){const m=6+3*t+j*4;q.push({k,n:m,p:c.train,key:'p'+j,old:L0+j,t:k==='num'?'Get '+m+' number answers right':'Practise '+c.topic+': get '+m+' right'})}
+ return {lv:TIERLV[Math.min(TIERLV.length-1,t)],ch:'Chapter '+(t+1)+' · '+c.topic,intro:c.intro,q,w,oldN:L0+P0}}
+/* the guard halfway along a trail: never the same mask as the province boss */
+const MINIS=[['kitsune','Fox Scout','狐'],['kasa','Umbrella Sentry','傘'],['oni','Little Oni','鬼']];
+function miniOf(c){const m=MINIS[CITIES.indexOf(c)%4%3];return {head:m[0],n:m[1],k:m[2]}}
+function qDone(cid,q,s){if(ADV.qdone[cid+':'+q.key]||(q.old>=0&&ADV.qdone[cid+q.old]))return true;
+ const n=(s||STORY[cid]).oldN;if(!ADV.qdone[cid+(n-1)])return false;for(let i=0;i<n;i++)if(!ADV.qdone[cid+i])return false;return true}
+const trailLes=c=>STORY[c.id].q.filter(q=>q.k==='les').map(q=>findP(q.p).lessons[q.i]).filter(Boolean);
 const STORY=new Proxy({},{get:(o,id)=>storyOf(CITIES.find(c=>c.id===id))});
 const SIDEQ=[
  {k:'quiz',n:8,xp:50,mon:20,t:'Answer 8 quiz questions right',e:''},{k:'quiz',n:15,xp:90,mon:35,t:'Answer 15 quiz questions right',e:''},
@@ -3123,37 +3153,37 @@ const SIDEQ=[
  {k:'les',n:1,xp:60,mon:25,t:'Pass any lesson',e:''},{k:'les',n:2,xp:110,mon:45,t:'Pass 2 lessons',e:''},
  {k:'scene',n:1,xp:60,mon:25,t:'Play any role-play scene',e:''},{k:'scene',n:2,xp:110,mon:45,t:'Play 2 role-play scenes',e:''},
  {k:'duel',n:1,xp:70,mon:30,t:'Fight a duel with a friend',e:''}];
-ADV.cnt=ADV.cnt||{};ADV.cbase=ADV.cbase||{};ADV.qdone=ADV.qdone||{};ADV.played=ADV.played||{};
+ADV.cnt=ADV.cnt||{};ADV.cbase=ADV.cbase||{};ADV.qdone=ADV.qdone||{};ADV.played=ADV.played||{};ADV.mini=ADV.mini||{};
 if(!Array.isArray(ADV.side))ADV.side=[];
 const cnt=k=>ADV.cnt[k]||0;
 function chBase(cid){if(!ADV.cbase[cid])ADV.cbase[cid]={...ADV.cnt};return ADV.cbase[cid]}
 function qMet(cid,q){if(q.k==='les'){const p=findP(q.p),l=p&&p.lessons[Math.min(q.i,p.lessons.length-1)];return !!(l&&ldone(l))}
- if(q.k==='scene')return !!ADV.played[q.id];const b=chBase(cid);return cnt(q.k)-(b[q.k]||0)>=q.n}
-function qProg(cid,q){if(q.k==='les'||q.k==='scene')return '';const b=chBase(cid);return Math.min(q.n,cnt(q.k)-(b[q.k]||0))+' / '+q.n}
-function bossReady(c){const s=STORY[c.id],miss=[];const left=s.q.filter((q,i)=>!ADV.qdone[c.id+i]).length;if(left)miss.push(left+' step'+(left>1?'s':'')+' left');const L=advLv().L;if(L<s.lv)miss.push('reach Lv '+s.lv+' (you’re Lv '+L+')');return miss}
+ if(q.k==='scene')return !!ADV.played[q.id];if(q.k==='mini')return !!ADV.mini[q.c];const b=chBase(cid);return cnt(q.k)-(b[q.k]||0)>=q.n}
+function qProg(cid,q){if(q.k==='les'||q.k==='scene'||q.k==='mini')return '';const b=chBase(cid);return Math.min(q.n,cnt(q.k)-(b[q.k]||0))+' / '+q.n}
+function bossReady(c){const s=STORY[c.id],miss=[];const left=s.q.filter(q=>!qDone(c.id,q,s)).length;if(left)miss.push(left+' step'+(left>1?'s':'')+' left');const L=advLv().L;if(L<s.lv)miss.push('reach Lv '+s.lv+' (you’re Lv '+L+')');return miss}
 let _sweep=false;
 function questSweep(){if(_sweep||APPMODE!=='adventure')return;_sweep=true;try{const cur=advCityState(),c=CITIES[cur];if(!c)return;const s=STORY[c.id];
-  s.q.forEach((q,i)=>{if(!ADV.qdone[c.id+i]&&qMet(c.id,q)){ADV.qdone[c.id+i]=1;QSEL=null;QLIT={c:c.id,i};advSave();advGain(40,20,'<b>Quest complete:</b> '+q.t+(bossReady(c).length?'':'<br><b>'+c.bn+' awaits!</b>'))}})}finally{_sweep=false}}
+  s.q.forEach((q,i)=>{if(!qDone(c.id,q,s)&&qMet(c.id,q)){ADV.qdone[c.id+':'+q.key]=1;QSEL=null;QLIT={c:c.id,i};advSave();advGain(40,20,'<b>Quest complete:</b> '+q.t+(bossReady(c).length?'':'<br><b>'+c.bn+' awaits!</b>'))}})}finally{_sweep=false}}
 function sideFill(){const taken=ADV.side.map(x=>x.t);while(ADV.side.length<3){const pool=SIDEQ.map((q,i)=>i).filter(i=>!taken.includes(i)&&!ADV.side.some(x=>x.t===i)&&!ADV.side.some(x=>SIDEQ[x.t].k===SIDEQ[i].k));const t=pool.length?pool[Math.floor(Math.random()*pool.length)]:0;ADV.side.push({t,b:cnt(SIDEQ[t].k)})}advSave()}
 function sideDone(x){const q=SIDEQ[x.t];return cnt(q.k)-x.b>=q.n}
 let QSEL=null,QLIT=null;
-function trailHTML(c,s,first,miss){const N=s.q.length,dn=s.q.filter((q,i)=>ADV.qdone[c.id+i]).length;
+function trailHTML(c,s,first,miss){const N=s.q.length,dn=s.q.filter(q=>qDone(c.id,q,s)).length;
  let sel=QSEL&&QSEL.c===c.id?QSEL.i:(first<0?N:first);if(sel>N)sel=N;
  const lit=QLIT&&QLIT.c===c.id?QLIT.i:-1;QLIT=null;
  const torii='<svg viewBox="0 0 30 34" aria-hidden="true"><path d="M1 6q14-4 28 0M4 12h22" stroke-width="4"/><path d="M8 6v28M22 6v28" stroke-width="3.5"/></svg>';
  const dot=i=>{if(i===N)return `<button class="tgate tboss ${miss.length?'':'on'} ${sel===N?'sel':''}" data-qsel="${N}" aria-label="Boss: ${c.bn}"><svg viewBox="0 0 40 34" aria-hidden="true"><path d="M0 14 20 2 40 14z" fill="#5a2a14"/><rect x="6" y="14" width="28" height="20" fill="#3a1d0f"/></svg><em>${c.be}</em><small>${miss.length?'boss':'fight!'}</small></button>`;
-  const d=ADV.qdone[c.id+i],q=s.q[i];return `<button class="tgate ${d?'done':i===first?'on':'todo'} ${q.k==='les'?'':'tprac'} ${sel===i?'sel':''} ${lit===i?'lit':''}" data-qsel="${i}" aria-label="Step ${i+1}: ${q.t}">${torii}<small>${d?'✓':i===first?'▲ you':i+1}</small></button>`};
+  const q=s.q[i],d=qDone(c.id,q,s),mb=q.k==='mini';return `<button class="tgate ${d?'done':i===first?'on':'todo'} ${q.k==='les'?'':mb?'tmini':'tprac'} ${sel===i?'sel':''} ${lit===i?'lit':''}" data-qsel="${i}" aria-label="Step ${i+1}: ${q.t}">${mb?`<svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15"/></svg><em>${miniOf(c).k}</em>`:torii}<small>${d?'✓':i===first?'▲ you':i+1}</small></button>`};
  let row='';for(let i=0;i<=N;i++)row+=dot(i);
  const diff=['Light','Steady','Long'][s.w]||'Steady';
  let card;if(sel===N)card=`<div class="qcur qboss"><span class="qdot">${c.be}</span><div><small>Boss</small><b>${c.bn}</b><small>${miss.length?'Locked: '+miss.join(', '):'Charge & Strike battle. Win to get its weapon: '+((DROPS.find(d=>d.f==='c:'+c.id)||{}).n||'a boss drop')}</small></div>${miss.length?'<span class="qlock"></span>':`<button class="btn sm pri" data-boss="${c.boss}">Fight</button>`}</div>`;
- else{const q=s.q[sel],d=ADV.qdone[c.id+sel],on=sel===first,go=q.k==='les'?`data-train="${q.p}" data-tl="${q.i}"`:q.k==='scene'?`data-scn="${q.id}"`:q.k==='quiz'&&q.p?`data-tprac="${q.p}"`:`data-hash="${q.k==='num'?'numbers':'quiz'}"`,pr=!d&&qProg(c.id,q);
-  card=`<div class="qcur ${d?'done':on?'on':'todo'}"><span class="qdot">${d?'✓':sel+1}</span><div><small>Step ${sel+1} of ${N}${d?' · done':on?'':' · later'}</small><b>${q.t}</b>${pr?`<small>${pr}</small>`:''}</div>${on?`<button class="btn sm pri" ${go}>Go</button>`:''}</div>`}
+ else{const q=s.q[sel],d=qDone(c.id,q,s),on=sel===first,go=q.k==='les'?`data-train="${q.p}" data-tl="${q.i}"`:q.k==='scene'?`data-scn="${q.id}"`:q.k==='mini'?`data-mini="${c.id}"`:q.k==='quiz'&&q.p?`data-tprac="${q.p}"`:`data-hash="${q.k==='num'?'numbers':'quiz'}"`,pr=!d&&qProg(c.id,q);
+  card=`<div class="qcur ${d?'done':on?'on':'todo'}"><span class="qdot">${d?'✓':sel+1}</span><div><small>Step ${sel+1} of ${N}${d?' · done':on?'':' · later'}</small><b>${q.t}</b>${pr?`<small>${pr}</small>`:''}${q.k==='mini'&&!d?'<small>A short battle on what you have learned so far. +60 mon, +1 hint scroll</small>':''}</div>${on?`<button class="btn sm pri" ${go}>${q.k==='mini'?'Fight':'Go'}</button>`:''}</div>`}
  return `<div class="qtrail"><div class="trow">${row}</div><p class="tmeta">${dn} of ${N} steps · ${diff} trail</p>${card}</div>`}
 function storyHTML(){const cur=advCityState(),c=CITIES[cur],g=nextGoal();sideFill();
  let main=ADV.visit?visitHTML():'';if(ADV.visit)return main;
  if(g.t==='choose')main+=chooseHTML(g);else if(g.t==='region'||g.t==='final')main=regionCardHTML(g);
  else if(g.t==='done'||!c)main=`<div class="aboss"><b>Every province is yours, Tabi Master.</b><br><small>The Shōgun has fallen. Keep doing side quests to summon the Four Guardians.</small></div>`;
- else{const s=STORY[c.id],first=s.q.findIndex((q,i)=>!ADV.qdone[c.id+i]),miss=bossReady(c),dn=s.q.filter((q,i)=>ADV.qdone[c.id+i]).length;
+ else{const s=STORY[c.id],first=s.q.findIndex(q=>!qDone(c.id,q,s)),miss=bossReady(c);
   main=`<div class="chap"><p class="podl">${s.ch} · ${c.k} ${c.n} (${c.now})</p><p class="cintro">${s.intro}</p>
   ${trailHTML(c,s,first,miss)}</div>`}
  return main}
@@ -3262,6 +3292,7 @@ $('#home').addEventListener('click',e=>{if(APPMODE!=='adventure')return;const b=
  if(b.dataset.scn){const id=b.dataset.scn;location.hash='roleplay';setTimeout(()=>rGo(id),30);return}
  if(b.dataset.hash){location.hash=b.dataset.hash;return}
  if(b.dataset.boss){const id=b.dataset.boss;if(CITIES.some(c=>c.boss===id)){btStart('city',id);return}location.hash='roleplay';setTimeout(()=>rGo(id),30);return}
+ if(b.dataset.mini){btStart('mini',b.dataset.mini);return}
  if(b.dataset.tprac){mixGo(b.dataset.tprac);return}
  if(b.dataset.train){LS.path=b.dataset.train;LS.mode=b.dataset.tl!=null?'study':'list';LS.les=+(b.dataset.tl||0);location.hash='learn';return}
  if(b.dataset.slot){ADV.aslot=b.dataset.slot;advSave()}
@@ -3428,23 +3459,25 @@ function btQ(){const B=BT,wk=B.wpool&&B.wpool.length&&!B.tele&&Math.random()<.35
  do{l=L[Math.floor(Math.random()*L.length)];it=l.items[Math.floor(Math.random()*l.items.length)]}while(B.last===it.ro&&++n<6);B.last=it.ro;
  const ok=lStyles(it,scriptTier()),want=B.tele?['en2jp','jp2en']:PHS[B.phase][1];let S=want.filter(t=>ok.includes(t));if(!S.length)S=ok.filter(t=>t==='en2jp'||t==='jp2en');if(!S.length)S=['jp2en'];
  let q;try{q=lMk(S[Math.floor(Math.random()*S.length)],it,l.items,B.dpool)}catch(e){q=lMk('jp2en',it,l.items,B.dpool)}
- q.weak=!!(B.weak&&l.id&&l.id.split(':')[0]===B.weak.id);q.lim=B.tele||q.ty==='tf'?5000:0;q.t0=Date.now();
+ q.weak=!!(B.weak&&l.u===B.weak.id);q.lim=B.tele||q.ty==='tf'?5000:0;q.t0=Date.now();
  B.q=q;B.ans=null;B.hint=false;B.t0=q.t0;clearTimeout(B.tm);if(q.lim)B.tm=setTimeout(()=>{if(BT===B&&B.q===q&&B.ans==null&&!B.done)btAnswer('⏱')},q.lim)}
 const WEAKP=['basics','talk','food','num','words','go','shop','hotel','temple','ask','weather','feel'];
-function btWeak(id){let h=0;for(const c of String(id))h=(h*31+c.charCodeAt(0))>>>0;const ps=WEAKP.map(x=>findP(x)).filter(Boolean),p=ps[h%ps.length];if(!p)return null;
- const ok=l=>l.items&&l.items.length>=4;let L=p.lessons.filter(l=>ok(l)&&LP[l.id]!=null);if(L.length<1)L=p.lessons.filter(ok).slice(0,2);return {p,L}}
+/* a boss is only weak to a topic you have opened, so weak-point questions never cover something new */
+function btWeak(id){let h=0;for(const c of String(id))h=(h*31+c.charCodeAt(0))>>>0;const op=p=>p.lessons.filter(l=>l.items&&l.items.length>=4&&LP[l.id]!=null),ps=WEAKP.map(x=>findP(x)).filter(p=>p&&op(p).length);
+ if(!ps.length)return null;const p=ps[h%ps.length];return {p,L:op(p)}}
 function btStart(kind,id){const P=power(),U=Math.max(6,Math.round(P.base*P.tm)),L=advLv().L;let name,look,pool,mul,c=null,ready=true,kj=null;
- if(kind==='city'){c=CITIES.find(x=>x.boss===id||x.id===id);const r=REGIONS.find(r=>r.cities.includes(c.id))||REGIONS[0],heads=['oni','kitsune','kasa','oni'];name=c.bn;look=Object.assign({},r.look,{head:heads[CITIES.indexOf(c)%4],hao:(CITIES.indexOf(c)+1)%5});const p=findP(c.train);pool=p?p.lessons:PATHS.flatMap(p=>p.lessons);mul=16;const g=nextGoal();ready=g.t==='city'&&g.c===c&&!bossReady(c).length}
+ if(kind==='city'){c=CITIES.find(x=>x.boss===id||x.id===id);const r=REGIONS.find(r=>r.cities.includes(c.id))||REGIONS[0],heads=['oni','kitsune','kasa','oni'];name=c.bn;look=Object.assign({},r.look,{head:heads[CITIES.indexOf(c)%4],hao:(CITIES.indexOf(c)+1)%5});const p=findP(c.train);pool=p?[...new Set([...p.lessons,...trailLes(c)])]:PATHS.flatMap(p=>p.lessons);mul=16;const g=nextGoal();ready=g.t==='city'&&g.c===c&&!bossReady(c).length}
+ else if(kind==='mini'){c=CITIES.find(x=>x.id===id);const r=REGIONS.find(r=>r.cities.includes(c.id))||REGIONS[0],m=miniOf(c),s=STORY[c.id],at=s.q.findIndex(q=>q.k==='mini');name='The '+m.n;look=Object.assign({},r.look,{head:m.head,hao:(CITIES.indexOf(c)+3)%5});pool=s.q.slice(0,at).map(q=>findP(q.p).lessons[q.i]).filter(Boolean);mul=6;ready=s.q.slice(0,at).every(q=>qDone(c.id,q,s)||qMet(c.id,q))}
  else if(kind==='wild'){const W=ADV.wild||{},r=REGIONS[W.r|0]||REGIONS[0];kj=KJ[W.kj]?W.kj:Object.keys(KJ)[(W.r|0)%4];name=KJ[kj].k+' '+KJ[kj].n.split(',')[0];look=Object.assign({},r.look,{head:['oni','kitsune','kasa'][(W.r|0)%3]});pool=PATHS.flatMap(p=>p.lessons).filter(ldone);if(pool.length<2)pool=PATHS.flatMap(p=>p.lessons);mul=14}
  else{const r=id==='final'?FINAL:REGIONS.find(x=>x.id===id);name=id==='final'?r.n:r.bn;look=r.look;pool=id==='final'?PATHS.flatMap(p=>p.lessons):UNITS.filter(p=>r.cities.some(ci=>{const cc=CITIES.find(x=>x.id===ci);return cc&&cc.train===p.id})).flatMap(p=>p.lessons);if(!pool.length)pool=PATHS.flatMap(p=>p.lessons);mul=id==='final'?30:24}
  pool=pool.filter(l=>l.items&&l.items.length>=4);if(!pool.length)pool=PATHS.flatMap(p=>p.lessons).filter(l=>l.items&&l.items.length>=4);
  /* bosses only ask about lessons you have opened */{const op=pool.filter(l=>LP[l.id]!=null);pool=op.length?op:kind==='city'?pool.slice(0,3):pool}
  const mmax=100+L*10+gearBon().hp,seen=ADV.mvs|0,nw=BMOVES.filter(m=>!m.p&&!m.r&&m.lv<=L&&m.lv>seen&&m.lv>1);ADV.mvs=Math.max(seen,L);advSave();
- const W=btWeak(kind+':'+(kj||id));BT={kind,id,c,ready,name,look,kj,st0:Date.now(),t0:Date.now(),pool,dpool:pool.flatMap(l=>l.items),weak:W&&W.p,wpool:W?W.L:[],U,hp:U*mul,max:U*mul,me:mmax,mmax,ki:0,bond:0,CLK:4,clock:4,tele:null,phase:1,guard:false,stun:0,burn:0,shield:0,oni:2,miss:[],wrong:0,right:0,streak:0,cyc:0,menu:false,mq:[],done:false,fx:[],log:(nw.length?'<b>New move'+(nw.length>1?'s':'')+' learned:</b> '+nw.map(m=>m.k+' '+btMoveName(m)).join(', ')+'<br>':'')+(W?`弱 <b>Weak to ${W.p.name}:</b> bonus damage. `:'')+'Answer to charge Ki, then attack.'};
- btQ();ADV.view='battle';homeRender();window.scrollTo({top:0});if(kj)setTimeout(()=>cutIn({mv:'kaiju',art:kaijuSVG(kj),k:'怪獣',who:KJ[kj].n,n:'A kaiju rises over the city!',foe:1,t:'s'}),350)}
+ const W=kind==='mini'?null:btWeak(kind+':'+(kj||id));BT={kind,id,c,ready,name,look,kj,st0:Date.now(),t0:Date.now(),pool,dpool:pool.flatMap(l=>l.items),weak:W&&W.p,wpool:W?W.L:[],U,hp:U*mul,max:U*mul,me:mmax,mmax,ki:0,bond:0,CLK:4,clock:4,tele:null,phase:1,guard:false,stun:0,burn:0,shield:0,oni:2,miss:[],wrong:0,right:0,streak:0,cyc:0,menu:false,mq:[],done:false,fx:[],log:(nw.length?'<b>New move'+(nw.length>1?'s':'')+' learned:</b> '+nw.map(m=>m.k+' '+btMoveName(m)).join(', ')+'<br>':'')+(W?`弱 <b>Weak to ${W.p.name}:</b> bonus damage. `:'')+'Answer to charge Ki, then attack.'};
+ btQ();ADV.view='battle';homeRender();window.scrollTo({top:0});if(kj)setTimeout(()=>cutIn({mv:'kaiju',art:kaijuSVG(kj),k:'怪獣',who:KJ[kj].n,n:'A kaiju rises over the city!',foe:1,t:'s'}),350);if(kind==='mini')setTimeout(()=>{if(BT&&BT.kind==='mini')cutIn({mv:'heavy',art:btTg(),k:'敵',who:name,n:'A guard blocks the road!',foe:1,t:'s'})},250)}
 function btFx(t,c,side){BT.fx.push({t,c,side})}
 function btHitMe(d,why){const B=BT;d=Math.round(d*(1-Math.min(40,gearBon().df)/100));if(B.shield){d=Math.round(d*.3);B.shield--}if(B.guard){d=Math.round(d/2);B.guard=false;why+=' (guarded)'}B.me=Math.max(0,B.me-d);btFx('−'+d,'r','me');return why+': −'+d+' HP'}
-function btHitBoss(d){const B=BT;d=Math.round(d);B.hp=Math.max(0,B.hp-d);btFx('−'+d,'',"op");if(B.phase===1&&B.hp>0&&B.hp<=B.max*2/3){B.phase=2;B.CLK=3;B.clock=Math.min(B.clock,3);return '<br><b>'+AE(B.name)+' changes stance!</b> Phase 2: scenario questions, and it attacks faster.'}
+function btHitBoss(d){const B=BT;d=Math.round(d);B.hp=Math.max(0,B.hp-d);btFx('−'+d,'',"op");if(B.kind==='mini'){if(B.phase===1&&B.hp>0&&B.hp<=B.max/2){B.phase=2;B.CLK=3;B.clock=Math.min(B.clock,3);return '<br><b>'+AE(B.name)+' gets serious!</b> Phase 2: scenario questions, and it attacks faster.'}return ''}if(B.phase===1&&B.hp>0&&B.hp<=B.max*2/3){B.phase=2;B.CLK=3;B.clock=Math.min(B.clock,3);return '<br><b>'+AE(B.name)+' changes stance!</b> Phase 2: scenario questions, and it attacks faster.'}
  if(B.phase===2&&B.hp>0&&B.hp<=B.max/3){B.phase=3;B.CLK=2;B.clock=Math.min(B.clock,2);B.tele={dmg:.34,nm:'怒 Fury strike'};return '<br><b>'+AE(B.name)+' is desperate!</b> Phase 3: speed round, 5 seconds a question.'}return ''}
 function btBossTurn(){const B=BT;let m='';B.cyc++;if(B.burn){B.burn--;m+='<br>🔥 Burn: '+btHitBoss(B.U*1.2).replace(/^<br>/,' ')+' −'+Math.round(B.U*1.2)}
  if(B.stun){B.stun--;m+='<br>'+AE(B.name)+' is stunned and loses its turn.'}else m+='<br>'+btHitMe(Math.round(B.mmax*(B.phase>2?.16:B.phase>1?.13:.1)),AE(B.name)+' attacks');
@@ -3486,6 +3519,7 @@ function btCheck(){const B=BT;if(!B.done&&(B.hp<=0||B.me<=0))T('boss_end',{kind:
 function btRank(){return BT.wrong===0?['金','Gold']:BT.wrong<=3?['銀','Silver']:['銅','Bronze']}
 function btReward(){const B=BT,gold=B.wrong===0;bondAdd(3);ADV.cnt=ADV.cnt||{};ADV.cnt.win=(ADV.cnt.win||0)+1;
  if(B.kind==='wild'){ADV.wild=null;ADV.mon+=60+(gold?40:0);ADV.hints+=1;advSave();advGain(120,20,'怪 <b>Kaiju defeated!</b> +'+(60+(gold?40:0))+' mon, +1 hint scroll');return}
+ if(B.kind==='mini'){const c=B.c;if(B.ready&&!ADV.mini[c.id]){ADV.mini[c.id]=1;ADV.mon+=60+(gold?20:0);ADV.hints+=1;advSave();advGain(80,10,'兵 <b>Mini boss defeated!</b> +'+(60+(gold?20:0))+' mon, +1 hint scroll. The road to '+c.bn+' is open.')}else advGain(20,5,'Practice win against '+B.name);return}
  if(B.kind==='city'){const c=B.c;if(B.ready&&!ADV.beat[c.id]){ADV.beat[c.id]=1;B.drop=dropGive('c:'+c.id);ADV.at=null;ADV.mon+=150+(gold?50:0);ADV.hints+=3;advSave();B.won=c;advGain(200,15,'城 <b>Boss defeated!</b> '+c.n+' ('+c.now+') is yours. +150 mon, +3 hint scrolls')}else advGain(40,10,'Practice win against '+c.bn)}
  else{ADV.rbeat[B.id]=1;B.drop=dropGive('r:'+B.id);ADV.hints+=5;if(gold)ADV.mon+=100;advSave();advGain(B.id==='final'?600:300,B.id==='final'?500:250,'<b>'+AE(B.name)+' defeated!</b> +5 hints')}}
 function mvActs(L,ki,guard,dk,opp,used){return mvList(L).map(m=>{const lk=!mvOwn(m,L),u=!lk&&used&&used.includes(m.id),no=!lk&&(u||ki<m.ki||((m.id==='guard'||m.g)&&guard));return `<button class="btact" data-${dk}="${m.id}" ${lk||no?'disabled':''}><span class="k">${m.k}</span><span><b>${lk?'Locked':btMoveName(m)}</b><small>${lk?mvNeed(m,L):u?'Used this duel (once per duel)':opp?m.x.replace('boss','opponent')+(m.stun?' · once per duel':''):m.x}</small></span><span class="c">${m.ki} 気</span></button>`}).join('')}
@@ -3493,7 +3527,7 @@ function sumActs(s,st,bond,dk,used){return `<div class="btacts">${sMoves(s,st).m
 function btBar(v,m,cl){return `<div class="bthb ${cl||''}"><i style="width:${Math.max(0,v/m*100)}%"></i></div>`}
 function btView(el){const B=BT,s=advComp(),st=evoSt(s.id),L=advLv().L,fx=B.fx.splice(0);
  const fxh=side=>fx.filter(f=>f.side===side).map((f,i)=>`<b class="btfx ${f.c}" style="animation-delay:${i*.15}s">${f.t}</b>`).join('');
- const kjv=B.kj?` kaiju${Date.now()-B.t0<2500?' enter':''}`:'';const arena=`<div class="btar ${B.phase>1?'rage':''}${B.phase>2?' rage3':''}${kjv}">${B.kj?KJSKY:''}<div class="bthd"><div class="btnmr"><b>${AE(B.name)}</b><span>Phase ${B.phase}/3 · ${PHS[B.phase][0]}${B.weak?' · 弱 '+AE(B.weak.name):''}${B.stun?' · stunned':''}${B.burn?' · 🔥':''}</span></div>${btBar(B.hp,B.max)}<small>${B.hp} / ${B.max}</small></div>
+ const kjv=B.kj?` kaiju${Date.now()-B.t0<2500?' enter':''}`:'';const arena=`<div class="btar ${B.phase>1?'rage':''}${B.phase>2?' rage3':''}${kjv}">${B.kj?KJSKY:''}<div class="bthd"><div class="btnmr"><b>${AE(B.name)}</b><span>${B.kind==='mini'?'Mini boss · ':''}Phase ${B.phase}/${B.kind==='mini'?2:3} · ${PHS[B.phase][0]}${B.weak?' · 弱 '+AE(B.weak.name):''}${B.stun?' · stunned':''}${B.burn?' · 🔥':''}</span></div>${btBar(B.hp,B.max)}<small>${B.hp} / ${B.max}</small></div>
   <div class="btop">${B.kj?kaijuSVG(B.kj):avatarSVG(cleanLook(B.look))}${fxh('op')}</div><div class="btme">${avatarSVG(cleanLook(ADV.look))}${fxh('me')}</div><div class="btsm">${sumSVG(s,'',st)}</div><div class="btgr"></div>
   ${B.tele&&!B.done?`<div class="btwarn"><b>⚠ ${B.tele.nm} incoming!</b>${B.q&&B.q.lim&&B.ans==null?'Answer within 5 seconds to parry and counter.':'Tap Next question, then answer within 5 seconds to parry it.'}</div>`:''}</div>
  <div class="btme2"><span>You</span>${btBar(B.me,B.mmax,'g')}<small>${B.me}/${B.mmax}</small></div>
@@ -3902,7 +3936,7 @@ $('#modeSw').onclick=()=>modeOpen();
 
 $('#privBtn').onclick=()=>cnsOpen(true);
 $('#reloadBtn').onclick=()=>{toast('↻ Getting the latest version…');setTimeout(()=>{try{location.reload()}catch(e){location.href=location.href}},400)};
-(()=>{const V='202612212200';const C=window.Capacitor;if(!C||window.KR_STORE)return;
+(()=>{const V='202612212240';const C=window.Capacitor;if(!C||window.KR_STORE)return;
 const P=C.Plugins||{};
 function install(j,tries){tries=tries|0;const FS=P.Filesystem,FO=P.FileOpener;
  if(!FS||!FO||!FS.downloadFile){window.open(j.apk,'_system');return}
@@ -3927,7 +3961,7 @@ fetch('https://api.github.com/repos/Munji-stick/kanji-ronin/releases/tags/latest
 /* ---------- tutorial (guided) ---------- */
 const TUTC=[
  {t:'Welcome to Kanji Ronin',x:'A quick tour, about 30 seconds. Tap the highlighted buttons as we go. You can skip any time.'},
- {s:'#tLearn',a:1,t:'Learn',x:'Tap Learn. The path has 8 stages, from first words to handling problems, and the green Continue button always opens your next lesson. You can also jump to any stage. Kana (hiragana and katakana) and the Word bank are side tracks. Anything you miss comes back before the lesson ends, and what you learn returns in the Review dojo a few days later. Each practice mixes question styles at random: fill the gap, match pairs, scenarios, sentence building, speed rounds and more. Japanese script grows with you: romaji first, kana from level 4 (or after a Hiragana lesson), kanji later. Change it under Japanese script at the bottom of Learn. Writing practice (筆) lets you trace and write hiragana and kanji with your finger: the あ row is free, the rest is ✦ Premium (⚙ › Premium).'},
+ {s:'#tLearn',a:1,t:'Learn',x:'Tap Learn. The path has 8 stages, from first words to handling problems, and the green Continue button always opens your next lesson. Tap any stage to see its lessons, grouped into short parts: tap a part to open it. Kana (hiragana and katakana), the Word bank and Writing sit under Extra practice. Anything you miss comes back before the lesson ends, and what you learn returns in the Review dojo a few days later. Each practice mixes question styles at random: fill the gap, match pairs, scenarios, sentence building, speed rounds and more. Japanese script grows with you: romaji first, kana from level 4 (or after a Hiragana lesson), kanji later. Change it under Japanese script at the bottom of Learn. Writing practice (筆) lets you trace and write hiragana and kanji with your finger: the あ row is free, the rest is ✦ Premium (⚙ › Premium).'},
  {s:'#tPhr',a:1,t:'Phrases',x:'Tap Phrases. Every phrase in the app is here.'},
  {s:'#q',t:'Search',x:'Type English or Japanese to find a phrase fast, for example “water” or “toilet”. Tap a phrase for a memory hook and the replies you’ll hear.'},
  {s:'.tabs',t:'Practise',x:'Quiz drills phrases, Numbers covers prices and counting, and Role-play walks through real scenes like ordering for six.'},
@@ -3941,8 +3975,8 @@ const TUTA=[
  {s:'.mapbtn',a:1,t:'The map',x:'Tap the map to see the realm of old Japan.'},
  {s:'.mapfull .mfscroll',t:'The world map',x:'Your ronin stands at your current castle. Red flags mark castles you have taken, gold glowing castles are where you can travel next, and grey ones are still locked. Whole regions sit under fog until you beat the region boss before them, and some teach something new, like hiragana. Drag to look around, and pinch or tap + and − to zoom.'},
  {s:'.mapfull [data-mclose]',a:1,t:'Close the map',x:'Tap Close to head back.'},
- {s:'.qtrail',t:'Your trail',x:'Each torii gate on the path is a step to the province boss: big gates are lessons, small gates are practice on the same topic. Red gates are done, the glowing gold gate is your next step, and the boss waits in the shrine at the end. Tap any gate to see it. Harder topics (kana, numbers, big word sets) have longer trails, and later chapters add extra practice. Finish every step and reach the level shown to fight the boss, who only asks about lessons you have opened. When the road splits, the suggested province follows the best learning order.'},
- {t:'Boss fights',x:'Answer questions to charge Ki, tap Attack, stack as many moves as your Ki and bond allow, then tap Unleash. Bosses fight in 3 phases (words, scenarios, then a 5 second speed round). Each has a weak topic that takes bonus damage. When one winds up a big attack, answer within 5 seconds to parry and counter.'},
+ {s:'.qtrail',t:'Your trail',x:'Each torii gate on the path is a step to the province boss: big gates are lessons, small gates are practice on the same topic, and the round seal halfway is a mini boss. Red gates are done, the glowing gold gate is your next step, and the boss waits in the shrine at the end. Tap any gate to see it. Harder topics (kana, numbers, big word sets) have longer trails, and later chapters add extra practice. Finish every step and reach the level shown to fight the boss, who only asks about lessons you have opened. When the road splits, the suggested province follows the best learning order.'},
+ {t:'Boss fights',x:'Every trail has a short mini boss fight halfway and the province boss at the end. Answer questions to charge Ki, tap Attack, stack as many moves as your Ki and bond allow, then tap Unleash. Province bosses fight in 3 phases, mini bosses in 2 (words, scenarios, then a 5 second speed round). Each has a weak topic that takes bonus damage. When one winds up a big attack, answer within 5 seconds to parry and counter.'},
  {s:'.qcur.on .btn',a:1,t:'Start your first quest',x:'Tap Go.'},
  {s:'.lgo',t:'Your first lesson',x:'Read the phrases and hooks, then Start practice. Practice mixes styles at random: fill the gap, match pairs, scenarios, building sentences, speed rounds, memory flips, mini stories and more. You start with romaji; kana appears from level 4 and kanji from level 10, or pick your script in Learn. In Adventure, new lessons unlock as you travel, so you always learn in the right order. When you pass a lesson, Continue journey takes you to your next quest and on toward the boss. The smaller Next lesson button just carries on through the lesson list.'},
  {s:'#bellBtn',t:'Notifications',x:'The bell shows duel turns, friend requests, daily quests, reviews due and surprise kaiju attacks. A red number means something is waiting for you.'},
@@ -3980,7 +4014,7 @@ function devExit(){const d=lsG('kr-devbak')||{};Object.keys(localStorage).filter
 /* ---- TEMP: one-tap "unlock everything" dev toggle (Munji, Dec 2026). Remove devToggleHTML, devUnlockAll, the kr-devall flag and the homeRender line to drop it. ---- */
 function devToggleHTML(){if(!DEV)return '';return `<div class="dvtog"><div><b>🔓 Unlock everything (dev)</b><small>${DEV?'On: sandbox with everything unlocked. Turn off to get your real progress back.':'Test mode: opens every region, place, lesson, move, summon stage and gear. Your real progress is kept safe.'}</small></div><button class="dvsw ${DEV?'on':''}" data-dvtog="1" role="switch" aria-checked="${DEV}" aria-label="Unlock everything"><i></i></button></div>`}
 function devUnlockAll(){devAdv();PATHS.forEach(p=>{LOPEN[p.id]=1;p.lessons.forEach(l=>LP[l.id]=1)});store.set('pj-learn',LP);store.set('pj-lopen',LOPEN);
- CITIES.forEach(x=>{ADV.beat[x.id]=1;ADV.tier[x.id]=ADV.tier[x.id]|0;(STORY[x.id]?STORY[x.id].q:[]).forEach((q,j)=>ADV.qdone[x.id+j]=1)});REGIONS.forEach(r=>ADV.rbeat[r.id]=1);ADV.at=null;
+ CITIES.forEach(x=>{ADV.beat[x.id]=1;ADV.tier[x.id]=ADV.tier[x.id]|0;(STORY[x.id]?STORY[x.id].q:[]).forEach(q=>ADV.qdone[x.id+':'+q.key]=1)});REGIONS.forEach(r=>ADV.rbeat[r.id]=1);ADV.at=null;
  for(let i=0;i<40&&advLv().L<30;i++){const l=advLv();ADV.xp+=l.need-l.x}ADV.mon+=20000;ADV.hints+=50;
  GEAR.forEach(g=>{if(!ADV.owned.includes('g:'+g.id))ADV.owned.push('g:'+g.id)});TECHS.forEach(t=>{if(!ADV.techs.includes(t.id))ADV.techs.push(t.id)});
  SUMS.forEach(x=>devSt(x.id,3));ADV.mv={};BMOVES.forEach(m=>{if(m.p)ADV.mv[m.id]=1});dropSweep();advSave()}
@@ -4046,7 +4080,7 @@ function devClick(e){const b=e.target.closest('[data-dv]');if(!b){if(e.target.id
  if(a==='mon'){ADV.mon+=5000;return devDone('+5,000 mon')}
  if(a==='hint'){ADV.hints+=20;return devDone('+20 hint scrolls')}
  if(a==='lessons'){PATHS.forEach(p=>{LOPEN[p.id]=1;p.lessons.forEach(l=>LP[l.id]=1)});store.set('pj-learn',LP);store.set('pj-lopen',LOPEN);return devDone('All lessons marked done')}
- if(a==='prov'){CITIES.forEach((x,i)=>{ADV.beat[x.id]=1;ADV.tier[x.id]=ADV.tier[x.id]|0;(STORY[x.id]?STORY[x.id].q:[]).forEach((q,j)=>ADV.qdone[x.id+j]=1)});ADV.at=null;dropSweep();return devDone('All provinces conquered')}
+ if(a==='prov'){CITIES.forEach((x,i)=>{ADV.beat[x.id]=1;ADV.tier[x.id]=ADV.tier[x.id]|0;(STORY[x.id]?STORY[x.id].q:[]).forEach(q=>ADV.qdone[x.id+':'+q.key]=1)});ADV.at=null;dropSweep();return devDone('All provinces conquered')}
  if(a==='regions'){CITIES.forEach(x=>ADV.beat[x.id]=1);REGIONS.forEach(r=>ADV.rbeat[r.id]=1);ADV.at=null;dropSweep();return devDone('All region bosses beaten. The Shōgun awaits.')}
  if(a==='gear'){GEAR.forEach(g=>{if(!ADV.owned.includes('g:'+g.id))ADV.owned.push('g:'+g.id)});TECHS.forEach(t=>{if(!ADV.techs.includes(t.id))ADV.techs.push(t.id)});return devDone('All gear, weapons and techniques granted')}
  if(a==='sums'){SUMS.forEach(s=>{if(!ADV.owned.includes(s.id))ADV.owned.push(s.id)});return devDone('All summons granted')}
