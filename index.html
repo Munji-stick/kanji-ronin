@@ -498,6 +498,10 @@ body.advm .tabs{display:none!important}body.advm .askFab,body.advm #askFab{displ
 .mbuy{display:block;width:100%;margin-top:8px;min-height:46px}.msm{margin:6px 0 0;font-size:12px;color:var(--mute);text-align:center}
 .mshopbtn{display:flex;align-items:center;gap:10px;width:100%;margin:12px 0 0;padding:10px 12px;border:2px solid #2b1d12;border-radius:10px;background:#f6ecd2;color:#2b1d12;font:inherit;text-align:left;cursor:pointer}.mshopbtn .mk{display:grid;place-items:center;width:40px;height:40px;border-radius:8px;background:#9a2a1a;color:#fff;font-size:22px;font-weight:700;flex:none}.mshopbtn>span:nth-child(2){flex:1;min-width:0}.mshopbtn b{display:block;font-size:16px}.mshopbtn small{display:block;font-size:12px;color:#5a4a3a}
 .pm4{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.wrc{border-color:#2f4a7a}.wprem{color:#b8860b;font-weight:700}.wbanner{margin:10px 0;padding:10px 12px;border-radius:8px;border:1px solid #b8860b;background:rgba(184,134,11,.1);font-size:14px}.wbanner.ok{border-color:#1f8a4c;background:rgba(31,138,76,.1)}.wh{margin:16px 0 6px;font-size:15px}
+.wq{text-align:center;margin:8px 0}.wq .wro{display:block;font-size:30px;font-weight:700}.wq small{display:block;color:var(--mute)}
+.wbox{position:relative;width:min(300px,82vw);aspect-ratio:1;margin:8px auto;border:2px solid #2b1d12;border-radius:8px;background:linear-gradient(transparent calc(50% - .5px),rgba(154,42,26,.25) calc(50% - .5px),rgba(154,42,26,.25) calc(50% + .5px),transparent calc(50% + .5px)),#fbf6ea}.wbox:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent calc(50% - .5px),rgba(154,42,26,.25) calc(50% - .5px),rgba(154,42,26,.25) calc(50% + .5px),transparent calc(50% + .5px))}
+#wcv{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}.wrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}.wrbtn .mk{background:#2f4a7a}
 .owmap .owpulse{animation:owP 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes owP{50%{opacity:.08;transform:scale(1.25)}}.owbob{animation:owB 2.4s ease-in-out infinite}@keyframes owB{50%{transform:translateY(-3px)}}
 .mapbtn .owmap{width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:520/300}.mfscroll{background:#4d93cf!important}
 @media (prefers-reduced-motion:reduce){.owmap .owpulse,.owbob{animation:none}}
@@ -792,7 +796,7 @@ async function clPull(){if(DEV||!CL.s)return;try{const rows=await sb('saves?sele
  if(row.rev===CL.rev){if(CL.dirty)clPush();return}
  if(!CL.dirty||!Object.keys(clSnap()).some(k=>k!=='pj-mode'))return clApply(row);
  CL.conflict=row;clRender(true)}catch(e){CL.err=e.message;clRender()}}
-function clStart(){if(DEV)return;clEnsure().then(ok=>{if(ok){clPull();if(APPMODE==='adventure')setTimeout(duelInit,1500)}})}
+function clStart(){if(DEV)return;clEnsure().then(ok=>{if(ok){clPull();setTimeout(()=>premCheck(1),2500);if(APPMODE==='adventure')setTimeout(duelInit,1500)}})}
 window.addEventListener('online',clStart);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&CL.dirty){clearTimeout(CL.pushT);clPush()}else if(document.visibilityState==='visible'&&CL.s)clPull()});
 {const _set=store.set;store.set=(k,v)=>{const o=localStorage.getItem(k);_set(k,v);if(localStorage.getItem(k)!==o)clMark()}}
@@ -2218,8 +2222,8 @@ function lTap(b,q=LS.qs[LS.n],AV=LS.ans,fin=lAns){if(!q||AV!=null)return false;c
  if(d.mf!=null){const m=q.mm,j=+d.mf;if(m.open.length>=2)m.open=[];if(m.open.includes(j))return true;m.open.push(j);if(m.open.length===2){const[a,c]=m.open.map(x=>q.cards[x]);if(a[0]===c[0]){m.done.push(a[0]);m.open=[];if(m.done.length===q.pairs.length)fin(m.miss<=3?'ok':'slips')}else m.miss++}return true}
  return false}
 function lTimer(){const q=LS.qs[LS.n];if(!q||q.ty!=='tf'||LS.ans!=null||q.tfOn)return;q.tfOn=1;clearTimeout(LS.tfT);LS.tfT=setTimeout(()=>{if(LS.mode==='quiz'&&LS.qs[LS.n]===q&&LS.ans==null){lAns('⏱');learnRender()}},8000)}
-function learnRender(){const el=$('#learn');document.body.classList.toggle('inquiz',(LS.mode==='quiz'||(LS.path==='dojo'&&DJ.mode==='quiz'))&&!!LS.path&&location.hash==='#learn');if(LS.path==='dojo')return dojoRender(el);const p=PATHS.find(x=>x.id===LS.path);
- if(!p){el.innerHTML=`<h2 class="lh">Learning paths</h2><p class="lsub">Short lessons that build up step by step. Pass a lesson’s practice to unlock the next one.</p>${APPMODE==='adventure'?'<p class="lsub"><b>Adventure:</b> new topics unlock as you travel. Choose a province on your Journey to open its lessons.</p>':''}${scriptHTML()}<div class="lpaths">${dojoCard()}${PATHS.map(p=>{const d=p.lessons.filter(ldone).length,t=p.lessons.length,ok=p.lessons.some((x,i)=>advLessonOk(p,i)),pc=advPathCity(p);return `<button class="lpath ${ok?'':'lock'}" data-path="${p.id}" ${ok?'':'disabled'}><span class="ljp" lang="ja">${p.jp}</span><span class="lpt"><b>${p.name}</b><small>${!ok&&pc?'Unlocks in '+pc.n+' ('+pc.now+')':d?d+' of '+t+' lessons done':t+(t===1?' lesson':' lessons')}</small><span class="lbar"><i style="width:${Math.round(d/t*100)}%"></i></span></span></button>`}).join('')}</div>`;return}
+function learnRender(){const el=$('#learn');document.body.classList.toggle('inquiz',(LS.mode==='quiz'||(LS.path==='dojo'&&DJ.mode==='quiz'))&&!!LS.path&&location.hash==='#learn');if(LS.path==='dojo')return dojoRender(el);if(LS.path==='write')return writeRender(el);const p=PATHS.find(x=>x.id===LS.path);
+ if(!p){el.innerHTML=`<h2 class="lh">Learning paths</h2><p class="lsub">Short lessons that build up step by step. Pass a lesson’s practice to unlock the next one.</p>${APPMODE==='adventure'?'<p class="lsub"><b>Adventure:</b> new topics unlock as you travel. Choose a province on your Journey to open its lessons.</p>':''}${scriptHTML()}<div class="lpaths">${dojoCard()}${writeCard()}${PATHS.map(p=>{const d=p.lessons.filter(ldone).length,t=p.lessons.length,ok=p.lessons.some((x,i)=>advLessonOk(p,i)),pc=advPathCity(p);return `<button class="lpath ${ok?'':'lock'}" data-path="${p.id}" ${ok?'':'disabled'}><span class="ljp" lang="ja">${p.jp}</span><span class="lpt"><b>${p.name}</b><small>${!ok&&pc?'Unlocks in '+pc.n+' ('+pc.now+')':d?d+' of '+t+' lessons done':t+(t===1?' lesson':' lessons')}</small><span class="lbar"><i style="width:${Math.round(d/t*100)}%"></i></span></span></button>`}).join('')}</div>`;return}
  const l=p.lessons[LS.les];
  if(LS.mode==='list'||!l){const cur=p.lessons.findIndex(x=>!ldone(x));
   el.innerHTML=`<button class="lback" data-back="paths">‹ All paths</button><h2 class="lh">${p.name} <span lang="ja">${p.jp}</span></h2><p class="lsub">${p.intro}</p>${APPMODE==='adventure'||LOPEN[p.id]||p.lessons.every((x,i)=>lUnlocked(p,i))?'':`<button class="lpeek" data-open="1">Already know some? Unlock all lessons</button>`}<ol class="lsteps">${p.lessons.map((x,i)=>{const dn=ldone(x),aok=advLessonOk(p,i),un=lUnlocked(p,i)&&aok;return `<li class="${dn?'dn':''} ${i===cur?'cur':''} ${un?'':'lock'}"><button data-les="${i}" ${un?'':'disabled'}><span class="lnum">${dn?'✓':un?i+1:''}</span><span class="lst"><b>${x.t}</b><small>${aok?'':'Unlocks further on your journey · '}${x.items.length} ${p.id==='words'?'words':p.id==='num'?'numbers':'phrases'}${LP[x.id]!=null?' · best '+Math.round(LP[x.id]*100)+'%':''}</small></span></button></li>`}).join('')}</ol>`;return}
@@ -2230,7 +2234,7 @@ function learnRender(){const el=$('#learn');document.body.classList.toggle('inqu
   el.innerHTML=`<button class="lback" data-back="list">‹ ${p.name}</button>${recapHTML({title:l.t+(pass?' · Passed':' · Not passed yet'),score:LS.score,total:LS.qs.length,gain:LS.gain,fresh:LS.fresh||[],wrong:[...new Set(LS.wrong||[])],sub:pass?(nx?'Lesson passed. The next one is unlocked.':'You finished the whole path!'):'You need 75% to pass. Have another look and try again.'})}
   <div class="ldone"><div class="ldbtn">${(()=>{const js=pass&&APPMODE==='adventure'?jStep():null;if(!js)return pass&&nx?`<button class="btn pri" data-les="${LS.les+1}">Next: ${nx.t}</button>`:'';const dup=js.q&&js.q.k==='les'&&js.q.p===p.id&&+js.q.i===LS.les+1;return `<button class="btn pri jgo" data-jgo="1">Continue journey${js.sub?`<small>${js.sub}</small>`:''}</button>${nx&&!dup&&advLessonOk(p,LS.les+1)?`<button class="btn sm jnl" data-les="${LS.les+1}">Next lesson: ${nx.t}</button>`:''}`})()}<button class="btn${pass?'':' pri'}" data-start="1">Practise again</button><button class="btn" data-les="${LS.les}">Review lesson</button></div></div>`}}
 $('#learn').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='ltype'){e.preventDefault();const b=$('#learn [data-tchk]');b&&b.click()}});
-$('#learn').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.script){store.set('kr-script',b.dataset.script);learnRender();return}if(b.dataset.relearn){if(!(LS.rlc&&Date.now()-LS.rlc<6000)){LS.rlc=Date.now();learnRender();return}LS.rlc=0;relearn();learnRender();toast('↺ <b>Learning restarted.</b> Lessons and script are back to the start. Your level, summons, gear, mon and streak are kept.');return}if(LS.mode==='quiz'&&LS.path!=='dojo'&&lTap(b)){learnRender();if(LS.ans!=null){const f=$('#learn .lgo');f&&f.scrollIntoView&&f.scrollIntoView({block:'nearest',behavior:'smooth'})}else if(b.dataset.tchk==null){const t=$('#ltype');t&&t.focus()}return}if(b.dataset.jgo){jGo();return}if(b.dataset.dojo)DJ.from=null;if(b.dataset.djprof){DJ.from=null;LS.path=null;DJ.mode='list';ADV.view='profile';location.hash='home';homeRender();window.scrollTo({top:0});return}if(b.dataset.dojo||(LS.path==='dojo'&&!b.dataset.back)){const r=dojoClick(b);if(r===1){learnRender();if(b.dataset.djo){const f=$('#learn .lgo');f&&f.scrollIntoView&&f.scrollIntoView({block:'nearest',behavior:'smooth'})}else window.scrollTo({top:0})}return}if(b.dataset.back&&LS.path==='dojo'){LS.path=null;DJ.mode='list';learnRender();window.scrollTo({top:0});return}const p=PATHS.find(x=>x.id===LS.path);
+$('#learn').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.script){store.set('kr-script',b.dataset.script);learnRender();return}if(b.dataset.relearn){if(!(LS.rlc&&Date.now()-LS.rlc<6000)){LS.rlc=Date.now();learnRender();return}LS.rlc=0;relearn();learnRender();toast('↺ <b>Learning restarted.</b> Lessons and script are back to the start. Your level, summons, gear, mon and streak are kept.');return}if(LS.mode==='quiz'&&LS.path!=='dojo'&&lTap(b)){learnRender();if(LS.ans!=null){const f=$('#learn .lgo');f&&f.scrollIntoView&&f.scrollIntoView({block:'nearest',behavior:'smooth'})}else if(b.dataset.tchk==null){const t=$('#ltype');t&&t.focus()}return}if(b.dataset.jgo){jGo();return}if(b.dataset.wr||LS.path==='write'){if(b.dataset.back){LS.path=null;learnRender();window.scrollTo({top:0});return}const d=b.dataset,r=writeClick(b);if(r===1){learnRender();if(d.wr||d.wset||d.wsets||d.wnext||d.wprev)window.scrollTo({top:0})}return}if(b.dataset.dojo)DJ.from=null;if(b.dataset.djprof){DJ.from=null;LS.path=null;DJ.mode='list';ADV.view='profile';location.hash='home';homeRender();window.scrollTo({top:0});return}if(b.dataset.dojo||(LS.path==='dojo'&&!b.dataset.back)){const r=dojoClick(b);if(r===1){learnRender();if(b.dataset.djo){const f=$('#learn .lgo');f&&f.scrollIntoView&&f.scrollIntoView({block:'nearest',behavior:'smooth'})}else window.scrollTo({top:0})}return}if(b.dataset.back&&LS.path==='dojo'){LS.path=null;DJ.mode='list';learnRender();window.scrollTo({top:0});return}const p=PATHS.find(x=>x.id===LS.path);
  if(b.dataset.path){LS.path=b.dataset.path;LS.mode='list'}
  else if(b.dataset.open){LOPEN[p.id]=1;store.set('pj-lopen',LOPEN)}
  else if(b.dataset.back){if(b.dataset.back==='paths')LS.path=null;LS.mode='list'}
@@ -2506,6 +2510,64 @@ function dojoClick(b){
  if(b.dataset.djn){DJ.n++;DJ.ans=null;if(DJ.n>=DJ.qs.length){DJ.mode='done';DJ.gain=advGain(10+DJ.score*4,8,'','dojo')}return 1}
  return 0}
 
+/* ---------- writing practice (premium; free taster: hiragana a-row) ---------- */
+const WKJ=[['knum','Numbers and money','数','一ichi·one 二ni·two 三san·three 四yon·four 五go·five 六roku·six 七nana·seven 八hachi·eight 九kyū·nine 十jū·ten 百hyaku·hundred 千sen·thousand 円en·yen'],
+ ['kday','Days and time','日','日nichi·day, sun 月getsu·moon, month 火ka·fire 水sui·water 木moku·tree 金kin·gold, money 土do·earth 年nen·year 時ji·hour 分fun·minute'],
+ ['kppl','People','人','人hito·person 男otoko·man 女onna·woman 子ko·child 名na·name 私watashi·I, me 友tomo·friend'],
+ ['ksign','Signs and directions','駅','入iri·enter 出de·exit 口kuchi·mouth, opening 駅eki·station 東higashi·east 西nishi·west 南minami·south 北kita·north 上ue·up 下shita·down 大ō·big 小ko·small 中naka·middle'],
+ ['kfood','Food and drink','食','食ta·eat 肉niku·meat 魚sakana·fish 米kome·rice 茶cha·tea 酒sake·alcohol 水mizu·water 店mise·shop']];
+const WSETS=Object.keys(KANA).map(r=>{const it=KANA[r].split(' ').map(x=>({c:x[0],ro:x.slice(1),en:''}));return {id:'h'+r,k:'h',name:'Hiragana '+it[0].c+' row',jp:it[0].c,items:it}})
+ .concat(WKJ.map(([id,name,jp,t])=>({id,k:'k',name,jp,items:t.split(' ').map(x=>{const [a,b]=x.split('·');return {c:a[0],ro:a.slice(1),en:b}})})));
+const WFREE=['ha'],WPASS=65,WFONT='"Klee One","UD Digi Kyokasho N-R","Yu Kyokasho","Hiragino Mincho ProN","Noto Serif JP","Noto Serif CJK JP",serif';
+let WR={set:null,i:0,guide:true,st:[],res:null};
+const wBest=()=>store.get('pj-write',{});
+function isPrem(){return DEV?lsG('kr-devnoprem')!==1:lsG('kr-prem')===1}
+let premT=0;
+function premCheck(f){const u=CL.s&&CL.s.user;if(DEV||!u||!u.email||u.is_anonymous){if(!DEV&&lsG('kr-prem')===1&&!(u&&u.email))lsS('kr-prem',null);return}if(!f&&Date.now()-premT<6e4)return;premT=Date.now();
+ sb('rpc/is_premium',{method:'POST',body:{}}).then(v=>{const p=v===true;if((lsG('kr-prem')===1)!==p){lsS('kr-prem',p?1:null);if(LS.path==='write')learnRender()}}).catch(()=>{})}
+const wOpen=s=>isPrem()||WFREE.includes(s.id);
+function wDone(s){const B=wBest();return s.items.filter(x=>(B[x.c]||{}).s>=WPASS).length}
+function writeCard(){const p=isPrem();return `<button class="lpath wrc" data-wr="1"><span class="ljp" lang="ja">筆</span><span class="lpt"><b>Writing practice</b><small>Trace and write hiragana and kanji by hand${p?'':' · <span class="wprem">Premium</span>'}</small></span></button>`}
+function wGlyph(ctx,ch,N){ctx.fillStyle='#000';ctx.font=`${Math.round(N*.78)}px ${WFONT}`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(ch,N/2,N*.53)}
+function wLines(ctx,st,N,w){ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=w;st.forEach(s=>{ctx.beginPath();s.forEach((p,i)=>i?ctx.lineTo(p[0]*N,p[1]*N):ctx.moveTo(p[0]*N,p[1]*N));if(s.length===1)ctx.lineTo(s[0][0]*N+.01,s[0][1]*N);ctx.stroke()})}
+function wMask(draw,N){const c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d');draw(x);const d=x.getImageData(0,0,N,N).data,m=new Uint8Array(N*N);for(let i=0;i<N*N;i++)m[i]=d[i*4+3]>90?1:0;return m}
+function wScore(ch,st){if(!st.length)return 0;const N=64;
+ const T=wMask(x=>wGlyph(x,ch,N),N),Tw=wMask(x=>{wGlyph(x,ch,N);x.strokeStyle='#000';x.lineWidth=N*.09;x.lineJoin='round';x.strokeText(ch,N/2,N*.53)},N),
+  U=wMask(x=>{x.strokeStyle='#000';wLines(x,st,N,N*.06)},N),Uw=wMask(x=>{x.strokeStyle='#000';wLines(x,st,N,N*.16)},N);
+ let u=0,ui=0,t=0,tc=0;for(let i=0;i<N*N;i++){if(U[i]){u++;if(Tw[i])ui++}if(T[i]){t++;if(Uw[i])tc++}}
+ if(!u||!t)return 0;const pr=ui/u,cv=tc/t;return Math.round(Math.max(0,Math.min(1,(Math.sqrt(pr*cv)-.4)/.5))*100)}
+function wDraw(){const cv=$('#wcv');if(!cv)return;const s=WSETS.find(x=>x.id===WR.set),it=s&&s.items[WR.i];if(!it)return;const r=cv.getBoundingClientRect(),dp=Math.min(2,devicePixelRatio||1),N=Math.round((r.width||280)*dp);
+ if(cv.width!==N){cv.width=cv.height=N}const x=cv.getContext('2d');x.clearRect(0,0,N,N);
+ if(WR.guide||WR.res!=null){x.save();x.globalAlpha=WR.res!=null&&!WR.guide?.35:.16;wGlyph(x,it.c,N);x.restore();if(WR.res!=null){x.save();x.globalAlpha=.55;x.fillStyle='#c0392b';x.globalCompositeOperation='source-atop';x.fillRect(0,0,N,N);x.restore()}}
+ x.strokeStyle='#1a1612';wLines(x,WR.st,N,N*.055)}
+function wWire(){const cv=$('#wcv');if(!cv)return;let cur=null;const P=e=>{const r=cv.getBoundingClientRect();return [Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))]};
+ cv.onpointerdown=e=>{if(WR.res!=null)return;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}cur=[P(e)];WR.st.push(cur);wDraw()};
+ cv.onpointermove=e=>{if(!cur)return;e.preventDefault();cur.push(P(e));wDraw()};
+ cv.onpointerup=cv.onpointercancel=()=>{if(cur){cur=null;const b=$('#learn [data-wchk]');b&&(b.disabled=false)}};wDraw()}
+function writeRender(el){premCheck();const P=isPrem(),B=wBest(),s=WSETS.find(x=>x.id===WR.set);
+ if(!s){const L=(k)=>WSETS.filter(x=>x.k===k).map(x=>{const o=wOpen(x),d=wDone(x),t=x.items.length;return `<button class="lpath ${o?'':'lock'}" data-wset="${x.id}"><span class="ljp" lang="ja">${x.jp}</span><span class="lpt"><b>${x.name}</b><small>${o?(d?d+' of '+t+' written well':t+' characters'):'🔒 Premium'}</small><span class="lbar"><i style="width:${Math.round(d/t*100)}%"></i></span></span></button>`}).join('');
+  el.innerHTML=`<button class="lback" data-back="paths">‹ All paths</button><h2 class="lh">Writing practice <span lang="ja">書く</span></h2><p class="lsub">Write each character with your finger. Trace it first with the guide on, then turn the guide off and write it from memory. Tap Check to see how close you got.</p>${P?'<p class="wbanner ok">✦ Premium unlocked. Every set is open.</p>':`<div class="wbanner"><b>Writing practice is a Premium feature.</b> The Hiragana あ row is free to try. Premium will unlock every hiragana row and the kanji sets. Already have Premium? Sign in with your email under ☁ Cloud save.</div>`}<h3 class="wh">Hiragana</h3><div class="lpaths">${L('h')}</div><h3 class="wh">Kanji</h3><div class="lpaths">${L('k')}</div>`;return}
+ const it=s.items[WR.i],b=B[it.c]||{},r=WR.res,ok=r!=null&&r>=WPASS;
+ el.innerHTML=`<button class="lback" data-wsets="1">‹ Writing sets</button><h2 class="lh">${s.name}</h2><p class="lsub">${WR.i+1} of ${s.items.length}${b.s!=null?' · best '+b.s+'%'+(b.m?' · ✦ from memory':''):''}</p>
+ <div class="wq"><span class="wro">${it.ro}</span>${it.en?`<small>${it.en}</small>`:''}${s.k==='h'&&KHOOK[it.c]?`<small>${KHOOK[it.c]}</small>`:''}</div>
+ <div class="wbox"><canvas id="wcv" aria-label="Writing pad for ${it.c}"></canvas></div>
+ ${r==null?`<div class="wrow"><button class="btn" data-wguide="1">${WR.guide?'Guide on':'Guide off'}</button><button class="btn" data-wundo="1" ${WR.st.length?'':'disabled'}>Undo</button><button class="btn" data-wclr="1" ${WR.st.length?'':'disabled'}>Clear</button></div><button class="btn pri lgo" data-wchk="1" ${WR.st.length?'':'disabled'}>Check</button>`
+ :`<div class="lfb ${ok?'ok':'no'}"><b>${r}% · ${ok?(WR.guide?'Nice tracing!':'Written from memory!'):'Not quite yet'}</b><br><small>${ok?(WR.guide?'Now turn the guide off and try it from memory.':'Great work.'):'The red shape shows the character. Try again, keeping your strokes on it.'}</small></div><div class="wrow"><button class="btn" data-wagain="1">Try again</button>${WR.i>0?'<button class="btn" data-wprev="1">‹ Back</button>':''}<button class="btn pri" data-wnext="1">${WR.i+1<s.items.length?'Next ›':'Finish'}</button></div>`}`;
+ wWire()}
+function writeClick(b){const s=WSETS.find(x=>x.id===WR.set),d=b.dataset;
+ if(d.wr){LS.path='write';WR.set=null;premCheck(1);return 1}
+ if(d.wsets){WR.set=null;return 1}
+ if(d.wset){const x=WSETS.find(y=>y.id===d.wset);if(!x)return 1;if(!wOpen(x)){toast('🔒 <b>Premium.</b> This set unlocks with Premium. The Hiragana あ row is free to try.');return 2}WR={set:x.id,i:0,guide:true,st:[],res:null};return 1}
+ if(!s)return 0;const it=s.items[WR.i];
+ if(d.wguide){WR.guide=!WR.guide;return 1}
+ if(d.wundo){WR.st.pop();return 1}
+ if(d.wclr){WR.st=[];return 1}
+ if(d.wchk){const r=wScore(it.c,WR.st);WR.res=r;const B=wBest(),o=B[it.c]||{};if(o.s==null||r>o.s)o.s=r;if(r>=WPASS){if(!WR.guide)o.m=1;streakHit();advGain(WR.guide?2:4,1,'','write')}B[it.c]=o;store.set('pj-write',B);return 1}
+ if(d.wagain){WR.st=[];WR.res=null;return 1}
+ if(d.wprev){WR.i=Math.max(0,WR.i-1);WR.st=[];WR.res=null;return 1}
+ if(d.wnext){WR.st=[];WR.res=null;if(WR.i+1<s.items.length)WR.i++;else{toast(`✦ <b>${s.name} done.</b> ${wDone(s)} of ${s.items.length} written well.`);WR.set=null}return 1}
+ return 0}
+
 function recapHTML(o){const pc=o.total?Math.round(o.score/o.total*100):0,g=o.gain;
  return `<div class="ldone rcp"><p class="podl">${AE(o.title)}</p><h2 class="lh">${o.score} of ${o.total} <small>${pc}%</small></h2>${o.sub?`<p class="lsub">${o.sub}</p>`:''}
  ${g?`<div class="rcg"><div><b>+${g.xp}</b><small>XP</small></div><div><b>+${g.mon}</b><small>mon</small></div><div><b>${hearts(ADV.comp)}/5</b><small>${AE(sumName(advComp()))} ♥</small></div></div>`:''}
@@ -2565,7 +2627,7 @@ function advStats(){const lv=advLv().L,les=PATHS.reduce((n,p)=>n+p.lessons.filte
 function statsHTML(){return `<div class="mstats">${advStats().map(s=>`<div title="${s[1]}: ${s[2]}"><span>${s[0]}</span><b>${s[1]}</b><em>${s[3]}</em><i><i style="width:${s[3]}%"></i></i></div>`).join('')}</div>`}
 function advBack(){return ADV.from==='profile'?'<button class="lback" data-adv="profile">‹ Profile</button>':'<button class="lback" data-adv="map">‹ Journey</button>'}
 function pmenuHTML(tab){const d=incoming().length,j=srsDue().length,B=(n)=>n?`<span class="dbadge">${n}</span>`:'';
- return `<button class="mshopbtn" data-adv="market"><span class="mk">店</span><span><b>Market</b><small>Gear, summons, techniques and hints</small></span>${purseHTML()}</button><div class="pmenu pm4">${[['adv="duels"','決','Duels'+B(d)],['mapopen="1"','地','Map'],['adv="book"','書','Summon book'],['dojo="1"','道','Review dojo'+B(j)]].map(([a,k,n])=>`<button data-${a}><span>${k}</span>${n}</button>`).join('')}</div>`}
+ return `<button class="mshopbtn" data-adv="market"><span class="mk">店</span><span><b>Market</b><small>Gear, summons, techniques and hints</small></span>${purseHTML()}</button><div class="pmenu pm4">${[['adv="duels"','決','Duels'+B(d)],['mapopen="1"','地','Map'],['adv="book"','書','Summon book'],['dojo="1"','道','Review dojo'+B(j)]].map(([a,k,n])=>`<button data-${a}><span>${k}</span>${n}</button>`).join('')}</div><button class="mshopbtn wrbtn" data-wr="1"><span class="mk">筆</span><span><b>Writing practice</b><small>Trace and write hiragana and kanji${isPrem()?'':' · Premium (あ row free)'}</small></span></button>`}
 function advProfile(el){const lv=advLv(),tab=ADV.ptab||'gear',L={...ADV.look};if(ADV.try)L[ADV.try.s]=ADV.try.id;const T=advTech(),cp=advComp();
  el.innerHTML=`<button class="lback" data-adv="map">‹ Journey</button>
  <div class="prof"><div class="pav">${avatarSVG(L,{aura:T?T.c:null})}<span class="pcomp" style="--g:${cp.c}">${sumSVG(cp)}</span></div>
@@ -2788,6 +2850,7 @@ $('#home').addEventListener('click',e=>{if(APPMODE!=='adventure')return;const b=
  if(b.dataset.nick){const f=b.closest('form');nickSave(b.dataset.nick,f&&f.querySelector('input').value);homeRender();return}
  if(b.dataset.dq!=null){dqClaim(+b.dataset.dq);homeRender();return}
  if(b.dataset.dojo){LS.path='dojo';DJ.mode='list';location.hash='learn';learnRender();return}
+ if(b.dataset.wr){writeClick(b);location.hash='learn';learnRender();window.scrollTo({top:0});return}
  if(b.dataset.qsel!=null){const cc=CITIES[advCityState()];if(cc){QSEL={c:cc.id,i:+b.dataset.qsel};homeRender()}return}
  if(b.dataset.claim!=null){const i=+b.dataset.claim,x=ADV.side[i];if(x&&sideDone(x)){const q=SIDEQ[x.t];ADV.side.splice(i,1);sideFill();advGain(q.xp,q.mon,'<b>Side quest done:</b> '+q.t);homeRender()}return}
  if(b.dataset.scn){const id=b.dataset.scn;location.hash='roleplay';setTimeout(()=>rGo(id),30);return}
@@ -3424,7 +3487,7 @@ $('#modeSheet').addEventListener('click',e=>{const b=e.target.closest('[data-m]'
 $('#modeSw').onclick=()=>modeOpen();
 
 $('#reloadBtn').onclick=()=>{toast('↻ Getting the latest version…');setTimeout(()=>{try{location.reload()}catch(e){location.href=location.href}},400)};
-(()=>{const V='202612210900';const C=window.Capacitor;if(!C||window.KR_STORE)return;
+(()=>{const V='202612211000';const C=window.Capacitor;if(!C||window.KR_STORE)return;
 const P=C.Plugins||{};
 function install(j,tries){tries=tries|0;const FS=P.Filesystem,FO=P.FileOpener;
  if(!FS||!FO||!FS.downloadFile){window.open(j.apk,'_system');return}
@@ -3449,7 +3512,7 @@ fetch('https://api.github.com/repos/Munji-stick/kanji-ronin/releases/tags/latest
 /* ---------- tutorial (guided) ---------- */
 const TUTC=[
  {t:'Welcome to Kanji Ronin',x:'A quick tour, about 30 seconds. Tap the highlighted buttons as we go. You can skip any time.'},
- {s:'#tLearn',a:1,t:'Learn',x:'Tap Learn. Short lessons build up step by step. Pass one to unlock the next. Each practice mixes question styles at random: fill the gap, match pairs, scenarios, sentence building, speed rounds and more. Japanese script grows with you: romaji first, kana from level 4 (or after a Hiragana lesson), kanji later. Change it under Japanese script at the top.'},
+ {s:'#tLearn',a:1,t:'Learn',x:'Tap Learn. Short lessons build up step by step. Pass one to unlock the next. Each practice mixes question styles at random: fill the gap, match pairs, scenarios, sentence building, speed rounds and more. Japanese script grows with you: romaji first, kana from level 4 (or after a Hiragana lesson), kanji later. Change it under Japanese script at the top. Writing practice (筆) lets you trace and write hiragana and kanji with your finger: the あ row is free, the rest is Premium.'},
  {s:'#tPhr',a:1,t:'Phrases',x:'Tap Phrases. Every phrase in the app is here.'},
  {s:'#q',t:'Search',x:'Type English or Japanese to find a phrase fast, for example “water” or “toilet”. Tap a phrase for a memory hook and the replies you’ll hear.'},
  {s:'.tabs',t:'Practise',x:'Quiz drills phrases, Numbers covers prices and counting, and Role-play walks through real scenes like ordering for six.'},
@@ -3458,7 +3521,7 @@ const TUTC=[
  {s:'#tHome',a:1,t:'You’re ready',x:'Tap Home to finish. Tap ? to see this tour again.'}];
 const TUTA=[
  {t:'Welcome, traveller',x:'This is Adventure mode. Your Journey screen is your home base. Let’s walk through it. Tap the highlighted buttons as we go. You can skip any time.',pre:()=>{ADV.view='map';ADV.visit=null;if(location.hash!=='#home')location.hash='home'}},
- {s:'.ahero',t:'Your traveller',x:'Your level, XP, mon (money) and hint scrolls. Tap your traveller any time to open your profile: stats, the Market for gear, summons and hints (your mon is always shown at the top), duels, summon book and review dojo. Every screen has a ‹ back button at the top, and your phone’s back button works too.'},
+ {s:'.ahero',t:'Your traveller',x:'Your level, XP, mon (money) and hint scrolls. Tap your traveller any time to open your profile: stats, the Market for gear, summons and hints (your mon is always shown at the top), duels, summon book, review dojo and Writing practice (trace and write hiragana and kanji with your finger; the あ row is free, the rest is Premium). Every screen has a ‹ back button at the top, and your phone’s back button works too.'},
  {s:'.mapbtn',a:1,t:'The map',x:'Tap the map to see the realm of old Japan.'},
  {s:'.mapfull .mfscroll',t:'The world map',x:'Your ronin stands at your current castle. Red flags mark castles you have taken, gold glowing castles are where you can travel next, and grey ones are still locked. Whole regions sit under fog until you beat the region boss before them, and some teach something new, like hiragana. Drag to look around, and pinch or tap + and − to zoom.'},
  {s:'.mapfull [data-mclose]',a:1,t:'Close the map',x:'Tap Close to head back.'},
@@ -3513,7 +3576,7 @@ function devOpen(){let m=$('#devSheet');if(!m){m=document.createElement('div');m
  <h3>Summons</h3><div class="dvg"><select id="dvSum">${O(SUMS.map(s=>[s.id,s.n+' · stage '+evoSt(s.id)+' · bond '+bondOf(s.id)]))}</select><button class="btn" data-dv="st1">Stage 1</button><button class="btn" data-dv="st2">Stage 2</button><button class="btn" data-dv="st3">Stage 3</button><button class="btn" data-dv="evo">Play evolution</button><button class="btn" data-dv="comp">Make companion</button></div>
  <h3>Popups</h3><div class="dvg"><select id="dvDrop">${O(DROPS.map(d=>[d.id,d.n+' · '+dropBoss(d)]))}</select><button class="btn" data-dv="drop">Show drop popup</button><button class="btn" data-dv="cut">Show attack cut-in</button><button class="btn" data-dv="nftest">Test phone notification</button><button class="btn" data-dv="fxlite">Lite effects: toggle</button><button class="btn" data-dv="fxauto">Lite effects: back to auto</button><button class="btn" data-dv="tut">Replay tutorial</button></div>
  <h3>Matchmaking</h3><div class="dvg"><button class="btn" data-dv="mmrules">Show search widening</button><button class="btn" data-dv="mmarea">Check my rough area</button></div>
- <h3>Reset</h3><div class="dvg"><button class="btn" data-dv="streak">Streak</button><button class="btn" data-dv="quests">Daily quests</button><button class="btn" data-dv="dojo">Review dojo</button><button class="btn" data-dv="bond">Bond cap today</button><button class="btn" data-dv="wipe">All progress</button></div>
+ <h3>Reset</h3><div class="dvg"><button class="btn" data-dv="streak">Streak</button><button class="btn" data-dv="quests">Daily quests</button><button class="btn" data-dv="dojo">Review dojo</button><button class="btn" data-dv="write">Writing scores</button><button class="btn" data-dv="prem">Premium on/off</button><button class="btn" data-dv="bond">Bond cap today</button><button class="btn" data-dv="wipe">All progress</button></div>
  <h3>Leave</h3><div class="dvg"><button class="btn pri" data-dv="exit">Exit and restore my real progress</button></div>
  <button class="lpeek" data-dv="close" style="display:block;margin:12px auto 0">Close</button></div>`;
  m.hidden=false;document.body.classList.add('noscroll')}
@@ -3528,6 +3591,8 @@ function devClick(e){const b=e.target.closest('[data-dv]');if(!b){if(e.target.id
  if(a==='wipe'){if(!confirm('Wipe all progress inside the sandbox? Your real progress still comes back when you exit.'))return;Object.keys(localStorage).filter(k=>k.startsWith('pj-')&&k!=='pj-mode').forEach(k=>localStorage.removeItem(k));return location.reload()}
  if(a==='streak'){localStorage.removeItem('pj-streak');return location.reload()}
  if(a==='dojo'){localStorage.removeItem('pj-srs');return location.reload()}
+ if(a==='write'){localStorage.removeItem('pj-write');return toast('Writing scores cleared')}
+ if(a==='prem'){const off=lsG('kr-devnoprem')===1;lsS('kr-devnoprem',off?null:1);if(LS.path==='write')learnRender();return toast('Premium (sandbox) '+(off?'ON':'OFF: you now see what free players see'))}
  if(a==='tut'){devClose();localStorage.removeItem('pj-tut');location.hash='home';return setTimeout(tutOpen,300)}
  devAdv();
  if(a==='xp'){ADV.xp+=1000;return devDone('+1,000 XP')}
