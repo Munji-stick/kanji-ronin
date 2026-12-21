@@ -175,6 +175,7 @@ body.noscroll{overflow:hidden}body.inquiz .askFab,body:has(input:focus,textarea:
 .askX,.askChips button,#askPicX,.lback{min-height:44px;min-width:44px}.aplay{width:44px;height:44px}.askBox{height:min(88dvh,760px)}
 .tabs button span{white-space:nowrap;font-size:11px}@media(max-width:370px){.tabs{gap:0;padding-inline:2px}}
 .lh{font-size:24px;font-weight:800;margin:14px 2px 4px}.lh span{font-size:15px;font-weight:500;color:var(--mute)}.lsub{color:var(--mute);margin:0 2px 16px;line-height:1.45}
+.lcont{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px 16px;margin:0 0 14px;border:0;border-radius:6px;background:var(--ai);color:#fff;font:inherit;cursor:pointer}.lcont span{flex:1;min-width:0}.lcont b{display:block;font-size:17px}.lcont small{display:block;opacity:.92}.lcont i{font-style:normal;font-size:22px}.lduo{margin-bottom:10px}.lside{margin:22px 2px 2px;font-size:18px}.lpaths+.lscript{margin-top:18px}
 .lpaths{display:flex;flex-direction:column;gap:10px}.lpath{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:6px;border:1px solid var(--line);background:var(--card);text-align:left;color:var(--ink)}
 .ljp{flex:none;width:48px;height:48px;border-radius:6px;background:var(--aiSoft);color:var(--ai);display:grid;place-items:center;font-weight:700;font-size:15px}
 .lpt{flex:1;display:flex;flex-direction:column;gap:2px}.lpt small{color:var(--mute);font-size:13px}.lbar{display:block;height:6px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}.lbar i{display:block;height:100%;background:var(--ai);border-radius:3px}
@@ -678,7 +679,7 @@ const P=[
 ['food','Gochisōsama deshita','ごちそうさまでした','Thank you for the meal','Said leaving. <b>Gochisō</b> = feast. Staff love hearing it.',[['Mata okoshi kudasai (またお越しください)','Please come again','“Mata kimasu!” (we will)']]],
 
 ['izakaya','Toriaezu nama, muttsu!','とりあえず生、六つ','Draft beer for six, to start!','The classic izakaya opener. <b>Toriaezu</b> = for now, <b>nama</b> = draft (“raw”).',[['Nama muttsu, yorokonde! (喜んで)','Six drafts, with pleasure!','Cheer, then “Kanpai!” when they land']]],
-['izakaya','Nomihōdai wa arimasu ka','飲み放題はありますか','Do you have all-you-can-drink?','<b>Hōdai</b> = as much as you like. Tabehōdai = all you can eat.',[['Ni-jikan de ___-en desu (二時間で…)','Two hours for ___ yen','“Ja, roku-nin onegaishimasu”'],['Zen-in sama de onegaishimasu (全員様で)','Everyone at the table must join','“Hai”']]],
+['izakaya','Nomihōdai wa arimasu ka','飲み放題はありますか','Do you have all-you-can-drink?','<b>Hōdai</b> = as much as you like. Tabehōdai = all you can eat.',[['Ni-jikan de nisen-en desu (二時間で二千円です)','Two hours for 2,000 yen','“Ja, roku-nin onegaishimasu”'],['Zen-in sama de onegaishimasu (全員様で)','Everyone at the table must join','“Hai”']]],
 ['izakaya','Bīru o mō ippai onegaishimasu','ビールをもう一杯お願いします','One more beer, please','<b>Ippai</b> = one glass (and also “full”). <b>Mō</b> = more.',[['Nama de ii desu ka (生でいいですか)','Draft OK?','“Hai”']]],
 ['izakaya','Kanpai!','乾杯','Cheers!','<b>Kan</b> = dry, <b>pai</b> = cup: dry the cup.',[]],
 ['izakaya','Kore wa nan desu ka','これは何ですか','What is this?','<b>Nan</b> = what. Use it on anything on the table or menu.',[['Otōshi desu (お通しです)','A small starter (comes with a cover charge)','“Arigatō”, it’s normal and expected']]],
@@ -700,7 +701,7 @@ const P=[
 ['shop','Kore ni shimasu','これにします','I’ll take this one','<b>Ni shimasu</b> = I decide on. Great at the till or a menu.',[]],
 ['shop','Kādo de onegaishimasu','カードでお願いします','By card, please','Swap in <b>genkin</b> (cash) or <b>Suica</b>.',[['Ikkatsu-barai de yoroshii desu ka','Single payment OK?','“Hai”'],['Ryōshūsho wa? (領収書は？)','Do you want a receipt?','“Daijōbu desu”']]],
 
-['clothes','Aruku yō no kutsu o sagashite imasu','歩く用の靴を探しています','I’m looking for walking shoes','<b>Aruku</b> = walk, <b>kutsu</b> = shoes (“cute-su shoes”).',[['Saizu wa? (サイズは？)','Your size?','“Nijūhachi senchi desu” (28 cm)']]],
+['clothes','Wōkingu shūzu o sagashite imasu','ウォーキングシューズを探しています','I’m looking for walking shoes','<b>Wōkingu shūzu</b> is just “walking shoes” said the Japanese way. <b>Sagashite imasu</b> = I’m looking for.',[['Saizu wa? (サイズは？)','Your size?','“Nijūhachi senchi desu” (28 cm)']]],
 ['clothes','Nijūhachi senchi wa arimasu ka','28センチはありますか','Do you have 28 cm?','Shoes are sized in cm (US men 10 ≈ 28, US women 8 ≈ 25). <b>Nijū</b> 20 + <b>hachi</b> 8.',[['Zaiko o kakunin shimasu (在庫を確認します)','I’ll check stock','“Onegaishimasu”'],['Sono saizu wa nai desu (ないです)','We don’t have that size','“Daijōbu desu”']]],
 ['clothes','Haite mo ii desu ka','履いてもいいですか','May I try these on (shoes/pants)?','<b>Haku</b> = wear below the waist. Tops use <b>kiru</b>.',[['Dōzo, kochira ni (どうぞ、こちらに)','Sure, sit here','“Arigatō”']]],
 ['clothes','Shichaku shite mo ii desu ka','試着してもいいですか','May I try it on?','<b>Shi</b> = try + <b>chaku</b> = wear. Fitting room = shichakushitsu.',[['Nan-ten desu ka (何点ですか)','How many items?','“Ni-ten desu” (two)'],['Fēsu kabā o (フェイスカバーを)','Please use a face cover','Put it over your head to protect the clothes']]],
@@ -710,7 +711,7 @@ const P=[
 ['onsen','Tatū ga arimasu ga, daijōbu desu ka','タトゥーがありますが、大丈夫ですか','I have a tattoo; is that OK?','Ask before paying. <b>Ga</b> = “but…”, a soft lead-in.',[['Shīru de kakushite kudasai (シールで隠して)','Please cover it with a sticker','“Wakarimashita”'],['O-kotowari shite imasu (お断りしています)','Sorry, tattoos aren’t allowed','“Wakarimashita, arigatō”']]],
 ['onsen','Tatū kabā shīru wa arimasu ka','タトゥーカバーシールはありますか','Do you have tattoo cover stickers?','All loanwords: ta-tū ka-bā shī-ru.',[['Furonto de utte imasu (フロントで売っています)','Sold at the front desk','“Arigatō”']]],
 ['onsen','Kashikiri buro wa arimasu ka','貸切風呂はありますか','Is there a private bath?','<b>Kashikiri</b> = reserved for you alone. A great tattoo-friendly option.',[['Yoyaku ga hitsuyō desu (予約が必要です)','A reservation is needed','“Nan-ji ga aite imasu ka?” (what time is free?)']]],
-['onsen','Taoru wa arimasu ka','タオルはありますか','Are there towels?','Loanword. Small towel goes on your head, never in the water.',[['Rentaru de ___-en desu','Rental is ___ yen','“Onegaishimasu”']]],
+['onsen','Taoru wa arimasu ka','タオルはありますか','Are there towels?','Loanword. Small towel goes on your head, never in the water.',[['Rentaru de sanbyaku-en desu (レンタルで三百円です)','Rental is 300 yen','“Onegaishimasu”']]],
 ['onsen','Otoko-yu wa dochira desu ka','男湯はどちらですか','Which way is the men’s bath?','男 (otoko) men, usually blue curtain. 女 (onna) women, usually red. <b>Yu</b> = hot water.',[['Hidari no ao desu (左の青です)','The blue one on the left','“Arigatō”']]],
 
 ['go','___ eki wa doko desu ka','～駅はどこですか','Where is ___ station?','<b>Eki</b> = station (駅). “Eh-key, the key to getting home.”',[['Massugu itte, migi desu (まっすぐ行って、右です)','Go straight, then right','Hidari = left, migi = right']]],
@@ -775,7 +776,7 @@ const P=[
 ['talk','Tomodachi to roku-nin de kite imasu','友達と六人で来ています','I’m here with friends, six of us','<b>To</b> = with, <b>de</b> = as a group of.',[['Hitori desu ka? (一人ですか)','Are you on your own?','“Iie, tomodachi to roku-nin desu”'],['Go-kazoku desu ka? (ご家族ですか)','Are you family?','“Iie, tomodachi desu”']]],
 ['talk','O-shigoto wa nan desu ka','お仕事は何ですか','What do you do for work?','<b>Shigoto</b> = work. If asked back: “Kaishain desu” (office worker) or your job.',[['O-shigoto wa? (お仕事は？)','Your job?','“___ desu”']]],
 ['talk','Kono atari no kata desu ka','この辺りの方ですか','Are you from around here?','Great question to keep chatting. <b>Atari</b> = around here, <b>kata</b> = polite “person”.',[['Hai, umare mo sodachi mo koko desu (生まれも育ちもここです)','Yes, born and raised here','“Osusume no mise wa arimasu ka?”'],['Iie, Tōkyō kara desu (東京からです)','No, from Tokyo','“Sō desu ka!”']]],
-['talk','O-namae wa?','お名前は？','What’s your name?','Rising tone does the asking. Answer with “___ desu”.',[['___ desu. Yoroshiku! (よろしく)','I’m ___. Nice to meet you!','“Yoroshiku onegaishimasu”']]],
+['talk','O-namae wa?','お名前は？','What’s your name?','Rising tone does the asking. Answer with “___ desu”.',[['Tanaka desu. Yoroshiku! (田中です。よろしく)','I’m Tanaka. Nice to meet you!','“Yoroshiku onegaishimasu”']]],
 ['talk','Sumimasen, ___ tte nan desu ka','すみません、～って何ですか','Sorry, what does ___ mean?','Your rescue line! Repeat the word you missed, e.g. “<b>sunde</b> tte nan desu ka?”',[['“Live” desu (Liveです)','It means “live”','“Ā, wakarimashita!”']]],
 ['talk','Ohanashi dekite ureshikatta desu','お話しできて嬉しかったです','It was nice talking with you','<b>Ureshii</b> = happy, <b>-katta</b> = was.',[['Ii ryokō o! (いい旅行を！)','Have a good trip!','“Arigatō gozaimasu!”'],['Ki o tsukete (気をつけて)','Take care','“Arigatō, sayōnara”']]]
 ];
@@ -869,7 +870,7 @@ function trTZ(){try{return Intl.DateTimeFormat().resolvedOptions().timeZone||''}
 function trUid(){try{return crypto.randomUUID()}catch(e){return 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g,()=>(Math.random()*16|0).toString(16))}}
 function trSess(){const now=Date.now();if(!TR.sid||now-TR.last>30*60000){TR.sid=trUid();TR.s0=now;TR.last=now;TR.newS=1;trState()}TR.last=now}
 function trMeta(){let lv=0;try{lv=advLv().L}catch(e){}const c=navigator.connection||{};
- return {id:TR.sid,ver:'202612211800',pf:window.Capacitor?(window.KR_STORE?'android-play':'android-apk'):(/iPhone|iPad/.test(navigator.userAgent)?'ios-web':/Android/.test(navigator.userAgent)?'android-web':'desktop-web'),
+ return {id:TR.sid,ver:'202612212200',pf:window.Capacitor?(window.KR_STORE?'android-play':'android-apk'):(/iPhone|iPad/.test(navigator.userAgent)?'ios-web':/Android/.test(navigator.userAgent)?'android-web':'desktop-web'),
   bd:window.KR_STORE?'play':window.Capacitor?'apk':'web',sa:!!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches),lang:navigator.language||'',tz:trTZ(),cc:trCC(),
   w:innerWidth,h:innerHeight,dpr:devicePixelRatio||1,cores:navigator.hardwareConcurrency||null,mem:navigator.deviceMemory||null,net:c.effectiveType||'',mode:APPMODE||'',lv,th:document.documentElement.dataset.mode||'light'}}
 function trScreen(){const h=location.hash.slice(1)||'home';let v=h;try{if(h==='home'&&APPMODE==='adventure')v='home/'+(ADV.view||'map');if(h==='learn')v='learn/'+(LS.path||'paths')+'/'+(LS.mode||'')}catch(e){}return v.slice(0,40)}
@@ -879,7 +880,7 @@ function T(n,p){if(!trOn())return;try{trSess();trPush({k:'e',n,at:new Date().toI
 function TA(src,it,st,ok,ms,gv,ex,x){sfx(ok?'ok':'bad');if(!trOn())return;try{trSess();const key=v=>v==null?null:typeof v==='object'?String(v.jp||v.ro||v.c||v.id||v.en||''):String(v);
  let lv=null,sx=null;try{lv=advLv().L;sx=typeof scriptTier==='function'?String(scriptTier()):null}catch(e){}
  trPush({k:'a',src,it:key(it),st:st||null,ok:!!ok,ms:ms>0&&ms<6e5?Math.round(ms):null,gv:gv==null?null:String(gv).slice(0,80),ex:ex==null?null:String(ex).slice(0,80),lv,sx,x:x||null,at:new Date().toISOString()})}catch(e){}}
-function trState(){try{const owned=(ADV.owned||[]).length;TR.q.push({k:'e',n:'state',at:new Date().toISOString(),sc:trScreen(),p:{lv:advLv().L,xp:ADV.xp|0,mon:ADV.mon|0,streak:STK.n|0,best:STK.best|0,lessons:Object.keys(LP).length,passed:Object.values(LP).filter(v=>v>=.75).length,
+function trState(){try{const owned=(ADV.owned||[]).length;TR.q.push({k:'e',n:'state',at:new Date().toISOString(),sc:trScreen(),p:{lv:advLv().L,xp:ADV.xp|0,mon:ADV.mon|0,streak:STK.n|0,best:STK.best|0,lessons:ALLL.filter(l=>LP[l.id]!=null).length,passed:ALLL.filter(ldone).length,
  srs:Object.keys(SRS.c||{}).length,owned,wins:(ADV.cnt&&ADV.cnt.win)|0,right:(ADV.cnt&&ADV.cnt.right)|0,at:ADV.at||'',mode:APPMODE||'',prem:!!isPrem(),email:!!(CL.s&&CL.s.user&&!CL.s.user.is_anonymous),
  notif:typeof nfOn==='function'&&!!nfOn(),tut:!!store.get('pj-tut',0),script:store.get('kr-script','auto'),write:Object.keys(store.get('pj-write',{})||{}).length,dojoDue:(()=>{try{return srsDue().length}catch(e){return null}})()}})}catch(e){}}
 async function trFlush(keep){clearTimeout(TR.t);if(!trOn()){if(TR.q.length){TR.q=[];lsS('kr-trq',null)}return}if(TR.busy||!TR.q.length||!CL.s||navigator.onLine===false)return;
@@ -890,8 +891,8 @@ async function cnsSync(){if(!CNS||!CL.s)return;await sbReq('/rest/v1/rpc/consent
 setInterval(()=>{if(TR.q.length)trFlush()},30000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){if(trOn()&&TR.sid){T('pause',{secs:Math.round((Date.now()-TR.s0)/1000)})}trFlush(true)}else if(trOn()){const gap=Date.now()-TR.last;trSess();T('resume',{away:Math.round(gap/1000)})}});
 window.addEventListener('hashchange',()=>T('screen',{v:location.hash.slice(1)||'home'}));
-window.addEventListener('error',e=>T('error',{m:String(e.message||'').slice(0,200),f:String(e.filename||'').split('/').pop().slice(0,40),l:e.lineno|0,c:e.colno|0,ver:'202612211800'}));
-window.addEventListener('unhandledrejection',e=>T('error',{m:('promise: '+((e.reason&&e.reason.message)||e.reason||'')).slice(0,200),ver:'202612211800'}));
+window.addEventListener('error',e=>T('error',{m:String(e.message||'').slice(0,200),f:String(e.filename||'').split('/').pop().slice(0,40),l:e.lineno|0,c:e.colno|0,ver:'202612212200'}));
+window.addEventListener('unhandledrejection',e=>T('error',{m:('promise: '+((e.reason&&e.reason.message)||e.reason||'')).slice(0,200),ver:'202612212200'}));
 /* every tap: which control (id, class and data-* keys), never its typed contents */
 document.addEventListener('click',e=>{if(!trOn())return;const b=e.target.closest&&e.target.closest('button,a,[data-node],[data-rboss],summary,[role=button],[role=menuitem]');if(!b)return;
  const d={};for(const k in b.dataset){const v=String(b.dataset[k]);d[k]=/@/.test(v)?'?':v.slice(0,32)}const sh=b.closest('[role=dialog]');
@@ -1249,7 +1250,7 @@ M|go|Chikaku ni konbini wa arimasu ka|近くにコンビニはありますか|Is
 M|go|Toranku ni nimotsu o onegaishimasu|トランクに荷物をお願いします|Luggage in the trunk, please
 M|go|Densha ga okurete imasu|電車が遅れています|(you’ll hear) The train is delayed
 M|go|Kōin rokkā wa doko desu ka|コインロッカーはどこですか|Where are the coin lockers?
-M|thanks|Shinsetsu ni arigatō gozaimasu|親切にありがとうございます|Thank you for your kindness
+M|thanks|Go-shinsetsu ni arigatō gozaimasu|ご親切にありがとうございます|Thank you for your kindness
 M|thanks|Ki o tsukete|気をつけて|Take care
 M|thanks|Tanoshinde kudasai|楽しんでください|Please enjoy
 M|thanks|Osaki ni shitsurei shimasu|お先に失礼します|Excuse us for leaving first
@@ -1329,7 +1330,7 @@ const VOCAB=`E|obj|kagi|鍵|key||Heya no {kagi} o onegaishimasu.|部屋の{鍵}�
 E|obj|kasa|傘|umbrella||{Kasa} o wasuremashita.|{傘}を忘れました。|I forgot my {umbrella}.
 E|obj|kaban|かばん|bag||Kono {kaban} wa ikura desu ka.|この{かばん}はいくらですか。|How much is this {bag}?
 E|obj|saifu|財布|wallet||{Saifu} o nakushimashita.|{財布}をなくしました。|I lost my {wallet}.
-E|obj|kutsu|靴|shoes||Aruku yō no {kutsu} o sagashite imasu.|歩く用の{靴}を探しています。|I’m looking for walking {shoes}.
+E|obj|kutsu|靴|shoes||Atarashii {kutsu} o sagashite imasu.|新しい{靴}を探しています。|I’m looking for new {shoes}.
 E|obj|fuku|服|clothes||Kono mise no {fuku} wa kawaii desu.|この店の{服}はかわいいです。|This shop’s {clothes} are cute.
 E|obj|hon|本|book||Eigo no {hon} wa arimasu ka.|英語の{本}はありますか。|Do you have English {books}?
 E|obj|kami|紙|paper||{Kami} ni kaite kudasai.|{紙}に書いてください。|Please write it on {paper}.
@@ -1921,7 +1922,7 @@ const SCENES=[
  {t:'reply',s:['Mata okoshi kudasaimase.','またお越しくださいませ。','Please come again.'],o:[['Osewa ni narimashita!','Thank you for looking after us!',1,'The ideal farewell at a ryokan.'],['Gochisōsama deshita','Thanks for the meal',0,'Nice, but it’s for meals. Osewa ni narimashita covers the whole stay.'],['Sumimasen','Excuse me',0,'Sounds like an apology here.']],h:'<b>Sewa</b> = care. You’re thanking them for taking care of you.'}
 ]},
 {id:'shoes',t:'Buying walking shoes',j:'靴屋',d:'Find your size, try them on, and pay tax-free.',steps:[
- {t:'reply',s:['Irasshaimase. Nanika osagashi desu ka?','いらっしゃいませ。何かお探しですか。','Welcome. Are you looking for something?'],o:[['Aruku yō no kutsu o sagashite imasu','I’m looking for walking shoes',1,'Exactly what you want.'],['Miteiru dake desu','Just looking',0,'Polite, but then nobody will help you find shoes!'],['Kore wa ikura desu ka','How much is this?',0,'Jumping ahead. Say what you’re looking for first.']],h:'<b>Sagasu</b> = look for. Osagashi is the polite form staff use.'},
+ {t:'reply',s:['Irasshaimase. Nanika osagashi desu ka?','いらっしゃいませ。何かお探しですか。','Welcome. Are you looking for something?'],o:[['Wōkingu shūzu o sagashite imasu','I’m looking for walking shoes',1,'Exactly what you want.'],['Miteiru dake desu','Just looking',0,'Polite, but then nobody will help you find shoes!'],['Kore wa ikura desu ka','How much is this?',0,'Jumping ahead. Say what you’re looking for first.']],h:'<b>Sagasu</b> = look for. Osagashi is the polite form staff use.'},
  {t:'meaning',s:['Saizu wa nan-senchi desu ka?','サイズは何センチですか。','What size in centimetres?'],m:['What size are you, in cm?','What colour would you like?','How many pairs?','What’s your budget?'],h:'Japan sizes shoes in <b>cm</b>. US men’s 10 ≈ 28 cm.'},
  {t:'reply',s:null,p:'Tell them you’re 28 cm.',o:[['Nijūhachi senchi desu','28 cm',1,'Correct.'],['Nijūhassai desu','I’m 28 years old',0,'-sai is age!'],['Nisen happyaku en desu','It’s ¥2,800',0,'That’s a price.']],h:'<b>Nijū</b> 20 + <b>hachi</b> 8.'},
  {t:'meaning',s:['Kochira wa ikaga desu ka? Dōzo, haite mite kudasai.','こちらはいかがですか。どうぞ、履いてみてください。','How about these? Please try them on.'],m:['How about these? Please try them on.','These are sold out.','Please pay over here.','Would you like a bag?'],h:'<b>Haku</b> = wear on feet. <b>-te miru</b> = try doing.'},
@@ -2040,14 +2041,15 @@ function homeRender(){document.body.classList.toggle('advm',APPMODE==='adventure
  /* TEMP dev toggle: remove with devToggleHTML/devUnlockAll when no longer needed */
  if(APPMODE!=='adventure'||ADV.view==='profile')$('#home').insertAdjacentHTML('beforeend',devToggleHTML()+fxToggleHTML()+nfToggleHTML())}
 function homeRenderClassic(){const {g,pi,p}=homeBase();
- const r=[['learn','Learning paths','Step-by-step lessons','tab'],['go','Getting around','Trains, IC cards, taxis','phr'],['food','Eating out','Ordering for 6, paying','phr'],['talk','Small talk','When someone chats to you','phr'],['numbers','Numbers','Prices and counters','tab'],['roleplay','Role-play','Practise real scenes','tab'],['quiz','Quiz','Phrases and words','tab']];
- $('#home').innerHTML=`<p class="hb-g">${g[0]} · ${g[2]}</p>${dailyHTML()}
+ const r=[['learn','Learning path','8 stages, plus kana and a word bank','tab'],['go','Getting around','Trains, IC cards, taxis','phr'],['food','Eating out','Ordering for 6, paying','phr'],['talk','Small talk','When someone chats to you','phr'],['numbers','Numbers','Prices and counters','tab'],['roleplay','Role-play','Practise real scenes','tab'],['quiz','Quiz','Phrases and words','tab']];
+ $('#home').innerHTML=`<p class="hb-g">${g[0]} · ${g[2]}</p>${dailyHTML()}${contHTML()}
  <button class="hb-search" data-go="all" data-kind="phr">${ic('search',20)}<span>Find a phrase</span></button>
  <section class="hb-strip"><div><p class="podl">Today’s phrase</p><p class="hb-ro">${p[1]}</p><p class="hb-en">${p[3]}</p></div><button class="hb-play" data-hsay="${pi}" aria-label="Play">${ic('play',20)}</button></section>
  <div class="hb-list">${r.map(x=>`<button class="hb-row" data-go="${x[0]}" data-kind="${x[3]}"><span class="hb-ic">${ic(x[0])}</span><span class="hb-t"><b>${x[1]}</b><small>${x[2]}</small></span><span class="hb-ch">${ic('chev',18)}</span></button>`).join('')}</div>`}
 
 $('#home').addEventListener('click',e=>{if(e.target.closest('.hb-search'))setTimeout(()=>{const q=$('#q');q.value='';q.focus()},60)});
 $('#home').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.cont){contGo();return}
  if(b.dataset.hsay)say(P[b.dataset.hsay][2]);
  if(b.dataset.hbig)showBig(P[b.dataset.hbig]);
  if(b.dataset.hstar){const i=+b.dataset.hstar;stars.has(i)?stars.delete(i):stars.add(i);store.set('pj-stars',[...stars]);homeRender();render()}
@@ -2163,16 +2165,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#askSheet').hid
 /* ---------- learn ---------- */
 const LP=store.get('pj-learn',{});
 const tagless=s=>String(s||'').replace(/<[^>]+>/g,'');
-function chunk(a,n){const o=[];for(let i=0;i<a.length;i+=n)o.push(a.slice(i,i+n));return o}
-function dedupe(a){const s=new Set();return a.filter(x=>{const k=x.ro.toLowerCase();if(s.has(k))return false;s.add(k);return true})}
-function chunkM(a,n){const c=chunk(a,n);if(c.length>1&&c[c.length-1].length<4)c[c.length-2]=c[c.length-2].concat(c.pop());return c}
-function pItems(scs){return dedupe(P.filter(p=>scs.includes(p[0])&&!/___/.test(p[1])).map(p=>({ro:p[1],jp:p[2],en:p[3],hook:p[4],say:p[2],sc:p[0],rs:p[5]||[]})))}
-function bItems(scs,l){return BANK.filter(b=>scs.includes(b[1])&&b[0]===l&&!/^[一二三四五六七八九十百千万]+$/.test(b[3])).map(b=>({ro:b[2],jp:b[3],en:b[4],hook:'',say:b[3],sc:b[1]}))}
-function phrasePath(id,name,jp,scs,intro){const L=[];
- chunkM(pItems(scs),5).forEach((c,i)=>L.push({t:'Key phrases '+(i+1),items:c}));
- [['E','Everyday'],['M','Next step'],['H','Challenge']].forEach(([l,n])=>{const cs=chunkM(shuf2(dedupe(bItems(scs,l)),id+l),6).filter(c=>c.length>=3);cs.forEach((c,i)=>L.push({t:n+(cs.length>1?' '+(i+1):''),items:c}))});
- return {id,name,jp,intro,lessons:L}}
-function shuf2(a,seed){let h=0;for(const c of seed)h=(h*31+c.charCodeAt(0))>>>0;a=a.slice();for(let i=a.length-1;i>0;i--){h=(h*1103515245+12345)>>>0;const j=h%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 function nItem(v,yen){const ro=roN(v)+(yen?' en':''),jp=kjN(v)+(yen?'円':'');let hook='';
  if(v===4)hook='4 is <b>yon</b> (shi sounds like “death”).';else if(v===7)hook='7 is <b>nana</b> (you’ll also hear shichi).';else if(v===9)hook='9 is <b>kyū</b> (you’ll also hear ku).';
  if(/sanbyaku|roppyaku|happyaku/.test(ro))hook='Sound change: 300 <b>sanbyaku</b>, 600 <b>roppyaku</b>, 800 <b>happyaku</b>.';if(/sanzen|hassen/.test(ro))hook='Sound change: 3,000 <b>sanzen</b>, 8,000 <b>hassen</b>.';
@@ -2180,48 +2172,289 @@ function nItem(v,yen){const ro=roN(v)+(yen?' en':''),jp=kjN(v)+(yen?'円':'');le
  if(v>10&&v<100&&!hook){const t=Math.floor(v/10),u=v%10;hook='Say the tens, then the units: <b>'+(t>1?roN(t)+' ':'')+'jū</b> ('+t*10+')'+(u?' + <b>'+roN(u)+'</b> ('+u+')':'')+'.'}
  return {ro,jp,en:yen?'¥'+v.toLocaleString('en'):String(v),hook,say:String(v)+(yen?'円':'')}}
 function cItem(c,n,what,one){const ro=ctRo(c,n);return {ro,jp:ctJp(c,n),en:n+' '+(n===1&&one?one:what),hook:c==='tsu'?'Native Japanese counting for things: hitotsu to tō (10). Works for most objects when you don’t know the counter.':isIrr(c,n)?'Irregular: <b>'+ro+'</b>'+(ctNaive(c,n)?', not '+ctNaive(c,n):''):tagless(CT[c].why).split('.')[0]+'.',say:ctJp(c,n)}}
-function wordPath(id,name,jp,cats,intro){const L=[];for(const [l,ln] of [['E','Easy'],['M','Medium'],['H','Hard']]){const it=VOCAB.filter(v=>v[0]===l&&cats.includes(v[1])).map(v=>({ro:v[2],jp:v[3],en:v[4],hook:v[6]?tagless(exLine(v[6],0))+' = '+tagless(exLine(v[8],0)):'',say:v[3]}));chunkM(it,6).filter(x=>x.length>=3).forEach((c,i,a)=>L.push({t:ln+(a.length>1?' '+(i+1):''),items:c}))}return {id,name,jp,intro,lessons:L}}
-/* hiragana: each lesson is one row; quiz shows the kana and asks for its sound */
 const KANA={a:'あa いi うu えe おo',k:'かka きki くku けke こko',s:'さsa しshi すsu せse そso',t:'たta ちchi つtsu てte とto',n:'なna にni ぬnu ねne のno',h:'はha ひhi ふfu へhe ほho',m:'まma みmi むmu めme もmo',y:'やya ゆyu よyo',r:'らra りri るru れre ろro',w:'わwa をwo んn',g:'がga ぎgi ぐgu げge ごgo',z:'ざza じji ずzu ぜze ぞzo',d:'だda ぢji づzu でde どdo',b:'ばba びbi ぶbu べbe ぼbo',p:'ぱpa ぴpi ぷpu ぺpe ぽpo'};
 const KHOOK={あ:'An apple with a stalk: “a”',い:'Two eels side by side: “ee”',う:'A face looking up going “oo”',え:'An exotic bird: “eh”',お:'A golfer swinging: “oh!”',か:'A cutting blade, ka-chop',き:'A key: “ki”',く:'A cuckoo’s beak: “ku”',け:'A keg on its side: “ke”',こ:'Two co-pilots in a row: “ko”',さ:'A samurai’s sash: “sa”',し:'A fish hook: “she”',す:'A swing seat: “su”',そ:'A zig-zag sewing line: “so”',つ:'A tsunami wave: “tsu”',の:'A no-entry sign: “no”',ひ:'A big grin: “hee hee”',ふ:'Mount Fuji: “fu”',へ:'A hill: “he”',め:'An eye: “me” (meh)',も:'A fishing hook with extra bait: more',ん:'A curvy “n”'};
-function kanaPath(id,name,rows,intro){return {id,name,jp:'ひらがな',intro,lessons:rows.map(r=>({t:'Hiragana '+KANA[r].split(' ')[0][0]+' row',items:KANA[r].split(' ').map(x=>({ro:x[0],jp:x[0],en:x.slice(1),hook:KHOOK[x[0]]||'',say:x[0]}))}))}}
-const PATHS=[
- phrasePath('basics','Basics & thanks','基本',['basics','thanks','help'],'The handful of words you’ll use a hundred times a day: excuse me, please, thank you, and how to get help.'),
- phrasePath('talk','Small talk','世間話',['talk'],'What strangers ask you, like where you’re from or if you speak Japanese, and easy answers back.'),
- phrasePath('food','Restaurants','食事',['food','izakaya'],'Get seated as a group of 6, order, ask about food, and pay. Izakaya phrases come in later lessons.'),
- {id:'num',name:'Numbers',jp:'数字',intro:'Start with 1 to 10, build up to prices, then learn the counters for people, things, bottles and glasses.',lessons:[
-  {t:'1 to 10',items:[1,2,3,4,5,6,7,8,9,10].map(v=>nItem(v))},
-  {t:'11 to 99',items:[11,14,17,20,25,36,48,59,73,99].map(v=>nItem(v))},
-  {t:'Hundreds',items:[100,200,300,400,500,600,700,800,900].map(v=>nItem(v))},
-  {t:'Thousands',items:[1000,2000,3000,5000,8000,1500,2800].map(v=>nItem(v))},
-  {t:'Prices',items:[[500],[980],[1200],[3800],[10000],[15000],[24800]].map(([v])=>nItem(v,true))},
-  {t:'Things: -tsu',items:[1,2,3,4,5,6,8,10].map(n=>cItem('tsu',n,n>1?'things':'thing'))},
-  {t:'People: -nin',items:[1,2,3,4,5,6,8,10].map(n=>cItem('nin',n,n>1?'people':'person'))},
-  {t:'Bottles & glasses',items:[...[1,2,3,6,8,10].map(n=>cItem('hon',n,n>1?'bottles':'bottle')),...[1,2,3,6,8,10].map(n=>cItem('hai',n,n>1?'glasses':'glass'))]},
-  {t:'Flat & small things',items:[...[1,2,3,4].map(n=>cItem('mai',n,n>1?'tickets':'ticket')),...[1,4,6].map(n=>cItem('ko',n,'eggs','egg'))]},
-  {t:'Ordering for 6',items:[cItem('nin',6,'people'),cItem('hai',6,'glasses of beer'),cItem('hon',2,'bottles of sake'),cItem('tsu',6,'dishes (6 of these)'),cItem('hai',3,'glasses of water'),cItem('hon',6,'skewers'),nItem(8400,true)]},
-  {t:'Time',items:[...[1,4,7,9,12].map(n=>cItem('ji',n,"o’clock")),...[1,3,5,10,30].map(n=>cItem('fun',n,'minutes','minute'))]}]},
- {id:'words',name:'Words',jp:'単語',intro:'Single words by topic: objects, food, verbs, describing words and more. Easy ones first.',lessons:(()=>{const L=[];
-  for(const [l,ln] of [['E','Easy'],['M','Medium'],['H','Hard']])for(const [c,cn] of CATS.slice(1)){const it=VOCAB.filter(v=>v[0]===l&&v[1]===c).map(v=>({ro:v[2],jp:v[3],en:v[4],hook:v[6]?tagless(exLine(v[6],0))+' = '+tagless(exLine(v[8],0)):'',say:v[3]}));const cs=chunk(it,7).filter(x=>x.length>=3);cs.forEach((x,i)=>L.push({t:cn+' · '+ln+(cs.length>1?' '+(i+1):''),items:x}))}
-  return L})()},
- phrasePath('go','Getting around','交通',['go'],'Trains, the Shinkansen, IC cards, taxis and asking the way.'),
- phrasePath('shop','Shopping','買い物',['shop','clothes','bakery'],'Asking prices, trying things on, sizes, paying, and the konbini and bakery.'),
- phrasePath('hotel','Hotel & onsen','宿',['hotel','onsen'],'Check-in, ryokan life, the bill, and onsen manners.'),
- phrasePath('temple','Temples & sights','寺',['temple'],'Photos, entrance fees, charms, temple stamps and shoes off.'),
- phrasePath('ask','Directions','道',['ask'],'Ask the way, how far, which bus or platform, and say you’re lost.'),
- phrasePath('sick','Health & emergencies','病院',['sick'],'Say what hurts, find a pharmacy or hospital, and call for help.'),
- phrasePath('weather','Weather & seasons','天気',['weather'],'Hot, cold, rain, typhoons, cherry blossom and autumn leaves.'),
- phrasePath('feel','Feelings','気持ち',['feel'],'Say what you like, how you feel, and that you want to come back.'),
- wordPath('wobj','Everyday things','物',['obj'],'Single words for things around you, from keys to tickets.'),
- wordPath('wfood','Food words','食べ物',['food'],'Single words for food and drink.'),
- wordPath('wverb','Action words','動詞',['verb'],'Verbs: go, eat, buy, see and more.'),
- wordPath('wadj','Describing words','形容詞',['adj'],'Big, small, hot, cheap, and colours.'),
- wordPath('wpeople','People & body','人',['people'],'Family, people and parts of the body.'),
- wordPath('wplace','Places & questions','場所',['place','qw'],'Places in town plus who, what, where, when.'),
- kanaPath('kana1','Hiragana 1',['a','k','s','t'],'Your first hiragana: the vowels and the K, S and T rows.'),
- kanaPath('kana2','Hiragana 2',['n','h','m','y','r','w'],'The N, H, M, Y, R and W rows, and ん.'),
- kanaPath('kana3','Hiragana 3',['g','z','d','b','p'],'Add the two dots and the circle: G, Z, D, B and P sounds.')];
-PATHS.forEach(p=>p.lessons.forEach((l,i)=>l.id=p.id+':'+i));
+/* ---------- the learning path ----------
+   8 stages + 2 side tracks. "@id|name|jp|intro" starts a stage; each lesson line is "unit|title|item|item…".
+   Items are romaji keys into P, VOCAB or BANK. #5 = number, ¥500 = price, "=tsu 2 things" = counter.
+   A lesson's saved progress is keyed by stage + title, so RENAMING A TITLE LOSES ITS PROGRESS (reordering is safe).
+   Units are the Adventure topics: each province trains one unit (CITIES.train). Classic shows stages, Adventure shows units. */
+const CURR=`@s1|First words|基本|Say hello, thank people, ask for things, and get help. Start here.
+basics|Hello and goodbye|konnichiwa|ohayō gozaimasu|konbanwa|oyasumi nasai|sayōnara|mata ne
+basics|Please, thanks and sorry|Sumimasen|Arigatō gozaimasu|dōmo|dōzo|gomen nasai|Hai / Iie|Daijōbu desu
+basics|Pointing and asking|toire|Kore o kudasai|Ikura desu ka|Toire wa doko desu ka|Sore wa nan desu ka
+basics|When you don’t understand|Wakarimashita / Wakarimasen|Mō ichido onegaishimasu|Yukkuri onegaishimasu|Nihongo wa chotto…|Sumimasen, eigo wa wakarimasu ka|Kaite moraemasu ka
+basics|Emergency help|tasukete!|kōban|byōin|Kyūkyūsha o yonde kudasai|Keisatsu o yonde kudasai|Guai ga warui desu
+basics|Quick replies|Sō desu|Sō desu ka|Ii desu ne|Ii desu yo|Chigaimasu|Daijōbu desu ka|Chotto matte kudasai
+basics|Asking about Japanese|Dō iu imi desu ka|Nihongo de nan to iimasu ka|Eigo o hanaseru hito wa imasu ka|Kanji ga yomemasen|Nihongo o benkyō shite imasu
+basics|Thanking people warmly|Go-shinsetsu ni arigatō gozaimasu|Hontō ni tasukarimashita|Osewa ni narimashita|Ki o tsukete|Ōkini|Kyō wa hontō ni arigatō gozaimashita|Minasan no okage de tanoshikatta desu
+@s2|Numbers and money|数字|Count to ten, understand prices, and use the right counter for people, plates and drinks.
+num|1 to 5|#1|#2|#3|#4|#5
+num|6 to 10|#6|#7|#8|#9|#10
+num|One thing to five things|=tsu 1 thing|=tsu 2 things|=tsu 3 things|=tsu 4 things|=tsu 5 things
+num|Six things to ten things|=tsu 6 things|=tsu 7 things|=tsu 8 things|=tsu 9 things|=tsu 10 things
+num|Counting people|=nin 1 person|=nin 2 people|=nin 3 people|=nin 4 people|=nin 5 people|=nin 6 people|=nin 8 people|=nin 10 people
+num|11 to 99|#11|#14|#17|#20|#25|#36|#48|#59|#73|#99
+num|Hundreds|#100|#200|#300|#400|#500|#600|#700|#800|#900
+num|Thousands|#1000|#2000|#3000|#4000|#5000|#8000|#1500|#2800
+num|Prices|en|¥500|¥980|¥1200|¥3800|¥10000|¥15000|¥24800
+num|Bottles|=hon 1 bottle|=hon 2 bottles|=hon 3 bottles|=hon 6 bottles|=hon 8 bottles|=hon 10 bottles
+num|Glasses|=hai 1 glass|=hai 2 glasses|=hai 3 glasses|=hai 6 glasses|=hai 8 glasses|=hai 10 glasses
+num|Tickets and eggs|=mai 1 ticket|=mai 2 tickets|=mai 3 tickets|=mai 4 tickets|=ko 1 egg|=ko 4 eggs|=ko 6 eggs
+num|Hours|ima|han|=ji 1 o’clock|=ji 4 o’clock|=ji 7 o’clock|=ji 9 o’clock|=ji 12 o’clock|Ima nan-ji desu ka
+num|Minutes|=fun 1 minute|=fun 3 minutes|=fun 5 minutes|=fun 10 minutes|=fun 30 minutes
+num|Ordering for six|=nin 6 people|=hai 6 glasses of beer|=hon 2 bottles of sake|=tsu 6 dishes (6 of these)|=hai 3 glasses of water|=hon 6 skewers|¥8400
+@s3|Eating out|食事|Get a table, order, eat and pay, then handle an izakaya night.
+food|Getting a table|Roku-nin desu|Roku-nin, hairemasu ka|Roku-nin de yoyaku shite imasu|Dono gurai machimasu ka|Tēburu-seki wa arimasu ka|Kin’en-seki onegaishimasu
+food|Menu and water|mizu|ocha|ohashi|Menyū o onegaishimasu|Mizu o onegaishimasu|Eigo no menyū wa arimasu ka|Omizu muttsu onegaishimasu
+food|Ordering|Chūmon ii desu ka|Kore to kore o onegaishimasu|Kore o muttsu onegaishimasu|Osusume wa nan desu ka|Kore wa nan desu ka|Mada kimete imasen
+food|Table manners|oishii|Itadakimasu / Oishii desu!|Gochisōsama deshita|Totemo oishikatta desu|Oishii ryōri o arigatō gozaimashita|Torizara o onegaishimasu|Ohashi o mō hitotsu onegaishimasu
+food|Paying the bill|Okaikei onegaishimasu|Kādo de ii desu ka|Okaikei wa betsubetsu ni dekimasu ka|Mochikaeri dekimasu ka
+food|Meat and fish|niku|gyūniku|butaniku|toriniku|sakana|ebi|Kono ryōri ni niku wa haitte imasu ka
+food|Rice, sides and set meals|gohan|yasai|tamago|teishoku|ōmori|okawari|Gohan no okawari onegaishimasu|Ōmori ni dekimasu ka
+food|Spicy, sweet and allergies|karai|amai|Kore wa karai desu ka|Ebi arerugī ga arimasu|Arerugī ga arimasu
+food|Ordering drinks|nama|haibōru|mō ippai|Bīru o mō ippai onegaishimasu|Haibōru o futatsu onegaishimasu|Ūron-cha o onegaishimasu|Non-arukōru wa arimasu ka
+food|Izakaya favourites|kanpai|edamame|karaage|yakitori|Toriaezu nama, muttsu!|Yakitori moriawase o onegaishimasu|Nomihōdai wa arimasu ka
+food|Yakiniku|tan|karubi|Tare de onegaishimasu|Shio de onegaishimasu|Tare to shio, dochira ga osusume?|Ami o kōkan shite moraemasu ka|Kono niku wa dono gurai yakeba ii desu ka
+food|Sake|nihonshu|Nihonshu no osusume wa?|Atsukan de onegaishimasu|Reishu de onegaishimasu|Amari amakunai nihonshu wa arimasu ka|Kono chihō no jizake wa arimasu ka
+food|Finding the best dish|Kyō no teishoku wa nan desu ka|Ninki no menyū wa dore desu ka|Kono mise de ichiban ninki na no wa nan desu ka|Hiroshima-fū okonomiyaki o muttsu onegaishimasu
+food|Bookings and seats|Yoru shichi-ji ni roku-nin de yoyaku shitai desu|Roku-nin desu ga, issho ni suwaremasu ka|Zashiki demo ii desu|Rasuto ōdā desu|Nomihōdai no rasuto ōdā wa nan-ji desu ka
+food|Sorting out problems|Kore wa chūmon shite imasen|Chūmon shita mono ga mada kite imasen|Hi ga tsuyoi node, yowaku dekimasu ka|Mō sukoshi ato de chūmon shimasu
+@s4|Getting around|交通|Ask the way, find your platform, and take trains, buses and taxis.
+ask|Left, right and straight on|migi|hidari|massugu|Migi desu ka, hidari desu ka
+ask|Asking the way|eki|Eki wa doko desu ka|Koko kara tōi desu ka|Aruite ikemasu ka|Chikaku ni konbini wa arimasu ka
+ask|When you’re lost|Michi ni mayoimashita|Chizu de oshiete kudasai|Chizu de oshiete moraemasu ka|Sumimasen, michi o oshiete moraemasu ka|Koko kara aruite nan-pun gurai desu ka
+go|At the station|densha|kippu|iriguchi|deguchi|Kippu uriba wa doko desu ka|Kōin rokkā wa doko desu ka|Suica ni chāji shitai desu
+go|Catching your train|Nan-bansen desu ka|Kono densha wa Hiroshima ni ikimasu ka|Kono densha wa Ōsaka ni tomarimasu ka|Kono densha wa Fukui ni tomarimasu ka|Tsugi no densha wa nan-ji desu ka
+go|Changes, delays and last trains|chikatetsu|Norikae wa doko desu ka|Shūden wa nan-ji desu ka|Densha ga okurete imasu
+go|The shinkansen|Shinkansen no noriba wa doko desu ka|Hiroshima made no kippu o roku-mai kudasai|Jiyūseki wa nan-gōsha desu ka|Shinkansen no shitei-seki o roku-seki onegaishimasu|Hiroshima made, shinkansen no shiteiseki o roku-mai onegaishimasu
+go|Buses and exits|basu-tei|kita|minami|Kono basu wa eki ni ikimasu ka|Basu wa ushiro kara noru n desu ka|Higashi-guchi wa dochira desu ka
+go|Taxis|Takushī noriba wa doko desu ka|Roku-nin desu. Ni-dai onegaishimasu|Toranku ni nimotsu o onegaishimasu|Kono jūsho made itte moraemasu ka|Koko de ii desu|Koko de tomete kudasai
+@s5|Shopping|買い物|Ask prices, pay, find your size, and shop at the konbini and bakery.
+shop|Asking the price|nedan|takai|yasui|Kore wa ikura desu ka|Motto yasui no wa arimasu ka|Zeikomi desu ka
+shop|Paying at the till|reji|genkin|Kādo de onegaishimasu|Suica de onegaishimasu|Fukuro wa daijōbu desu|Pointo kādo wa arimasen
+shop|Looking around|omiyage|uriba|Miteiru dake desu|Omiyage o sagashite imasu|Kore o mite mo ii desu ka|Kore ni shimasu
+shop|Colours|kuro|shiro|aka|ao|midori|kiiro|Kuro wa arimasu ka|Hoka no iro wa arimasu ka
+shop|Sizes|ōkii|chiisai|saizu|Hoka no saizu wa arimasu ka|Emu saizu wa arimasu ka|Mō sukoshi ōkii no wa arimasu ka|Mō hito-saizu chiisai no wa arimasu ka
+shop|Trying on clothes|fuku|bōshi|Shichakushitsu wa doko desu ka|Shichaku shite mo ii desu ka|Chotto ōkii desu|Kono jaketto wa sentaku dekimasu ka|Susoage shite moraemasu ka
+shop|Shoes that fit|kutsu|kutsushita|kitsui|yurui|Haite mo ii desu ka|Chotto kitsui desu / Chōdo ii desu|Nijūhachi senchi wa arimasu ka
+shop|Choosing walking shoes|Wōkingu shūzu o sagashite imasu|Habahiro no kutsu wa arimasu ka|Kono kutsu de takusan arukemasu ka|Kono kutsu no nijūhachi senchi wa arimasu ka|Kono kutsu wa sēru desu ka|Nijūroku-ten-go senchi
+shop|At the konbini|onigiri|bentō|fukuro|Atatamete kudasai|Atatamete moraemasu ka|Supūn o onegaishimasu|Ohashi wa irimasen
+shop|At the bakery|pan|meron pan|Karē pan wa doko desu ka|Yakitate wa dore desu ka|Kore wa nan no pan desu ka|Kore o futatsu kudasai|Torei to tongu wa doko desu ka
+shop|Fresh bread and best-before dates|Yakitate wa nan-ji ni demasu ka|Kono naka de ichiban ninki no pan wa dore desu ka|Kono pan wa ashita made daijōbu desu ka|Shōmi kigen wa itsu made desu ka
+shop|Gifts and wrapping|Purezento yō ni tsutsunde moraemasu ka|Betsubetsu ni tsutsunde kudasai|Fukuro o wakete kudasai|Kono mise de ichiban ninki no omiyage wa?|Kono chiiki no meibutsu wa nan desu ka
+shop|Tax-free, exchanges and shipping|Menzei dekimasu ka|Menzei no tetsuzuki wa doko de dekimasu ka|Kōkan dekimasu ka|Kore no betsu no iro o misete moraemasu ka|Kaigai ni okuru koto wa dekimasu ka
+@s6|Hotel and onsen|宿|Check in, ask for what you need, and enjoy the baths without worry.
+hotel|Checking in|furonto|kagi|heya|Chekku-in onegaishimasu|Heya o mittsu yoyaku shite imasu
+hotel|Your room|kaidan|erebētā|Heya wa nan-gai desu ka|Wai-fai no pasuwādo wa?|Taoru o mō sukoshi onegaishimasu|Koin randorī wa arimasu ka
+hotel|Breakfast and checking out|chōshoku|Chōshoku wa nan-ji kara desu ka|Chōshoku wa doko desu ka|Chekkuauto wa nan-ji desu ka|Chekkuauto onegaishimasu|Chekkuauto o osoku dekimasu ka
+hotel|Luggage and taxis|nimotsu|Nimotsu o azukatte moraemasu ka|Chekku-in no mae ni nimotsu o azukeraremasu ka|Takuhaibin de nimotsu o okuritai desu|Takushī o yonde moraemasu ka
+hotel|Onsen words|yu|otoko|onna|rotenburo|taoru|sekken|Otoko-yu wa dochira desu ka|Rotenburo wa doko desu ka
+hotel|Using the baths|Taoru wa arimasu ka|Sekken wa arimasu ka|Nan-ji made hairemasu ka|Nyūyokuryō wa ikura desu ka|Kichōhin rokkā wa arimasu ka|Taoru wa yubune ni irenaide kudasai|Mizugi wa kinshi desu
+hotel|Tattoos and private baths|Tatū ga arimasu ga, daijōbu desu ka|Tatū kabā shīru wa arimasu ka|Tatū ga atte mo haireru onsen wa arimasu ka|Kashikiri buro wa arimasu ka|Kashikiri buro o ichi-jikan yoyaku shitai desu
+hotel|Problems with your room|Kagi o nakushimashita|Oyu ga demasen|Eakon ga tsukimasen|Heya ni wasuremono o shimashita
+hotel|Special requests|Heya o tonari dōshi ni dekimasu ka|Yukata no saizu o kaete moraemasu ka|Heya o sōji shinakute mo ii desu|Chikaku ni oishii izakaya wa arimasu ka
+@s7|People and sights|世間話|Chat with locals, share how you feel, and visit temples.
+talk|Meeting someone|Hajimemashite|O-namae wa?|Yoroshiku onegaishimasu|Dochira kara desu ka|Kono atari no kata desu ka
+talk|Talking about your trip|Ryokō de kimashita|Iie, ryokō-chū desu|Tomodachi to roku-nin de kite imasu|Tomodachi to roku-nin de ryokō shite imasu|Mata Nihon ni kimashita|Nihon wa nan-kai-me desu ka
+talk|Keeping the chat going|Sukoshi dake hanasemasu|O-shigoto wa nan desu ka|Nihon ga daisuki desu|Nihon no tabemono ga daisuki desu|Totemo tanoshii desu!
+talk|Saying goodbye|Ohanashi dekite ureshikatta desu|Totemo tanoshikatta desu|Mata kimasu!|Mata Nihon ni kitai desu|Tanoshinde kudasai|Osaki ni shitsurei shimasu
+feel|Likes and reactions|Kore ga suki desu|Amari suki ja nai desu|Sugoi desu ne|Zannen desu
+feel|How you feel|Tsukaremashita|Onaka ga sukimashita|Kinchō shite imasu|Mata kitai desu
+weather|Hot and cold days|atsui|samui|Kyō wa atsui desu ne|Samui desu ne|Mushiatsui desu
+weather|Rain, sun and seasons|Ii tenki desu ne|Ashita wa ame desu ka|Kasa o kashite kudasai|Taifū ga kimasu ka|Sakura wa itsu sakimasu ka|Kōyō ga kirei desu ne
+temple|Visiting a temple|Nyūjōryō wa ikura desu ka|Nan-ji ni shimarimasu ka|Nan-ji made desu ka|Kutsu o nugu hitsuyō ga arimasu ka|Eigo no panfuretto wa arimasu ka
+temple|Charms, stamps and photos|Omamori wa doko de kaemasu ka|Omikuji wa doko desu ka|Goshuin o onegaishimasu|Shashin o totte mo ii desu ka|Shashin o totte moraemasu ka|Kirei desu ne
+@s8|Health and problems|病院|Say what hurts, find a pharmacy, and sort out lost things.
+sick|Where it hurts|atama|onaka|Atama ga itai desu|Onaka ga itai desu|Netsu ga arimasu
+sick|Pharmacy and hospital|kusuri|yakkyoku|Kusuriya wa doko desu ka|Kusuriya wa arimasu ka|Kono kusuri wa doko de kaemasu ka|Byōin wa doko desu ka
+sick|Lost and left behind|saifu|kasa|Saifu o nakushimashita|Densha ni kasa o wasuremashita
+sick|Phone and battery|sumaho|jūdenki|Jūden dekimasu ka|Sumaho no jūden ga kiresō desu
+@bank|Word bank|単語|More words by theme. Dip in whenever you like.
+words|Days and times of day|kyō|ashita|kinō|asa|hiru|yoru
+words|Weeks and schedules|shūmatsu|raishū|sengetsu|maiasa|gozen|gogo
+words|Question words|nani / nan|doko|itsu|dare|dōshite|dō yatte|dochira-sama
+words|How many, how long|ikura|ikutsu|nan-nin|nan-mai|nan-ji|nan-yōbi|dono gurai|ichi-jikan
+words|This, that and which|kore|sore|are|dore|dochira
+wverb|Coming and going|iku|kuru|aruku|kaeru|hairu|deru
+wverb|Eating, buying and making|taberu|nomu|kau|harau|sagasu|tsukuru|tsukau
+wverb|Seeing, hearing and speaking|miru|kiku|hanasu|yomu|kaku|wakaru
+wverb|Everyday routine|okiru|neru|yasumu|tsukareru|suru|aru|iru
+wverb|Trains and waiting|noru|oriru|norikaeru|okureru|matsu|mayou
+wverb|Choosing, losing and forgetting|erabu|kimeru|wasureru|nakusu|tasukaru
+wverb|Useful services|azukeru|tsutsumu|kōkan suru|yoyaku suru|annai suru|shōkai suru
+wobj|What you wear and carry|shatsu|zubon|megane|tokei|kaban|okane|chizu
+wobj|In the room|isu|tsukue|mado|doa
+wobj|Handy things|kami|hon|pen|denchi|sara|koppu|hōchō
+wobj|Papers and signs|ryōshūsho|shōmeisho|yoyaku-hyō|kinshi|keitai|kōin rokkā
+wobj|Japanese crafts|furoshiki|noren|tenugui|sensu
+wfood|Meals and drinks|asagohan|bangohan|kōhī|bīru|osake|kudamono|ringo
+wfood|Seasonings|shio|shōyu|satō|dashi|yakumi|wasabi-nuki
+wfood|Seafood and noodles|sushi|kani|kaisen|men|tori|shun
+wfood|Izakaya sides|tsukemono|tebasaki|nankotsu|hiyayakko|jizake
+wadj|Good, bad, old and new|ii|warui|atarashii|furui|hayai|osoi
+wadj|Temperature and distance|tsumetai|atatakai|chikai|tōi
+wadj|Places and mood|kirei|shizuka|nigiyaka|omoshiroi|tanoshii|isogashii
+wadj|People and feelings|shinsetsu|teinei|kowai|abunai|natsukashii|mezurashii
+wadj|Handy or crowded|benri|fuben|konde iru|suite iru
+wpeople|Family and friends|hito|tomodachi|watashi|kodomo|kazoku|tsuma|otto
+wpeople|The body|me|te|ashi|kata|nodo
+wpeople|People you’ll meet|tenin|kyaku|okyakusama|untenshu
+wplace|Around town|mise|hoteru|ryokan|michi|kado|shōtengai
+wplace|Useful places|ginkō|kōen|jinja|otera|kūkō
+wplace|Stations and streets|kaisatsu|hōmu|noriba|shingō|kōsaten`;
+const UNAME={basics:['Basics & thanks','基本'],talk:['Small talk','世間話'],food:['Restaurants','食事'],num:['Numbers','数字'],words:['Time & question words','時'],go:['Trains, buses & taxis','交通'],shop:['Shopping','買い物'],hotel:['Hotel & onsen','宿'],temple:['Temples & sights','寺'],ask:['Directions','道'],sick:['Health & emergencies','病院'],weather:['Weather & seasons','天気'],feel:['Feelings','気持ち'],wobj:['Everyday things','物'],wfood:['Food words','食べ物'],wverb:['Action words','動詞'],wadj:['Describing words','形容詞'],wpeople:['People & body','人'],wplace:['Places','場所'],kana1:['Hiragana 1','ひらがな'],kana2:['Hiragana 2','ひらがな'],kana3:['Hiragana 3','ひらがな'],kata:['Katakana','カタカナ']};
+const PATHS=(()=>{const nk=s=>s.toLowerCase().replace(/[!?]+$/,'').trim(),R={},add=x=>{const k=nk(x.ro);if(!R[k])R[k]=x};
+ P.forEach(p=>{if(!/___/.test(p[1]))add({ro:p[1],jp:p[2],en:p[3],hook:p[4],say:p[2],sc:p[0],rs:p[5]||[]})});
+ VOCAB.forEach(v=>add({ro:v[2],jp:v[3],en:v[4],hook:v[6]?tagless(exLine(v[6],0))+' = '+tagless(exLine(v[8],0)):'',say:v[3]}));
+ BANK.forEach(b=>add({ro:b[2],jp:b[3],en:b[4],hook:'',say:b[3],sc:b[1]}));
+ const item=k=>{if(k[0]==='#')return nItem(+k.slice(1));if(k[0]==='¥')return nItem(+k.slice(1),true);if(k[0]==='='){const m=k.match(/^=(\w+) (\d+) (.*)$/);return cItem(m[1],+m[2],m[3])}return R[nk(k)]};
+ const out=[];let no=0;
+ CURR.split('\n').forEach(l=>{const f=l.split('|');if(l[0]==='@'){const id=f[0].slice(1);out.push({id,name:f[1],jp:f[2],intro:f[3],no:/^s\d/.test(id)?++no:0,lessons:[]});return}
+  const p=out[out.length-1];p.lessons.push({id:p.id+'.'+f[1].toLowerCase().replace(/[^a-z0-9]+/g,'-'),u:f[0],t:f[1],items:f.slice(2).map(item).filter(Boolean)})});
+ const kl=(rows,u,ka)=>rows.map((r,i)=>{const it=KANA[r].split(' ').map(x=>{const h=x[0],c=ka?String.fromCharCode(h.charCodeAt(0)+96):h;return {ro:c,jp:c,en:x.slice(1),hook:ka?'Same sound as hiragana '+h+'.':KHOOK[h]||'',say:c}});return {id:u+':'+i,u,t:(ka?'Katakana ':'Hiragana ')+it[0].ro+' row',items:it}});
+ const r1=['a','k','s','t'],r2=['n','h','m','y','r','w'],r3=['g','z','d','b','p'];
+ out.splice(out.length-1,0,{id:'kana',name:'Kana',jp:'かな',intro:'Read hiragana first, then katakana, one row at a time.',no:0,lessons:[...kl(r1,'kana1'),...kl(r2,'kana2'),...kl(r3,'kana3'),...kl([...r1,...r2,...r3],'kata',1)]});
+ return out})();
+PATHS.forEach(p=>p.lessons.forEach((l,i)=>{l.sp=p.id;l.si=i}));
+const ALLL=PATHS.flatMap(p=>p.lessons);
+const UNITS=[...new Set(ALLL.map(l=>l.u))].map(u=>{const L=ALLL.filter(l=>l.u===u);L.forEach((l,i)=>l.ui=i);return {id:u,name:UNAME[u][0],jp:UNAME[u][1],intro:L[0].sp==='bank'||L[0].sp==='kana'?PATHS.find(p=>L[0].sp===p.id).intro:'Lessons from '+PATHS.find(p=>L[0].sp===p.id).name+'.',lessons:L}});
+/* topic practice for Adventure trails: a mixed round from the lessons already opened in one unit */
+const MIXP={id:'mix',name:'Journey',jp:'',intro:'',u:null,lessons:[]};
+const findP=id=>id==='mix'?MIXP:PATHS.find(p=>id===p.id)||UNITS.find(p=>p.id===id);
+function mixFill(u){const U=findP(u),op=U.lessons.filter(l=>LP[l.id]!=null),L=op.length?op:U.lessons.slice(0,2);MIXP.u=u;MIXP.lessons=[{id:'mix:0',u,t:'Practice · '+U.name,items:shuf(L.flatMap(l=>l.items)).slice(0,8)}]}
+function mixGo(u){mixFill(u);LS.path='mix';LS.les=0;LS.mode='quiz';const p=MIXP;LS.qs=lQs(p,p.lessons[0]);LS.qt=LS.t0=Date.now();LS.tot=LS.qs.length;LS.n=0;LS.score=0;LS.ans=null;LS.typed='';LS.wrong=[];LS.gain=null;location.hash='learn';learnRender();window.scrollTo({top:0})}
+const trL=()=>{const l=(findP(LS.path)||{lessons:[]}).lessons[LS.les];return l&&l.sp?{path:l.sp,les:l.si}:{path:LS.path||'',les:LS.les}};
+/* a missed question comes back once at the end of the lesson, asked a different way. It does not change the score */
+function lAgain(q){if(q.again||LS.qs.some(x=>x.again&&x.it===q.it))return;const p=findP(LS.path),l=p.lessons[LS.les],ty=q.ty!=='en2jp'&&!/[\/(]/.test(q.it.en)?'en2jp':'jp2en';try{LS.qs.push(Object.assign(lMk(ty,q.it,l.items,p.lessons.flatMap(x=>x.items)),{again:1}))}catch(e){}}
+/* passing a lesson puts its items in the review deck, first due three days later */
+function srsLearn(items){items.forEach(it=>{const a=(it.ro+'|'+it.en).slice(0,160),b=(it.en+'|'+it.ro).slice(0,160);if(!SRS.c[a]&&!SRS.c[b])SRS.c[a]={q:it.ro,a:it.en,t:'en',jp:it.jp||'',h:it.hook||'',b:1,d:dayN()+3}});srsSave()}
+/* Continue: the next lesson in the stage you were last in, else the first unfinished one */
+function contNext(){const S=PATHS.filter(p=>p.no),nx=p=>p?p.lessons.findIndex(l=>!ldone(l)):-1,last=S.find(p=>p.id===store.get('kr-lastp',''));if(nx(last)>=0)return {p:last,i:nx(last)};const p=S.find(p=>nx(p)>=0);return p?{p,i:nx(p)}:null}
+function contHTML(){const c=contNext();if(!c)return '';const any=ALLL.some(ldone);return `<button class="lcont" data-cont="1"><span><small>${any?'Continue':'Start here'} · Stage ${c.p.no}, ${c.p.name}</small><b>${c.p.lessons[c.i].t}</b></span><i aria-hidden="true">›</i></button>`}
+function contGo(){const c=contNext();if(!c)return;lsS('kr-lastp',c.p.id);LS.path=c.p.id;LS.les=c.i;LS.mode='study';location.hash='learn';learnRender();window.scrollTo({top:0})}
+/* carry progress over from the old 22 topics: a lesson counts as passed when at least 60% of its items were in old lessons you passed.
+   "new id=old lessons for item 1,…;item 2…". Old keys stay in the save so older app versions still work. Safe to run every time. */
+const MIG=`s1.hello-and-goodbye=basics:9;basics:9;basics:5;basics:7;basics:4;basics:7
+s1.please-thanks-and-sorry=basics:0;basics:0;basics:6;basics:5;basics:7;basics:1;basics:0
+s1.pointing-and-asking=basics:8,words:11,wplace:0;basics:0;basics:0;basics:2;basics:10
+s1.when-you-don-t-understand=basics:2;basics:1;basics:1;basics:1;basics:1;basics:2
+s1.emergency-help=basics:5;basics:8,words:37,wplace:7;basics:4,words:24,wplace:3;basics:17,sick:1;sick:1;basics:10
+s1.quick-replies=basics:11;basics:13;basics:11;basics:10;basics:12;basics:11;basics:2
+s1.asking-about-japanese=basics:11;basics:16;basics:15;basics:14;basics:15
+s1.thanking-people-warmly=basics:13;basics:3;basics:2;basics:11;basics:3;basics:17;basics:15
+s2.1-to-5=num:0;num:0;num:0;num:0;num:0
+s2.6-to-10=num:0;num:0;num:0;num:0;num:0
+s2.one-thing-to-five-things=num:5;num:5;num:5;num:5;num:5
+s2.six-things-to-ten-things=num:5;;num:5;;num:5
+s2.counting-people=num:6;num:6;num:6;num:6;num:6;num:6,num:9;num:6;num:6
+s2.11-to-99=num:1;num:1;num:1;num:1;num:1;num:1;num:1;num:1;num:1;num:1
+s2.hundreds=num:2;num:2;num:2;num:2;num:2;num:2;num:2;num:2;num:2
+s2.thousands=num:3;num:3;num:3;;num:3;num:3;num:3;num:3
+s2.prices=basics:9;num:4;num:4;num:4;num:4;num:4;num:4;num:4
+s2.bottles=num:7;num:7;num:7;num:7;num:7;num:7
+s2.glasses=num:7;num:7;num:7;num:7;num:7;num:7
+s2.tickets-and-eggs=num:8;num:8;num:8;num:8;num:8;num:8;num:8
+s2.hours=basics:5,words:10;words:36;num:10;num:10;num:10;num:10;num:10;basics:14
+s2.minutes=num:10;num:10;num:10;num:10;num:10
+s2.ordering-for-six=num:6,num:9;num:9;num:9;num:9;num:9;num:9;num:9
+s3.getting-a-table=food:0;food:0;food:0;food:11;food:10;food:11
+s3.menu-and-water=food:7,words:3,wfood:0;food:7,words:3,wfood:0;food:5;food:0;food:1;food:12;food:10
+s3.ordering=food:1;food:9;food:1;food:0;food:3;food:9
+s3.table-manners=food:8,words:7,wadj:0;food:1;food:2;food:12;basics:15;food:9;food:12
+s3.paying-the-bill=food:1;food:2;food:14;food:12
+s3.meat-and-fish=food:6,words:3,wfood:0;food:4,words:16,wfood:2;food:6,words:16,wfood:2;food:5;food:4,words:3,wfood:0;food:8,words:16,wfood:2;food:13
+s3.rice-sides-and-set-meals=food:6,words:3,wfood:0;food:4,words:4,wfood:1;food:4,words:3,wfood:1;food:7;food:7;food:8;food:12;food:12
+s3.spicy-sweet-and-allergies=food:5,words:20,wadj:2;food:5,words:20,wadj:2;food:9;food:15;sick:1
+s3.ordering-drinks=food:5;food:5;food:7;food:2;food:10;food:11;food:12
+s3.izakaya-favourites=food:3,food:8;food:7;food:4;food:6;food:2;food:10;food:2
+s3.yakiniku=food:4;food:6;food:11;food:11;food:3;food:3;food:13
+s3.sake=food:6;food:9;food:10;food:10;food:13;food:14
+s3.finding-the-best-dish=food:11;food:14;food:14;food:13
+s3.bookings-and-seats=food:15;food:15;food:9;food:3;food:14
+s3.sorting-out-problems=food:13;food:15;food:13;food:14
+s4.left-right-and-straight-on=words:11,go:3,wplace:1;go:3,wplace:1;go:3;ask:0
+s4.asking-the-way=words:11,go:4,wplace:0;ask:0;ask:0;go:0,ask:1;go:5,ask:1
+s4.when-you-re-lost=go:0,ask:1;ask:0;go:0;basics:17;go:6
+s4.at-the-station=go:3;words:1,go:3,wobj:1;words:25,go:4,wplace:4;words:24,go:4,wplace:4;go:5;go:5;go:0
+s4.catching-your-train=go:1,go:5;go:0;go:1;go:6;go:5
+s4.changes-delays-and-last-trains=go:3;go:1,go:6;go:2;go:5
+s4.the-shinkansen=go:6;go:6;go:1,go:6;go:6;go:1
+s4.buses-and-exits=go:4;go:4;go:4;go:5,ask:0;go:2;go:2
+s4.taxis=go:2;go:2;go:5;go:6;go:5;go:2
+s5.asking-the-price=shop:3;basics:7,words:7,wadj:0;basics:7,words:7,wadj:0;shop:7;shop:10;shop:7
+s5.paying-at-the-till=shop:4;shop:4;shop:2;shop:9;shop:0;shop:0
+s5.looking-around=shop:5,wobj:4;shop:4;shop:1;shop:8;shop:10;shop:1
+s5.colours=shop:3,wadj:1;words:8,shop:3,wadj:1;words:8,shop:6,wadj:1;words:8,shop:6,wadj:1;shop:4,wadj:4;shop:4,wadj:4;shop:7;shop:1
+s5.sizes=basics:9,words:7,wadj:0;basics:4,words:7,wadj:0;shop:5;shop:10;shop:9;shop:2;shop:12
+s5.trying-on-clothes=words:0,shop:3,wobj:0;words:14,shop:5,wobj:3;shop:8;shop:2;shop:8;shop:11;shop:12
+s5.shoes-that-fit=words:0,shop:6,wobj:0;words:14,shop:6,wobj:4;words:34,shop:5,wadj:5;words:34,shop:4,wadj:5;shop:2;shop:2;shop:2
+s5.choosing-walking-shoes=shop:2;shop:12;shop:12;shop:12;shop:7;shop:8
+s5.at-the-konbini=shop:5;shop:6;words:14,shop:3,wobj:3;shop:0;shop:10;shop:7;shop:8
+s5.at-the-bakery=words:3,shop:5,wfood:0;shop:3;shop:0;shop:0;shop:9;shop:9;shop:9
+s5.fresh-bread-and-best-before-dates=shop:11;shop:11;shop:11;shop:12
+s5.gifts-and-wrapping=shop:1;shop:7;shop:9;shop:11;shop:11
+s5.tax-free-exchanges-and-shipping=shop:1;shop:12;shop:8;shop:12;shop:12
+s6.checking-in=hotel:2;words:0,hotel:2,wobj:0;words:11,hotel:3,wplace:0;hotel:0;hotel:0
+s6.your-room=words:25,hotel:2,wplace:4;hotel:3;hotel:5;hotel:1;hotel:5;hotel:4
+s6.breakfast-and-checking-out=hotel:2;hotel:0;hotel:5;hotel:5;hotel:0;hotel:6
+s6.luggage-and-taxis=words:14,hotel:2,wobj:3;hotel:0;hotel:6;hotel:7;hotel:1
+s6.onsen-words=hotel:3;words:12,hotel:3,wpeople:0;words:12,hotel:2,wpeople:0;hotel:3;words:2,hotel:3,wobj:2;words:15,wobj:4;hotel:1;hotel:4
+s6.using-the-baths=hotel:1;hotel:4;hotel:4;hotel:5;hotel:4;hotel:6;hotel:6
+s6.tattoos-and-private-baths=hotel:1;hotel:1;hotel:7;hotel:1;hotel:7
+s6.problems-with-your-room=hotel:5;hotel:4;hotel:5;hotel:7
+s6.special-requests=hotel:7;hotel:6;hotel:6;hotel:7
+s7.meeting-someone=basics:13;talk:0;basics:11;basics:16;talk:0
+s7.talking-about-your-trip=basics:12;talk:0;talk:0;basics:16;basics:10;basics:15
+s7.keeping-the-chat-going=talk:0;talk:0;basics:13;basics:17;talk:0,feel:0
+s7.saying-goodbye=talk:0;basics:3;basics:3;basics:16;basics:10;basics:14
+s7.likes-and-reactions=feel:0;feel:0;feel:1;feel:1
+s7.how-you-feel=feel:0;feel:0;feel:1;feel:1
+s7.hot-and-cold-days=basics:8,words:7,wadj:0;basics:6,words:7,wadj:1;weather:0;weather:0;weather:1
+s7.rain-sun-and-seasons=weather:0;weather:0;weather:0;weather:1;weather:1;weather:1
+s7.visiting-a-temple=temple:0;temple:0;basics:12;temple:0;temple:1
+s7.charms-stamps-and-photos=temple:0;temple:1;temple:1;basics:12,temple:0;basics:12;temple:1
+s8.where-it-hurts=words:26,wpeople:1;words:26,wpeople:1;basics:13,sick:0;basics:13,sick:0;sick:0
+s8.pharmacy-and-hospital=basics:7,words:15,wobj:4;wplace:7;basics:10;sick:0;basics:15;sick:0
+s8.lost-and-left-behind=words:0,wobj:0;words:0,wobj:0;basics:12,sick:1;basics:16
+s8.phone-and-battery=words:1,wobj:2;words:15,wobj:4;basics:14;basics:16
+bank.days-and-times-of-day=basics:4,words:10;basics:8,words:10;basics:4,words:22;basics:6,words:22;words:22;basics:5,words:22
+bank.weeks-and-schedules=words:23;words:36;words:36;words:36;words:36;words:36
+bank.question-words=words:13,wplace:1;words:13,wplace:1;words:13,wplace:1;words:13,wplace:1;words:27,wplace:5;words:39,wplace:7;words:39,wplace:7
+bank.how-many-how-long=words:13,wplace:2;words:27,wplace:5;words:27,wplace:5;words:36;words:39,wplace:7;words:39,wplace:7;words:39,wplace:7;words:23
+bank.this-that-and-which=wplace:2;words:27,wplace:5;words:27,wplace:5;words:27,wplace:4;words:27,wplace:5
+bank.coming-and-going=words:5,wverb:0;words:5,wverb:0;words:6,wverb:1;words:18,wverb:2;words:18,wverb:2;words:18,wverb:2
+bank.eating-buying-and-making=words:5,wverb:0;words:5,wverb:0;words:5,wverb:0;wverb:4;wverb:4;words:19,wverb:4;words:19,wverb:3
+bank.seeing-hearing-and-speaking=words:5,wverb:0;words:18,wverb:3;words:18,wverb:2;words:19,wverb:3;words:19,wverb:3;words:6,wverb:1
+bank.everyday-routine=words:19,wverb:3;words:19,wverb:3;words:19,wverb:4;wverb:7;words:6,wverb:1;words:5,wverb:1;words:6,wverb:1
+bank.trains-and-waiting=words:18,wverb:2;words:18,wverb:2;words:32,wverb:5;words:32,wverb:5;words:6,wverb:1;words:33,wverb:7
+bank.choosing-losing-and-forgetting=words:32,wverb:5;words:32,wverb:5;words:32,wverb:5;words:32,wverb:5;words:33,wverb:7
+bank.useful-services=words:32,wverb:6;words:33,wverb:6;words:33,wverb:6;words:33,wverb:6;words:33,wverb:6;words:33,wverb:6
+bank.what-you-wear-and-carry=words:15,wobj:4;words:15,wobj:4;words:2,wobj:2;words:1,wobj:1;words:0,wobj:0;words:1,wobj:2;words:1,wobj:1
+bank.in-the-room=words:2,wobj:2;words:2,wobj:2;words:2,wobj:2;words:2,wobj:2
+bank.handy-things=words:1,wobj:1;words:0,wobj:1;words:1,wobj:1;words:15,wobj:4;words:14,wobj:3;words:14,wobj:3;words:28,wobj:5
+bank.papers-and-signs=words:15,wobj:4;words:29,wobj:6;words:29,wobj:6;words:28,wobj:6;words:29,wobj:6;words:28,wobj:5
+bank.japanese-crafts=words:28,wobj:5;words:28,wobj:5;words:28,wobj:5;words:28,wobj:5
+bank.meals-and-drinks=words:17,wfood:3;words:17,wfood:3;words:4,wfood:1;words:4,wfood:1;words:17,wfood:3;words:17,wfood:3;words:4,wfood:1
+bank.seasonings=words:16,wfood:3;words:17,wfood:3;words:17,wfood:3;words:30,wfood:4;words:30,wfood:4;words:30,wfood:5
+bank.seafood-and-noodles=words:4,wfood:1;words:16,wfood:2;words:31,wfood:5;words:16,wfood:2;words:16,wfood:2;words:31,wfood:5
+bank.izakaya-sides=words:30,wfood:4;words:30,wfood:4;words:30,wfood:4;words:30,wfood:4;words:31,wfood:5
+bank.good-bad-old-and-new=words:8,wadj:1;words:8,wadj:1;words:8,wadj:1;words:8,wadj:1;words:20,wadj:3;words:21,wadj:3
+bank.temperature-and-distance=basics:8,words:20,wadj:2;words:20,wadj:2;words:20,wadj:2;words:20,wadj:2
+bank.places-and-mood=words:21,wadj:3;words:21,wadj:3;words:21,wadj:4;words:21,wadj:3;words:21,wadj:3;words:21,wadj:4
+bank.people-and-feelings=words:35,wadj:6;words:35,wadj:6;words:34,wadj:5;words:34,wadj:5;words:34,wadj:5;words:34,wadj:5
+bank.handy-or-crowded=words:34,wadj:6;words:35,wadj:6;words:35,wadj:6;words:35,wadj:6
+bank.family-and-friends=words:12,wpeople:0;words:12,wpeople:0;words:12,wpeople:0;words:12,wpeople:0;words:26,wpeople:1;words:38,wpeople:2;words:38,wpeople:2
+bank.the-body=wpeople:0;words:12,wpeople:0;words:26,wpeople:1;words:38,wpeople:2;words:38,wpeople:2
+bank.people-you-ll-meet=words:26,wpeople:1;words:26,wpeople:1;words:38,wpeople:2;words:38,wpeople:2
+bank.around-town=words:11,wplace:0;words:11,wplace:0;words:37,wplace:6;words:11,wplace:0;words:25,wplace:4;words:37,wplace:6
+bank.useful-places=words:24,wplace:3;words:24,wplace:3;words:24,wplace:3;words:24,wplace:3;words:24,wplace:3
+bank.stations-and-streets=words:37,wplace:6;words:37,wplace:6;words:37,wplace:6;words:25,wplace:4;words:37,wplace:6`;
+(()=>{if(!Object.keys(LP).some(k=>/^(basics|talk|food|num|words|go|shop|hotel|temple|ask|sick|weather|feel|w\w+):\d/.test(k)))return;let ch=0;
+ MIG.split('\n').forEach(r=>{const [id,m]=r.split('='),it=m.split(';').map(x=>x?Math.max(...x.split(',').map(k=>LP[k]||0)):0),ok=it.filter(v=>v>=.75);if(ok.length/it.length>=.6&&!((LP[id]||0)>=.75)){LP[id]=Math.round(ok.reduce((a,b)=>a+b,0)/ok.length*100)/100;ch=1}});
+ /* lsS, not store.set: this must not count as a local change, or a second device would see "Two saves found" */
+ if(ch)lsS('pj-learn',LP);
+ const o=store.get('pj-lopen',{}),M={basics:'s1',num:'s2',food:'s3',go:'s4',ask:'s4',shop:'s5',hotel:'s6',talk:'s7',weather:'s7',feel:'s7',temple:'s7',sick:'s8',words:'bank',kana1:'kana'};let oc=0;Object.keys(M).forEach(k=>{if(o[k]&&!o[M[k]]){o[M[k]]=1;oc=1}});if(oc)lsS('pj-lopen',o)})();
 let LS={path:null,les:null,mode:'list',qs:[],n:0,score:0,ans:null};
 const ldone=l=>(LP[l.id]||0)>=.75;
 const LOPEN=store.get('pj-lopen',{});
@@ -2230,7 +2463,7 @@ function lUnlocked(p,i){return i===0||LOPEN[p.id]||ldone(p.lessons[i-1])||LP[p.l
 const KJRE=/[\u4e00-\u9fff々]/;
 /* how much Japanese script to show: 0 romaji (+ tiny kana words), 1 kana (no kanji), 2 full. Auto goes by level and hiragana lessons passed */
 const SCRIPTS=[['auto','Auto'],['romaji','Romaji'],['kana','Kana'],['full','Full']];
-function scriptAuto(){let L=1;try{L=advLv().L-(store.get('kr-lvbase',1)|0)+1}catch(e){}let kd=0;try{kd=PATHS.filter(p=>/^kana/.test(p.id)).flatMap(p=>p.lessons).filter(ldone).length}catch(e){}return L>=10&&(kd>=3||L>=15)?2:(L>=4||kd>=1)?1:0}
+function scriptAuto(){let L=1;try{L=advLv().L-(store.get('kr-lvbase',1)|0)+1}catch(e){}let kd=0;try{kd=ALLL.filter(l=>/^kana/.test(l.id)&&ldone(l)).length}catch(e){}return L>=10&&(kd>=3||L>=15)?2:(L>=4||kd>=1)?1:0}
 function scriptTier(){const o=store.get('kr-script','auto');return o==='romaji'?0:o==='kana'?1:o==='full'?2:scriptAuto()}
 function jpOk(jp,t=scriptTier()){if(!jp)return false;if(t>=2)return true;if(KJRE.test(jp))return false;return t===1||jp.replace(/[、。？！?!\s～]/g,'').length<=4}
 const jpP=it=>jpOk(it.jp)?`<p class="jp" lang="ja">${it.jp}</p>`:'';
@@ -2248,7 +2481,7 @@ const kanOf=it=>KP.find(k=>(it.jp||'').includes(k[0]));
 const PTC=['o','wa','ni','de','ga','mo','e','to'];
 const lToks=ro=>String(ro).replace(/[?!.,。？！、]/g,' ').split(/\s+/).filter(Boolean);
 const lEsc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let RSP=null;const rsPool=()=>RSP||(RSP=P.flatMap(p=>p[5]||[]));
+const rsOk=y=>y[2]&&!/___/.test(y[2]);let RSP=null;const rsPool=()=>RSP||(RSP=P.flatMap(p=>p[5]||[]));
 const rsParse=y=>({ro:y[0].replace(/\s*\(.*\)\s*$/,''),jp:(y[0].match(/\(([^)]*)\)\s*$/)||[])[1]||'',en:y[1]});
 const isKanaIt=it=>it.ro===it.jp;
 function roNorm(s){return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z]/g,'').replace(/ou/g,'o').replace(/([aeiou])\1/g,'$1').replace(/shi/g,'si').replace(/chi/g,'ti').replace(/tsu/g,'tu').replace(/fu/g,'hu').replace(/ji/g,'zi').replace(/nn/g,'n')}
@@ -2256,7 +2489,7 @@ function lev(a,b){const d=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i
 function typeOk(v,a){const x=roNorm(v),y=roNorm(a);if(!x)return false;return lev(x,y)<=(y.length<=4?0:y.length<=10?1:2)}
 function lStyles(it,tier){const t=lToks(it.ro),k=isKanaIt(it),odd=/[\/(]/.test(it.en),S=['jp2en','tf'];if(!odd)S.push('en2jp');
  if(!k){if(t.length>=2)S.push('fill');if(t.length>=3&&t.length<=7)S.push('build');if(t.length>=3&&t.slice(0,-1).some(w=>PTC.includes(w.toLowerCase())))S.push('spot');
-  if(it.rs&&it.rs.length){S.push('heard');if(it.rs.some(y=>y[2]))S.push('scn')}if(emoOf(it))S.push('pic');if(tier>=2&&kanOf(it))S.push('kan')}
+  if(it.rs&&it.rs.length){S.push('heard');if(it.rs.some(rsOk))S.push('scn')}if(emoOf(it))S.push('pic');if(tier>=2&&kanOf(it))S.push('kan')}
  if((k||t.length<=3&&it.ro.length<=22)&&!odd)S.push('type');return S}
 function lMC(it,key,items,pool){const uniq=a=>a.filter((v,i,z)=>v&&z.indexOf(v)===i&&v!==it[key]);const near=shuf(uniq(items.map(x=>x[key])));const far=shuf(uniq(pool.map(x=>x[key])).filter(v=>!near.includes(v)));return shuf([it[key],...near.concat(far).slice(0,3)])}
 function lOthers(it,n,items,pool){const out=[];for(const x of shuf(items).concat(shuf(pool)))if(out.length<n&&x!==it&&!out.some(y=>y.ro===x.ro||y.en===x.en)&&x.ro!==it.ro&&x.en!==it.en)out.push(x);return out}
@@ -2269,7 +2502,7 @@ function lMk(ty,it,items,pool){const q={ty,it};const lo=s=>s.toLowerCase();
  else if(ty==='build'){const t=lToks(it.ro).map(lo),d=shuf(PTC.filter(x=>!t.includes(x)))[0];q.n=t.length;q.tiles=shuf(t.concat(d?[d]:[]));q.bt=[];q.ans=t.join(' ')}
  else if(ty==='spot'){const t=lToks(it.ro),pi=t.map((w,i)=>PTC.includes(lo(w))&&i<t.length-1?i:-1).filter(i=>i>=0),i=pi[Math.floor(Math.random()*pi.length)],w=shuf(PTC.filter(x=>x!==lo(t[i])&&!['no','to','mo'].includes(x)&&!(['wa','ga'].includes(x)&&['wa','ga'].includes(lo(t[i])))))[0];const wt=t.slice();wt[i]=w;q.opts=wt.map((x,j)=>j+'|'+x);q.ans=i+'|'+w;q.note=`It should be <b>${t[i]}</b>, not ${w}.`}
  else if(ty==='heard'){const y=it.rs[Math.floor(Math.random()*it.rs.length)];q.y=y;q.r=rsParse(y);q.ans=y[1];q.opts=shuf([y[1],...shuf([...new Set(rsPool().map(z=>z[1]))].filter(z=>z!==y[1])).slice(0,3)])}
- else if(ty==='scn'){const ys=it.rs.filter(y=>y[2]),y=ys[Math.floor(Math.random()*ys.length)];q.y=y;q.r=rsParse(y);q.ans=y[2];q.opts=shuf([y[2],...shuf([...new Set(rsPool().map(z=>z[2]).filter(Boolean))].filter(z=>z!==y[2])).slice(0,2)])}
+ else if(ty==='scn'){const ys=it.rs.filter(rsOk),y=ys[Math.floor(Math.random()*ys.length)];q.y=y;q.r=rsParse(y);q.ans=y[2];q.opts=shuf([y[2],...shuf([...new Set(rsPool().filter(rsOk).map(z=>z[2]))].filter(z=>z!==y[2])).slice(0,2)])}
  else if(ty==='pic'){q.emo=emoOf(it);const o=lOthers(it,8,items,pool),e=o.filter(emoOf);q.opts=shuf([it.ro,...e.concat(o.filter(x=>!e.includes(x))).slice(0,3).map(x=>x.ro)]);q.ans=it.ro}
  else if(ty==='type'){q.ans=isKanaIt(it)?it.en:it.ro}
  else if(ty==='kan'){const k=kanOf(it);q.k=k;q.ans=k[1];q.opts=shuf([k[1],...shuf([...new Set(KP.map(x=>x[1]))].filter(x=>x!==k[1])).slice(0,3)]);q.note=`${k[0]} = ${k[2]}`}
@@ -2331,7 +2564,7 @@ function lqFb(q){if(LS.ans==null)return '';const ok=LS.ans===q.ans,it=q.it;
  if(q.ty==='match'||q.ty==='mem'){const n=q.ty==='match'?q.mt.miss:q.mm.miss;return `<div class="lfb ${ok?'ok':'no'}">${ok?'✓ All pairs found!':'All found, but with '+n+' slips.'}<br><small>${q.pairs.map(x=>`<b>${x.ro}</b> = ${x.en}`).join(' · ')}</small></div>`}
  const line=q.ty==='heard'||q.ty==='scn'?`<b>${q.r.ro}</b> ${jpOk(q.r.jp)?`<span lang="ja">${q.r.jp}</span>`:''} = ${q.y[1]}${q.ty==='scn'?`<br><small>Next: ${q.y[2]}</small>`:''}`:`<b>${it.ro}</b> ${jpS(it)} = ${it.en}`;
  return `<div class="lfb ${ok?'ok':'no'}">${ok?'✓ Right!':LS.ans==='⏱'?'Time’s up.':'Not quite.'} ${line}${q.note?`<br><small>${q.note}</small>`:''}${!ok&&it.hook?`<br><small>${it.hook}</small>`:''}</div>`}
-function lAns(v){if(LS.ans!=null)return;clearTimeout(LS.tfT);const q=LS.qs[LS.n];LS.ans=v;TA('lesson',q.it,q.ty,v===q.ans,Date.now()-(LS.qt||0),v,q.ans,{path:LS.path,les:LS.les,n:LS.n,peek:LS.peek?1:0,typed:LS.typed?1:0});if(v===q.ans){LS.score++;streakHit();bondAdd(1);compReact(1);try{advSave()}catch(e){}}else{compReact(0);(LS.wrong=LS.wrong||[]).push(q.it);srsLesson(q)}if(q.ty!=='hear')say(q.it.say)}
+function lAns(v){if(LS.ans!=null)return;clearTimeout(LS.tfT);const q=LS.qs[LS.n];LS.ans=v;TA('lesson',q.it,q.ty,v===q.ans,Date.now()-(LS.qt||0),v,q.ans,{...trL(),n:LS.n,peek:LS.peek?1:0,typed:LS.typed?1:0});if(v===q.ans){if(!q.again)LS.score++;if(LS.path==='mix'){ADV.cnt=ADV.cnt||{};ADV.cnt.quiz=(ADV.cnt.quiz||0)+1}streakHit();bondAdd(1);compReact(1);try{advSave()}catch(e){}}else{compReact(0);(LS.wrong=LS.wrong||[]).push(q.it);srsLesson(q);lAgain(q)}if(q.ty!=='hear')say(q.it.say)}
 /* taps inside match, memory, builder and typing questions. Returns true if handled */
 function lTap(b,q=LS.qs[LS.n],AV=LS.ans,fin=lAns){if(!q||AV!=null)return false;const d=b.dataset;
  if(d.bt!=null){if(!q.bt.includes(+d.bt)&&q.bt.length<q.n)q.bt.push(+d.bt);return true}
@@ -2342,29 +2575,33 @@ function lTap(b,q=LS.qs[LS.n],AV=LS.ans,fin=lAns){if(!q||AV!=null)return false;c
  if(d.mf!=null){const m=q.mm,j=+d.mf;if(m.open.length>=2)m.open=[];if(m.open.includes(j))return true;m.open.push(j);if(m.open.length===2){const[a,c]=m.open.map(x=>q.cards[x]);if(a[0]===c[0]){m.done.push(a[0]);m.open=[];if(m.done.length===q.pairs.length)fin(m.miss<=3?'ok':'slips')}else m.miss++}return true}
  return false}
 function lTimer(){const q=LS.qs[LS.n];if(!q||q.ty!=='tf'||LS.ans!=null||q.tfOn)return;q.tfOn=1;clearTimeout(LS.tfT);LS.tfT=setTimeout(()=>{if(LS.mode==='quiz'&&LS.qs[LS.n]===q&&LS.ans==null){lAns('⏱');learnRender()}},8000)}
-function learnRender(){const el=$('#learn');document.body.classList.toggle('inquiz',(LS.mode==='quiz'||(LS.path==='dojo'&&DJ.mode==='quiz'))&&!!LS.path&&location.hash==='#learn');if(LS.path==='dojo')return dojoRender(el);if(LS.path==='write')return writeRender(el);const p=PATHS.find(x=>x.id===LS.path);
- if(!p){el.innerHTML=`<h2 class="lh">Learning paths</h2><p class="lsub">${APPMODE==='adventure'?'New topics unlock as you travel.':'Pass a lesson’s practice to unlock the next.'}</p>${scriptHTML()}<div class="lpaths">${dojoCard()}${writeCard()}${PATHS.map(p=>{const d=p.lessons.filter(ldone).length,t=p.lessons.length,ok=p.lessons.some((x,i)=>advLessonOk(p,i)),pc=advPathCity(p);return `<button class="lpath ${ok?'':'lock'}" data-path="${p.id}" ${ok?'':'disabled'}><span class="ljp" lang="ja">${p.jp}</span><span class="lpt"><b>${p.name}</b><small>${!ok&&pc?'Unlocks in '+pc.n+' ('+pc.now+')':d?d+' of '+t+' lessons done':t+(t===1?' lesson':' lessons')}</small><span class="lbar"><i style="width:${Math.round(d/t*100)}%"></i></span></span></button>`}).join('')}</div>`;return}
+function learnRender(){const el=$('#learn');document.body.classList.toggle('inquiz',(LS.mode==='quiz'||(LS.path==='dojo'&&DJ.mode==='quiz'))&&!!LS.path&&location.hash==='#learn');if(LS.path==='dojo')return dojoRender(el);if(LS.path==='write')return writeRender(el);const p=findP(LS.path);
+ if(!p){el.innerHTML=learnHome();return}
  const l=p.lessons[LS.les];
  if(LS.mode==='list'||!l){const cur=p.lessons.findIndex(x=>!ldone(x));
-  el.innerHTML=`<button class="lback" data-back="paths">‹ All paths</button><h2 class="lh">${p.name} <span lang="ja">${p.jp}</span></h2><p class="lsub">${p.intro}</p>${APPMODE==='adventure'||LOPEN[p.id]||p.lessons.every((x,i)=>lUnlocked(p,i))?'':`<button class="lpeek" data-open="1">Already know some? Unlock all lessons</button>`}<ol class="lsteps">${p.lessons.map((x,i)=>{const dn=ldone(x),aok=advLessonOk(p,i),un=lUnlocked(p,i)&&aok;return `<li class="${dn?'dn':''} ${i===cur?'cur':''} ${un?'':'lock'}"><button data-les="${i}" ${un?'':'disabled'}><span class="lnum">${dn?'✓':un?i+1:''}</span><span class="lst"><b>${x.t}</b><small>${aok?'':'Unlocks further on your journey · '}${x.items.length} ${p.id==='words'?'words':p.id==='num'?'numbers':'phrases'}${LP[x.id]!=null?' · best '+Math.round(LP[x.id]*100)+'%':''}</small></span></button></li>`}).join('')}</ol>`;return}
- if(LS.mode==='study'){aPrefetch(l.items.map(i=>i.say));el.innerHTML=`<button class="lback" data-back="list">‹ ${p.name}</button><p class="podl">Lesson ${LS.les+1} of ${p.lessons.length}</p><h2 class="lh">${l.t}</h2><p class="lsub">${SOUND?'Tap ▶ to hear each one, read the hook, then practise.':'Read each one and its hook, then practise.'}</p>${l.items.map((it,i)=>`<div class="litem"><div class="lih"><div><p class="ro">${it.ro}</p>${jpP(it)}<p class="en">${it.en}</p></div><button class="aplay" data-lsay="${i}" aria-label="Play">▶</button></div>${it.hook?`<p class="hook">${it.hook}</p>`:''}</div>`).join('')}<button class="btn pri lgo" data-start="1">Start practice</button>`;return}
+  el.innerHTML=`<button class="lback" data-back="paths">‹ All paths</button>${p.no?`<p class="podl">Stage ${p.no} of 8</p>`:''}<h2 class="lh">${p.name} <span lang="ja">${p.jp}</span></h2><p class="lsub">${p.intro}</p>${APPMODE==='adventure'||LOPEN[p.id]||p.lessons.every((x,i)=>lUnlocked(p,i))?'':`<button class="lpeek" data-open="1">Already know some? Unlock all lessons</button>`}<ol class="lsteps">${p.lessons.map((x,i)=>{const dn=ldone(x),aok=advLessonOk(p,i),un=lUnlocked(p,i)&&aok;return `<li class="${dn?'dn':''} ${i===cur?'cur':''} ${un?'':'lock'}"><button data-les="${i}" ${un?'':'disabled'}><span class="lnum">${dn?'✓':un?i+1:''}</span><span class="lst"><b>${x.t}</b><small>${aok?'':'Unlocks further on your journey · '}${x.items.length} to learn${LP[x.id]!=null?' · best '+Math.round(LP[x.id]*100)+'%':''}</small></span></button></li>`}).join('')}</ol>`;return}
+ if(LS.mode==='study'){aPrefetch(l.items.map(i=>i.say));el.innerHTML=`<button class="lback" data-back="list">‹ ${p.name}</button><p class="podl">Lesson ${LS.les+1} of ${p.lessons.length}</p><h2 class="lh">${l.t}</h2><p class="lsub">${SOUND?'Tap ▶ to hear each one, read the hook, then practise.':l.items.some(i=>i.hook)?'Read each one and its memory hook, then practise.':'Read each one, then practise.'}</p>${l.items.map((it,i)=>`<div class="litem"><div class="lih"><div><p class="ro">${it.ro}</p>${jpP(it)}<p class="en">${it.en}</p></div><button class="aplay" data-lsay="${i}" aria-label="Play">▶</button></div>${it.hook?`<p class="hook">${it.hook}</p>`:''}</div>`).join('')}<button class="btn pri lgo" data-start="1">Start practice</button>`;return}
  if(LS.mode==='quiz'){const q=LS.qs[LS.n];if(!AUDIO_Q&&q.ty==='hear')q.ty='jp2en';
-  el.innerHTML=`<button class="lback" data-back="list">‹ ${p.name}</button><div class="lprog"><i style="width:${Math.round(LS.n/LS.qs.length*100)}%"></i></div><p class="podl">${l.t} · ${LS.n+1} of ${LS.qs.length}${q.rev?' · Review from earlier':''}</p>${lqView(q)}${lqFb(q)}${LS.ans==null?'':`<button class="btn pri lgo" data-next="1">${LS.n+1<LS.qs.length?'Next':'See result'}</button>`}`;lTimer();return}
- if(LS.mode==='done'){const pc=LS.score/LS.qs.length,pass=pc>=.75,nx=p.lessons[LS.les+1];
-  el.innerHTML=`<button class="lback" data-back="list">‹ ${p.name}</button>${recapHTML({title:l.t+(pass?' · Passed':' · Not passed yet'),score:LS.score,total:LS.qs.length,gain:LS.gain,fresh:LS.fresh||[],wrong:[...new Set(LS.wrong||[])],sub:pass?(nx?'Lesson passed. The next one is unlocked.':'You finished the whole path!'):'You need 75% to pass. Have another look and try again.'})}
-  <div class="ldone"><div class="ldbtn">${(()=>{const js=pass&&APPMODE==='adventure'?jStep():null;if(!js)return pass&&nx?`<button class="btn pri" data-les="${LS.les+1}">Next: ${nx.t}</button>`:'';const dup=js.q&&js.q.k==='les'&&js.q.p===p.id&&+js.q.i===LS.les+1;return `<button class="btn pri jgo" data-jgo="1">Continue journey${js.sub?`<small>${js.sub}</small>`:''}</button>${nx&&!dup&&advLessonOk(p,LS.les+1)?`<button class="btn sm jnl" data-les="${LS.les+1}">Next lesson: ${nx.t}</button>`:''}`})()}<button class="btn${pass?'':' pri'}" data-start="1">Practise again</button><button class="btn" data-les="${LS.les}">Review lesson</button></div></div>`}}
+  el.innerHTML=`<button class="lback" data-back="list">‹ ${p.name}</button><div class="lprog"><i style="width:${Math.round(LS.n/LS.qs.length*100)}%"></i></div><p class="podl">${l.t} · ${q.again?'One more try at the ones you missed':LS.n+1+' of '+LS.tot}${q.rev&&!q.again?' · Review from earlier':''}</p>${lqView(q)}${lqFb(q)}${LS.ans==null?'':`<button class="btn pri lgo" data-next="1">${LS.n+1<LS.qs.length?'Next':'See result'}</button>`}`;lTimer();return}
+ if(LS.mode==='done'){const mix=p.id==='mix',pc=LS.score/LS.tot,pass=pc>=.75,nx=p.lessons[LS.les+1],ct=pass&&!nx&&!mix&&APPMODE!=='adventure'?contNext():null;
+  el.innerHTML=`<button class="lback" data-back="list">‹ ${p.name}</button>${recapHTML({title:l.t+(pass?' · Passed':' · Not passed yet'),score:LS.score,total:LS.tot,gain:LS.gain,fresh:LS.fresh||[],wrong:[...new Set(LS.wrong||[])],sub:mix?'Practice done. Right answers count towards your quest.':pass?(nx?'Lesson passed. The next one is unlocked.':'You reached the end of '+p.name+'!'):'You need 75% to pass. Have another look and try again.'})}
+  <div class="ldone"><div class="ldbtn">${(()=>{const js=pass&&APPMODE==='adventure'?jStep():null;if(!js)return pass&&nx?`<button class="btn pri" data-les="${LS.les+1}">Next: ${nx.t}</button>`:ct?`<button class="btn pri" data-cont="1">Next stage: ${ct.p.name}</button>`:'';const dup=js.q&&js.q.k==='les'&&js.q.p===p.id&&+js.q.i===LS.les+1;return `<button class="btn pri jgo" data-jgo="1">Continue journey${js.sub?`<small>${js.sub}</small>`:''}</button>${nx&&!dup&&advLessonOk(p,LS.les+1)?`<button class="btn sm jnl" data-les="${LS.les+1}">Next lesson: ${nx.t}</button>`:''}`})()}<button class="btn${pass?'':' pri'}" data-start="1">Practise again</button>${mix?'':`<button class="btn" data-les="${LS.les}">Review lesson</button>`}</div></div>`}}
+function learnHomeCards(L){return L.map(p=>{const d=p.lessons.filter(ldone).length,t=p.lessons.length,ok=p.lessons.some((x,i)=>advLessonOk(p,i)),pc=advPathCity(p);return `<button class="lpath ${ok?'':'lock'}" data-path="${p.id}" ${ok?'':'disabled'}><span class="ljp" lang="ja">${p.no||p.jp}</span><span class="lpt"><b>${p.name}</b><small>${!ok&&pc?'Unlocks in '+pc.n+' ('+pc.now+')':d===t?'✓ Complete':d?d+' of '+t+' lessons done':t+(t===1?' lesson':' lessons')}</small><span class="lbar"><i style="width:${Math.round(d/t*100)}%"></i></span></span></button>`}).join('')}
+function learnHome(){const adv=APPMODE==='adventure';
+ if(adv)return `<h2 class="lh">Lessons</h2><p class="lsub">New topics unlock as you travel.</p><div class="lpaths">${dojoCard()}${writeCard()}${learnHomeCards(UNITS)}</div>${scriptHTML()}`;
+ return `<h2 class="lh">Learning path</h2><p class="lsub">Eight stages, from first words to handling problems. Follow the order, or jump to the stage you need today.</p>${contHTML()}${srsDue().length?`<div class="lpaths lduo">${dojoCard()}</div>`:''}<div class="lpaths">${learnHomeCards(PATHS.filter(p=>p.no))}</div><h3 class="lside">Side tracks</h3><p class="lsub">Use these alongside the stages. Kana is a good second step after First words.</p><div class="lpaths">${learnHomeCards(PATHS.filter(p=>!p.no))}${writeCard()}${srsDue().length?'':dojoCard()}</div>${scriptHTML()}`}
 $('#learn').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='ltype'){e.preventDefault();const b=$('#learn [data-tchk]');b&&b.click()}});
-$('#learn').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.script){store.set('kr-script',b.dataset.script);learnRender();return}if(b.dataset.relearn){if(!(LS.rlc&&Date.now()-LS.rlc<6000)){LS.rlc=Date.now();learnRender();return}LS.rlc=0;relearn();learnRender();toast('↺ <b>Learning restarted.</b> Lessons and script are back to the start. Your level, summons, gear, mon and streak are kept.');return}if(LS.mode==='quiz'&&LS.path!=='dojo'&&lTap(b)){learnRender();if(LS.ans!=null){const f=$('#learn .lgo');f&&f.scrollIntoView&&f.scrollIntoView({block:'nearest',behavior:'smooth'})}else if(b.dataset.tchk==null){const t=$('#ltype');t&&t.focus()}return}if(b.dataset.jgo){jGo();return}if(b.dataset.wr||LS.path==='write'){if(b.dataset.back){LS.path=null;learnRender();window.scrollTo({top:0});return}const d=b.dataset,r=writeClick(b);if(r===1){learnRender();if(d.wr||d.wset||d.wsets||d.wnext||d.wprev)window.scrollTo({top:0})}return}if(b.dataset.dojo)DJ.from=null;if(b.dataset.djprof){DJ.from=null;LS.path=null;DJ.mode='list';ADV.view='profile';location.hash='home';homeRender();window.scrollTo({top:0});return}if(b.dataset.dojo||(LS.path==='dojo'&&!b.dataset.back)){const r=dojoClick(b);if(r===1){learnRender();if(b.dataset.djo){const f=$('#learn .lgo');f&&f.scrollIntoView&&f.scrollIntoView({block:'nearest',behavior:'smooth'})}else window.scrollTo({top:0})}return}if(b.dataset.back&&LS.path==='dojo'){LS.path=null;DJ.mode='list';learnRender();window.scrollTo({top:0});return}const p=PATHS.find(x=>x.id===LS.path);
- if(b.dataset.path){LS.path=b.dataset.path;LS.mode='list'}
+$('#learn').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.cont){contGo();return}if(b.dataset.back&&LS.path==='mix'){LS.path=null;LS.mode='list';location.hash='home';homeRender();window.scrollTo({top:0});return}if(b.dataset.script){store.set('kr-script',b.dataset.script);learnRender();return}if(b.dataset.relearn){if(!(LS.rlc&&Date.now()-LS.rlc<6000)){LS.rlc=Date.now();learnRender();return}LS.rlc=0;relearn();learnRender();toast('↺ <b>Learning restarted.</b> Lessons and script are back to the start. Your level, summons, gear, mon and streak are kept.');return}if(LS.mode==='quiz'&&LS.path!=='dojo'&&lTap(b)){learnRender();if(LS.ans!=null){const f=$('#learn .lgo');f&&f.scrollIntoView&&f.scrollIntoView({block:'nearest',behavior:'smooth'})}else if(b.dataset.tchk==null){const t=$('#ltype');t&&t.focus()}return}if(b.dataset.jgo){jGo();return}if(b.dataset.wr||LS.path==='write'){if(b.dataset.back){LS.path=null;learnRender();window.scrollTo({top:0});return}const d=b.dataset,r=writeClick(b);if(r===1){learnRender();if(d.wr||d.wset||d.wsets||d.wnext||d.wprev)window.scrollTo({top:0})}return}if(b.dataset.dojo)DJ.from=null;if(b.dataset.djprof){DJ.from=null;LS.path=null;DJ.mode='list';ADV.view='profile';location.hash='home';homeRender();window.scrollTo({top:0});return}if(b.dataset.dojo||(LS.path==='dojo'&&!b.dataset.back)){const r=dojoClick(b);if(r===1){learnRender();if(b.dataset.djo){const f=$('#learn .lgo');f&&f.scrollIntoView&&f.scrollIntoView({block:'nearest',behavior:'smooth'})}else window.scrollTo({top:0})}return}if(b.dataset.back&&LS.path==='dojo'){LS.path=null;DJ.mode='list';learnRender();window.scrollTo({top:0});return}const p=findP(LS.path);
+ if(b.dataset.path){LS.path=b.dataset.path;LS.mode='list';if(/^s\d/.test(LS.path))lsS('kr-lastp',LS.path)}
  else if(b.dataset.open){LOPEN[p.id]=1;store.set('pj-lopen',LOPEN)}
- else if(b.dataset.back){if(LS.mode==='quiz'&&LS.n<LS.qs.length)T('lesson_quit',{path:p.id,les:LS.les,at:LS.n,n:LS.qs.length,score:LS.score});if(b.dataset.back==='paths')LS.path=null;LS.mode='list'}
+ else if(b.dataset.back){if(LS.mode==='quiz'&&LS.n<LS.qs.length)T('lesson_quit',{...trL(),at:LS.n,n:LS.qs.length,score:LS.score});if(b.dataset.back==='paths')LS.path=null;LS.mode='list'}
  else if(b.dataset.les!=null){LS.les=+b.dataset.les;LS.mode='study'}
  else if(b.dataset.lsay!=null){say(p.lessons[LS.les].items[+b.dataset.lsay].say);return}
- else if(b.dataset.start){LS.qs=lQs(p,p.lessons[LS.les]);LS.qt=LS.t0=Date.now();T('lesson_start',{path:p.id,les:LS.les,qs:LS.qs.length,styles:LS.qs.map(x=>x.ty).join(',')});LS.peek=false;LS.n=0;LS.score=0;LS.ans=null;LS.wrong=[];LS.gain=null;LS.mode='quiz';learnRender();window.scrollTo({top:0});const q=LS.qs[0];if(q.ty==='hear')say(q.it.say);return}
+ else if(b.dataset.start){if(p.id==='mix')mixFill(p.u);LS.qs=lQs(p,p.lessons[LS.les]);LS.qt=LS.t0=Date.now();T('lesson_start',{...trL(),qs:LS.qs.length,styles:LS.qs.map(x=>x.ty).join(',')});LS.peek=false;LS.tot=LS.qs.length;LS.n=0;LS.score=0;LS.ans=null;LS.wrong=[];LS.gain=null;LS.mode='quiz';learnRender();window.scrollTo({top:0});const q=LS.qs[0];if(q.ty==='hear')say(q.it.say);return}
  else if(b.dataset.lsayq){say(LS.qs[LS.n].it.say);return}
- else if(b.dataset.peek){if(!useHint())return;LS.peek=true;T('hint',{path:p.id,les:LS.les,n:LS.n})}
+ else if(b.dataset.peek){if(!useHint())return;LS.peek=true;T('hint',{...trL(),n:LS.n})}
  else if(b.dataset.opt!=null){if(LS.ans!=null)return;lAns(decodeURIComponent(b.dataset.opt))}
- else if(b.dataset.next){clearTimeout(LS.tfT);LS.n++;LS.qt=Date.now();LS.ans=null;LS.typed='';LS.peek=false;if(LS.n>=LS.qs.length){const l=p.lessons[LS.les],pc=LS.score/LS.qs.length,first=!ldone(l);LS.fresh=first&&pc>=.75?l.items:[];LP[l.id]=Math.max(LP[l.id]||0,pc);if(pc>=1){ADV.cnt=ADV.cnt||{};ADV.cnt.perf=(ADV.cnt.perf||0)+1}LS.gain=pc>=.75?advGain(LS.score*10+40,first?50:20,'','les'):advGain(LS.score*10,5,'');T('lesson_end',{path:p.id,les:LS.les,score:LS.score,n:LS.qs.length,pc:Math.round(pc*100)/100,first:first?1:0,secs:Math.round((Date.now()-(LS.t0||Date.now()))/1000)});store.set('pj-learn',LP);LS.mode='done'}else{const q=LS.qs[LS.n];if(q.ty==='hear')say(q.it.say)}}
+ else if(b.dataset.next){clearTimeout(LS.tfT);LS.n++;LS.qt=Date.now();LS.ans=null;LS.typed='';LS.peek=false;if(LS.n>=LS.qs.length){const l=p.lessons[LS.les],mix=p.id==='mix',pc=LS.score/LS.tot,first=!mix&&!ldone(l);LS.fresh=first&&pc>=.75?l.items:[];if(first&&pc>=.75)srsLearn(l.items);if(!mix)LP[l.id]=Math.max(LP[l.id]||0,pc);if(pc>=1){ADV.cnt=ADV.cnt||{};ADV.cnt.perf=(ADV.cnt.perf||0)+1}LS.gain=mix?advGain(LS.score*8,5,''):pc>=.75?advGain(LS.score*10+40,first?50:20,'','les'):advGain(LS.score*10,5,'');T('lesson_end',{...trL(),score:LS.score,n:LS.tot,pc:Math.round(pc*100)/100,first:first?1:0,secs:Math.round((Date.now()-(LS.t0||Date.now()))/1000)});store.set('pj-learn',LP);LS.mode='done'}else{const q=LS.qs[LS.n];if(q.ty==='hear')say(q.it.say)}}
  learnRender();if(b.dataset.opt){const f=$('#learn .lgo');f&&f.scrollIntoView&&f.scrollIntoView({block:'nearest',behavior:'smooth'})}else if(!b.dataset.peek)window.scrollTo({top:0})});
 
 /* ---------- adventure ---------- */
@@ -2467,7 +2704,7 @@ const TECHS=[
  {id:'tsuki',k:'月',n:'Tsukikage',en:'Moon Shadow',c:'#b9a7ff',xp:.1,mon:0,req:['go',3],p:350},
  {id:'hana',k:'桜',n:'Hanafubuki',en:'Petal Storm',c:'#ff9ec7',xp:0,mon:.1,req:['shop',3],p:350},
  {id:'iwa',k:'岩',n:'Gantetsu',en:'Iron Rock',c:'#c9a26b',xp:.1,mon:0,req:['hotel',3],p:350},
- {id:'ryumyaku',k:'龍',n:'Ryūmyaku',en:'Dragon Vein',c:'#4be08a',xp:.2,mon:.1,req:['words',10],p:1200}];
+ {id:'ryumyaku',k:'龍',n:'Ryūmyaku',en:'Dragon Vein',c:'#4be08a',xp:.2,mon:.1,req:['bank',10],p:1200}];
 const CITIES=[
  {id:'narita',n:'Shimōsa',k:'下総',now:'Narita',boss:'konbini',bn:'The Konbini Kappa',be:'河',train:'basics',topic:'Basics & thanks',intro:'You step off the plane at Narita. A kappa guards the airport konbini and only serves travellers who can say please and thank you.'},
  {id:'tokyo',n:'Musashi',k:'武蔵',now:'Tokyo',boss:'talk',bn:'The Curious Stranger',be:'客',train:'talk',topic:'Small talk',intro:'In the crowds of Edo a stranger stops you with question after question. Where are you from? Do you speak Japanese?'},
@@ -2476,7 +2713,7 @@ const CITIES=[
  {id:'nagoya',n:'Owari',k:'尾張',now:'Nagoya',boss:'shoes',bn:'The Merchant Tengu',be:'商',train:'shop',topic:'Shopping',intro:'Owari is a city of merchants. A tengu runs the market and haggles with anyone who cannot ask for a size or a price.'},
  {id:'fukui',n:'Echizen',k:'越前',now:'Fukui',boss:'izakaya',bn:'The Sake Ronin',be:'酒',train:'food',topic:'Restaurants',intro:'In Echizen a ronin guards the best izakaya in town. He only lets in travellers who can order for a table of six.'},
  {id:'osaka',n:'Settsu',k:'摂津',now:'Osaka',boss:'osaka',bn:'The Okonomiyaki Oni',be:'鬼',train:'num',topic:'Numbers & prices',intro:'Osaka smells of sauce and fire. An oni runs the okonomiyaki counter and tests every customer on prices and quantities.'},
- {id:'hiroshima',n:'Aki',k:'安芸',now:'Hiroshima',boss:'hiroshima',bn:'The Ferry Phantom',be:'霊',train:'words',topic:'Everyday words',intro:'Mist hangs over the water at Aki. A phantom haunts the piers and leads astray anyone who cannot name what they see.'},
+ {id:'hiroshima',n:'Aki',k:'安芸',now:'Hiroshima',boss:'hiroshima',bn:'The Ferry Phantom',be:'霊',train:'words',topic:'Time & question words',intro:'Mist hangs over the water at Aki. A phantom haunts the piers and leads astray anyone who cannot ask when, where or how many.'},
  {id:"niigata",n:"Echigo",k:"越後",now:"Niigata",boss:"b-niigata",bn:"The Snow Tanuki",be:"雪",train:"weather",topic:"Weather & seasons",intro:"Snow piles up on the Echigo road. A tanuki sells umbrellas and only to travellers who can talk about the weather."},
  {id:"kanazawa",n:"Kaga",k:"加賀",now:"Kanazawa",boss:"b-kanazawa",bn:"The Gold-Leaf Kappa",be:"金",train:"wverb",topic:"Action words",intro:"Kaga glitters with gold leaf. A kappa guards the craft streets and tests what you can do: go, buy, eat and see."},
  {id:"akita",n:"Ugo",k:"羽後",now:"Akita",boss:"b-akita",bn:"The Namahage",be:"生",train:"kana1",topic:"Hiragana 1",intro:"In Kana Country every sign is written in hiragana. A namahage stomps from the snow and asks you to read the first rows."},
@@ -2498,7 +2735,7 @@ function advLv(){let x=Math.min(1e7,+ADV.xp||0),L=1,need=100;while(x>=need){x-=n
 function advTitle(L){return L>=15?'Tabi Master · 達人':L>=10?'Blade of the Road · 剣客':L>=6?'Wandering Ronin · 浪人':L>=3?'Traveller · 旅人':'New Arrival · 新人'}
 function advComp(){return SUMS.find(s=>s.id===ADV.comp)||SUMS[0]}
 function advTech(){return TECHS.find(t=>t.id===ADV.tech)}
-function tEarned(t){const p=PATHS.find(x=>x.id===t.req[0]);return p?p.lessons.filter(ldone).length>=t.req[1]:false}
+function tEarned(t){const p=findP(t.req[0]);return p?p.lessons.filter(ldone).length>=t.req[1]:false}
 function tHave(t){return ADV.techs.includes(t.id)||tEarned(t)}
 function cityBeat(id){return !!ADV.beat[id]}
 function reqOk(x){const lv=advLv().L;if(x.drop&&!ADV.owned.includes('g:'+x.id))return 'Drop: '+dropBoss(DROPW[x.id]);if(x.lv&&lv<x.lv)return 'Reach Lv '+x.lv;if(x.city){const c=CITIES.find(c=>c.id===x.city);if(c&&!cityBeat(c.id))return 'Defeat the '+c.n+' boss'}return ''}
@@ -2530,7 +2767,7 @@ function edoMap(){const cur=advCityState(),pts=CITIES.map(c=>c.x+','+c.y).join('
  <rect width="400" height="300" fill="url(#vig)"/></svg>`}
 function advHome(){const el=$('#home'),lv=advLv(),cp=advComp(),cur=advCityState(),T=advTech();
  if(ADV.view==='shop'||ADV.view==='armory'){ADV.mtab=ADV.view==='shop'?'sum':'wep';ADV.view='market'}if(ADV.view==='profile')return advProfile(el);if(ADV.view==='market')return marketView(el);if(ADV.view==='battle'){if(BT)return btView(el);ADV.view='map'}if(ADV.view==='duel'&&DS)return duelView(el);if(ADV.view==='duel')ADV.view='duels';if(ADV.view==='duels'){duelInit();if(DB===true&&Date.now()-pvLast>8000){pvLast=Date.now();setTimeout(duelRefresh,0)}return duelsView(el)}if(ADV.view==='pvp'){duelInit();return pvView(el)}if(ADV.view==='room'){duelInit();return roomView(el)}if(ADV.view==='book')return bookView(el);
- const c=CITIES[Math.min(cur,CITIES.length-1)],done=cur>=CITIES.length,nextL=(()=>{for(const p of [PATHS.find(x=>x.id===c.train),...PATHS])if(p){const i=p.lessons.findIndex(l=>!ldone(l));if(i>=0)return [p,i]}return null})();
+ const c=CITIES[Math.min(cur,CITIES.length-1)],done=cur>=CITIES.length,nextL=(()=>{for(const p of [findP(c.train),...PATHS])if(p){const i=p.lessons.findIndex(l=>!ldone(l));if(i>=0)return [p,i]}return null})();
  el.innerHTML=`<div class="ahero"><div class="aav">${avatarSVG(ADV.look,{aura:T?T.c:null})}<span class="acomp" style="--g:${cp.c}">${sumSVG(cp)}</span></div><div class="ainfo"><div class="row2"><b>${AE(ADV.name||'Traveller')} <span class="pmore">· Profile ›${(incoming().length+srsDue().length)?`<span class="dbadge">${incoming().length+srsDue().length}</span>`:''}</span></b><span class="alv">Lv ${lv.L}</span></div><small>${advTitle(lv.L)}</small><div class="axp"><i style="width:${Math.round(lv.x/lv.need*100)}%"></i></div><small>${lv.x} / ${lv.need} XP · ${ADV.mon} mon · ${ADV.hints} hints</small>${T?`<small class="atech" style="--g:${T.c}">${T.k} ${T.n}</small>`:''}</div></div>
  ${ADV.visit?storyHTML():''}
  <button class="mapbtn" data-mapopen="1">${bigMap(mapState(),{crop:1})}<span>Open full map</span></button>
@@ -2613,15 +2850,15 @@ function srsAll(){return Object.keys(SRS.c).length}
 let ALLI=null;function srsOpts(c){if(!ALLI)ALLI=PATHS.flatMap(p=>p.lessons.flatMap(l=>l.items));const k=c.t,own=Object.values(SRS.c).filter(x=>x.t===k).map(x=>x.a),pool=shuf([...new Set(own.concat(shuf(ALLI.map(x=>x[k])).slice(0,40)))].filter(v=>v&&v!==c.a));return shuf([c.a,...pool.slice(0,3)])}
 let DJ={mode:'list',qs:[],n:0,score:0,ans:null,wrong:[],gain:null};
 function dojoStart(early){let L=srsDue();if(!L.length&&early)L=Object.entries(SRS.c).sort((a,b)=>a[1].d-b[1].d);L=shuf(L).slice(0,10);if(!L.length)return;DJ={mode:'quiz',qs:L.map(([id,c])=>({id,c,opts:srsOpts(c)})),n:0,score:0,ans:null,wrong:[],gain:null}}
-function dojoCard(){const n=srsDue().length,a=srsAll();return `<button class="lpath djc" data-dojo="1"><span class="ljp" lang="ja">復習</span><span class="lpt"><b>Review dojo</b><small>${a?n?n+' to review today':'All caught up · '+a+' in your deck':'Words you miss land here for review'}</small></span>${n?`<span class="dbadge">${n}</span>`:''}</button>`}
+function dojoCard(){const n=srsDue().length,a=srsAll();return `<button class="lpath djc" data-dojo="1"><span class="ljp" lang="ja">復習</span><span class="lpt"><b>Review dojo</b><small>${a?n?n+' to review today':'All caught up · '+a+' in your deck':'Words you learn or miss come back here'}</small></span>${n?`<span class="dbadge">${n}</span>`:''}</button>`}
 function dojoRender(el){const back=DJ.from==='profile'?'<button class="lback" data-djprof="1">‹ Profile</button>':'<button class="lback" data-back="paths">‹ All paths</button>';
  if(DJ.mode==='quiz'&&DJ.qs[DJ.n]){const q=DJ.qs[DJ.n],c=q.c;const fb=DJ.ans==null?'':`<div class="lfb ${DJ.ans===c.a?'ok':'no'}">${DJ.ans===c.a?'✓ Right!':'Not quite.'} <b>${AE(c.t==='ro'?c.a:c.q)}</b>${c.jp?` <span lang="ja">${AE(c.jp)}</span>`:''} = ${AE(c.t==='ro'?c.q:c.a)}${DJ.ans!==c.a&&c.h?`<br><small>${c.h}</small>`:''}</div>`;
   el.innerHTML=`${back}<div class="lprog"><i style="width:${Math.round(DJ.n/DJ.qs.length*100)}%"></i></div><p class="podl">復習 Review dojo · ${DJ.n+1} of ${DJ.qs.length} · box ${c.b+1} of 5</p><div class="lq"><p class="lqk">${c.t==='ro'?'How do you say':'What does this mean?'}</p><p class="lqp">${AE(c.q)}</p>${c.t==='en'&&c.jp?`<p class="jp" lang="ja">${AE(c.jp)}</p>`:''}</div><div class="lopts">${q.opts.map(o=>`<button class="lopt ${DJ.ans==null?'':o===c.a?'right':o===DJ.ans?'wrong':''}" data-djo="${encodeURIComponent(o)}" ${DJ.ans==null?'':'disabled'}>${AE(o)}</button>`).join('')}</div>${fb}${DJ.ans==null?'':`<button class="btn pri lgo" data-djn="1">${DJ.n+1<DJ.qs.length?'Next':'See result'}</button>`}`;return}
  if(DJ.mode==='done'){el.innerHTML=back+recapHTML({title:'Review done',score:DJ.score,total:DJ.qs.length,gain:DJ.gain,wrong:DJ.wrong.map(c=>({ro:c.t==='ro'?c.a:c.q,jp:c.jp,en:c.t==='ro'?c.q:c.a})),fresh:[],note:DJ.wrong.length?'Missed ones come back tomorrow.':'Right answers move up a box and come back later. Clear box 5 and the card is mastered.'})+`<div class="ldbtn">${srsDue().length?'<button class="btn pri" data-djs="1">Review more</button>':''}<button class="btn" data-back="paths">Back to paths</button></div>`;return}
  const n=srsDue().length,a=srsAll(),bx=[0,1,2,3,4].map(i=>Object.values(SRS.c).filter(c=>c.b===i).length),nd=a&&!n?Math.min(...Object.values(SRS.c).map(c=>c.d))-dayN():0;
- el.innerHTML=`${back}<h2 class="lh">Review dojo <span lang="ja">復習道場</span></h2><p class="lsub">Every word or phrase you miss in lessons and the quiz lands here. Get it right and it waits longer before it comes back (1, 2, 4, 8, then 16 days). Miss it and it starts again.</p>
+ el.innerHTML=`${back}<h2 class="lh">Review dojo <span lang="ja">復習道場</span></h2><p class="lsub">What you learn in a lesson comes back here a few days later, and anything you miss comes back the same day. Get it right and it waits longer before it comes back (1, 2, 4, 8, then 16 days). Miss it and it starts again.</p>
  <div class="djbox">${bx.map((v,i)=>`<div><b>${v}</b><small>Box ${i+1}</small></div>`).join('')}</div>
- ${a?n?`<button class="btn pri lgo" data-djs="1">Review ${Math.min(10,n)} now${n>10?' ('+n+' due)':''}</button>`:`<p class="lsub"><b>All caught up.</b> Next review ${nd<=1?'tomorrow':'in '+nd+' days'}.</p><button class="btn lgo" data-djs="2">Practise early${PGATE.early&&!isPrem()?' <small>✦ Premium</small>':''}</button>`:'<p class="lsub"><b>Your deck is empty.</b> Miss a word in a lesson or the quiz and it will show up here.</p>'}`}
+ ${a?n?`<button class="btn pri lgo" data-djs="1">Review ${Math.min(10,n)} now${n>10?' ('+n+' due)':''}</button>`:`<p class="lsub"><b>All caught up.</b> Next review ${nd<=1?'tomorrow':'in '+nd+' days'}.</p><button class="btn lgo" data-djs="2">Practise early${PGATE.early&&!isPrem()?' <small>✦ Premium</small>':''}</button>`:'<p class="lsub"><b>Your deck is empty.</b> Pass a lesson, or miss a word, and it will show up here.</p>'}`}
 function dojoClick(b){
  if(b.dataset.dojo){LS.path='dojo';DJ.mode='list';return 1}
  if(b.dataset.djs){if(b.dataset.djs==='2'&&!srsDue().length&&!premGate('early'))return 2;dojoStart(b.dataset.djs==='2');DJ.qt=Date.now();T('dojo_start',{n:(DJ.qs||[]).length});return 1}
@@ -2797,7 +3034,7 @@ const REGIONS=[
  {id:'east',theme:'Arrival phrases',k:'東国',n:'The Eastern Lands',cities:['narita','tokyo','sendai'],bn:'Warden of the East',look:{skin:1,hair:'topknot',hc:0,hao:2,pat:'kikko',wep:'naginata',head:'kasa',out:'jinbaori'}},
  {id:'fuji',theme:'Travel phrases',k:'東海',n:'The Tōkai Road',cities:['fuji','nagoya'],bn:'Mountain Hermit',look:{skin:0,hair:'long',hc:3,hao:0,pat:'asanoha',wep:'yumi',head:'kitsune',out:'mino'}},
  {id:'mid',theme:'Food and shopping',k:'北陸・上方',n:'Hokuriku and Kamigata',cities:['fukui','osaka'],bn:'The Twin-Blade Merchant',look:{skin:2,hair:'long',hc:1,hao:4,pat:'uroko',wep:'tanto',head:'oni',out:'hakama'}},
- {id:'west',theme:'Everyday words',k:'西国',n:'The Western Lands',cities:['hiroshima'],bn:'Lord of the Inland Sea',look:{skin:3,hair:'spiky',hc:0,hao:1,pat:'seigaiha',wep:'nodachi',head:'oni',out:'jinbaori'}},
+ {id:'west',theme:'Time and questions',k:'西国',n:'The Western Lands',cities:['hiroshima'],bn:'Lord of the Inland Sea',look:{skin:3,hair:'spiky',hc:0,hao:1,pat:'seigaiha',wep:'nodachi',head:'oni',out:'jinbaori'}},
  {id:'north',k:'北陸道',n:'The Northern Road',cities:['niigata','kanazawa'],after:'east',theme:'Phrases and words',bn:'The Snow General',look:{skin:0,hair:'topknot',hc:2,hao:3,pat:'seigaiha',wep:'nodachi',head:'kabuto',out:'yoroi'}},
  {id:'kana',k:'仮名の里',n:'Kana Country',cities:['akita','morioka','aomori'],after:'north',theme:'Hiragana',bn:'The Calligrapher Monk',look:{skin:1,hair:'topknot',hc:0,hao:1,pat:'plain',wep:'yumi',head:'kasa',out:'kimono'}},
  {id:'kinki',k:'畿内',n:'The Old Capitals',cities:['kyoto','nara','kobe'],after:'mid',theme:'Sightseeing and words',bn:'The Shrine Guardian',look:{skin:2,hair:'long',hc:0,hao:2,pat:'sakura',wep:'naginata',head:'kitsune',out:'jinbaori'}},
@@ -2818,17 +3055,20 @@ function nextGoal(){if(!ADV.beat.narita)return {t:'city',c:CITIES[0]};
  const o=frontier(),rg=regsReady();if(o.length||rg.length)return {t:'choose',opts:o,regs:rg};
  return ADV.rbeat.final?{t:'done'}:{t:'final'}}
 function travelTo(id){if(!frontier().includes(id))return;const c=CITIES.find(x=>x.id===id);T('travel',{from:ADV.at,to:id});ADV.at=id;ADV.tier[id]=Object.keys(ADV.beat).filter(k=>ADV.beat[k]).length;ADV.cbase[id]={...ADV.cnt};ADV.visit=null;advSave();toast('<b>The road to '+c.n+' ('+c.now+') opens.</b><br>New topic: '+c.topic)}
-function advLessonOk(p,i){if(APPMODE!=='adventure')return true;const g=nextGoal(),cur=g.t==='city'?g.c.id:null;
- return CITIES.some(c=>c.train===p.id&&(ADV.beat[c.id]||(c.id===cur&&i<=2)))||(p.id==='basics'&&i<=2)}
-function advPathCity(p){return CITIES.find(c=>c.train===p.id)}
+/* a lesson opens in Adventure once its province is reached (first 5) or beaten (all). Katakana follows Hiragana 3 */
+function advLessonOk(p,i){if(APPMODE!=='adventure')return true;const l=p.lessons[i];if(!l)return false;if(l.u==='kata')return !!ADV.beat.aomori;const g=nextGoal(),cur=g.t==='city'?g.c.id:null;
+ return CITIES.some(c=>c.train===l.u&&(ADV.beat[c.id]||(c.id===cur&&l.ui<=4)))||(l.u==='basics'&&l.ui<=2)}
+function advPathCity(p){return CITIES.find(c=>c.train===(p.id==='kata'?'kana3':p.id))}
+/* the open province whose topic comes first in the 8 stages */
+function advSuggest(o){const rk=id=>UNITS.findIndex(u=>u.id===(CITIES.find(c=>c.id===id)||{}).train);return o.length>1?o.slice().sort((a,b)=>rk(a)-rk(b))[0]:null}
 function jStep(){if(APPMODE!=='adventure')return null;const g=nextGoal();if(g.t!=='city'||!g.c)return {k:'map',sub:g.t==='choose'?'Choose your next province':g.t==='region'||g.t==='final'?'A region boss awaits':''};
  const c=g.c,s=STORY[c.id],i=s.q.findIndex((q,j)=>!ADV.qdone[c.id+j]&&!qMet(c.id,q));if(i>=0)return {k:'q',q:s.q[i],sub:'Next: '+s.q[i].t};
  if(advLv().L<s.lv)return {k:'map',sub:'Reach Lv '+s.lv+' to face '+c.bn};return {k:'boss',c,sub:'Boss: '+c.bn}}
-function jGo(){const st=jStep();if(!st)return;if(st.k==='q'){const q=st.q;if(q.k==='les'){LS.path=q.p;LS.mode='study';LS.les=+q.i;learnRender();window.scrollTo({top:0});return}if(q.k==='scene'){location.hash='roleplay';setTimeout(()=>rGo(q.id),30);return}location.hash=q.k==='num'?'numbers':'quiz';return}
+function jGo(){const st=jStep();if(!st)return;if(st.k==='q'){const q=st.q;if(q.k==='les'){LS.path=q.p;LS.mode='study';LS.les=+q.i;learnRender();window.scrollTo({top:0});return}if(q.k==='scene'){location.hash='roleplay';setTimeout(()=>rGo(q.id),30);return}if(q.k==='quiz'&&q.p){mixGo(q.p);return}location.hash=q.k==='num'?'numbers':'quiz';return}
  try{questSweep()}catch(e){}ADV.view='map';ADV.visit=null;location.hash='home';setTimeout(()=>{if(st.k==='boss')btStart('city',st.c.boss);else{homeRender();window.scrollTo({top:0})}},40)}
 function advSceneOk(id){if(APPMODE!=='adventure')return true;const g=nextGoal(),cur=g.t==='city'?g.c.id:null;return CITIES.some(c=>c.boss===id&&(ADV.beat[c.id]||c.id===cur))}
-function chooseHTML(g){return `<div class="chap rboss"><p class="podl">Choose your path</p><p class="cintro">The road splits. Each province teaches a new topic, and the further you travel the harder its trials get. You can also pick it on the map.</p>${g.opts.map(id=>{const c=CITIES.find(x=>x.id===id),t=Object.keys(ADV.beat).filter(k=>ADV.beat[k]).length;return `<button class="pathopt" data-route="${id}"><b>${c.k} ${c.n} (${c.now})</b><small>Topic: ${c.topic} · Boss: ${c.bn} · Lv ${TIERLV[Math.min(TIERLV.length-1,t)]}</small></button>`}).join('')}${(g.regs||[]).map(id=>{const r=REGIONS.find(x=>x.id===id),lk=advLv().L<r.lv;return `<button class="pathopt" data-rboss="${id}" ${lk?'disabled':''}><b>Region boss · ${r.k} ${r.bn}</b><small>${lk?'Locked: reach Lv '+r.lv+' (you’re Lv '+advLv().L+')':'Charge & Strike battle across everything you learned in '+r.n}</small></button>`}).join('')}<button class="btn" data-mapopen="1" style="width:100%;margin-top:8px">Choose on the map</button></div>`}
-function visitHTML(){const c=CITIES.find(x=>x.id===ADV.visit);if(!c)return '';const p=PATHS.find(x=>x.id===c.train);return `<div class="chap"><p class="podl">Revisiting · ${c.k} ${c.n} (${c.now})</p><p class="cintro">You hold this province. Review its topic or face its boss again for practice XP.</p><div class="abtns"><button class="btn" data-train="${c.train}">${p?p.name:c.topic} lessons</button><button class="btn" data-boss="${c.boss}">Replay boss</button></div><button class="btn pri" data-visit="" style="width:100%;margin-top:8px">Back to your journey</button></div>`}
+function chooseHTML(g){return `<div class="chap rboss"><p class="podl">Choose your path</p><p class="cintro">The road splits. Each province teaches a new topic, and the further you travel the harder its trials get. You can also pick it on the map.</p>${g.opts.map(id=>{const sg=advSuggest(g.opts)===id;const c=CITIES.find(x=>x.id===id),t=Object.keys(ADV.beat).filter(k=>ADV.beat[k]).length;return `<button class="pathopt" data-route="${id}"><b>${c.k} ${c.n} (${c.now})${sg?' · Suggested next':''}</b><small>Topic: ${c.topic} · Boss: ${c.bn} · Lv ${TIERLV[Math.min(TIERLV.length-1,t)]}</small></button>`}).join('')}${(g.regs||[]).map(id=>{const r=REGIONS.find(x=>x.id===id),lk=advLv().L<r.lv;return `<button class="pathopt" data-rboss="${id}" ${lk?'disabled':''}><b>Region boss · ${r.k} ${r.bn}</b><small>${lk?'Locked: reach Lv '+r.lv+' (you’re Lv '+advLv().L+')':'Charge & Strike battle across everything you learned in '+r.n}</small></button>`}).join('')}<button class="btn" data-mapopen="1" style="width:100%;margin-top:8px">Choose on the map</button></div>`}
+function visitHTML(){const c=CITIES.find(x=>x.id===ADV.visit);if(!c)return '';const p=findP(c.train);return `<div class="chap"><p class="podl">Revisiting · ${c.k} ${c.n} (${c.now})</p><p class="cintro">You hold this province. Review its topic or face its boss again for practice XP.</p><div class="abtns"><button class="btn" data-train="${c.train}">${p?p.name:c.topic} lessons</button><button class="btn" data-boss="${c.boss}">Replay boss</button></div><button class="btn pri" data-visit="" style="width:100%;margin-top:8px">Back to your journey</button></div>`}
 function regionCardHTML(g){const r=g.t==='final'?FINAL:g.r,L=advLv().L,lock=L<r.lv;
  return `<div class="chap rboss"><p class="podl">${g.t==='final'?'Final battle':'Region boss · '+r.k+' '+r.n}</p><div class="rbrow"><div class="rbav">${avatarSVG(r.look,{eye:'#c9a227'})}</div><div><b>${g.t==='final'?r.n+' '+r.k:r.bn}</b><p class="cintro">${g.t==='final'?'One master left. They fight with every word you know.':'Every city in '+r.n+' is yours. Its ruler blocks the road.'}</p>${lock?'<small>🔒 Reach Lv '+r.lv+' to fight (you’re Lv '+L+').</small>':''}</div></div>${lock?'':`<button class="btn pri" data-rboss="${g.t==='final'?'final':r.id}" style="width:100%;margin-top:10px">Fight</button>`}</div>`}
 function bossStart(id){return btStart('region',id);const r=id==='final'?FINAL:REGIONS.find(x=>x.id===id);const P=power(),hp=Math.round(P.base*P.tm*(id==='final'?7:6));
@@ -2836,7 +3076,7 @@ function bossStart(id){return btStart('region',id);const r=id==='final'?FINAL:RE
 function mapOpen(o){o=o||{};const old=document.querySelector('.mapfull');if(old)old.remove();const st=mapState(),f=document.createElement('div');f.className='mapfull';
  const hint=st.opts.length?'Gold castles glow where you can travel next. Tap one, or pick below.':st.cur?'Your ronin stands in '+CITIES.find(c=>c.id===st.cur).now+'. Castles with a red flag are yours: tap one to revisit it.':'Castles with a red flag are yours: tap one to revisit it.';
  const rg=regsReady();
- f.innerHTML=`<div class="mfbar"><b>World map 大日本</b><span class="mfz"><button class="btn sm" data-mz="-1" aria-label="Zoom out">−</button><button class="btn sm" data-mz="1" aria-label="Zoom in">+</button><button class="btn sm" data-mclose="1">Close</button></span></div>${o.won?`<p class="mfwin">城 <b>${o.won.bn} defeated!</b> ${o.won.n} (${o.won.now}) is yours.</p>`:''}<p class="mfhint">${hint}</p><div class="mfmap"><div class="mfscroll"><div class="mfin">${bigMap(st)}</div></div></div>${st.opts.length?`<div class="mfpick"><p>Where do you travel next?</p><div class="mfopts">${st.opts.map(id=>{const c=CITIES.find(x=>x.id===id),t=Object.keys(ADV.beat).filter(k=>ADV.beat[k]).length;return `<button data-mgo="${id}"><b>${c.k} ${c.n} → ${c.now}</b><small>${c.topic} · Lv ${TIERLV[Math.min(TIERLV.length-1,t)]}</small></button>`}).join('')}</div></div>`:''}<div class="mfleg">${rg.map(id=>{const r=REGIONS.find(x=>x.id===id),lk=advLv().L<r.lv;return `<button class="pathopt" data-mrboss="${id}" ${lk?'disabled':''}><b>Region boss · ${r.k} ${r.bn}</b><small>${lk?'Reach Lv '+r.lv:'Ready to fight'}</small></button>`}).join('')}${REGIONS.map(r=>`<div class="${ADV.rbeat[r.id]?'won':regionOpen(r)?'cur':''}"><b>${r.k}</b> ${r.n}${r.theme?' · '+r.theme:''}${regionLocked(r)?' · 🔒 unlocks after you beat '+(REGIONS.find(x=>x.id===r.after)||{}).bn:''}<small>${r.cities.map(id=>{const c=CITIES.find(x=>x.id===id);return (cityBeat(id)?'✓ ':'')+c.n+' ('+c.now+') · '+c.topic}).join(', ')} · Region boss: ${r.bn}${ADV.rbeat[r.id]?' ✓':''}</small></div>`).join('')}<div class="${ADV.rbeat.final?'won':''}"><b>${FINAL.k}</b> Final boss: ${FINAL.n}${ADV.rbeat.final?' ✓':' · after every region boss'}</div></div>`;
+ f.innerHTML=`<div class="mfbar"><b>World map 大日本</b><span class="mfz"><button class="btn sm" data-mz="-1" aria-label="Zoom out">−</button><button class="btn sm" data-mz="1" aria-label="Zoom in">+</button><button class="btn sm" data-mclose="1">Close</button></span></div>${o.won?`<p class="mfwin">城 <b>${o.won.bn} defeated!</b> ${o.won.n} (${o.won.now}) is yours.</p>`:''}<p class="mfhint">${hint}</p><div class="mfmap"><div class="mfscroll"><div class="mfin">${bigMap(st)}</div></div></div>${st.opts.length?`<div class="mfpick"><p>Where do you travel next?</p><div class="mfopts">${st.opts.map(id=>{const sg=advSuggest(st.opts)===id,c=CITIES.find(x=>x.id===id),t=Object.keys(ADV.beat).filter(k=>ADV.beat[k]).length;return `<button data-mgo="${id}"><b>${c.k} ${c.n} → ${c.now}${sg?' · Suggested':''}</b><small>${c.topic} · Lv ${TIERLV[Math.min(TIERLV.length-1,t)]}</small></button>`}).join('')}</div></div>`:''}<div class="mfleg">${rg.map(id=>{const r=REGIONS.find(x=>x.id===id),lk=advLv().L<r.lv;return `<button class="pathopt" data-mrboss="${id}" ${lk?'disabled':''}><b>Region boss · ${r.k} ${r.bn}</b><small>${lk?'Reach Lv '+r.lv:'Ready to fight'}</small></button>`}).join('')}${REGIONS.map(r=>`<div class="${ADV.rbeat[r.id]?'won':regionOpen(r)?'cur':''}"><b>${r.k}</b> ${r.n}${r.theme?' · '+r.theme:''}${regionLocked(r)?' · 🔒 unlocks after you beat '+(REGIONS.find(x=>x.id===r.after)||{}).bn:''}<small>${r.cities.map(id=>{const c=CITIES.find(x=>x.id===id);return (cityBeat(id)?'✓ ':'')+c.n+' ('+c.now+') · '+c.topic}).join(', ')} · Region boss: ${r.bn}${ADV.rbeat[r.id]?' ✓':''}</small></div>`).join('')}<div class="${ADV.rbeat.final?'won':''}"><b>${FINAL.k}</b> Final boss: ${FINAL.n}${ADV.rbeat.final?' ✓':' · after every region boss'}</div></div>`;
  document.body.appendChild(f);if(typeof ovPush==='function')ovPush();{const t=document.getElementById('toast');if(t&&o.won)t.classList.remove('on')}
  const sc=f.querySelector('.mfscroll'),inn=f.querySelector('.mfin'),sv=inn.querySelector('svg');
  /* camera: our own pan/zoom (no native scrolling), so the browser can never clamp or reset it */
@@ -2870,11 +3110,11 @@ function mapOpen(o){o=o||{};const old=document.querySelector('.mapfull');if(old)
 /* ---------- story & side quests ---------- */
 /* steps to each boss vary: harder topics (new scripts, numbers, big word sets, emergencies) get more lessons and practice; later chapters add a practice step */
 const QDIFF={basics:0,talk:0,feel:0,weather:0,num:2,words:2,sick:2,kana1:2,kana2:2,kana3:2};
-function storyOf(c){if(!c)return {lv:2,ch:'',intro:'',q:[],w:0};const p=PATHS.find(x=>x.id===c.train),t=ADV.tier[c.id]|0,n=p?p.lessons.length:1,q=[],w=QDIFF[c.train]??1;
+function storyOf(c){if(!c)return {lv:2,ch:'',intro:'',q:[],w:0};const p=findP(c.train),t=ADV.tier[c.id]|0,n=p?p.lessons.length:1,q=[],w=QDIFF[c.train]??1;
  const want=Math.min(5,2+w+(t>=3?1:0)),L=Math.min(n,want);
  for(let i=0;i<L;i++)q.push({k:'les',p:c.train,i,t:'Learn: '+(p?p.lessons[i].t:c.topic)});
  const P=1+(t>=2?1:0)+(w===2?1:0)+Math.min(2,want-L),k=c.train==='num'?'num':'quiz';
- for(let j=0;j<P;j++){const m=6+3*t+j*4;q.push({k,n:m,t:(k==='num'?'Get ':'Answer ')+m+(k==='num'?' number answers right':' quiz questions right')})}
+ for(let j=0;j<P;j++){const m=6+3*t+j*4;q.push({k,n:m,p:c.train,t:k==='num'?'Get '+m+' number answers right':'Practise '+c.topic+': get '+m+' right'})}
  return {lv:TIERLV[Math.min(TIERLV.length-1,t)],ch:'Chapter '+(t+1)+' · '+c.topic,intro:c.intro,q,w}}
 const STORY=new Proxy({},{get:(o,id)=>storyOf(CITIES.find(c=>c.id===id))});
 const SIDEQ=[
@@ -2887,7 +3127,7 @@ ADV.cnt=ADV.cnt||{};ADV.cbase=ADV.cbase||{};ADV.qdone=ADV.qdone||{};ADV.played=A
 if(!Array.isArray(ADV.side))ADV.side=[];
 const cnt=k=>ADV.cnt[k]||0;
 function chBase(cid){if(!ADV.cbase[cid])ADV.cbase[cid]={...ADV.cnt};return ADV.cbase[cid]}
-function qMet(cid,q){if(q.k==='les'){const p=PATHS.find(x=>x.id===q.p),l=p&&p.lessons[Math.min(q.i,p.lessons.length-1)];return !!(l&&ldone(l))}
+function qMet(cid,q){if(q.k==='les'){const p=findP(q.p),l=p&&p.lessons[Math.min(q.i,p.lessons.length-1)];return !!(l&&ldone(l))}
  if(q.k==='scene')return !!ADV.played[q.id];const b=chBase(cid);return cnt(q.k)-(b[q.k]||0)>=q.n}
 function qProg(cid,q){if(q.k==='les'||q.k==='scene')return '';const b=chBase(cid);return Math.min(q.n,cnt(q.k)-(b[q.k]||0))+' / '+q.n}
 function bossReady(c){const s=STORY[c.id],miss=[];const left=s.q.filter((q,i)=>!ADV.qdone[c.id+i]).length;if(left)miss.push(left+' step'+(left>1?'s':'')+' left');const L=advLv().L;if(L<s.lv)miss.push('reach Lv '+s.lv+' (you’re Lv '+L+')');return miss}
@@ -2906,7 +3146,7 @@ function trailHTML(c,s,first,miss){const N=s.q.length,dn=s.q.filter((q,i)=>ADV.q
  let row='';for(let i=0;i<=N;i++)row+=dot(i);
  const diff=['Light','Steady','Long'][s.w]||'Steady';
  let card;if(sel===N)card=`<div class="qcur qboss"><span class="qdot">${c.be}</span><div><small>Boss</small><b>${c.bn}</b><small>${miss.length?'Locked: '+miss.join(', '):'Charge & Strike battle. Win to get its weapon: '+((DROPS.find(d=>d.f==='c:'+c.id)||{}).n||'a boss drop')}</small></div>${miss.length?'<span class="qlock"></span>':`<button class="btn sm pri" data-boss="${c.boss}">Fight</button>`}</div>`;
- else{const q=s.q[sel],d=ADV.qdone[c.id+sel],on=sel===first,go=q.k==='les'?`data-train="${q.p}" data-tl="${q.i}"`:q.k==='scene'?`data-scn="${q.id}"`:`data-hash="${q.k==='num'?'numbers':'quiz'}"`,pr=!d&&qProg(c.id,q);
+ else{const q=s.q[sel],d=ADV.qdone[c.id+sel],on=sel===first,go=q.k==='les'?`data-train="${q.p}" data-tl="${q.i}"`:q.k==='scene'?`data-scn="${q.id}"`:q.k==='quiz'&&q.p?`data-tprac="${q.p}"`:`data-hash="${q.k==='num'?'numbers':'quiz'}"`,pr=!d&&qProg(c.id,q);
   card=`<div class="qcur ${d?'done':on?'on':'todo'}"><span class="qdot">${d?'✓':sel+1}</span><div><small>Step ${sel+1} of ${N}${d?' · done':on?'':' · later'}</small><b>${q.t}</b>${pr?`<small>${pr}</small>`:''}</div>${on?`<button class="btn sm pri" ${go}>Go</button>`:''}</div>`}
  return `<div class="qtrail"><div class="trow">${row}</div><p class="tmeta">${dn} of ${N} steps · ${diff} trail</p>${card}</div>`}
 function storyHTML(){const cur=advCityState(),c=CITIES[cur],g=nextGoal();sideFill();
@@ -2939,7 +3179,7 @@ function advArmory(el,inner){dropSweep();const lv=advLv().L,slot=ADV.aslot||'wep
  el.innerHTML=`${inner?'':`<button class="lback" data-adv="map">‹ Journey</button><div class="row2"><h2 class="lh">Armoury</h2><span class="coin">${ADV.mon} mon</span></div>
  <div class="arprev">${avatarSVG(prev,{aura:advTech()?advTech().c:null})}</div>`}
  <div class="seg arseg">${[['wep','Weapons'],['out','Outfits'],['pat','Patterns'],['head','Headgear'],['tech','Techniques']].map(([k,n])=>`<button class="${slot===k?'on':''}" data-slot="${k}">${n}</button>`).join('')}</div>
- ${slot==='tech'?`<p class="lsub">Learn techniques by passing lessons, or buy them early. The active one gives an aura and a bonus.</p>${TECHS.map(t=>{const have=tHave(t),on=ADV.tech===t.id,p=PATHS.find(x=>x.id===t.req[0]);return `<div class="tech ${on?'eq':''}" style="--g:${t.c}"><span class="tk">${t.k}</span><span class="tt"><b>${t.n}</b><small>${t.en} · ${t.xp?'+'+Math.round(t.xp*100)+'% XP':''}${t.xp&&t.mon?' · ':''}${t.mon?'+'+Math.round(t.mon*100)+'% mon':''}</small><small>${have?'Learned':'Learn: pass '+t.req[1]+' '+p.name+' lesson'+(t.req[1]>1?'s':'')}</small></span>${have?(on?'<button class="coin ok" data-tech="">Active</button>':`<button class="coin ok" data-tech="${t.id}">Use</button>`):`<button class="coin" data-tbuy="${t.id}" ${ADV.mon<t.p?'disabled':''}>${t.p}</button>`}</div>`}).join('')}`
+ ${slot==='tech'?`<p class="lsub">Learn techniques by passing lessons, or buy them early. The active one gives an aura and a bonus.</p>${TECHS.map(t=>{const have=tHave(t),on=ADV.tech===t.id,p=findP(t.req[0]);return `<div class="tech ${on?'eq':''}" style="--g:${t.c}"><span class="tk">${t.k}</span><span class="tt"><b>${t.n}</b><small>${t.en} · ${t.xp?'+'+Math.round(t.xp*100)+'% XP':''}${t.xp&&t.mon?' · ':''}${t.mon?'+'+Math.round(t.mon*100)+'% mon':''}</small><small>${have?'Learned':'Learn: pass '+t.req[1]+' '+p.name+' lesson'+(t.req[1]>1?'s':'')}</small></span>${have?(on?'<button class="coin ok" data-tech="">Active</button>':`<button class="coin ok" data-tech="${t.id}">Use</button>`):`<button class="coin" data-tbuy="${t.id}" ${ADV.mon<t.p?'disabled':''}>${t.p}</button>`}</div>`}).join('')}`
  :`${slot==='out'||slot==='head'?`<p class="lsub">Set bonus: wear the samurai armor with the horned kabuto for <b>+10% Guard</b> and a Legendary gold aura. Gear changes your battle stats: weapons set Damage and their secret art, forging adds Attack, outfits add HP and Guard, hats add Attack or Guard.${setOn(L)?' <b>Active!</b>':''}</p>`:slot==='wep'?'<p class="lsub">Forge a weapon you own to make it stronger. Rank 3 awakens its true name and an elemental glow.</p>':''}<div class="smg">${GEAR.filter(g=>g.s===slot).map(g=>{const own=gearOwned(g),on=L[slot]===g.id,need=own?'':reqOk(g),tl={...L,[slot]:g.id},rk=slot==='wep'?(g.drop?3:ADV.forge[g.id]||1):0;if(rk)tl.wr=rk;const ra=rk===3?'Legendary':gRar(g),F=FORGE[g.id],nx=rk+1,fq=rk&&rk<3&&advLv().L<FLV[nx]?'Lv '+FLV[nx]:'';
   return `<div class="smc gr-${ra} ${on?'eq':''}"><span class="grr">${ra}</span><div class="gthumb">${avatarSVG(tl)}</div><b>${rk===3?F.n+' '+F.k:g.n}</b>${on?'':`<div class="gdfs">${diffHTML(g)}</div>`}${rk?`<small class="gst">${'★'.repeat(rk)}${'☆'.repeat(3-rk)}${rk===3?' · '+F.e:rk===2?' · Tempered':''}</small>`:''}${own&&rk&&rk<3?(fq?`<span class="coin">Forge at ${fq}</span>`:`<button class="coin forge" data-forge="${g.id}" ${ADV.mon<FCOST[nx]?'disabled':''}>Forge ★${nx} · ${FCOST[nx]}</button>`):''}${own?(on?'<span class="coin ok">Equipped</span>':`<button class="coin ok" data-wear="${g.id}">Equip</button>`):need?`<span class="coin">${need}</span>`:`<button class="coin" data-gbuy="${g.id}" ${ADV.mon<g.p?'disabled':''}>${g.p}</button>`}</div>`}).join('')}</div>`}`}
 function advShop(el,inner){el.innerHTML=`${inner?'':'<button class="lback" data-adv="map">‹ Journey</button>'}<div class="row2"><h2 class="lh">${inner?'Shop':'Summoning shrine'}</h2><span class="coin">${ADV.mon} mon</span></div><div class="aq" style="margin-bottom:14px"><div><p class="podl">Hint scrolls · you have ${ADV.hints}</p><small>Each one reveals English, romaji or the words of a listening question once.</small></div><div style="display:flex;flex-direction:column;gap:6px"><button class="coin" data-hbuy="3" ${ADV.mon<40?'disabled':''}>×3 · 40</button><button class="coin" data-hbuy="10" ${ADV.mon<120?'disabled':''}>×10 · 120</button></div></div><p class="lsub">Bind a spirit to fight at your side. Your active summon boosts all XP you earn. Study with it at your side to build its bond ♥: at 2 hearts it evolves, at 5 it reaches its true form.</p>
@@ -3022,6 +3262,7 @@ $('#home').addEventListener('click',e=>{if(APPMODE!=='adventure')return;const b=
  if(b.dataset.scn){const id=b.dataset.scn;location.hash='roleplay';setTimeout(()=>rGo(id),30);return}
  if(b.dataset.hash){location.hash=b.dataset.hash;return}
  if(b.dataset.boss){const id=b.dataset.boss;if(CITIES.some(c=>c.boss===id)){btStart('city',id);return}location.hash='roleplay';setTimeout(()=>rGo(id),30);return}
+ if(b.dataset.tprac){mixGo(b.dataset.tprac);return}
  if(b.dataset.train){LS.path=b.dataset.train;LS.mode=b.dataset.tl!=null?'study':'list';LS.les=+(b.dataset.tl||0);location.hash='learn';return}
  if(b.dataset.slot){ADV.aslot=b.dataset.slot;advSave()}
  else if(b.dataset.buy){const s=SUMS.find(x=>x.id===b.dataset.buy);if(!s||ADV.mon<s.p||reqOk(s))return;ADV.mon-=s.p;ADV.owned.push(s.id);ADV.comp=s.id;advSave();summonFx(s)}
@@ -3064,14 +3305,14 @@ function incoming(){return [...MATCHES.filter(pvNeedsMe),...REQIN]}
 function duelSettle(){let ch=false;ADV.out.forEach(c=>{if(ADV.settled[c.id])return;const r=RES(c.id);if(r&&Number.isFinite(r.total)){ADV.settled[c.id]=1;ch=true;const win=c.total>r.total,tie=c.total===r.total;c.opp=r.total;advSave();advGain(win?120:40,win?80:tie?40:20,(win?'<b>Victory</b> over ':tie?'Draw with ':'Defeated by ')+AE(pName(c.to))+' ('+c.total+' vs '+r.total+')')}});if(ch)pushMe()}
 function rng(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
 function duelPool(){const ok=l=>l.items&&l.items.length>=4,all=PATHS.flatMap(p=>p.lessons).filter(ok),seen=all.filter(l=>LP[l.id]!=null);
- if(seen.length>=2)return seen;const b=PATHS.find(p=>p.id==='basics')||PATHS[0];return b.lessons.filter(ok).slice(0,Math.max(2,seen.length+2)).concat(seen)}
+ if(seen.length>=2)return seen;const b=findP('basics');return b.lessons.filter(ok).slice(0,Math.max(2,seen.length+2)).concat(seen)}
 function duelQs(seed,L0,fog){const R=rng(seed),L=L0&&L0.length?L0:duelPool(),qs=[];const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
  for(let k=0;k<8;k++){const l=L[Math.floor(R()*L.length)],it=l.items[Math.floor(R()*l.items.length)];let ty=k%2?'jp2en':'en2jp';if(ty==='en2jp'&&/[\/(]/.test(it.en))ty='jp2en';const key=ty==='en2jp'?(fog?'jp':'ro'):'en';
   const wrong=sh([...new Set(l.items.map(x=>x[key]).filter(v=>v!==it[key]))]).slice(0,3);qs.push({ty,it,fog:!!fog,opts:sh([it[key],...wrong]),ans:it[key]})}return qs}
 /* duels: both players get the same questions each round, from lessons both have opened (round 1 uses the starter lessons) */
 const pvRound=m=>Math.ceil((m.turn_no|0)/2)||1;
-function pvPool(m){const ok=l=>l.items&&l.items.length>=4,all=PATHS.flatMap(p=>p.lessons).filter(ok),b=PATHS.find(p=>p.id==='basics')||PATHS[0],start=b.lessons.filter(ok).slice(0,2);
- const me=m.state[pvMe(m)]||{},op=m.state[pvOp(m)]||{};if(me.trap==='hard')return all.filter(l=>!/^kana/.test(l.id));
+function pvPool(m){const ok=l=>l.items&&l.items.length>=4,all=PATHS.flatMap(p=>p.lessons).filter(ok),b=findP('basics'),start=b.lessons.filter(ok).slice(0,2);
+ const me=m.state[pvMe(m)]||{},op=m.state[pvOp(m)]||{};if(me.trap==='hard')return all.filter(l=>!/^ka(na|ta)\d/.test(l.id));
  if(pvRound(m)<2||!Array.isArray(me.pool)||!Array.isArray(op.pool))return start;const L=all.filter(l=>me.pool.includes(l.id)&&op.pool.includes(l.id));return L.length>=2?L:start}
 const myPool=()=>PATHS.flatMap(p=>p.lessons).filter(l=>l.items&&l.items.length>=4&&LP[l.id]!=null).map(l=>l.id).slice(0,300);
 /* each trap card is a once-per-duel special (Munji): used ones are remembered per match */
@@ -3190,13 +3431,14 @@ function btQ(){const B=BT,wk=B.wpool&&B.wpool.length&&!B.tele&&Math.random()<.35
  q.weak=!!(B.weak&&l.id&&l.id.split(':')[0]===B.weak.id);q.lim=B.tele||q.ty==='tf'?5000:0;q.t0=Date.now();
  B.q=q;B.ans=null;B.hint=false;B.t0=q.t0;clearTimeout(B.tm);if(q.lim)B.tm=setTimeout(()=>{if(BT===B&&B.q===q&&B.ans==null&&!B.done)btAnswer('⏱')},q.lim)}
 const WEAKP=['basics','talk','food','num','words','go','shop','hotel','temple','ask','weather','feel'];
-function btWeak(id){let h=0;for(const c of String(id))h=(h*31+c.charCodeAt(0))>>>0;const ps=WEAKP.map(x=>PATHS.find(p=>p.id===x)).filter(Boolean),p=ps[h%ps.length];if(!p)return null;
+function btWeak(id){let h=0;for(const c of String(id))h=(h*31+c.charCodeAt(0))>>>0;const ps=WEAKP.map(x=>findP(x)).filter(Boolean),p=ps[h%ps.length];if(!p)return null;
  const ok=l=>l.items&&l.items.length>=4;let L=p.lessons.filter(l=>ok(l)&&LP[l.id]!=null);if(L.length<1)L=p.lessons.filter(ok).slice(0,2);return {p,L}}
 function btStart(kind,id){const P=power(),U=Math.max(6,Math.round(P.base*P.tm)),L=advLv().L;let name,look,pool,mul,c=null,ready=true,kj=null;
- if(kind==='city'){c=CITIES.find(x=>x.boss===id||x.id===id);const r=REGIONS.find(r=>r.cities.includes(c.id))||REGIONS[0],heads=['oni','kitsune','kasa','oni'];name=c.bn;look=Object.assign({},r.look,{head:heads[CITIES.indexOf(c)%4],hao:(CITIES.indexOf(c)+1)%5});const p=PATHS.find(x=>x.id===c.train);pool=p?p.lessons:PATHS.flatMap(p=>p.lessons);mul=16;const g=nextGoal();ready=g.t==='city'&&g.c===c&&!bossReady(c).length}
+ if(kind==='city'){c=CITIES.find(x=>x.boss===id||x.id===id);const r=REGIONS.find(r=>r.cities.includes(c.id))||REGIONS[0],heads=['oni','kitsune','kasa','oni'];name=c.bn;look=Object.assign({},r.look,{head:heads[CITIES.indexOf(c)%4],hao:(CITIES.indexOf(c)+1)%5});const p=findP(c.train);pool=p?p.lessons:PATHS.flatMap(p=>p.lessons);mul=16;const g=nextGoal();ready=g.t==='city'&&g.c===c&&!bossReady(c).length}
  else if(kind==='wild'){const W=ADV.wild||{},r=REGIONS[W.r|0]||REGIONS[0];kj=KJ[W.kj]?W.kj:Object.keys(KJ)[(W.r|0)%4];name=KJ[kj].k+' '+KJ[kj].n.split(',')[0];look=Object.assign({},r.look,{head:['oni','kitsune','kasa'][(W.r|0)%3]});pool=PATHS.flatMap(p=>p.lessons).filter(ldone);if(pool.length<2)pool=PATHS.flatMap(p=>p.lessons);mul=14}
- else{const r=id==='final'?FINAL:REGIONS.find(x=>x.id===id);name=id==='final'?r.n:r.bn;look=r.look;pool=id==='final'?PATHS.flatMap(p=>p.lessons):PATHS.filter(p=>r.cities.some(ci=>{const cc=CITIES.find(x=>x.id===ci);return cc&&cc.train===p.id})).flatMap(p=>p.lessons);if(!pool.length)pool=PATHS.flatMap(p=>p.lessons);mul=id==='final'?30:24}
+ else{const r=id==='final'?FINAL:REGIONS.find(x=>x.id===id);name=id==='final'?r.n:r.bn;look=r.look;pool=id==='final'?PATHS.flatMap(p=>p.lessons):UNITS.filter(p=>r.cities.some(ci=>{const cc=CITIES.find(x=>x.id===ci);return cc&&cc.train===p.id})).flatMap(p=>p.lessons);if(!pool.length)pool=PATHS.flatMap(p=>p.lessons);mul=id==='final'?30:24}
  pool=pool.filter(l=>l.items&&l.items.length>=4);if(!pool.length)pool=PATHS.flatMap(p=>p.lessons).filter(l=>l.items&&l.items.length>=4);
+ /* bosses only ask about lessons you have opened */{const op=pool.filter(l=>LP[l.id]!=null);pool=op.length?op:kind==='city'?pool.slice(0,3):pool}
  const mmax=100+L*10+gearBon().hp,seen=ADV.mvs|0,nw=BMOVES.filter(m=>!m.p&&!m.r&&m.lv<=L&&m.lv>seen&&m.lv>1);ADV.mvs=Math.max(seen,L);advSave();
  const W=btWeak(kind+':'+(kj||id));BT={kind,id,c,ready,name,look,kj,st0:Date.now(),t0:Date.now(),pool,dpool:pool.flatMap(l=>l.items),weak:W&&W.p,wpool:W?W.L:[],U,hp:U*mul,max:U*mul,me:mmax,mmax,ki:0,bond:0,CLK:4,clock:4,tele:null,phase:1,guard:false,stun:0,burn:0,shield:0,oni:2,miss:[],wrong:0,right:0,streak:0,cyc:0,menu:false,mq:[],done:false,fx:[],log:(nw.length?'<b>New move'+(nw.length>1?'s':'')+' learned:</b> '+nw.map(m=>m.k+' '+btMoveName(m)).join(', ')+'<br>':'')+(W?`弱 <b>Weak to ${W.p.name}:</b> bonus damage. `:'')+'Answer to charge Ki, then attack.'};
  btQ();ADV.view='battle';homeRender();window.scrollTo({top:0});if(kj)setTimeout(()=>cutIn({mv:'kaiju',art:kaijuSVG(kj),k:'怪獣',who:KJ[kj].n,n:'A kaiju rises over the city!',foe:1,t:'s'}),350)}
@@ -3443,8 +3685,8 @@ function rmSet(r){if(!r||!r.id)return;const old=RM;RM=r;if(RQ&&(RQ.id!==r.id||RQ
 function rmOpen(id){RM=null;RQ=null;ADV.view='room';homeRender();window.scrollTo({top:0});rmCall('room_get',{p_room:id}).then(r=>{if(r){RM=r;homeRender()}});rmPoll()}
 function rmPoll(){clearInterval(rmIv);rmIv=setInterval(async()=>{if(ADV.view!=='room'||!RM){clearInterval(rmIv);return}if(rmBusy||document.visibilityState!=='visible')return;
  const r=await sb('rpc/room_get',{method:'POST',body:{p_room:RM.id}}).catch(()=>null);if(r)rmSet(r)},4000)}
-function rmPool(){const ok=l=>l.items&&l.items.length>=4,all=PATHS.flatMap(p=>p.lessons).filter(ok),b=PATHS.find(p=>p.id==='basics')||PATHS[0],start=b.lessons.filter(ok).slice(0,2);
- const me=rmMe();if(me&&me.trap==='hard')return all.filter(l=>!/^kana/.test(l.id));const ps=rmIn().map(x=>x.pool);if(ps.some(p=>!Array.isArray(p)))return start;
+function rmPool(){const ok=l=>l.items&&l.items.length>=4,all=PATHS.flatMap(p=>p.lessons).filter(ok),b=findP('basics'),start=b.lessons.filter(ok).slice(0,2);
+ const me=rmMe();if(me&&me.trap==='hard')return all.filter(l=>!/^ka(na|ta)\d/.test(l.id));const ps=rmIn().map(x=>x.pool);if(ps.some(p=>!Array.isArray(p)))return start;
  const L=all.filter(l=>ps.every(p=>p.includes(l.id)));return L.length>=2?L:start}
 function rmQs(){const me=rmMe()||{},tr=RM.mode==='race'?'':me.trap||'',sd=(RM.seed+RM.round*7919)>>>0,L=rmPool(),n=RM.mode==='race'?10:3;
  let qs=[];for(let k=0;qs.length<n&&k<4;k++)qs=qs.concat(duelQs((sd+k*104729)>>>0,L,tr==='fog'));qs=qs.slice(0,n);
@@ -3660,7 +3902,7 @@ $('#modeSw').onclick=()=>modeOpen();
 
 $('#privBtn').onclick=()=>cnsOpen(true);
 $('#reloadBtn').onclick=()=>{toast('↻ Getting the latest version…');setTimeout(()=>{try{location.reload()}catch(e){location.href=location.href}},400)};
-(()=>{const V='202612211800';const C=window.Capacitor;if(!C||window.KR_STORE)return;
+(()=>{const V='202612212200';const C=window.Capacitor;if(!C||window.KR_STORE)return;
 const P=C.Plugins||{};
 function install(j,tries){tries=tries|0;const FS=P.Filesystem,FO=P.FileOpener;
  if(!FS||!FO||!FS.downloadFile){window.open(j.apk,'_system');return}
@@ -3685,7 +3927,7 @@ fetch('https://api.github.com/repos/Munji-stick/kanji-ronin/releases/tags/latest
 /* ---------- tutorial (guided) ---------- */
 const TUTC=[
  {t:'Welcome to Kanji Ronin',x:'A quick tour, about 30 seconds. Tap the highlighted buttons as we go. You can skip any time.'},
- {s:'#tLearn',a:1,t:'Learn',x:'Tap Learn. Short lessons build up step by step. Pass one to unlock the next. Each practice mixes question styles at random: fill the gap, match pairs, scenarios, sentence building, speed rounds and more. Japanese script grows with you: romaji first, kana from level 4 (or after a Hiragana lesson), kanji later. Change it under Japanese script at the top. Writing practice (筆) lets you trace and write hiragana and kanji with your finger: the あ row is free, the rest is ✦ Premium (⚙ › Premium).'},
+ {s:'#tLearn',a:1,t:'Learn',x:'Tap Learn. The path has 8 stages, from first words to handling problems, and the green Continue button always opens your next lesson. You can also jump to any stage. Kana (hiragana and katakana) and the Word bank are side tracks. Anything you miss comes back before the lesson ends, and what you learn returns in the Review dojo a few days later. Each practice mixes question styles at random: fill the gap, match pairs, scenarios, sentence building, speed rounds and more. Japanese script grows with you: romaji first, kana from level 4 (or after a Hiragana lesson), kanji later. Change it under Japanese script at the bottom of Learn. Writing practice (筆) lets you trace and write hiragana and kanji with your finger: the あ row is free, the rest is ✦ Premium (⚙ › Premium).'},
  {s:'#tPhr',a:1,t:'Phrases',x:'Tap Phrases. Every phrase in the app is here.'},
  {s:'#q',t:'Search',x:'Type English or Japanese to find a phrase fast, for example “water” or “toilet”. Tap a phrase for a memory hook and the replies you’ll hear.'},
  {s:'.tabs',t:'Practise',x:'Quiz drills phrases, Numbers covers prices and counting, and Role-play walks through real scenes like ordering for six.'},
@@ -3699,7 +3941,7 @@ const TUTA=[
  {s:'.mapbtn',a:1,t:'The map',x:'Tap the map to see the realm of old Japan.'},
  {s:'.mapfull .mfscroll',t:'The world map',x:'Your ronin stands at your current castle. Red flags mark castles you have taken, gold glowing castles are where you can travel next, and grey ones are still locked. Whole regions sit under fog until you beat the region boss before them, and some teach something new, like hiragana. Drag to look around, and pinch or tap + and − to zoom.'},
  {s:'.mapfull [data-mclose]',a:1,t:'Close the map',x:'Tap Close to head back.'},
- {s:'.qtrail',t:'Your trail',x:'Each torii gate on the path is a step to the province boss: big gates are lessons, small gates are practice. Red gates are done, the glowing gold gate is your next step, and the boss waits in the shrine at the end. Tap any gate to see it. Harder topics (kana, numbers, big word sets) have longer trails, and later chapters add extra practice. Finish every step and reach the level shown to fight the boss.'},
+ {s:'.qtrail',t:'Your trail',x:'Each torii gate on the path is a step to the province boss: big gates are lessons, small gates are practice on the same topic. Red gates are done, the glowing gold gate is your next step, and the boss waits in the shrine at the end. Tap any gate to see it. Harder topics (kana, numbers, big word sets) have longer trails, and later chapters add extra practice. Finish every step and reach the level shown to fight the boss, who only asks about lessons you have opened. When the road splits, the suggested province follows the best learning order.'},
  {t:'Boss fights',x:'Answer questions to charge Ki, tap Attack, stack as many moves as your Ki and bond allow, then tap Unleash. Bosses fight in 3 phases (words, scenarios, then a 5 second speed round). Each has a weak topic that takes bonus damage. When one winds up a big attack, answer within 5 seconds to parry and counter.'},
  {s:'.qcur.on .btn',a:1,t:'Start your first quest',x:'Tap Go.'},
  {s:'.lgo',t:'Your first lesson',x:'Read the phrases and hooks, then Start practice. Practice mixes styles at random: fill the gap, match pairs, scenarios, building sentences, speed rounds, memory flips, mini stories and more. You start with romaji; kana appears from level 4 and kanji from level 10, or pick your script in Learn. In Adventure, new lessons unlock as you travel, so you always learn in the right order. When you pass a lesson, Continue journey takes you to your next quest and on toward the boss. The smaller Next lesson button just carries on through the lesson list.'},
