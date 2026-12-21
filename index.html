@@ -151,7 +151,7 @@ main{max-width:760px;margin:0 auto;padding:0 max(4vw,12px) calc(150px + env(safe
 .mfpick p{margin:0 0 8px;font-weight:700;color:#2b1d12}.mfpick .mfopts{display:flex;gap:8px;overflow-x:auto}
 .mfpick button{flex:1 0 140px;text-align:left;padding:10px 12px;border:2px solid #2b1d12;border-radius:6px;background:#d9a441;color:#2b1d12;font:inherit;min-height:56px;cursor:pointer}
 .mfpick button b{display:block;font-size:15px}.mfpick button small{display:block;font-size:12px}.mfpick button.sel{background:#9a2a1a;color:#fff}
-#toast.up{bottom:auto;top:calc(10px + env(safe-area-inset-top));transform:translate(-50%,-20px)}#toast.on{opacity:1;transform:translate(-50%,0);pointer-events:none}.askFab{position:fixed;right:max(16px,calc(50vw - 340px));bottom:calc(78px + env(safe-area-inset-bottom));z-index:16;display:flex;align-items:center;gap:6px;border:0;border-radius:6px;background:var(--ai);color:var(--aiInk);font-weight:700;font-size:15px;padding:12px 18px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+#toast.up{bottom:auto;top:calc(10px + env(safe-area-inset-top));transform:translate(-50%,-20px)}#toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}#toast{display:flex;gap:12px;align-items:flex-start;touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none}#toast>div{flex:1;min-width:0}#toast>i{font-style:normal;font-size:18px;line-height:1;opacity:.7}.askFab{position:fixed;right:max(16px,calc(50vw - 340px));bottom:calc(78px + env(safe-area-inset-bottom));z-index:16;display:flex;align-items:center;gap:6px;border:0;border-radius:6px;background:var(--ai);color:var(--aiInk);font-weight:700;font-size:15px;padding:12px 18px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
 .askSheet{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.35);display:flex;align-items:flex-end;justify-content:center}.askSheet[hidden]{display:none}
 .askBox{background:var(--bg);width:min(100%,720px);height:min(88vh,760px);border-radius:20px 20px 0 0;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
 .askHead{display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid var(--line)}.askHead b{flex:1;font-size:17px}
@@ -873,7 +873,7 @@ function trTZ(){try{return Intl.DateTimeFormat().resolvedOptions().timeZone||''}
 function trUid(){try{return crypto.randomUUID()}catch(e){return 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g,()=>(Math.random()*16|0).toString(16))}}
 function trSess(){const now=Date.now();if(!TR.sid||now-TR.last>30*60000){TR.sid=trUid();TR.s0=now;TR.last=now;TR.newS=1;trState()}TR.last=now}
 function trMeta(){let lv=0;try{lv=advLv().L}catch(e){}const c=navigator.connection||{};
- return {id:TR.sid,ver:'202612212240',pf:window.Capacitor?(window.KR_STORE?'android-play':'android-apk'):(/iPhone|iPad/.test(navigator.userAgent)?'ios-web':/Android/.test(navigator.userAgent)?'android-web':'desktop-web'),
+ return {id:TR.sid,ver:'202612212250',pf:window.Capacitor?(window.KR_STORE?'android-play':'android-apk'):(/iPhone|iPad/.test(navigator.userAgent)?'ios-web':/Android/.test(navigator.userAgent)?'android-web':'desktop-web'),
   bd:window.KR_STORE?'play':window.Capacitor?'apk':'web',sa:!!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches),lang:navigator.language||'',tz:trTZ(),cc:trCC(),
   w:innerWidth,h:innerHeight,dpr:devicePixelRatio||1,cores:navigator.hardwareConcurrency||null,mem:navigator.deviceMemory||null,net:c.effectiveType||'',mode:APPMODE||'',lv,th:document.documentElement.dataset.mode||'light'}}
 function trScreen(){const h=location.hash.slice(1)||'home';let v=h;try{if(h==='home'&&APPMODE==='adventure')v='home/'+(ADV.view||'map');if(h==='learn')v='learn/'+(LS.path||'paths')+'/'+(LS.mode||'')}catch(e){}return v.slice(0,40)}
@@ -894,8 +894,8 @@ async function cnsSync(){if(!CNS||!CL.s)return;await sbReq('/rest/v1/rpc/consent
 setInterval(()=>{if(TR.q.length)trFlush()},30000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){if(trOn()&&TR.sid){T('pause',{secs:Math.round((Date.now()-TR.s0)/1000)})}trFlush(true)}else if(trOn()){const gap=Date.now()-TR.last;trSess();T('resume',{away:Math.round(gap/1000)})}});
 window.addEventListener('hashchange',()=>T('screen',{v:location.hash.slice(1)||'home'}));
-window.addEventListener('error',e=>T('error',{m:String(e.message||'').slice(0,200),f:String(e.filename||'').split('/').pop().slice(0,40),l:e.lineno|0,c:e.colno|0,ver:'202612212240'}));
-window.addEventListener('unhandledrejection',e=>T('error',{m:('promise: '+((e.reason&&e.reason.message)||e.reason||'')).slice(0,200),ver:'202612212240'}));
+window.addEventListener('error',e=>T('error',{m:String(e.message||'').slice(0,200),f:String(e.filename||'').split('/').pop().slice(0,40),l:e.lineno|0,c:e.colno|0,ver:'202612212250'}));
+window.addEventListener('unhandledrejection',e=>T('error',{m:('promise: '+((e.reason&&e.reason.message)||e.reason||'')).slice(0,200),ver:'202612212250'}));
 /* every tap: which control (id, class and data-* keys), never its typed contents */
 document.addEventListener('click',e=>{if(!trOn())return;const b=e.target.closest&&e.target.closest('button,a,[data-node],[data-rboss],summary,[role=button],[role=menuitem]');if(!b)return;
  const d={};for(const k in b.dataset){const v=String(b.dataset[k]);d[k]=/@/.test(v)?'?':v.slice(0,32)}const sh=b.closest('[role=dialog]');
@@ -935,7 +935,15 @@ const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 let TTS=null,toastT=0;
 function popAvoid(el){if(!el)return;try{el.classList.remove('up');const r=el.getBoundingClientRect(),bs=document.querySelectorAll('.lgo,#next,#nNext,#rNext,.ldbtn .btn,.btrow .btn,[data-dnext],[data-pvn],[data-djn]');for(const b of bs){const q=b.getBoundingClientRect();if(q.width&&q.bottom>r.top-8&&q.top<r.bottom+8&&q.right>r.left&&q.left<r.right){el.classList.add('up');return}}}catch(e){}}
 addEventListener('scroll',()=>{const t=document.getElementById('toast');if(t&&t.classList.contains('on'))popAvoid(t);try{if(CR&&CR.classList.contains('go'))popAvoid(CR)}catch(e){}},{passive:true});
-function toast(m){let el=$('#toast');if(!el){el=document.createElement('div');el.id='toast';el.setAttribute('role','status');document.body.appendChild(el);el.onclick=()=>el.classList.remove('on')}el.innerHTML=m;el.classList.add('on');popAvoid(el);setTimeout(()=>popAvoid(el),60);clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),9000)}
+/* banners stay 3 to 8 seconds depending on how much there is to read; a tap or a swipe in any direction closes them early */
+const toastMs=el=>Math.min(8000,Math.max(3000,1800+el.textContent.length*35));
+function toastOff(){clearTimeout(toastT);const el=$('#toast');if(el)el.classList.remove('on')}
+function toastSwipe(el){let p=null;
+ el.addEventListener('pointerdown',e=>{p={x:e.clientX,y:e.clientY};clearTimeout(toastT);try{el.setPointerCapture(e.pointerId)}catch(_){}});
+ el.addEventListener('pointermove',e=>{if(!p)return;const x=e.clientX-p.x,y=e.clientY-p.y;el.style.transition='none';el.style.transform=`translate(calc(-50% + ${x}px),${y}px)`;el.style.opacity=Math.max(.2,1-Math.hypot(x,y)/220)});
+ const end=e=>{if(!p)return;const d=Math.hypot(e.clientX-p.x,e.clientY-p.y);p=null;el.style.transition='';if(e.type==='pointerup'&&(d<8||d>40)){el.style.opacity='';toastOff();if(d<8)el.style.transform=''}else{el.style.transform=el.style.opacity='';toastT=setTimeout(toastOff,3000)}};
+ el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end)}
+function toast(m){let el=$('#toast');if(!el){el=document.createElement('div');el.id='toast';el.setAttribute('role','status');document.body.appendChild(el);toastSwipe(el)}el.style.transform=el.style.opacity='';el.innerHTML='<div>'+m+'</div><i aria-hidden="true">×</i>';el.classList.add('on');popAvoid(el);setTimeout(()=>popAvoid(el),60);clearTimeout(toastT);toastT=setTimeout(toastOff,toastMs(el))}
 const NOVOICE='<b>No Japanese voice on this device.</b><br>iPhone: Settings → Accessibility → Spoken Content → Voices → Japanese, then download one.<br>Android: Settings → search “Text-to-speech” → Preferred engine settings → Install voice data → Japanese.';
 const NOSOUND='<b>Sound couldn’t play.</b><br>Turn up the media volume (Android) or turn off the silent switch (iPhone), then tap Play again.';
 function webSay(x){if(!('speechSynthesis' in window)){toast(NOSOUND);return}
@@ -3936,7 +3944,7 @@ $('#modeSw').onclick=()=>modeOpen();
 
 $('#privBtn').onclick=()=>cnsOpen(true);
 $('#reloadBtn').onclick=()=>{toast('↻ Getting the latest version…');setTimeout(()=>{try{location.reload()}catch(e){location.href=location.href}},400)};
-(()=>{const V='202612212240';const C=window.Capacitor;if(!C||window.KR_STORE)return;
+(()=>{const V='202612212250';const C=window.Capacitor;if(!C||window.KR_STORE)return;
 const P=C.Plugins||{};
 function install(j,tries){tries=tries|0;const FS=P.Filesystem,FO=P.FileOpener;
  if(!FS||!FO||!FS.downloadFile){window.open(j.apk,'_system');return}
