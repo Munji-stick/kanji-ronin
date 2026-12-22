@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Kanji Ronin"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script>/* iPhone/iPad: html.ios turns on the notch and home-bar spacing below. IOSAPP = the App Store app, IOSWEB = Safari tab, neither = added to the Home Screen */
+window.IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);window.IOSAPP=IOS&&!!window.Capacitor;
+window.IOSWEB=IOS&&!IOSAPP&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches;
+if(IOS){document.documentElement.classList.add('ios');document.querySelector('meta[name=viewport]').content+=', viewport-fit=cover';document.addEventListener('touchstart',()=>{},{passive:true})}</script>
 <title>Kanji Ronin</title>
 <meta name="claude:search" content="A phone-friendly Japanese travel phrasebook grouped by scenario, such as hotel, restaurant, shopping, onsen and directions, with search, starred favourites, audio playback and a large show-to-staff view. Each phrase has romaji, Japanese script, English, a memory hook and the replies you are likely to hear. A quiz tab with about 400 questions at easy, medium and hard levels drills words, phrases and replies like flashcards, plus a words-only vocabulary quiz with example-sentence hints, a numbers trainer organised by counting system (plain numbers, prices, people, things, bottles, glasses, floors and more), speaking practice, city tips, and chat-style role-play scenes with built-in questions.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -532,14 +537,25 @@ header .top{position:relative}
 :root{--paper:#f8f1e2;--inkl:#2a231b;--inks:#2a231b}
 html:root[data-mode=dark]{--paper:#25221d;--inkl:#6b5d45;--inks:rgba(0,0,0,.6)}
 body.advm :is(.today,.chap,.aq,.lpath,.lscript){background:var(--paper);border:2px solid var(--inkl);box-shadow:3px 3px 0 var(--inks);border-radius:4px}
+/* iPhone: keep clear of the notch/Dynamic Island, no zoom on focus or double tap */
+html.ios{-webkit-text-size-adjust:100%;--st:env(safe-area-inset-top,0px)}
+html.ios button,html.ios a,html.ios summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+html.ios body::before{content:"";position:fixed;top:0;left:0;right:0;height:var(--st);background:var(--bg);z-index:14;pointer-events:none}
+html.ios header{padding-top:calc(14px + var(--st))}
+html.ios .bar,html.ios .mtop{top:var(--st)}
+html.ios .modeSheet,html.ios .mapfull{top:var(--st)}
+html.ios .askBox{height:min(calc(88dvh - var(--st)),760px)}
+html.ios .tuttip{max-height:calc(100dvh - 16px - var(--st))}
+html.ios .aiset input,html.ios .aiset select{font-size:16px}
+.iosadd{margin:0 0 12px;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--ai);border-radius:6px;background:var(--card);font-size:14px}.iosadd ol{margin:6px 0;padding-left:20px}.iosadd p{margin:0}
 </style>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1f8a4c"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"></head>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1f8a4c"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"></head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="inkcut" x="-10%" y="-10%" width="125%" height="125%"><feMorphology in="SourceAlpha" operator="dilate" radius="2.2" result="d"/><feOffset dx="2.2" dy="2.6" in="d" result="o"/><feFlood flood-color="#1a1612"/><feComposite in2="o" operator="in" result="ink"/><feMerge><feMergeNode in="ink"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="inkav" x="-10%" y="-10%" width="125%" height="125%"><feMorphology in="SourceAlpha" operator="dilate" radius="1.3" result="d"/><feOffset dx="1.3" dy="1.6" in="d" result="o"/><feFlood flood-color="#1a1612"/><feComposite in2="o" operator="in" result="ink"/><feMerge><feMergeNode in="ink"/><feMergeNode in="SourceGraphic"/></feMerge></filter></svg><div id="splash" aria-hidden="true"><div class="spl-lines"></div><div class="spl-sun"></div>
 <svg class="spl-ronin" viewBox="0 0 200 220"><path d="M100 70 30 104q70 14 140 0z" fill="#d8b36a" stroke="#6a4a1a" stroke-width="2"/><path d="M100 70v36" stroke="#6a4a1a" stroke-width="1.5"/><path d="M76 108h48l-6 22H82z" fill="#0b0f14"/><path d="M58 220l18-92h48l18 92z" fill="#0b0f14"/><path d="M58 220l22-86 20 10 20-10 22 86" fill="none" stroke="#c8322a" stroke-width="3"/><path d="M40 210 170 90" stroke="#e5e8ec" stroke-width="4" stroke-linecap="round"/><path d="M40 210l18-16" stroke="#b86a00" stroke-width="8" stroke-linecap="round"/></svg>
 <div class="spl-slash"></div><div class="spl-title"><b>漢字浪人</b><span>KANJI RONIN</span><small>Learn the words. Walk the road.</small></div></div>
 <script>(()=>{const s=document.getElementById('splash');const go=()=>{if(!s.isConnected)return;s.classList.add('out');setTimeout(()=>s.remove(),600)};s.addEventListener('click',go);let seen=0;try{seen=localStorage.getItem('pj-splash');localStorage.setItem('pj-splash','1')}catch(e){}setTimeout(go,seen?700:2000)})()</script>
 <header>
- <div class="top"><svg class="logo" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="6" fill="#14241b"/><circle cx="44" cy="22" r="12" fill="#c8322a"/><path d="M8 40 32 26l24 14q-24 5-48 0z" fill="#d8b36a" stroke="#8a6a2a" stroke-width="1.2"/><path d="M25 41h14l-2 9H27z" fill="#05080a"/><path d="M12 58 56 30" stroke="#e5e8ec" stroke-width="2.6" stroke-linecap="round"/><path d="M12 58l7-5" stroke="#b86a00" stroke-width="4.5" stroke-linecap="round"/></svg><h1>Kanji Ronin<small class="tag"> 漢字浪人</small></h1><button class="obtn mbtn" id="modeSw" aria-label="Mode">書</button><button class="obtn mb2" id="bellBtn" aria-label="Notifications">🔔<span class="nfb" hidden></span></button><button class="obtn mb2" id="setBtn" aria-label="Settings" aria-haspopup="true" aria-expanded="false">⚙</button><div class="setm" id="setMenu" role="menu" hidden><button id="premBtn" role="menuitem"><i>✦</i><span>Premium</span></button><button id="cloudBtn" role="menuitem"><i>☁</i><span>Cloud save &amp; account</span></button><button id="tutBtn" role="menuitem"><i>?</i><span>Tour of the app</span></button><button id="privBtn" role="menuitem"><i>🔒</i><span>Privacy &amp; data</span></button><button id="reloadBtn" role="menuitem"><i>↻</i><span>Get the latest version</span></button><button id="sfxBtn" role="menuitem"><i>🔊</i><span>Sounds: on</span></button><button id="modeBtn" role="menuitem"><i>☾</i><span>Dark mode</span></button></div><button class="obtn" id="offBtn" aria-expanded="false" hidden>Offline</button></div>
+ <div class="top"><svg class="logo" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="6" fill="#14241b"/><circle cx="44" cy="22" r="12" fill="#c8322a"/><path d="M8 40 32 26l24 14q-24 5-48 0z" fill="#d8b36a" stroke="#8a6a2a" stroke-width="1.2"/><path d="M25 41h14l-2 9H27z" fill="#05080a"/><path d="M12 58 56 30" stroke="#e5e8ec" stroke-width="2.6" stroke-linecap="round"/><path d="M12 58l7-5" stroke="#b86a00" stroke-width="4.5" stroke-linecap="round"/></svg><h1>Kanji Ronin<small class="tag"> 漢字浪人</small></h1><button class="obtn mbtn" id="modeSw" aria-label="Mode">書</button><button class="obtn mb2" id="bellBtn" aria-label="Notifications">🔔<span class="nfb" hidden></span></button><button class="obtn mb2" id="setBtn" aria-label="Settings" aria-haspopup="true" aria-expanded="false">⚙</button><div class="setm" id="setMenu" role="menu" hidden><button id="premBtn" role="menuitem"><i>✦</i><span>Premium</span></button><button id="cloudBtn" role="menuitem"><i>☁</i><span>Cloud save &amp; account</span></button><button id="tutBtn" role="menuitem"><i>?</i><span>Tour of the app</span></button><button id="iosBtn" role="menuitem" hidden><i>⊞</i><span>Add to Home Screen</span></button><button id="privBtn" role="menuitem"><i>🔒</i><span>Privacy &amp; data</span></button><button id="reloadBtn" role="menuitem"><i>↻</i><span>Get the latest version</span></button><button id="sfxBtn" role="menuitem"><i>🔊</i><span>Sounds: on</span></button><button id="modeBtn" role="menuitem"><i>☾</i><span>Dark mode</span></button></div><button class="obtn" id="offBtn" aria-expanded="false" hidden>Offline</button></div>
  <div class="top"><div class="panel" id="offPanel" hidden></div></div>
 </header>
 <nav class="tabs" role="tablist" aria-label="Sections">
@@ -869,13 +885,14 @@ function trCC(){const m=(navigator.language||'').match(/[-_]([A-Za-z]{2})\b/);re
 const EEA='AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB UK CH'.split(' ');
 /* EU/EEA/UK/Switzerland: analytics stays off until people tick it, and no opt-in reward */
 function strictRegion(){const tz=trTZ();return /^Europe\//.test(tz)||/^Atlantic\/(Canary|Madeira|Azores|Reykjavik|Faroe)/.test(tz)||EEA.includes(trCC())}
-const OPT_MON=100;
+const OPT_MON=100;/* never in the App Store app: Apple guideline 5.1.2(i) bans rewards for data permissions */
+const optRew=()=>!IOSAPP&&!strictRegion()&&!store.get('pj-optrew',0);
 function trTZ(){try{return Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){return ''}}
 function trUid(){try{return crypto.randomUUID()}catch(e){return 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g,()=>(Math.random()*16|0).toString(16))}}
 function trSess(){const now=Date.now();if(!TR.sid||now-TR.last>30*60000){TR.sid=trUid();TR.s0=now;TR.last=now;TR.newS=1;trState()}TR.last=now}
 function trMeta(){let lv=0;try{lv=advLv().L}catch(e){}const c=navigator.connection||{};
- return {id:TR.sid,ver:'202612212350',pf:window.Capacitor?(window.KR_STORE?'android-play':'android-apk'):(/iPhone|iPad/.test(navigator.userAgent)?'ios-web':/Android/.test(navigator.userAgent)?'android-web':'desktop-web'),
-  bd:window.KR_STORE?'play':window.Capacitor?'apk':'web',sa:!!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches),lang:navigator.language||'',tz:trTZ(),cc:trCC(),
+ return {id:TR.sid,ver:'202612220345',pf:IOSAPP?'ios-app':window.Capacitor?(window.KR_STORE?'android-play':'android-apk'):(IOS?'ios-web':/Android/.test(navigator.userAgent)?'android-web':'desktop-web'),
+  bd:IOSAPP?'appstore':window.KR_STORE?'play':window.Capacitor?'apk':'web',sa:!!navigator.standalone||!!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches),lang:navigator.language||'',tz:trTZ(),cc:trCC(),
   w:innerWidth,h:innerHeight,dpr:devicePixelRatio||1,cores:navigator.hardwareConcurrency||null,mem:navigator.deviceMemory||null,net:c.effectiveType||'',mode:APPMODE||'',lv,th:document.documentElement.dataset.mode||'light'}}
 function trScreen(){const h=location.hash.slice(1)||'home';let v=h;try{if(h==='home'&&APPMODE==='adventure')v='home/'+(ADV.view||'map');if(h==='learn')v='learn/'+(LS.path||'paths')+'/'+(LS.mode||'')}catch(e){}return v.slice(0,40)}
 function trPush(x){TR.q.push(x);if(TR.q.length>800)TR.q.splice(0,TR.q.length-800);lsS('kr-trq',TR.q);clearTimeout(TR.t);TR.t=setTimeout(trFlush,TR.q.length>=40?500:15000)}
@@ -895,19 +912,21 @@ async function cnsSync(){if(!CNS||!CL.s)return;await sbReq('/rest/v1/rpc/consent
 setInterval(()=>{if(TR.q.length)trFlush()},30000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){if(trOn()&&TR.sid){T('pause',{secs:Math.round((Date.now()-TR.s0)/1000)})}trFlush(true)}else if(trOn()){const gap=Date.now()-TR.last;trSess();T('resume',{away:Math.round(gap/1000)})}});
 window.addEventListener('hashchange',()=>T('screen',{v:location.hash.slice(1)||'home'}));
-window.addEventListener('error',e=>T('error',{m:String(e.message||'').slice(0,200),f:String(e.filename||'').split('/').pop().slice(0,40),l:e.lineno|0,c:e.colno|0,ver:'202612212350'}));
-window.addEventListener('unhandledrejection',e=>T('error',{m:('promise: '+((e.reason&&e.reason.message)||e.reason||'')).slice(0,200),ver:'202612212350'}));
+window.addEventListener('error',e=>T('error',{m:String(e.message||'').slice(0,200),f:String(e.filename||'').split('/').pop().slice(0,40),l:e.lineno|0,c:e.colno|0,ver:'202612220345'}));
+window.addEventListener('unhandledrejection',e=>T('error',{m:('promise: '+((e.reason&&e.reason.message)||e.reason||'')).slice(0,200),ver:'202612220345'}));
 /* every tap: which control (id, class and data-* keys), never its typed contents */
 document.addEventListener('click',e=>{if(!trOn())return;const b=e.target.closest&&e.target.closest('button,a,[data-node],[data-rboss],summary,[role=button],[role=menuitem]');if(!b)return;
  const d={};for(const k in b.dataset){const v=String(b.dataset[k]);d[k]=/@/.test(v)?'?':v.slice(0,32)}const sh=b.closest('[role=dialog]');
  T('tap',{id:b.id||null,cl:(b.className&&b.className.baseVal==null?String(b.className):'').split(' ')[0].slice(0,24)||null,tag:b.tagName.toLowerCase(),d:Object.keys(d).length?d:null,sheet:sh&&sh.id||null})},true);
+/* iPhone has no install button, and Safari and the Home Screen app keep separate progress, so say it before anyone starts */
+function iosAddHTML(){return `<div class="iosadd"><p><b>📱 On iPhone? Add the app first</b></p><ol><li>Tap <b>Share</b> (the square with an arrow; on newer iPhones it’s under <b>⋯</b>).</li><li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li><li>Open Kanji Ronin from your Home Screen.</li></ol><p><small>It runs full screen and works offline. Progress in Safari doesn’t move over by itself, so add it before you start, or add your email under ⚙ › Cloud save to bring it with you.</small></p></div>`}
 /* consent sheet */
 function cnsOpen(manage){const m=$('#consentSheet');if(!m)return;const c=CNS&&CNS.v===CNS_V?{...CNS,touched:1}:{age:CNS&&CNS.age||'',an:false,rs:false};CNSD={c,manage};cnsDraw();m.hidden=false;document.body.classList.add('noscroll')}
 let CNSD=null;
 function cnsDraw(){const m=$('#consentSheet'),{c,manage}=CNSD,yg=['u13','13-15'].includes(c.age),ages=[['u13','Under 13'],['13-15','13–15'],['16-17','16–17'],['18+','18 or older']];
  m.innerHTML=`<div class="mbox cns"><h2>${manage?'Privacy &amp; data':'Before you start'}</h2>
- <p class="lsub">Kanji Ronin saves your progress on this phone and backs it up to the cloud. You choose what else we collect. You can change this any time in ⚙ › Privacy &amp; data.</p>
- <p class="cnsben">📈 Help us find the hardest words and make lessons smarter for everyone.${!strictRegion()&&!store.get('pj-optrew',0)?` Turn on Learning analytics and get <b>${OPT_MON} mon</b> 🎁 once.`:''}</p>
+ ${manage||!IOSWEB?'':iosAddHTML()}<p class="lsub">Kanji Ronin saves your progress on this phone and backs it up to the cloud. You choose what else we collect. You can change this any time in ⚙ › Privacy &amp; data.</p>
+ <p class="cnsben">📈 Help us find the hardest words and make lessons smarter for everyone.${optRew()?` Turn on Learning analytics and get <b>${OPT_MON} mon</b> 🎁 once.`:''}</p>
  <p class="swl">How old are you?</p><div class="cnsage">${ages.map(([k,t])=>`<button class="btn sm${c.age===k?' pri':''}" data-cn="age" data-v="${k}">${t}</button>`).join('')}</div>
  ${c.age==='u13'?`<p class="lsub cnsnote">Players under 13 can learn and play solo. Online play (duels, friends, group rooms) and analytics are turned off.</p>`:c.age==='13-15'?`<p class="lsub cnsnote">For players under 16 we don’t collect analytics.</p>`:''}
  <label class="cnst${yg||!c.age?' off':''}"><input type="checkbox" data-cn="an" ${c.an&&!yg?'checked':''} ${yg||!c.age?'disabled':''}><span><b>Learning analytics</b><small>Which questions you get right or wrong, how long you take, which screens and buttons you use, lessons you finish or leave, battle and duel results, writing practice scores, app errors, and device details (model type, screen size, language, time zone, app version). Linked to your random account ID, never to ads. We use it to make lessons smarter and fix problems.</small></span></label>
@@ -918,7 +937,7 @@ function cnsDraw(){const m=$('#consentSheet'),{c,manage}=CNSD,yg=['u13','13-15']
 function cnsDone(c,src){const was=CNS&&CNS.an,y=['u13','13-15'].includes(c.age);CNS={v:CNS_V,tv:TOS_V,age:c.age,an:!!c.an&&!y,rs:!!c.rs&&!!c.an&&!y,at:new Date().toISOString(),src,sync:0};lsS('kr-consent',CNS);
  if(!CNS.an){TR.q=[];lsS('kr-trq',null)}cnsSync().catch(()=>{});$('#consentSheet').hidden=true;if($('#modeSheet').hidden)document.body.classList.remove('noscroll');
  if(CNS.an){TR.sid=null;T(was?'consent_change':'consent',{an:1,rs:CNS.rs?1:0,age:CNS.age,strict:strictRegion()?1:0})}
- if(CNS.an&&!strictRegion()&&!store.get('pj-optrew',0)){store.set('pj-optrew',1);try{ADV.mon+=OPT_MON;advSave()}catch(e){}setTimeout(()=>toast(`🎁 <b>Thanks for helping!</b> +${OPT_MON} mon. It's yours to keep, even if you change your mind.`),700)}setTimeout(tutMaybe,400);try{homeRender()}catch(e){}}
+ if(CNS.an&&optRew()){store.set('pj-optrew',1);try{ADV.mon+=OPT_MON;advSave()}catch(e){}setTimeout(()=>toast(`🎁 <b>Thanks for helping!</b> +${OPT_MON} mon. It's yours to keep, even if you change your mind.`),700)}setTimeout(tutMaybe,400);try{homeRender()}catch(e){}}
 document.body.insertAdjacentHTML('beforeend','<div class="modeSheet" id="consentSheet" hidden role="dialog" aria-modal="true" aria-label="Privacy choices"></div>');
 $('#consentSheet').addEventListener('click',async e=>{const b=e.target.closest('[data-cn]');if(!b||b.disabled)return;const a=b.dataset.cn,c=CNSD.c;
  if(a==='age'){c.age=b.dataset.v;if(c.age!=='18+'||strictRegion()){if(!c.touched||['u13','13-15'].includes(c.age)){c.an=false;c.rs=false}}else if(!c.touched){c.an=true;c.rs=true}}
@@ -1871,7 +1890,7 @@ function offRender(){
 $('#offBtn').addEventListener('click',()=>{const p=$('#offPanel');p.hidden=!p.hidden;$('#offBtn').setAttribute('aria-expanded',String(!p.hidden));offRender()});
 $('#offPanel').addEventListener('click',e=>{const b=e.target.closest('#dlGo');if(!b||!DLC)return;$('#dlMsg').textContent='';snapAud().then(data=>DLC.save({filename:'kanji-ronin.html',data})).then(()=>{$('#dlMsg').textContent='Saved.'}).catch(err=>{$('#dlMsg').textContent=err&&err.code==='declined'?'':'Couldn’t save here. Try in a browser or on a computer.'})});
 if(IS_FILE)$('#offBtn').textContent='✓ Offline copy';
-function applyMode(m){document.documentElement.dataset.mode=m;T('theme',{m});const b=$('#modeBtn');if(b)b.innerHTML=m==='dark'?'<i>☀</i><span>Light mode</span>':'<i>☾</i><span>Dark mode</span>'}
+function applyMode(m){document.documentElement.dataset.mode=m;if(IOS){const c=document.querySelector('meta[name=theme-color]');if(c)c.content=m==='dark'?'#151917':'#eceeed';const S=IOSAPP&&Capacitor.Plugins&&Capacitor.Plugins.StatusBar;if(S)S.setStyle({style:m==='dark'?'DARK':'LIGHT'}).catch(()=>{})}T('theme',{m});const b=$('#modeBtn');if(b)b.innerHTML=m==='dark'?'<i>☀</i><span>Light mode</span>':'<i>☾</i><span>Dark mode</span>'}
 function setMenu(o){const m=$('#setMenu'),b=$('#setBtn');if(!m)return;m.hidden=!o;b.setAttribute('aria-expanded',String(!!o))}
 document.addEventListener('click',e=>{if(e.target.closest('#setBtn')){setMenu($('#setMenu').hidden);return}if(!$('#setMenu').hidden&&(!e.target.closest('#setMenu')||e.target.closest('#setMenu button')))setTimeout(()=>setMenu(false),0)});
 applyMode(store.get('pj-mode','light'));
@@ -3045,7 +3064,7 @@ function premCheck(f){const u=CL.s&&CL.s.user;if(DEV)return;if(!u){if(lsG('kr-pr
 const PREM={sub:'kr_premium',life:'kr_lifetime',plans:[{k:'yearly',n:'Yearly',p:'$29.99',per:'a year',tag:'Save 50%'},{k:'monthly',n:'Monthly',p:'$4.99',per:'a month'},{k:'life',n:'Lifetime',p:'$59.99',per:'once',tag:'Pay once'}],price:{},busy:0};
 const PGATE={write:1,host:1,early:1};
 const PFEAT=[['筆','Writing practice','Every hiragana row and all the kanji sets'],['部屋','Host group rooms','Start raids, free-for-alls, team battles and races. Joining is always free.'],['復習','Practise early','Extra review dojo rounds any time, not just when words are due'],['✦','Support Kanji Ronin','Help a small indie app keep growing']];
-const NPP=()=>{const C=window.Capacitor;return window.KR_STORE&&C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.NativePurchases};
+const NPP=()=>{const C=window.Capacitor;return !IOS&&window.KR_STORE&&C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.NativePurchases};
 function premGate(f){if(!PGATE[f]||isPrem())return true;T('paywall',{f});premOpen(f);return false}
 function premRefresh(){if(LS.path==='write'||LS.path==='dojo')try{learnRender()}catch(e){}const m=$('#premSheet');if(m&&!m.hidden)premRender()}
 let PFROM='';
@@ -3057,9 +3076,9 @@ function premRender(){const m=$('#premSheet');if(!m||m.hidden)return;const P=isP
  m.innerHTML=`<div class="mbox pbox"><div class="phead"><span lang="ja">浪人</span><h2>Kanji Ronin Premium</h2></div>${P?'<p class="wbanner ok">✦ <b>You have Premium.</b> Everything below is unlocked. Thank you!</p>':why?`<p class="lsub" style="text-align:center">${why}</p>`:''}
  <ul class="pfeat">${PFEAT.map(f=>`<li><span lang="ja">${f[0]}</span><div><b>${f[1]}</b><small>${f[2]}</small></div></li>`).join('')}</ul>
  <p class="lsub" style="margin:4px 0 0"><small>Hiragana, katakana, every lesson, the map, bosses, duels and daily quests stay free.</small></p>
- ${P?'':`<div class="pplans">${plans}</div>${N?'':`<p class="wbanner">${window.KR_STORE?'Purchases need the Google Play version of the app.':'Premium is bought in the Kanji Ronin app from Google Play, once it launches there.'} Already have Premium? Sign in with your email under ⚙ › Cloud save.</p>`}`}
+ ${P?'':`${IOS?'':`<div class="pplans">${plans}</div>`}${N?'':`<p class="wbanner">${IOS?'Premium can’t be bought on iPhone yet.':window.KR_STORE?'Purchases need the Google Play version of the app.':'Premium is bought in the Kanji Ronin app from Google Play, once it launches there.'} Already have Premium? Sign in with your email under ⚙ › Cloud save.</p>`}`}
  <div class="row2" style="justify-content:center;gap:8px;margin-top:10px;flex-wrap:wrap">${N?'<button class="lpeek" data-prest="1">Restore purchases</button>':''}${N&&P?'<button class="lpeek" data-pman="1">Manage subscription</button>':''}<button class="lpeek" data-pclose="1">${P?'Close':'Not now'}</button></div>
- <p class="lsub" style="text-align:center;margin:8px 0 0"><small>Subscriptions renew automatically until you cancel in Google Play. Cancel any time; you keep Premium until the period ends. Lifetime is a single payment. Prices shown are in your local currency once the store loads. <a href="https://munji-stick.github.io/kanji-ronin/terms.html" target="_blank" rel="noopener">Terms</a> · <a href="https://munji-stick.github.io/kanji-ronin/privacy.html" target="_blank" rel="noopener">Privacy</a></small></p></div>`}
+ <p class="lsub" style="text-align:center;margin:8px 0 0"><small>${IOS?'':'Subscriptions renew automatically until you cancel in Google Play. Cancel any time; you keep Premium until the period ends. Lifetime is a single payment. Prices shown are in your local currency once the store loads. '}<a href="https://munji-stick.github.io/kanji-ronin/terms.html" target="_blank" rel="noopener">Terms</a> · <a href="https://munji-stick.github.io/kanji-ronin/privacy.html" target="_blank" rel="noopener">Privacy</a></small></p></div>`}
 async function premVerify(list){if(!list.length)return false;try{if(!CL.s)await clEnsure();const tok=await clToken();if(!tok)return false;let ok=false;
  for(const x of list){const r=await sbReq('/functions/v1/play-verify',{method:'POST',tok,body:{token:x.purchaseToken,product:x.productIdentifier,kind:x.kind}});if(r&&r.premium)ok=true}
  lsS('kr-pver',Date.now());premCheck(1);return ok}catch(e){return false}}
@@ -4025,7 +4044,7 @@ async function nfPerm(){const L=LNP();try{if(L){let p=await L.checkPermissions()
  if(!('Notification' in window))return 'none';if(Notification.permission==='granted')return 'ok';if(Notification.permission==='denied')return 'denied';return (await Notification.requestPermission())==='granted'?'ok':'denied'}catch(e){return 'none'}}
 async function nfToggle(){if(nfOn()){localStorage.setItem('kr-nf','0');nfSchedule();toast('🔔 Phone notifications off. The bell still shows everything in the app.')}
  else{toast('🔔 Asking your phone for permission…');const r=await nfPerm();if(r==='ok'){localStorage.setItem('kr-nf','1');nfSchedule();toast(LNP()?'🔔 <b>Notifications on.</b> You’ll get a streak reminder at '+nfHL(nfHour())+' (change it under 🔔) and alerts for duels and friend requests the app spots.':'🔔 <b>Notifications on.</b> You’ll get alerts for duels, friend requests and matches while the app is open in the background.')}
- else toast(r==='denied'?'🔔 <b>Notifications are blocked.</b><br>App: phone Settings → Apps → Kanji Ronin → Notifications → allow. Browser: tap the lock or ⓘ by the address → Notifications → Allow. Then try again.':'🔔 This browser can’t show notifications. Install the Android app for reminders.')}
+ else toast(r==='denied'?'🔔 <b>Notifications are blocked.</b><br>'+(IOS?'iPhone Settings → Notifications → Kanji Ronin → Allow. ':'App: phone Settings → Apps → Kanji Ronin → Notifications → allow. ')+(IOSAPP?'':IOS?'Then try again.':'Browser: tap the lock or ⓘ by the address → Notifications → Allow. Then try again.'):IOSWEB?'🔔 Safari can’t show notifications from a tab. Add Kanji Ronin to your Home Screen (⚙ › Add to Home Screen), open it from there and try again.':IOS?'🔔 Notifications aren’t available on this iPhone.':'🔔 This browser can’t show notifications. Install the Android app for reminders.')}
  document.querySelectorAll('.nftog').forEach(t=>t.outerHTML=nfToggleHTML())}
 function nfToggleHTML(){const on=nfOn();return `<div class="dvtog nftog"><div><b>📱 Phone notifications</b><small>${on?'On: '+(LNP()?'daily streak reminder at '+nfHL(nfHour())+', plus duel and friend alerts.':'duel, friend and match alerts while the app runs in the background.'):'Off. Turn on for a daily streak reminder and duel alerts.'}</small>${on&&LNP()?`<span class="nfts" role="group" aria-label="Reminder time">${NFH.map(h=>`<button class="nft ${h===nfHour()?'on':''}" data-nft="${h}" aria-pressed="${h===nfHour()}">${nfHL(h)}</button>`).join('')}</span>`:''}</div><button class="dvsw ${on?'on':''}" data-nftog="1" role="switch" aria-checked="${on}" aria-label="Phone notifications"><i></i></button></div>`}
 function nfNudge(n){try{if(nfOn()||!LNP()||n<2||localStorage.getItem('kr-nfask'))return;localStorage.setItem('kr-nfask','1');setTimeout(()=>toast('🔔 <b>'+n+'-day streak!</b> Want a daily reminder so you don’t lose it?<br><button class="btn pri" data-nftog="1" style="margin-top:6px">Remind me</button>'),3500)}catch(e){}}
@@ -4073,8 +4092,10 @@ $('#modeSheet').addEventListener('click',e=>{const b=e.target.closest('[data-m]'
 $('#modeSw').onclick=()=>modeOpen();
 
 $('#privBtn').onclick=()=>cnsOpen(true);
+if(IOSWEB){document.body.insertAdjacentHTML('beforeend','<div class="modeSheet" id="iosSheet" hidden role="dialog" aria-modal="true" aria-label="Add to Home Screen"><div class="mbox"><h2>Add to Home Screen</h2>'+iosAddHTML()+'<button class="lpeek" data-close="1" style="display:block;margin:6px auto 0">Close</button></div></div>');
+ const sh=o=>{$('#iosSheet').hidden=!o;document.body.classList.toggle('noscroll',o)};$('#iosBtn').hidden=false;$('#iosBtn').onclick=()=>sh(true);$('#iosSheet').onclick=e=>{if(e.target.id==='iosSheet'||e.target.closest('[data-close]'))sh(false)}}
 $('#reloadBtn').onclick=()=>{toast('↻ Getting the latest version…');setTimeout(()=>{try{location.reload()}catch(e){location.href=location.href}},400)};
-(()=>{const V='202612212350';const C=window.Capacitor;if(!C||window.KR_STORE)return;
+(()=>{const V='202612220345';const C=window.Capacitor;if(!C||window.KR_STORE)return;
 const P=C.Plugins||{};
 function install(j,tries){tries=tries|0;const FS=P.Filesystem,FO=P.FileOpener;
  if(!FS||!FO||!FS.downloadFile){window.open(j.apk,'_system');return}
@@ -4108,7 +4129,7 @@ const TUTC=[
  {s:'#tHome',a:1,t:'You’re ready',x:'Tap Home to finish. Tap ⚙ for this tour again, cloud save, privacy choices, updates and dark mode.'}];
 const TUTA=[
  {t:'Welcome, traveller',x:'This is Adventure mode. Your Journey screen is your home base. Let’s walk through it. Tap the highlighted buttons as we go. You can skip any time.',pre:()=>{ADV.view='map';ADV.visit=null;if(location.hash!=='#home')location.hash='home'}},
- {s:'.ahero',t:'Your traveller',x:'Your level, XP, mon (money) and hint scrolls. Tap your traveller any time to open your profile: stats, the Market for gear, summons and hints (your mon is always shown at the top), duels, summon book, review dojo and Writing practice (trace and write hiragana and kanji with your finger; the あ row is free, the rest is Premium). Every screen has a ‹ back button at the top, and your phone’s back button or back swipe works too.'},
+ {s:'.ahero',t:'Your traveller',x:'Your level, XP, mon (money) and hint scrolls. Tap your traveller any time to open your profile: stats, the Market for gear, summons and hints (your mon is always shown at the top), duels, summon book, review dojo and Writing practice (trace and write hiragana and kanji with your finger; the あ row is free, the rest is Premium). Every screen has a ‹ back button at the top, '+(IOSAPP?'so you can always step back.':'and your phone’s back button or back swipe works too.')},
  {s:'.today',t:'Today',x:'Your streak, daily quests and side quests fold into this one line. Tap it to open them. A gold number means a reward is ready to claim.'},
  {s:'.mapbtn',a:1,t:'The map',x:'Tap the map to see the realm of old Japan.'},
  {s:'.mapfull .mfscroll',t:'The world map',x:'Your ronin stands at your current castle. Red flags mark castles you have taken, gold glowing castles are where you can travel next, and grey ones are still locked. Whole regions sit under fog until you beat the region boss before them, and some teach something new, like hiragana. Drag to look around, and pinch or tap + and − to zoom.'},
@@ -4125,6 +4146,7 @@ const TUTA=[
  {t:'Group play',x:'Up to 6 of you can play together from Duels: Party raid (team up on one boss), Free-for-all (pick who to hit), Team duel (2v2 or 3v3, a perfect round covers a teammate) and Quiz race (10 questions, fastest wins). Create a room and share its code, or invite friends.'},
  {t:'Gear and moves',x:'Buy moves in the Market’s Moves tab and win gold ones from region bosses. Tap Summon in a fight to see your summon’s moves. Tap any weapon, outfit or hat to see green ▲ and red ▼ stat changes and a weapon’s secret art. If fights feel laggy, turn on ⚡ Lite battle effects at the bottom of your profile. Good luck!'}];
 let TU=null;
+if(IOSWEB)[TUTA,TUTC].forEach(t=>t[t.length-1].x+=' On iPhone, use ⚙ › Add to Home Screen for the full-screen app.');
 function tutSteps(){return APPMODE==='adventure'?TUTA:TUTC}
 function tutEnd(){if(TU)T('tut_end',{at:TU.i,of:tutSteps().length});store.set('pj-tut',1);TU=null;document.querySelectorAll('.tutspot,.tuttip,.tutov').forEach(x=>x.remove())}
 function tutOpen(){tutEnd();TU={i:0,el:null};const sp=document.createElement('div');sp.className='tutspot';const tp=document.createElement('div');tp.className='tuttip';document.body.append(sp,tp);
@@ -4136,7 +4158,7 @@ function tutDraw(){if(!TU)return;const S=tutSteps(),st=S[TU.i],sp=document.query
  tp.innerHTML=`<p class="tutn">${TU.i+1} of ${S.length}</p><h3>${st.t}</h3><p>${st.x}</p><div class="tutbtns"><button class="btn" data-t="skip">Skip tour</button>${st.a?'':`<button class="btn pri" data-t="next">${TU.i===S.length-1?'Done':'Next'}</button>`}</div>`;
  if(!el){sp.style.cssText='left:50%;top:40%;width:0;height:0';tp.style.cssText='left:50%;top:50%;transform:translate(-50%,-50%)';return}
  const r=el.getBoundingClientRect(),pad=6;sp.style.cssText=`left:${r.left-pad}px;top:${r.top-pad}px;width:${r.width+pad*2}px;height:${r.height+pad*2}px`;
- tp.style.cssText='left:50%;transform:translateX(-50%);top:0;visibility:hidden';const h=tp.offsetHeight,top=innerHeight-r.bottom>=h+24?r.bottom+14:r.top>=h+24?r.top-h-14:innerHeight-h-12;tp.style.cssText=`left:50%;transform:translateX(-50%);top:${Math.max(8,top)}px`}
+ tp.style.cssText='left:50%;transform:translateX(-50%);top:0;visibility:hidden';const h=tp.offsetHeight,top=innerHeight-r.bottom>=h+24?r.bottom+14:r.top>=h+24?r.top-h-14:innerHeight-h-12;tp.style.cssText=`left:50%;transform:translateX(-50%);top:${Math.max(8+(parseFloat(getComputedStyle(document.body,'::before').height)||0),top)}px`}
 function tutTick(){if(!TU)return;if(TU.el){const r=TU.el.getBoundingClientRect(),sp=document.querySelector('.tutspot');if(sp&&(Math.abs(parseFloat(sp.style.left)+6-r.left)>1||Math.abs(parseFloat(sp.style.top)+6-r.top)>1))tutDraw()}requestAnimationFrame(tutTick)}
 document.addEventListener('click',e=>{if(!TU)return;if(e.target.closest('.tuttip'))return;const st=tutSteps()[TU.i];
  if(st.a&&TU.el&&TU.el.contains(e.target)){const i=TU.i;setTimeout(()=>tutGo(i+1),450);return}

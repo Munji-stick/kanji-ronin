@@ -16,7 +16,7 @@ jobs:
         with: { distribution: temurin, java-version: 21 }
       - name: Wrap the web app with Capacitor
         run: |
-          mkdir -p build/www && cp index.html manifest.webmanifest icon-*.png build/www/
+          mkdir -p build/www && cp index.html manifest.webmanifest icon-*.png apple-touch-icon.png build/www/
           cd build
           npm init -y >/dev/null
           npm i @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/filesystem@7 @capacitor-community/file-opener@7 @capacitor/local-notifications@7 @capacitor/app@7
@@ -93,7 +93,7 @@ jobs:
         with: { distribution: temurin, java-version: 21 }
       - name: Wrap the web app with Capacitor (store build)
         run: |
-          mkdir -p build/www && cp index.html manifest.webmanifest icon-*.png build/www/
+          mkdir -p build/www && cp index.html manifest.webmanifest icon-*.png apple-touch-icon.png build/www/
           sed -i '0,/<head>/s##<head><script>window.KR_STORE=1</script>#' build/www/index.html
           grep -c KR_STORE=1 build/www/index.html
           cd build
