@@ -2,9 +2,7 @@ name: Build iPhone app
 # Builds the native iPhone app on a GitHub Mac, runs it in the simulator and posts screenshots to the ios-build prerelease.
 # Unsigned: TestFlight/App Store upload needs an Apple Developer account.
 on:
-  push:
-    branches: [main]
-    paths: [index.html, 'ios/**', .github/workflows/ios.yml]
+  # Android first: app changes don't trigger this. Run it by hand (Actions > Build iPhone app) once a version is stable.
   pull_request:
     paths: ['ios/**', .github/workflows/ios.yml]
   workflow_dispatch:
