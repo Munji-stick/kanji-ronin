@@ -1,0 +1,103 @@
+name: Build iPhone app
+# Builds the native iPhone app on a GitHub Mac, runs it in the simulator and posts screenshots to the ios-build prerelease.
+# Unsigned: TestFlight/App Store upload needs an Apple Developer account.
+on:
+  # Android first: app changes don't trigger this. Run it by hand (Actions > Build iPhone app) once a version is stable.
+  pull_request:
+    paths: ['ios/**', .github/workflows/ios.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  safari:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Test at iPhone size in Safari's engine
+        run: |
+          npm i --no-save --no-package-lock playwright >/dev/null
+          npx playwright install --with-deps webkit >/dev/null
+          node ios/smoke.js webkit shots
+      - name: Bundle screenshots
+        if: always()
+        run: tar czf safari-shots.tgz shots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: safari-shots, path: safari-shots.tgz }
+
+  app:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Wrap the web app with Capacitor
+        run: |
+          mkdir -p build/www && cp index.html manifest.webmanifest icon-*.png apple-touch-icon.png build/www/
+          # KR_STORE turns off the Android self-updater
+          perl -0pi -e 's/<head>/<head><script>window.KR_STORE=1<\/script>/' build/www/index.html
+          grep -c KR_STORE=1 build/www/index.html
+          cd build
+          npm init -y >/dev/null
+          npm i @capacitor/core@7 @capacitor/cli@7 @capacitor/ios@7 @capacitor/local-notifications@7 @capacitor/app@7 @capacitor/status-bar@7
+          npx cap init "Kanji Ronin" com.munjistick.kanjironin --web-dir www
+          node -e "const f='capacitor.config.json',c=JSON.parse(require('fs').readFileSync(f));c.ios={contentInset:'never',backgroundColor:'#eceeed'};require('fs').writeFileSync(f,JSON.stringify(c,null,2))"
+          npx cap add ios
+      - name: App settings, permission wording, icon and splash
+        run: |
+          A=build/ios/App/App; P=$A/Info.plist; pb() { /usr/libexec/PlistBuddy -c "$1" "$P"; }
+          pb "Add :NSCameraUsageDescription string Take a photo of a menu or sign to ask what it says."
+          pb "Add :NSPhotoLibraryUsageDescription string Pick a photo of a menu or sign to ask what it says."
+          pb "Add :NSLocationWhenInUseUsageDescription string Find players near you for a duel. Only a rough area is sent, never your exact location."
+          pb "Add :ITSAppUsesNonExemptEncryption bool false"
+          pb "Delete :UISupportedInterfaceOrientations"
+          pb "Add :UISupportedInterfaceOrientations array"
+          pb "Add :UISupportedInterfaceOrientations:0 string UIInterfaceOrientationPortrait"
+          plutil -lint "$P"
+          PRJ=build/ios/App/App.xcodeproj/project.pbxproj
+          VN=$(node -p "const v=require('./version.json').v; '1.0.'+v.slice(2,8)")
+          sed -i '' -E "s/IPHONEOS_DEPLOYMENT_TARGET = [0-9.]+/IPHONEOS_DEPLOYMENT_TARGET = 16.0/; s/TARGETED_DEVICE_FAMILY = \"1,2\"/TARGETED_DEVICE_FAMILY = 1/; s/MARKETING_VERSION = [^;]+/MARKETING_VERSION = $VN/; s/CURRENT_PROJECT_VERSION = [^;]+/CURRENT_PROJECT_VERSION = ${{ github.run_number }}/" $PRJ
+          sed -i '' -E "s/platform :ios, '[0-9.]+'/platform :ios, '16.0'/" build/ios/App/Podfile
+          grep -E "MARKETING_VERSION|DEVICE_FAMILY|DEPLOYMENT_TARGET" $PRJ | sort -u
+          ls $A/Assets.xcassets/*
+          cp ios/icon-1024.png $A/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png
+          for f in $A/Assets.xcassets/Splash.imageset/*.png; do cp ios/splash-2732.png "$f"; done
+          cd build && npx cap sync ios
+      - name: Build for a real iPhone (unsigned, proves the App Store build compiles)
+        run: |
+          xcodebuild -version
+          cd build/ios/App && xcodebuild -workspace App.xcworkspace -scheme App -configuration Release -destination 'generic/platform=iOS' -derivedDataPath dd CODE_SIGNING_ALLOWED=NO build -quiet
+          ls dd/Build/Products/Release-iphoneos/App.app | head -30
+      - name: Build for the simulator
+        run: cd build/ios/App && xcodebuild -workspace App.xcworkspace -scheme App -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath dd build -quiet
+      - name: Run it in the iPhone simulator and take screenshots
+        run: |
+          mkdir -p sim; APP=build/ios/App/dd/Build/Products/Debug-iphonesimulator/App.app; ID=com.munjistick.kanjironin
+          UDID=$(xcrun simctl list devices available -j | node -e "const d=JSON.parse(require('fs').readFileSync(0)).devices;const a=Object.values(d).flat().filter(x=>/^iPhone \d+/.test(x.name));console.error(a.map(x=>x.name).join(', '));console.log((a.find(x=>/Pro$/.test(x.name))||a[0]).udid)")
+          xcrun simctl boot $UDID; xcrun simctl bootstatus $UDID -b
+          shot() { xcrun simctl install $UDID $APP; xcrun simctl launch $UDID $ID; sleep ${2:-15}; xcrun simctl io $UDID screenshot sim/$1.png; xcrun simctl terminate $UDID $ID || true; }
+          shot app-first-launch 30
+          # same app with saved test progress (developer sandbox, so nothing reaches the cloud)
+          seed() { xcrun simctl uninstall $UDID $ID; git show HEAD:index.html | SEED="$1" node -e "let s=require('fs').readFileSync(0,'utf8');s=s.replace('<head>','<head><script>window.KR_STORE=1;const S='+process.env.SEED+';for(const k in S)localStorage.setItem(k,JSON.stringify(S[k]));'+(process.env.HASH?'location.hash=\"'+process.env.HASH+'\"':'')+'</script>');process.stdout.write(s)" > $APP/public/index.html; }
+          B='"pj-tut":1,"pj-splash":1,"kr-dev":1,"kr-consent":{"v":1,"tv":1,"age":"18+","an":false,"rs":false,"sync":1},"pj-adv":{"setup":true,"name":"Test","xp":400,"mon":200}'
+          seed "{$B,\"pj-appmode\":\"adventure\"}"; shot app-journey
+          HASH=learn seed "{$B,\"pj-appmode\":\"classic\",\"pj-mode\":\"dark\"}"; shot app-learn-dark
+          # the website in the real Mobile Safari
+          (cd "$GITHUB_WORKSPACE" && python3 -m http.server 8123 >/dev/null 2>&1 &) ; sleep 1
+          xcrun simctl openurl $UDID http://localhost:8123/index.html; sleep 20; xcrun simctl io $UDID screenshot sim/safari-first-launch.png
+          tar czf sim-shots.tgz sim
+      - name: Post the screenshots
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ios-build
+          name: Kanji Ronin (iPhone test build)
+          body: Simulator screenshots of the latest iPhone build. Not installable; the App Store version needs an Apple Developer account.
+          prerelease: true
+          make_latest: false
+          files: sim-shots.tgz
