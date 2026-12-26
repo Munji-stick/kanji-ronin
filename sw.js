@@ -1,4 +1,4 @@
-const C='ronin-v61',FILES=['./','index.html','manifest.webmanifest','icon-192.png','apple-touch-icon.png','icon-512.png','icon-maskable-512.png'];
+const C='ronin-v62',FILES=['./','index.html','manifest.webmanifest','icon-192.png','apple-touch-icon.png','icon-512.png','icon-maskable-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)));self.skipWaiting()});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>clients.claim())));
 // network first so updates arrive; cached copy when offline. Voice audio is not cached while audio is off.
