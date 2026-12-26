@@ -894,7 +894,7 @@ function trTZ(){try{return Intl.DateTimeFormat().resolvedOptions().timeZone||''}
 function trUid(){try{return crypto.randomUUID()}catch(e){return 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g,()=>(Math.random()*16|0).toString(16))}}
 function trSess(){const now=Date.now();if(!TR.sid||now-TR.last>30*60000){TR.sid=trUid();TR.s0=now;TR.last=now;TR.newS=1;trState()}TR.last=now}
 function trMeta(){let lv=0;try{lv=advLv().L}catch(e){}const c=navigator.connection||{};
- return {id:TR.sid,ver:'202612261400',pf:IOSAPP?'ios-app':window.Capacitor?(window.KR_STORE?'android-play':'android-apk'):(IOS?'ios-web':/Android/.test(navigator.userAgent)?'android-web':'desktop-web'),
+ return {id:TR.sid,ver:'202612261430',pf:IOSAPP?'ios-app':window.Capacitor?(window.KR_STORE?'android-play':'android-apk'):(IOS?'ios-web':/Android/.test(navigator.userAgent)?'android-web':'desktop-web'),
   bd:IOSAPP?'appstore':window.KR_STORE?'play':window.Capacitor?'apk':'web',sa:!!navigator.standalone||!!(window.matchMedia&&matchMedia('(display-mode: standalone)').matches),lang:navigator.language||'',tz:trTZ(),cc:trCC(),
   w:innerWidth,h:innerHeight,dpr:devicePixelRatio||1,cores:navigator.hardwareConcurrency||null,mem:navigator.deviceMemory||null,net:c.effectiveType||'',mode:APPMODE||'',lv,th:document.documentElement.dataset.mode||'light'}}
 function trScreen(){const h=location.hash.slice(1)||'home';let v=h;try{if(h==='home'&&APPMODE==='adventure')v='home/'+(ADV.view||'map');if(h==='learn')v='learn/'+(LS.path||'paths')+'/'+(LS.mode||'')}catch(e){}return v.slice(0,40)}
@@ -915,8 +915,8 @@ async function cnsSync(){if(!CNS||!CL.s)return;await sbReq('/rest/v1/rpc/consent
 setInterval(()=>{if(TR.q.length)trFlush()},30000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){if(trOn()&&TR.sid){T('pause',{secs:Math.round((Date.now()-TR.s0)/1000)})}trFlush(true)}else if(trOn()){const gap=Date.now()-TR.last;trSess();T('resume',{away:Math.round(gap/1000)})}});
 window.addEventListener('hashchange',()=>T('screen',{v:location.hash.slice(1)||'home'}));
-window.addEventListener('error',e=>T('error',{m:String(e.message||'').slice(0,200),f:String(e.filename||'').split('/').pop().slice(0,40),l:e.lineno|0,c:e.colno|0,ver:'202612261400'}));
-window.addEventListener('unhandledrejection',e=>T('error',{m:('promise: '+((e.reason&&e.reason.message)||e.reason||'')).slice(0,200),ver:'202612261400'}));
+window.addEventListener('error',e=>T('error',{m:String(e.message||'').slice(0,200),f:String(e.filename||'').split('/').pop().slice(0,40),l:e.lineno|0,c:e.colno|0,ver:'202612261430'}));
+window.addEventListener('unhandledrejection',e=>T('error',{m:('promise: '+((e.reason&&e.reason.message)||e.reason||'')).slice(0,200),ver:'202612261430'}));
 /* every tap: which control (id, class and data-* keys), never its typed contents */
 document.addEventListener('click',e=>{if(!trOn())return;const b=e.target.closest&&e.target.closest('button,a,[data-node],[data-rboss],summary,[role=button],[role=menuitem]');if(!b)return;
  const d={};for(const k in b.dataset){const v=String(b.dataset[k]);d[k]=/@/.test(v)?'?':v.slice(0,32)}const sh=b.closest('[role=dialog]');
@@ -2673,11 +2673,13 @@ const cutOpts=(q,k)=>{if(q.opts&&q.opts.length>k)q.opts=shuf([q.ans,...q.opts.fi
 /* spare tiles: never a word that would also make a correct sentence */
 const pSpare=t=>shuf(PTC.filter(x=>!t.includes(x)&&!(['wa','ga','mo'].includes(x)&&t.some(w=>['wa','ga','mo'].includes(w)))&&!(['ni','e','de'].includes(x)&&t.some(w=>['ni','e','de'].includes(w)))&&!(x==='ga'&&t.some(w=>/tai$/.test(w)))));
 const wSpare=(t,L)=>shuf([...new Set(L.flatMap(x=>/[\/(…]/.test(x.ro)?[]:lToks(x.ro)).map(x=>x.toLowerCase()))].filter(w=>w.length>2&&!t.includes(w)&&!PTC.includes(w)&&!/^(kudasai|onegaishimasu|dōzo|desu|arimasu|imasu|kono|sono|ano|kore|sore|are|totemo|chotto|sukoshi|motto)$/.test(w)));
-function lBuildQ(it,items,pool,r){const t=lToks(it.ro).map(x=>x.toLowerCase()),n=t.length,q={ty:'build',it,bt:[],full:t};
- if(r>=4||r>=n){q.gs=null;q.n=n;q.ans=t.join(' ');q.tiles=shuf([...t,...pSpare(t).slice(0,r>=5?2:1)]);return q}
+/* a sentence of six words or more gets a step before the whole thing: up to five words missing, at least two still in place */
+function lBuildQ(it,items,pool,r,whole){const t=lToks(it.ro).map(x=>x.toLowerCase()),n=t.length,q={ty:'build',it,bt:[],full:t};
+ const near=r===4&&n>=6&&!whole,m=near?Math.min(5,n-2):r;
+ if(!near&&(r>=4||r>=n)){q.gs=null;q.n=n;q.ans=t.join(' ');q.tiles=shuf([...t,...pSpare(t).slice(0,r>=5?2:1)]);return q}
  /* the missing part keeps its starting point, so the same sentence grows from one word to two to three */
  let h=0;for(const c of it.ro)h=(h*31+c.charCodeAt(0))>>>0;let s=h%(n-Math.min(3,n-1)+1);while(s>0&&(PTC.includes(t[s])||['no','desu','ka'].includes(t[s])))s--;
- q.gs=t.map((_,i)=>i).slice(s,s+r);const miss=q.gs.map(i=>t[i]);q.n=r;q.ans=miss.join(' ');
+ s=Math.min(s,n-m);q.gs=t.map((_,i)=>i).slice(s,s+m);const miss=q.gs.map(i=>t[i]);q.n=m;q.ans=miss.join(' ');
  const w=wSpare(t,items.filter(x=>x!==it)),sp=r===1?(w.length?w:wSpare(t,pool)):pSpare(t);q.tiles=shuf([...miss,...sp.slice(0,1)]);return q}
 function lRung(ty,it,items,pool,r){if(ty==='build')return lBuildQ(it,items,pool,r);const q=lMk(ty,it,items,pool);
  if(['jp2en','en2jp','pic','heard','scn'].includes(ty))cutOpts(q,r+1);
@@ -2694,7 +2696,7 @@ function lBase(p,l){if(p.id==='mix')return 1;const at=(i,n)=>Math.min(2,Math.flo
 /* called as each question opens: applies the up or down shift and notes a new best step */
 function lEnter(){let q=LS.qs[LS.n];if(!q||q.ty==='teach')return;
  if(q.mk&&LS.adj){const r=Math.max(1,Math.min(q.max,q.rg+LS.adj));if(r!==q.rg)q=LS.qs[LS.n]=q.mk(r)}
- if(!q.mk)return;const f=rFam(q.ty),T=LS.top=LS.top||{},r=q.ty==='build'&&!q.gs?Math.max(4,q.rg):q.rg;if(T[f]&&r>T[f]){q.up=RSAY[f]&&RSAY[f][r]||'';sfx('ok')}T[f]=Math.max(T[f]||0,r)}
+ if(!q.mk)return;const f=rFam(q.ty),T=LS.top=LS.top||{},r=q.ty==='build'&&!q.gs?Math.max(4,q.rg):q.rg;if(T[f]&&r>T[f]){q.up=q.gs&&q.n>3?q.n+' missing words':RSAY[f]&&RSAY[f][r]||'';sfx('ok')}T[f]=Math.max(T[f]||0,r)}
 function lShift(ok){if(ok){LS.run=(LS.run||0)+1;if(LS.run>=4){LS.run=0;LS.adj=Math.min(2,(LS.adj||0)+1)}}else{LS.run=0;LS.adj=Math.max(-2,(LS.adj||0)-1)}}
 const lPips=q=>q.mk&&q.max>1?`<span class="lpips" aria-label="Step ${q.rg} of ${q.max}">${Array.from({length:q.max},(_,i)=>`<i class="${i<(q.ty==='build'&&!q.gs?Math.max(4,q.rg):q.rg)?'on':''}"></i>`).join('')}</span>`:'';
 const lUp=q=>q.up?`<p class="lup">⬆ <b>Step up!</b> ${q.up[0].toUpperCase()+q.up.slice(1)}</p>`:'';
@@ -3766,7 +3768,7 @@ const lqLab=(q,o)=>q.ty==='tf'?(o==='True'?'⭕ True':'❌ False'):q.ty==='spot'
 function btQ(){const B=BT,wk=B.wpool&&B.wpool.length&&!B.tele&&Math.random()<.35,L=wk?B.wpool:B.pool;let l,it,n=0;
  do{l=L[Math.floor(Math.random()*L.length)];it=l.items[Math.floor(Math.random()*l.items.length)]}while(B.last===it.ro&&++n<6);B.last=it.ro;
  const ok=lStyles(it,scriptTier()),want=B.tele?['en2jp','jp2en']:PHS[B.phase][1];let S=want.filter(t=>ok.includes(t));if(!S.length)S=ok.filter(t=>t==='en2jp'||t==='jp2en');if(!S.length)S=['jp2en'];
- let q;/* mini bosses ask middle steps, province bosses strong ones, region bosses the hardest */const big=['region','final'].includes(B.kind),kj=B.kind==='wild';if(kj||B.tele)S=S.filter(t=>t!=='build');if(!S.length)S=['jp2en'];const ty=S[Math.floor(Math.random()*S.length)];try{q=ty==='build'?lBuildQ(it,l.items,B.dpool,B.kind==='mini'?2+Math.floor(Math.random()*2):big?5:4):B.kind==='mini'&&ty!=='fill'?lRung(ty,it,l.items,B.dpool,2):lMk(ty,it,l.items,B.dpool)}catch(e){q=lMk('jp2en',it,l.items,B.dpool)}
+ let q;/* mini bosses ask middle steps, province bosses strong ones, region bosses the hardest */const big=['region','final'].includes(B.kind),kj=B.kind==='wild';if(kj||B.tele)S=S.filter(t=>t!=='build');if(!S.length)S=['jp2en'];const ty=S[Math.floor(Math.random()*S.length)];try{q=ty==='build'?lBuildQ(it,l.items,B.dpool,B.kind==='mini'?2+Math.floor(Math.random()*2):big?5:4,true):B.kind==='mini'&&ty!=='fill'?lRung(ty,it,l.items,B.dpool,2):lMk(ty,it,l.items,B.dpool)}catch(e){q=lMk('jp2en',it,l.items,B.dpool)}
  q.weak=!!(B.weak&&l.u===B.weak.id);q.lim=B.tele||q.ty==='tf'?5000:0;q.t0=Date.now();
  B.q=q;B.ans=null;B.hint=false;B.t0=q.t0;clearTimeout(B.tm);if(q.lim)B.tm=setTimeout(()=>{if(BT===B&&B.q===q&&B.ans==null&&!B.done)btAnswer('⏱')},q.lim)}
 const WEAKP=['basics','talk','food','num','words','go','shop','hotel','temple','ask','weather','feel'];
@@ -4246,7 +4248,7 @@ $('#privBtn').onclick=()=>cnsOpen(true);
 if(IOSWEB){document.body.insertAdjacentHTML('beforeend','<div class="modeSheet" id="iosSheet" hidden role="dialog" aria-modal="true" aria-label="Add to Home Screen"><div class="mbox"><h2>Add to Home Screen</h2>'+iosAddHTML()+'<button class="lpeek" data-close="1" style="display:block;margin:6px auto 0">Close</button></div></div>');
  const sh=o=>{$('#iosSheet').hidden=!o;document.body.classList.toggle('noscroll',o)};$('#iosBtn').hidden=false;$('#iosBtn').onclick=()=>sh(true);$('#iosSheet').onclick=e=>{if(e.target.id==='iosSheet'||e.target.closest('[data-close]'))sh(false)}}
 $('#reloadBtn').onclick=()=>{toast('↻ Getting the latest version…');setTimeout(()=>{try{location.reload()}catch(e){location.href=location.href}},400)};
-(()=>{const V='202612261400';const C=window.Capacitor;if(!C||window.KR_STORE)return;
+(()=>{const V='202612261430';const C=window.Capacitor;if(!C||window.KR_STORE)return;
 const P=C.Plugins||{};
 function install(j,tries){tries=tries|0;const FS=P.Filesystem,FO=P.FileOpener;
  if(!FS||!FO||!FS.downloadFile){window.open(j.apk,'_system');return}
